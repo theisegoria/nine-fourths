@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **667 files**, **16,681 theorems and lemmas**, **376,438 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **668 files**, **16,689 theorems and lemmas**, **376,550 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 450 files, 12,523 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 451 files, 12,531 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (450 files, 12,523 theorems/lemmas, 281,832 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (451 files, 12,531 theorems/lemmas, 281,943 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -473,6 +473,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`TorusArithmeticShells.lean`](../lean/mathlib/Unification/TorusArithmeticShells.lean) (11 theorems) — Arithmetic shells of the centered torus Laplacian — The centered Fourier basis labels the spectrum by squared lengths of lattice vectors.
 - [`TorusMatchedTransfer.lean`](../lean/mathlib/Unification/TorusMatchedTransfer.lean) (24 theorems) — Matched transfers on the skew-Hermitian centered torus — The row-phase Fourier convention assigns phase ζ^(ai) to the entry (i,i−d) of the mode indexed by (a,d).
 - [`TorusShellTransfer.lean`](../lean/mathlib/Unification/TorusShellTransfer.lean) (19 theorems) — Two-mode transfer for the centered Euler–Zeitlin field — On the five-point torus the centered row index is the physical frequency plus two.
+- [`TranscendenceIsDimension.lean`](../lean/mathlib/Unification/TranscendenceIsDimension.lean) (8 theorems) — Transcendence as infinite-dimensional adjunction — Over ℚ, a scalar is transcendental exactly when the field it generates is an infinite-dimensional extension: adjoining one new transcendental direction is...
 - [`TriadConservation.lean`](../lean/mathlib/Unification/TriadConservation.lean) (16 theorems) — Energy transfers on a finite cyclic grid — The centred difference is skew-adjoint for counting measure.
 - [`TriadLocality.lean`](../lean/mathlib/Unification/TriadLocality.lean) (5 theorems) — Triad locality on a periodic grid — Mathlib's `ZMod.dft_apply` and `ZMod.invDFT_apply` give the counting-measure transform and the inverse factor `1 / N`.
 - [`TriadRank.lean`](../lean/mathlib/Unification/TriadRank.lean) (8 theorems) — The minimal-triad response passes the separating test, which excludes a two-channel room, but it has no excess over its largest cut. The separating test certifies border rank above the slice side `c`.
@@ -554,7 +555,7 @@ Vendored upstream formalizations used by the main library. (13 files, 435 theore
 
 ## Mathlib root and scripts (`lean/mathlib`)
 
-Root import files, central audit, and metadata scripts. (47 files, 556 theorems/lemmas, 16,990 lines.)
+Root import files, central audit, and metadata scripts. (47 files, 556 theorems/lemmas, 16,991 lines.)
 
 - [`Audit.lean`](../lean/mathlib/Audit.lean) — Smoke
 - [`Games/Contest.lean`](../lean/mathlib/Games/Contest.lean) (10 theorems) — Contest Success Functions and Symmetric Tullock Contests — General mathematical properties of power-law contest success functions and symmetric `n`-player Tullock lottery contests (Tullock 1980).
