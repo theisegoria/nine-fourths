@@ -370,4 +370,5 @@ import Unification.MasonRecords
 import Unification.PrimeRooted
 import Unification.PrimeBathArrow
 import Unification.StrongCouplingAreaLaw
+import Unification.EffectiveDimensionOrbits
 import Unification.PhaseSlipClock
