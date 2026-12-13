@@ -372,6 +372,7 @@ import Unification.MasonRecords
 import Unification.PrimeRooted
 import Unification.PrimeBathArrow
 import Unification.StrongCouplingAreaLaw
+import Unification.StorageVsDynamics
 import Unification.RegistrationSpine.ClockShadow
 import Unification.RegistrationSpine.TimingEcho
 import Unification.RegistrationSpine.PrimeTime
