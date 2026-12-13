@@ -370,6 +370,9 @@ import Unification.MasonRecords
 import Unification.PrimeRooted
 import Unification.PrimeBathArrow
 import Unification.StrongCouplingAreaLaw
+import Unification.RegistrationSpine.ClockShadow
+import Unification.RegistrationSpine.TimingEcho
+import Unification.RegistrationSpine.PrimeTime
 import Unification.BlowupOctaves
 import Unification.EffectiveDimensionOrbits
 import Unification.PhaseSlipClock
