@@ -3,6 +3,7 @@ import Games.Replicator
 import Games.RockPaperScissors
 import Unification.Anthro.Price
 import Unification.CellBio.Motors
+import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
 import Unification.CellBio.Networks.Circulation
