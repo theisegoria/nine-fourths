@@ -1,3 +1,5 @@
+import Unification.GravityRecord
+import Unification.HorizonCoherence
 import Unification.MRIEcho
 import Unification.TimeRecordWeights
 import Unification.ShearClockGenerator
@@ -756,6 +758,53 @@ section
 open Games.Core Games.Replicator TimeInfiniteD FeedbackBound Anthro.Price
 open ReceiverOnset.Directional
 
+open PageCurve HorizonCoherence in
+/-- At a stage beyond half the area capacity, the emitted basis labels
+exceed the remaining register. The same area excess bounds both the exterior
+bits needed for an injective encoding and the Hawking-bath heat of an
+interior-only uniform reset. The latter is a separate encoding process,
+not a heat claim about the unitary evaporation schedule itself. -/
+theorem page_area_cost (pc : BlackHole.PhysicalConstants) (M : ℝ) {N : ℕ}
+    (B : BekensteinBoundedSchedule pc M N) (k : Fin (N + 1)) :
+    let cap := GravityRecord.recordCap pc.ħ (pc.G / pc.c ^ 3) (BlackHole.horizonArea pc M)
+    let excess := 2 * (k.val : ℝ) - cap / Real.log 2
+    0 < excess →
+      PageCurve.renyiTwo (PageCurve.reducedRight (B.state k)) ≤ cap / 2 ∧
+      (∀ (e : ℕ) (f : QubitReg k.val → QubitReg (N - k.val) × QubitReg e),
+        Function.Injective f → excess ≤ (e : ℝ)) ∧
+      (∀ (f : QubitReg k.val → QubitReg (N - k.val))
+        (run : Coherence.EncodingProcess (BlackHole.hawkingBath pc M B.mass_pos) f),
+        ¬ Function.Injective f ∧
+        pc.kB * BlackHole.hawkingTemp pc M * Real.log 2 * excess ≤ run.process.heat) := by
+  intro cap excess hpos
+  have hcap : BlackHole.bhBits pc M = cap / Real.log 2 :=
+    GravityRecord.bhBits_eq_recordCap pc M
+  have hn := B.qubit_cap
+  rw [hcap] at hn
+  have hk : k.val ≤ N := Nat.lt_succ_iff.mp k.isLt
+  have hgap : excess ≤ (k.val : ℝ) - ((N - k.val : ℕ) : ℝ) := by
+    rw [Nat.cast_sub hk]
+    unfold excess
+    linarith
+  have hlt : N - k.val < k.val := by
+    have h : ((N - k.val : ℕ) : ℝ) < (k.val : ℝ) := by linarith
+    exact_mod_cast h
+  have hlog : 0 < Real.log 2 := Real.log_pos one_lt_two
+  refine ⟨?_, ?_, ?_⟩
+  · have h := (bhBits_page_time_cap B k).2.2.1
+    rw [hcap] at h
+    refine h.trans (le_of_eq ?_)
+    field_simp
+  · intro e f hf
+    have h := overflow_requires_exterior_bits k hf
+    have hc : ((k.val - (N - k.val) : ℕ) : ℝ) ≤ (e : ℝ) := by exact_mod_cast h
+    rw [Nat.cast_sub hlt.le] at hc
+    exact hgap.trans hc
+  · intro f run
+    obtain ⟨hmerge, hheat, _⟩ := overflow_heat_hawking B.mass_pos k (by omega) run
+    have hprice := mul_pos (mul_pos pc.hkB (BlackHole.hawkingTemp_pos pc B.mass_pos)) hlog
+    exact ⟨hmerge, (mul_le_mul_of_nonneg_left hgap hprice.le).trans hheat⟩
+
 open MRIEcho Matrix in
 /-- For independent phase draws, a qubit dephased by the echo magnitude
 retains an overlap deficit of at least one quarter the mean squared chord
@@ -1161,6 +1210,7 @@ def ObservationMatchClause (P : SpinePremises) : Prop :=
       RecordRank.chsh (RecordRank.quantumCorrelation (RecordRank.pureDensity ψ) A B) = P.bellS →
       1 < Quantum.schmidtRank ψ) ∧
   -- (6b) Black-hole evaporation, Kerr-Newman Smarr, and LIGO GW150914 / GW250114 anchors
+  (type_of% (@page_area_cost P.pc P.M_bh)) ∧
   (type_of% (BlackHole.evaporation_at_landauer_bound P.pc P.hM_bh)) ∧
   (∀ {a Q : ℝ} (hsub : a ^ 2 + (KerrNewman.chargeLength P.pc Q) ^ 2 ≤
       (KerrNewman.gravRadius P.pc P.M_bh) ^ 2),
@@ -1395,7 +1445,7 @@ theorem emergent_spacetime (P : SpinePremises) :
       TsirelsonBridge.bell_chsh_eq,
       fun ψ hψ A B hrepro =>
         Anchors.BellCHSH.certifies_schmidt_rank_gt_one ψ hψ A B P.hBellS hrepro,
-      BlackHole.evaporation_at_landauer_bound P.pc P.hM_bh,
+      @page_area_cost P.pc P.M_bh, BlackHole.evaporation_at_landauer_bound P.pc P.hM_bh,
       fun hsub => KerrNewman.smarr_kerr_newman P.pc P.hM_bh hsub,
       Anchors.AreaTheoremGW150914.kerr_area_sum_lt_remnant_over_box
         P.hGwM1Lo P.hGwM1Hi P.hGwM2Lo P.hGwM2Hi P.hGwMfLo
@@ -1860,6 +1910,7 @@ end Unification.Spine
 #print axioms Unification.Spine.spine_of_coherent_bundle
 
 #print axioms Unification.Spine.resolved_prime_clock
+#print axioms Unification.Spine.page_area_cost
 #print axioms Unification.Spine.echo_overlap_gap
 #print axioms Unification.Spine.full_record_dense_tail
 #print axioms Unification.Spine.phase_descent_zero
