@@ -11,7 +11,7 @@ applies to models satisfying the hypotheses in that file.
 | Motors | [All eight modules](../lean/mathlib/Unification/CellBio/Motors.lean) | The energy budget bounds torque and gives a minimum ion count per revolution. | Which measured loads violate the budget? |
 | Codes and proofreading | [Copying](../lean/mathlib/Unification/CodesFromCollisions.lean), [proofreading](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [timing](../lean/mathlib/Unification/CodeTiming.lean), [geometry](../lean/mathlib/Unification/CodeLayerGeometry.lean), [shadow](../lean/mathlib/Unification/CodeShadow.lean) | Repeated discrimination reduces error geometrically in the stated model. A target error places a lower bound on free energy. | What changes with correlated copying errors? |
 | Sensing and feedback | [Feedback](../lean/mathlib/Unification/FeedbackBound.lean), [receivers](../lean/mathlib/Unification/ReceiverOnset.lean), [Classical](../lean/mathlib/Unification/Signalling/Classical.lean), [Record](../lean/mathlib/Unification/Signalling/Record.lean), [SelfOpaque](../lean/mathlib/Unification/Signalling/SelfOpaque.lean) | Mutual information bounds the work advantage available from feedback under the finite protocol assumptions. | When can two sensors share that advantage? |
-| Regulatory networks | [Population means](../lean/mathlib/Unification/CellBio/Networks/AggregateRecord.lean), [circulation](../lean/mathlib/Unification/CellBio/Networks/Circulation.lean) | Means and omissions recover individuals. The mean alone leaves a full network free for each additional sample. | Bound message iteration and verify subnetwork search. |
+| Regulatory networks | [Population means](../lean/mathlib/Unification/CellBio/Networks/AggregateRecord.lean), [circulation](../lean/mathlib/Unification/CellBio/Networks/Circulation.lean), [message passing](../lean/mathlib/Unification/CellBio/Networks/MessagePassing.lean) | Means and omissions recover individuals. The mean alone leaves a full network free for each additional sample. | Verify subnetwork search. |
 | Multicellular life and ageing | [ComplexityProfile](../lean/mathlib/Unification/Multicellular/ComplexityProfile.lean), [Contract](../lean/mathlib/Unification/Multicellular/Contract.lean), [Surveillance](../lean/mathlib/Unification/Multicellular/Surveillance.lean), [Ageing](../lean/mathlib/Unification/Multicellular/Ageing.lean), [HonestLimit](../lean/mathlib/Unification/Multicellular/HonestLimit.lean) | A lagging marker can stay above a threshold after the underlying declining quantity crosses it. | Which paired measurements reveal the decline? |
 | Origins | [Code formation](../lean/mathlib/Unification/CodeOrigin.lean) | A finite interior can run out of room for distinct histories even when a summary still fits. | Can a product accumulate over wet–dry cycles with and without carry-over? |
 | Neural imaging | [Biological physics](../lean/mathlib/NeuroImaging/Bio.lean) | The diffusion and vascular models relate physiological parameters to measurable signals. | Which parameter changes leave the signal unchanged? |
@@ -35,6 +35,15 @@ spends a third of its time in each state at stationarity. Swapping the rates
 leaves that distribution unchanged and reverses the current from $1/3$ to
 $-1/3$. Even perfect knowledge of all simultaneous state frequencies cannot
 distinguish the two. The sign proof uses net current, which requires information about ordered transitions.
+
+## When can iteration stop?
+
+For a finite nonempty edge set with fixed evidence, sum the absolute values of
+the incoming coefficients for each edge. If every sum is at most $k < 1$,
+all initial scores converge to the same fixed point. Divide the largest
+absolute change in the last update by $1-k$ to bound the previous estimate’s
+largest error relative to that fixed point. This measures numerical accuracy
+without establishing that the inferred interactions are real.
 
 ## Thesis
 
