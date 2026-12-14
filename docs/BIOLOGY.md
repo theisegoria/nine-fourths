@@ -6,7 +6,7 @@ applies to models satisfying the hypotheses in that file.
 
 | Layer | Existing modules | What follows | Next question |
 | --- | --- | --- | --- |
-| Chemistry and reaction networks | [Kinetic cycle](../lean/mathlib/Unification/CellBio/Motors/KineticCycle.lean), [thermal bounds](../lean/mathlib/Unification/GibbsClausius.lean) | Detailed balance forces cycle closure. A strictly positive state distribution gives nonnegative entropy production. | Which conserved totals rule out a proposed reaction trajectory? |
+| Chemistry and reaction networks | [Balance](../lean/mathlib/Unification/CellBio/Chemistry/Balance.lean), [kinetic cycle](../lean/mathlib/Unification/CellBio/Motors/KineticCycle.lean), [thermal bounds](../lean/mathlib/Unification/GibbsClausius.lean) | Detailed balance forces cycle closure. A strictly positive state distribution gives nonnegative entropy production. | Which compatible changes also respect irreversible steps? |
 | Membranes and transport | [Membrane](../lean/mathlib/NeuroImaging/Bio/Membrane.lean), [cable](../lean/mathlib/NeuroImaging/Bio/Cable.lean), [diffusion](../lean/mathlib/NeuroImaging/Bio/Diffusion.lean), [transport](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [turnover](../lean/mathlib/Unification/ReceiverOnset/Turnover.lean) | A model transfer rate peaks at a specific driving energy. A trained receiver recovers in two steps after one slot is erased. With only one of three slots left, it cannot recover. | How does a pump change the passive equilibrium? |
 | Motors | [All eight modules](../lean/mathlib/Unification/CellBio/Motors.lean) | The energy budget bounds torque and gives a minimum ion count per revolution. | Which measured loads violate the budget? |
 | Codes and proofreading | [Copying](../lean/mathlib/Unification/CodesFromCollisions.lean), [proofreading](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [timing](../lean/mathlib/Unification/CodeTiming.lean), [geometry](../lean/mathlib/Unification/CodeLayerGeometry.lean), [shadow](../lean/mathlib/Unification/CodeShadow.lean) | Repeated discrimination reduces error geometrically in the stated model. A target error places a lower bound on free energy. | What changes with correlated copying errors? |
@@ -53,6 +53,15 @@ edge scores. An empty result means no subset passed the constraints.
 If each score can change by at most $ε$, a lead greater than $2Bε$ over
 every competitor guarantees the same unique winner. The stopping bound above
 can supply $ε$ when the scores come from message passing.
+
+## Can reactions explain a measured change?
+
+Subtract net exchange with the surroundings from the change in amounts.
+The remainder is a real linear combination of reaction vectors exactly
+when every conserved linear total agrees. For a measured total, compare
+the absolute discrepancy with the sum of the error bounds on the initial,
+final and exchanged amounts. A larger discrepancy rules out the proposed
+balance. Agreement alone does not guarantee a feasible reaction sequence.
 
 ## Thesis
 
