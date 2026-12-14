@@ -38,7 +38,7 @@ theorem compatible_iff (x y input : S) :
       apply (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff _ _).mp
       intro m hm
       have hb : ∀ r, m (ν r) = 0 :=
-        fun r => (Submodule.mem_dualAnnihilator _ _).mp hm _ ⟨r,rfl⟩
+        fun r => (Submodule.mem_dualAnnihilator _).mp hm _ ⟨r,rfl⟩
       rw [map_sub, map_add, h m hb, sub_self]
     obtain ⟨r,hr⟩ := hy
     exact ⟨r, by rw [add_comm (x + input), ← sub_eq_iff_eq_add]; exact hr.symm⟩
