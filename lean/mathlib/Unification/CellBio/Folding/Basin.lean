@@ -148,7 +148,7 @@ theorem hidden_path (g : H → H) (x : Bool × H) (n : ℕ) (s : Finset H) :
       ((evolve (exampleStep g))^[n] (ProbDist.pointMass x)) =
       if g^[n] x.2 ∈ s then 1 else 0 := by
   induction n generalizing s with
-  | zero => simp [occupancy_point]
+  | zero => by_cases hx : x.2 ∈ s <;> simp [occupancy_point, hx]
   | succ n ih =>
     rw [Function.iterate_succ_apply', occupancy_step, Function.iterate_succ_apply' g]
     have hh := ih (univ.filter fun h => g h ∈ s)
@@ -158,7 +158,7 @@ theorem hidden_path (g : H → H) (x : Bool × H) (n : ℕ) (s : Finset H) :
     rw [sum_filter]
     refine sum_congr rfl fun y _ => ?_
     by_cases hy : g y.2 ∈ s <;>
-      simp [exampleStep, mixDist, sum_add_distrib, ← mul_sum, ProbDist.pointMass, hy]
+      simp [exampleStep, mixDist, sum_add_distrib, ProbDist.pointMass, hy]
 
 /-- A hidden bit changes with certainty at every step even as folded occupancy
 approaches three quarters. -/
