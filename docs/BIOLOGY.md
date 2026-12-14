@@ -8,7 +8,7 @@ applies to models satisfying the hypotheses in that file.
 | --- | --- | --- | --- |
 | Chemistry and reaction networks | [Balance](../lean/mathlib/Unification/CellBio/Chemistry/Balance.lean), [kinetic cycle](../lean/mathlib/Unification/CellBio/Motors/KineticCycle.lean), [thermal bounds](../lean/mathlib/Unification/GibbsClausius.lean) | Detailed balance forces cycle closure. A strictly positive state distribution gives nonnegative entropy production. | Which compatible changes also respect irreversible steps? |
 | Membranes and transport | [Membrane](../lean/mathlib/NeuroImaging/Bio/Membrane.lean), [cable](../lean/mathlib/NeuroImaging/Bio/Cable.lean), [diffusion](../lean/mathlib/NeuroImaging/Bio/Diffusion.lean), [transport](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [turnover](../lean/mathlib/Unification/ReceiverOnset/Turnover.lean) | A model transfer rate peaks at a specific driving energy. A trained receiver recovers in two steps after one slot is erased. With only one of three slots left, it cannot recover. | How does a pump change the passive equilibrium? |
-| Protein folding | [Basin occupancy](../lean/mathlib/Unification/CellBio/Folding/Basin.lean) | An exact two-state law for every preparation requires equal next-step folded probabilities for states with the same label. | Which additional measurement best separates states with different exit probabilities? |
+| Protein folding | [Basin occupancy](../lean/mathlib/Unification/CellBio/Folding/Basin.lean), [delay coverage](../lean/mathlib/Unification/CellBio/Folding/DelayCoverage.lean) | An exact two-state law for every preparation requires equal next-step folded probabilities for states with the same label. | Which additional measurement best separates states with different exit probabilities? |
 | Motors | [All eight modules](../lean/mathlib/Unification/CellBio/Motors.lean) | The energy budget bounds torque and gives a minimum ion count per revolution. | Which measured loads violate the budget? |
 | Codes and proofreading | [Copying](../lean/mathlib/Unification/CodesFromCollisions.lean), [proofreading](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [timing](../lean/mathlib/Unification/CodeTiming.lean), [geometry](../lean/mathlib/Unification/CodeLayerGeometry.lean), [shadow](../lean/mathlib/Unification/CodeShadow.lean) | Repeated discrimination reduces error geometrically in the stated model. A target error places a lower bound on free energy. | What changes with correlated copying errors? |
 | Sensing and feedback | [Feedback](../lean/mathlib/Unification/FeedbackBound.lean), [receivers](../lean/mathlib/Unification/ReceiverOnset.lean), [Classical](../lean/mathlib/Unification/Signalling/Classical.lean), [Record](../lean/mathlib/Unification/Signalling/Record.lean), [SelfOpaque](../lean/mathlib/Unification/Signalling/SelfOpaque.lean) | Mutual information bounds the work advantage available from feedback under the finite protocol assumptions. | When can two sensors share that advantage? |
@@ -91,6 +91,22 @@ them. This is the finite [lumpability condition](https://people.nmsu.edu/jtian/p
 applied to a chosen basin. Compare [transition path analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC1100744/)
 and [single-molecule tests of a reduced coordinate](https://www.nature.com/articles/nphys3677).
 These results do not select a native structure or establish a mechanism for a particular protein.
+
+## How much can a delay trace recover?
+
+Even perfect knowledge of the entire folded fraction over time cannot
+distinguish the hidden updates in the example. That observable fails to
+separate the underlying states. The [classical delay theorem](https://www.math.ucdavis.edu/~saito/data/synchrosqueezing/takens_detect-strange-attractors-turbulence.pdf)
+concerns generic measurements of smooth deterministic dynamics.
+
+Coverage poses a second problem. A trace with $T$ readings, $m+1$ readings
+per window and lag $L$ supplies at most $T-mL$ complete windows when one
+window fits. If one decoded point per window must cover a $d$-dimensional
+sup-norm ball of radius $r$ to within $ε/2$, the trace needs at least
+$mL+(⌊r/ε⌋+1)^d$ readings. This bound uses a grid in the target set.
+It makes no assumption about independence or mixing. The relevant dimension
+belongs to the region to be covered. Counting atomic coordinates alone
+cannot establish it.
 
 ## Thesis
 
