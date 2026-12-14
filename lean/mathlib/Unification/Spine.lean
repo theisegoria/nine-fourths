@@ -1,3 +1,4 @@
+import Unification.MRIEcho
 import Unification.TimeRecordWeights
 import Unification.ShearClockGenerator
 import Unification.PrimeTicks
@@ -755,6 +756,37 @@ section
 open Games.Core Games.Replicator TimeInfiniteD FeedbackBound Anthro.Price
 open ReceiverOnset.Directional
 
+open MRIEcho Matrix in
+/-- For independent phase draws, a qubit dephased by the echo magnitude
+retains an overlap deficit of at least one quarter the mean squared chord
+distance. A subsequent unitary on the qubit alone cannot remove this deficit
+when two distinct phase factors have positive probability. -/
+theorem echo_overlap_gap {Ω : Type} [Fintype Ω] (ν : Landauer.ProbDist Ω) (δ : Ω → ℝ)
+    (a b : Ω) (ha : 0 < ν.prob a) (hb : 0 < ν.prob b)
+    (hne : Complex.exp (Complex.I * (δ a : ℂ)) ≠ Complex.exp (Complex.I * (δ b : ℂ)))
+    (V : Matrix (Fin 2) (Fin 2) ℂ) (h₁ : V * Vᴴ = 1) (h₂ : Vᴴ * V = 1) :
+    let γ := ‖stochasticEchoFactor ν δ‖
+    let gap := (1 / 4 : ℝ) * ∑ i : Ω, ∑ j : Ω, ν.prob i * ν.prob j *
+      Complex.normSq (Complex.exp (Complex.I * (δ i : ℂ)) - Complex.exp (Complex.I * (δ j : ℂ)))
+    0 < gap ∧ gap ≤ 1 - EchoRecord.echoOverlap EchoRecord.plusState
+      (MeasurementAsErasure.unitaryConjDensity h₂
+        (dephaseDensity γ ⟨by dsimp [γ]; linarith [norm_nonneg (stochasticEchoFactor ν δ)],
+          norm_stochasticEchoFactor_le_one ν δ⟩ EchoRecord.plusState)) := by
+  intro γ gap
+  have bound := plusState_overlap_le_of_unitary_after_dephasing
+    (norm_nonneg (stochasticEchoFactor ν δ)) (norm_stochasticEchoFactor_le_one ν δ) h₁ h₂
+  have loss : γ = 1 - 2 * gap := by
+    unfold γ gap
+    rw [stochasticEchoFactor_eq_normSq_charFn, Complex.norm_real,
+      Real.norm_of_nonneg (sq_nonneg _), phaseCharFn_eq_expectation,
+      ← Complex.normSq_eq_norm_sq, NeuroImaging.Echo.randomPhase_normSq_identity]
+    ring
+  have strict : γ < 1 := stochastic_t2_echo_strictly_lt_one ν δ a b ha hb hne
+  constructor
+  · linarith only [loss, strict]
+  · unfold γ at loss
+    linarith only [bound, loss]
+
 open TimeRecordWeights ShearClockGenerator in
 /-- At prime labels the full cyclic record, its support, and any resolving
 shear band recover the same generator. No equality at composite labels is assumed. -/
@@ -932,6 +964,7 @@ def MobileSectorClause : Prop :=
   (type_of% no_strict_phase_descent) ∧
   (type_of% (@parity_response)) ∧
   (type_of% (@receiver_code_event)) ∧
+  (type_of% (@echo_overlap_gap)) ∧
   (type_of% full_record_dense_tail) ∧
   (type_of% (@phase_ess_stationary)) ∧
   (type_of% (@phase_pair_synchronous)) ∧
@@ -1315,7 +1348,7 @@ theorem emergent_spacetime (P : SpinePremises) :
       fun nontrivial => Premises.FW.no_self_record nontrivial,
       fun u m₀ θ extra => prime_record_return u m₀ θ extra,
       exact_alignment_ae_absent, no_strict_phase_descent, @parity_response, @receiver_code_event,
-      full_record_dense_tail, @phase_ess_stationary, @phase_pair_synchronous, @recovered_response_rises_iff⟩
+      @echo_overlap_gap, full_record_dense_tail, @phase_ess_stationary, @phase_pair_synchronous, @recovered_response_rises_iff⟩
   · -- Item 4: Records
     exact ⟨fun p E => GibbsClausius.relaxation_production_eq_kl p E,
       fun P_prot => GibbsClausius.equilibrium_production P_prot,
@@ -1827,6 +1860,7 @@ end Unification.Spine
 #print axioms Unification.Spine.spine_of_coherent_bundle
 
 #print axioms Unification.Spine.resolved_prime_clock
+#print axioms Unification.Spine.echo_overlap_gap
 #print axioms Unification.Spine.full_record_dense_tail
 #print axioms Unification.Spine.phase_descent_zero
 #print axioms Unification.Spine.phase_ess_stationary
