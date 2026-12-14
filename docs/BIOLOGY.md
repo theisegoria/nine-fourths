@@ -13,7 +13,7 @@ applies to models satisfying the hypotheses in that file.
 | Sensing and feedback | [Feedback](../lean/mathlib/Unification/FeedbackBound.lean), [receivers](../lean/mathlib/Unification/ReceiverOnset.lean), [Classical](../lean/mathlib/Unification/Signalling/Classical.lean), [Record](../lean/mathlib/Unification/Signalling/Record.lean), [SelfOpaque](../lean/mathlib/Unification/Signalling/SelfOpaque.lean) | Mutual information bounds the work advantage available from feedback under the finite protocol assumptions. | When can two sensors share that advantage? |
 | Regulatory networks | [Population means](../lean/mathlib/Unification/CellBio/Networks/AggregateRecord.lean), [circulation](../lean/mathlib/Unification/CellBio/Networks/Circulation.lean), [message passing](../lean/mathlib/Unification/CellBio/Networks/MessagePassing.lean), [search](../lean/mathlib/Unification/CellBio/Networks/SubnetworkSearch.lean) | Means and omissions recover individuals. The mean alone leaves a full network free for each additional sample. | Test larger searches against exhaustive results. |
 | Multicellular life and ageing | [ComplexityProfile](../lean/mathlib/Unification/Multicellular/ComplexityProfile.lean), [Contract](../lean/mathlib/Unification/Multicellular/Contract.lean), [Surveillance](../lean/mathlib/Unification/Multicellular/Surveillance.lean), [Ageing](../lean/mathlib/Unification/Multicellular/Ageing.lean), [HonestLimit](../lean/mathlib/Unification/Multicellular/HonestLimit.lean) | A lagging marker can stay above a threshold after the underlying declining quantity crosses it. | Which paired measurements reveal the decline? |
-| Origins | [Code formation](../lean/mathlib/Unification/CodeOrigin.lean) | A finite interior can run out of room for distinct histories even when a summary still fits. | Can a product accumulate over wet–dry cycles with and without carry-over? |
+| Origins | [Wet–dry cycles](../lean/mathlib/Unification/CellBio/Origins/WetDry.lean), [code formation](../lean/mathlib/Unification/CodeOrigin.lean) | Positive carry-over and constant positive yield give strict accumulation from zero. Complete washout resets the stock. | What changes if yield depends on the stock? |
 | Neural imaging | [Biological physics](../lean/mathlib/NeuroImaging/Bio.lean) | The diffusion and vascular models relate physiological parameters to measurable signals. | Which parameter changes leave the signal unchanged? |
 | Population change | [Selection](../lean/mathlib/Unification/Anthro/Price.lean), [replicator dynamics](../lean/mathlib/Games/Replicator.lean), [cyclic competition](../lean/mathlib/Games/RockPaperScissors.lean) | The change in a mean trait splits into selection and transmission terms. | Can distinct mixtures produce the same trend? |
 
@@ -62,6 +62,16 @@ when every conserved linear total agrees. For a measured total, compare
 the absolute discrepancy with the sum of the error bounds on the initial,
 final and exchanged amounts. A larger discrepancy rules out the proposed
 balance. Agreement alone does not guarantee a feasible reaction sequence.
+
+## Does material accumulate across wet–dry cycles?
+
+Suppose each wet phase retains a fraction $ρ$ of the old stock and each dry
+phase adds a fixed positive amount $b$. Starting from zero, complete washout
+leaves exactly $b$ after every cycle. For $0 < ρ < 1$ the stock rises toward
+$b/(1-ρ)$. With full retention it grows by $b$ per cycle. For a total
+conserved by the reactions, the added amount must come from net exchange.
+These assumptions do not establish that a particular chemical system has
+positive yield or retention.
 
 ## Thesis
 
