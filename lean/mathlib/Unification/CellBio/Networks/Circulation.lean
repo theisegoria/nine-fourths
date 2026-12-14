@@ -3,10 +3,11 @@ import Unification.CellBio.Motors.KineticCycle
 /-!
 # What stationary snapshots miss
 
-Time reversal preserves the stationary distribution of a finite jump process
-and negates every edge current. Even the full one-time distribution therefore
+For a finite jump process with bidirectional support and a strictly positive
+stationary distribution, time reversal preserves that distribution and negates
+every edge current. Even the full one-time distribution therefore
 fails to determine the direction of a nonzero current. A three-state example
-has uniform occupancy and current one third on its forward edges. The claim
+has uniform occupancy and current one third from state zero to state one. The claim
 concerns statistics of occupancy alone. Counts of ordered transitions use
 additional information.
 
@@ -53,6 +54,16 @@ theorem snapshot_obstruction (h : d.IsSteadyState π) (i j : S)
   have hr := correct (timeReverse d h) π (reverse_stationary d h)
   rw [reverse_current] at hr
   exact hne (by linarith)
+
+theorem direction_obstruction (h : d.IsSteadyState π) (i j : S)
+    (hp : 0 < d.edgeFlux π i j) {A : Type*} (stat : (S → ℝ) → A) (predict : A → Prop) :
+    ¬ ∀ (b : MotorStateDiagram S) (p : S → ℝ), b.IsSteadyState p →
+      (predict (stat p) ↔ 0 < b.edgeFlux p i j) := by
+  intro correct
+  have pos := (correct d π h).mpr hp
+  have rev := (correct (timeReverse d h) π (reverse_stationary d h)).mp pos
+  rw [reverse_current] at rev
+  linarith
 
 def triangle : MotorStateDiagram (Fin 3) where
   rate i j := if i = j then 0 else if j = i + 1 then 2 else 1
