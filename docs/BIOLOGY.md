@@ -11,11 +11,22 @@ applies to models satisfying the hypotheses in that file.
 | Motors | [All eight modules](../lean/mathlib/Unification/CellBio/Motors.lean) | The energy budget bounds torque and gives a minimum ion count per revolution. | Which measured loads violate the budget? |
 | Codes and proofreading | [Copying](../lean/mathlib/Unification/CodesFromCollisions.lean), [proofreading](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [timing](../lean/mathlib/Unification/CodeTiming.lean), [geometry](../lean/mathlib/Unification/CodeLayerGeometry.lean), [shadow](../lean/mathlib/Unification/CodeShadow.lean) | Repeated discrimination reduces error geometrically in the stated model. A target error places a lower bound on free energy. | What changes with correlated copying errors? |
 | Sensing and feedback | [Feedback](../lean/mathlib/Unification/FeedbackBound.lean), [receivers](../lean/mathlib/Unification/ReceiverOnset.lean), [Classical](../lean/mathlib/Unification/Signalling/Classical.lean), [Record](../lean/mathlib/Unification/Signalling/Record.lean), [SelfOpaque](../lean/mathlib/Unification/Signalling/SelfOpaque.lean) | Mutual information bounds the work advantage available from feedback under the finite protocol assumptions. | When can two sensors share that advantage? |
-| Regulatory networks | No dedicated module yet | No result yet. | Recover individuals from means and omissions, quantify nonlinear error and ambiguity, test whether snapshots reveal circulation, bound message iteration and verify subnetwork search. |
+| Regulatory networks | [Population means](../lean/mathlib/Unification/CellBio/Networks/AggregateRecord.lean) | Means and omissions recover individuals. The mean alone leaves a full network free for each additional sample. | Test whether snapshots reveal circulation, bound message iteration and verify subnetwork search. |
 | Multicellular life and ageing | [ComplexityProfile](../lean/mathlib/Unification/Multicellular/ComplexityProfile.lean), [Contract](../lean/mathlib/Unification/Multicellular/Contract.lean), [Surveillance](../lean/mathlib/Unification/Multicellular/Surveillance.lean), [Ageing](../lean/mathlib/Unification/Multicellular/Ageing.lean), [HonestLimit](../lean/mathlib/Unification/Multicellular/HonestLimit.lean) | A lagging marker can stay above a threshold after the underlying declining quantity crosses it. | Which paired measurements reveal the decline? |
 | Origins | [Code formation](../lean/mathlib/Unification/CodeOrigin.lean) | A finite interior can run out of room for distinct histories even when a summary still fits. | Can a product accumulate over wet–dry cycles with and without carry-over? |
 | Neural imaging | [Biological physics](../lean/mathlib/NeuroImaging/Bio.lean) | The diffusion and vascular models relate physiological parameters to measurable signals. | Which parameter changes leave the signal unchanged? |
 | Population change | [Selection](../lean/mathlib/Unification/Anthro/Price.lean), [replicator dynamics](../lean/mathlib/Games/Replicator.lean), [cyclic competition](../lean/mathlib/Games/RockPaperScissors.lean) | The change in a mean trait splits into selection and transmission terms. | Can distinct mixtures produce the same trend? |
+
+## What can a population network tell you?
+
+For $N ≥ 2$ networks on the same edges, multiply the mean by $N$ and subtract
+$N-1$ times the mean computed without sample $q$. The difference is exactly
+sample $q$ on every edge. For normalized weights, both the omitted weight and
+the remaining mass must be nonzero to use the weighted formula. With only the
+mean, no named sample is determined when there is at least one edge. For $d$
+edges the space of compatible real weights has dimension $(N-1)d$.
+Squaring the means before reconstruction can change the answer. With two edge
+values $x,y$, the estimate minus the omitted sample’s square is $-(x-y)^2/2$.
 
 ## Thesis
 
