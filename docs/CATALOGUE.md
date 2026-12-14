@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **690 files**, **16,981 theorems and lemmas**, **382,336 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **690 files**, **16,983 theorems and lemmas**, **382,381 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 473 files, 12,823 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 473 files, 12,825 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (473 files, 12,823 theorems/lemmas, 287,716 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (473 files, 12,825 theorems/lemmas, 287,761 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -257,7 +257,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`Hinge.lean`](../lean/mathlib/Unification/Hinge.lean) (25 theorems) — The Hinge of the Unification Library: Hypotheses (H1) and (H2) — > "it all hinges on the idea that turbulence is a high dimensional system upstream of 4D > spacetime, and that intelligence is turbulence tied...
 - [`HorizonCoherence.lean`](../lean/mathlib/Unification/HorizonCoherence.lean) (9 theorems) — Coherence capacity at a horizon — This is a toy-model correspondence. The Page envelope is the Rényi-2 bound of `PageCurve`'s finite unitary model.
 - [`Hurwitz.lean`](../lean/mathlib/Unification/Hurwitz.lean) (22 theorems) — Hurwitz's theorem: √5 is the best constant, and φ is why — **BRIDGE** (Hurwitz 1891, Mathematische Annalen 39, 279–284).
-- [`InfiniteWhole.lean`](../lean/mathlib/Unification/InfiniteWhole.lean) (148 theorems) — The Continuum Fluid Whole Has No Finite Record (Infinite-Matrix Law, Measurement Time, and Synchronisation) — The full 3D Fourier triad law on finitely supported modes over `ℤ³` and matrix multiplication on...
+- [`InfiniteWhole.lean`](../lean/mathlib/Unification/InfiniteWhole.lean) (149 theorems) — The Continuum Fluid Whole Has No Finite Record (Infinite-Matrix Law, Measurement Time, and Synchronisation) — The full 3D Fourier triad law on finitely supported modes over `ℤ³` and matrix multiplication on...
 - [`Interlock.lean`](../lean/mathlib/Unification/Interlock.lean) (21 theorems) — Cut-Clock Interlock: Reversible Whole, `d = 3` Maintenance, `Re^(9/4)` Clock Advance, and Horizon Cap — This module proves the first genuine multi-domain interlock theorem (`cut_clock_interlock`), together...
 - [`InterlockChains.lean`](../lean/mathlib/Unification/InterlockChains.lean) (18 theorems) — Genuine Single-Conclusion Cross-Domain Interlock Chains (`I1–I3`) — This module replaces the audited conjunction bundles (`CrossDomainInterlock.*_bundle`, `Chain.unification_bundle`, `Spine.*_bundle`) with...
 - [`Jacobson.lean`](../lean/mathlib/Unification/Jacobson.lean) (27 theorems) — Jacobson's Thermodynamic Derivation of Einstein's Equation (1995) — This module formalizes the logical structure of Jacobson's 1995 argument.
@@ -458,7 +458,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`Spine/MarkovChain.lean`](../lean/mathlib/Unification/Spine/MarkovChain.lean) (6 theorems) — Two-State Markov Chain Stationarity — Exact detailed-balance and uniqueness theorems for the stationary distribution of a two-state Markov chain (or continuous-time two-state jump process) with off-diagonal...
 - [`Spine/RingContagion.lean`](../lean/mathlib/Unification/Spine/RingContagion.lean) (7 theorems) — Threshold-1 Contagion and Best-Response Spread on a Cycle — Deterministic nearest-neighbor contagion on the discrete cycle `ZMod N`: each vertex takes value `true` at the next step if at least one of its two...
 - [`Spine/Torus.lean`](../lean/mathlib/Unification/Spine/Torus.lean) (1 theorem) — Integer characters and annihilators of the unit torus — Integer characters on the finite-dimensional unit torus and their span annihilators.
-- [`Spine.lean`](../lean/mathlib/Unification/Spine.lean) (22 theorems) — The Canonical Spine Capstone (`Unification.Spine.emergent_spacetime`) — This module is the **single canonical entry point** of the `nine-fourths` Lean 4 + Mathlib library.
+- [`Spine.lean`](../lean/mathlib/Unification/Spine.lean) (23 theorems) — The Canonical Spine Capstone (`Unification.Spine.emergent_spacetime`) — This module is the **single canonical entry point** of the `nine-fourths` Lean 4 + Mathlib library.
 - [`StateFormation/Cycles.lean`](../lean/mathlib/Unification/StateFormation/Cycles.lean) (41 theorems) — State formation: saturating extraction and the Hopf instability threshold — In the consumer–resource (Rosenzweig–MacArthur) form, a complexity reservoir `C` (the high-dimensional activity of individuals)...
 - [`StateFormation/Signature.lean`](../lean/mathlib/Unification/StateFormation/Signature.lean) (22 theorems) — State formation: critical slowing down and scalar AR(1) proxies — As tightness `τ` approaches `τ*` from below, the linear return rate tends to zero and the recovery time diverges.
 - [`StateFormation/Yield.lean`](../lean/mathlib/Unification/StateFormation/Yield.lean) (18 theorems) — State formation: short-run extraction vs. sustainable yield — A complexity reservoir `C` (the high-dimensional activity of individuals) regenerates logistically at rate `r * C * (1 - C / K)`.
