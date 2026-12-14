@@ -42,6 +42,8 @@ import Unification.NestedPulse
 import Unification.StationaryWholeClock
 import Unification.ReversibleSurvival
 import Unification.PhysicsSpine
+import Unification.PrimeBathArrow
+import Unification.RecordMultiplicity
 
 /-!
 # The Canonical Spine Capstone (`Unification.Spine.emergent_spacetime`)
@@ -569,6 +571,39 @@ def FixedSectorClause : Prop :=
       (∀ t, HasDerivAt F (B t * F t - F t * B t) t) → ∀ s t,
         (F s).charpoly = (F t).charpoly ∧ ∀ k : ℕ, (F s ^ k).trace = (F t ^ k).trace)
 
+open PrimeBathArrow TimeInfiniteD TimeFromReversibleWhole in
+/-- Even with any extra finite readout, one joint record recurs along each
+trajectory with arbitrarily large gaps in history overflow. Clock 3 advances
+by a nonzero phase between those ticks. Overflow counts possible histories
+across initial states. It need not measure heat or actual memory erasures. -/
+theorem prime_record_return {M A : Type} [Fintype M] [Nonempty M] [Fintype A]
+    (u : M → Bool → M) (m₀ : M) (θ : PrimeTorus) (extra : ℕ → A) :
+    let W := primeBathWhole primeStep2
+    let C := primeAlignmentCut u
+    let obs := fun t => (recordAt W C m₀ t θ, extra t)
+    ∃ s : ℕ, {t | (CodesFromCollisions.collisionKernel obs).r s t}.Infinite ∧
+      ∀ B : ℝ, ∃ t : ℕ, s < t ∧
+      recordAt W C m₀ t θ = recordAt W C m₀ s θ ∧ extra t = extra s ∧
+      (t - s) • primeFlow primeStep2 primeThree ≠ 0 ∧
+      B < cutTime W C t - cutTime W C s := by
+  intro W C readout
+  obtain ⟨a, hf⟩ := Finite.exists_infinite_fiber readout
+  have ha := Set.infinite_coe_iff.mp hf
+  obtain ⟨s, hs⟩ := ha.nonempty
+  refine ⟨s, ?_, fun B => ?_⟩
+  · rw [RecordMultiplicity.GenericRecordMultiplicity.collisionKernel_class_eq_fibre,
+        show readout s = a from hs]
+    exact ha
+  have hlim := cutTime_tendsto_atTop W C (primeAlignmentCut_richHistory u)
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (hlim.eventually (eventually_gt_atTop (B + cutTime W C s)))
+  obtain ⟨t, ht, hst⟩ := ha.exists_gt (max s N)
+  have hlt := (max_lt_iff.mp hst).1
+  have heq : readout t = readout s := (show readout t = a from ht).trans
+    (show readout s = a from hs).symm
+  exact ⟨t, hlt, congrArg Prod.fst heq, congrArg Prod.snd heq,
+    primeThreePhase_infiniteOrder (Nat.sub_pos_of_lt hlt).ne',
+    (lt_sub_iff_add_lt).2 (hN t (max_lt_iff.mp hst).2.le)⟩
+
 /-- **Spine Item 3 — Mobile sector:** any finite cut of a forward or injective whole with
 persistent memory merges produces an unbounded update-sensitive clock `updateCutTime` bounded in
 erased bits and Landauer heat by `CutStepThermodynamicModel` while exporting merged distinctions
@@ -578,7 +613,9 @@ and a heat-minimising compressing code retaining positive entropy (`Premises.P'.
 `Premises.H2'.minimum`); closed-loop steering advantage over open-loop replay is bounded by
 `k_B T · I(code; whole)` (`FeedbackBound.steering_advantage_le_info`); and the registered past
 leaves *which* merge occurs undetermined while ruling out complete self-records
-(`Premises.FW.not_which`, `Premises.FW.no_selection_from_record`, `Premises.FW.no_self_record`). -/
+(`Premises.FW.not_which`, `Premises.FW.no_selection_from_record`, `Premises.FW.no_self_record`). On the prime torus
+one joint memory and finite readout recurs with unbounded history-overflow gaps and a nonzero
+phase advance. This last assertion needs no thermodynamic model. -/
 def MobileSectorClause : Prop :=
   (∀ {Omega O M : Type} [Fintype M] [DecidableEq M] {bath : Landauer.ThermalBath}
       (W : TimeFromReversibleWhole.ForwardWhole Omega)
@@ -625,7 +662,10 @@ def MobileSectorClause : Prop :=
         past bath hcap overflow)) ∧
   (∀ {K B : Type} [Fintype K] [Fintype B] [Nonempty B] {T : ℕ}
       (nontrivial : 1 < Fintype.card K ^ T),
-      type_of% (Premises.FW.no_self_record (K := K) (B := B) (T := T) nontrivial))
+      type_of% (Premises.FW.no_self_record (K := K) (B := B) (T := T) nontrivial)) ∧
+  (∀ {M A : Type} [Fintype M] [Nonempty M] [Fintype A]
+      (u : M → Bool → M) (m₀ : M) (θ : TimeInfiniteD.PrimeTorus) (extra : ℕ → A),
+      type_of% (prime_record_return u m₀ θ extra))
 
 /-- **Spine Item 4 — Records:** Clausius entropy production equals KL divergence for Gibbs
 relaxation and `(⟨W⟩ - ΔF) / T` for detailed-balance protocols (`GibbsClausius`); Premise P
@@ -1002,7 +1042,8 @@ theorem emergent_spacetime (P : SpinePremises) :
       fun past bath hcap overflow =>
         ⟨Premises.FW.not_which past bath hcap overflow,
           Premises.FW.no_selection_from_record past bath hcap overflow⟩,
-      fun nontrivial => Premises.FW.no_self_record nontrivial⟩
+      fun nontrivial => Premises.FW.no_self_record nontrivial,
+      fun u m₀ θ extra => prime_record_return u m₀ θ extra⟩
   · -- Item 4: Records
     exact ⟨fun p E => GibbsClausius.relaxation_production_eq_kl p E,
       fun P_prot => GibbsClausius.equilibrium_production P_prot,
@@ -1493,6 +1534,7 @@ end Unification.Spine
 #print axioms Unification.Spine.canonicalCleanOverwrite_bits
 #print axioms Unification.Spine.spatialDim_eq_three_of_premises
 #print axioms Unification.Spine.viscous_arrow_d3_area_chain_of_premises
+#print axioms Unification.Spine.prime_record_return
 #print axioms Unification.Spine.emergent_spacetime
 #print axioms Unification.Spine.turbulent_record_exceeds_horizon
 #print axioms Unification.Spine.turbulent_record_exceeds_kerrNewman
