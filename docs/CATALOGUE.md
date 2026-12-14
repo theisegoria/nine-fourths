@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **690 files**, **16,996 theorems and lemmas**, **382,550 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **690 files**, **16,998 theorems and lemmas**, **382,607 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 473 files, 12,837 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 473 files, 12,839 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (473 files, 12,837 theorems/lemmas, 287,924 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (473 files, 12,839 theorems/lemmas, 287,981 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -243,7 +243,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`ErasureIntoGeometry.lean`](../lean/mathlib/Unification/ErasureIntoGeometry.lean) (32 theorems) — Erasure Into Geometry: Cut Information Flow Into Horizon Area — This module formalizes how logical erasure at a finite cut is written into horizon geometry: information erased by a finite cut does not...
 - [`EvaporationExponent.lean`](../lean/mathlib/Unification/EvaporationExponent.lean) (19 theorems) — Evaporation exponents and entropy–lifetime scaling — Given the Schwarzschild–Tangherlini mass–entropy law and the blackbody mass-loss law, the lifetime follows from the ODE.
 - [`FareyLocks.lean`](../lean/mathlib/Unification/FareyLocks.lean) (45 theorems) — Fibonacci convergents and joint periods of two modular clocks — At stage `n ≥ 1`, the periods `fib n` and `fib (n + 1)` are coprime.
-- [`FeedbackBound.lean`](../lean/mathlib/Unification/FeedbackBound.lean) (57 theorems) — Quantitative Feedback Thermodynamics (Sagawa–Ueda) and the Steering Bound for H2 — This module formalizes finite-state classical feedback thermodynamics following: - **Sagawa & Ueda (2008)**, *Phys. Rev.
+- [`FeedbackBound.lean`](../lean/mathlib/Unification/FeedbackBound.lean) (58 theorems) — Quantitative Feedback Thermodynamics (Sagawa–Ueda) and the Steering Bound for H2 — This module formalizes finite-state classical feedback thermodynamics following: - **Sagawa & Ueda (2008)**, *Phys. Rev.
 - [`FlatLimit.lean`](../lean/mathlib/Unification/FlatLimit.lean) (21 theorems) — The flat limit in finite systems — Nonzero flat systems have rank one. A finite reading cannot increase rank, and a flat reading need not imply a flat system.
 - [`ForcedRecurrence.lean`](../lean/mathlib/Unification/ForcedRecurrence.lean) (65 theorems) — Forced recurrence — For fixed `0 < ε < 1`, cube volume shrinks as `ε ^ d`. Assuming the reciprocal-measure formula for that cube, the mean return time grows as `ε ^ (-d)`.
 - [`Foundations.lean`](../lean/mathlib/Unification/Foundations.lean) (21 theorems) — Oscillatory Foundations: Zero-Box Weyl Mode Root and Cross-Domain Spine — This module builds a zero-box Weyl mode-counting root and cross-domain spine on top of the domain modules...
@@ -458,7 +458,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`Spine/MarkovChain.lean`](../lean/mathlib/Unification/Spine/MarkovChain.lean) (6 theorems) — Two-State Markov Chain Stationarity — Exact detailed-balance and uniqueness theorems for the stationary distribution of a two-state Markov chain (or continuous-time two-state jump process) with off-diagonal...
 - [`Spine/RingContagion.lean`](../lean/mathlib/Unification/Spine/RingContagion.lean) (7 theorems) — Threshold-1 Contagion and Best-Response Spread on a Cycle — Deterministic nearest-neighbor contagion on the discrete cycle `ZMod N`: each vertex takes value `true` at the next step if at least one of its two...
 - [`Spine/Torus.lean`](../lean/mathlib/Unification/Spine/Torus.lean) (1 theorem) — Integer characters and annihilators of the unit torus — Integer characters on the finite-dimensional unit torus and their span annihilators.
-- [`Spine.lean`](../lean/mathlib/Unification/Spine.lean) (31 theorems) — The Canonical Spine Capstone (`Unification.Spine.emergent_spacetime`) — This module is the **single canonical entry point** of the `nine-fourths` Lean 4 + Mathlib library.
+- [`Spine.lean`](../lean/mathlib/Unification/Spine.lean) (32 theorems) — The Canonical Spine Capstone (`Unification.Spine.emergent_spacetime`) — This module is the **single canonical entry point** of the `nine-fourths` Lean 4 + Mathlib library.
 - [`StateFormation/Cycles.lean`](../lean/mathlib/Unification/StateFormation/Cycles.lean) (41 theorems) — State formation: saturating extraction and the Hopf instability threshold — In the consumer–resource (Rosenzweig–MacArthur) form, a complexity reservoir `C` (the high-dimensional activity of individuals)...
 - [`StateFormation/Signature.lean`](../lean/mathlib/Unification/StateFormation/Signature.lean) (22 theorems) — State formation: critical slowing down and scalar AR(1) proxies — As tightness `τ` approaches `τ*` from below, the linear return rate tends to zero and the recovery time diverges.
 - [`StateFormation/Yield.lean`](../lean/mathlib/Unification/StateFormation/Yield.lean) (18 theorems) — State formation: short-run extraction vs. sustainable yield — A complexity reservoir `C` (the high-dimensional activity of individuals) regenerates logistically at rate `r * C * (1 - C / K)`.
