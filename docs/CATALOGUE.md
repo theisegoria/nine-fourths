@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **680 files**, **16,897 theorems and lemmas**, **380,893 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **681 files**, **16,897 theorems and lemmas**, **380,926 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 463 files, 12,739 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 464 files, 12,739 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (463 files, 12,739 theorems/lemmas, 286,274 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (464 files, 12,739 theorems/lemmas, 286,307 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -131,6 +131,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Motors/StatorRecruitment.lean`](../lean/mathlib/Unification/CellBio/Motors/StatorRecruitment.lean) (15 theorems) — Catch-Bond Stator Recruitment Under Mechanical Load — **Tier A** — standard biophysics (stator mechanosensing and catch-bond adsorption kinetics), upstreamable, no programme ontology.
 - [`CellBio/Motors/TorqueSpeed.lean`](../lean/mathlib/Unification/CellBio/Motors/TorqueSpeed.lean) (25 theorems) — Torque–Speed Curve of a Two-Step Stator Cycle — **Tier A** — standard biophysics (stator mechanochemical kinetics), upstreamable, no programme ontology.
 - [`CellBio/Motors.lean`](../lean/mathlib/Unification/CellBio/Motors.lean) — Cell Biology — Flagellar and Ciliary Molecular Motors (Layer 1 Aggregator) — **Tier A** — standard biophysics, statistical mechanics, and chemical kinetics, upstreamable, no nine-fourths programme ontology.
+- [`CellBio.lean`](../lean/mathlib/Unification/CellBio.lean) — Cell biology — This index collects constraints on molecular cycles, membrane transport, motors, copying, sensing, cell lineages and populations. Each result applies under the assumptions of its own model.
 - [`CenteredKernel.lean`](../lean/mathlib/Unification/CenteredKernel.lean) (9 theorems) — Centered torus Laplacian — For `N > 0` and a primitive `N`-th root `ζ`, the Fourier multiplier is the squared centered row frequency plus the squared least-absolute diagonal residue.
 - [`CertaintyFront.lean`](../lean/mathlib/Unification/CertaintyFront.lean) (55 theorems) — Certainty Fronts from Threshold Crossings and Concentration of Measure — Formalizes how a threshold crossing event diffuses certainty outwards via concentration of measure.
 - [`Chain.lean`](../lean/mathlib/Unification/Chain.lean) (20 theorems) — The Unification Chain: Four Bridges and the Master Theorem — This module packages four bridge results under shared hypotheses, including the two central hinge hypotheses...
