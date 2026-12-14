@@ -686,7 +686,7 @@ theorem equilibrium_response {X : Type} [Fintype X] [Nonempty X]
   let p := fun j => gibbs bath (H j)
   have split (j : ℝ) (q : ProbDist X) :
       noneqFreeEnergy bath (H j) q = noneqFreeEnergy bath E q - j * meanEnergy q C := by
-    unfold noneqFreeEnergy meanEnergy H
+    unfold noneqFreeEnergy meanEnergy WriteRate.meanEnergy H
     simp only [mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
     rw [show (∑ x, q.prob x * (j * C x)) = ∑ x, j * (q.prob x * C x) from
       Finset.sum_congr rfl fun x _ => by ring]
