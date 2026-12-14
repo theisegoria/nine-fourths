@@ -44,6 +44,7 @@ import Unification.ReversibleSurvival
 import Unification.PhysicsSpine
 import Unification.PrimeBathArrow
 import Unification.RecordMultiplicity
+import Unification.ReceiverOnset
 import Unification.BitFromIt.InformationVsIdea
 
 /-!
@@ -709,6 +710,41 @@ theorem parity_response {n : ℕ} (S : Finset (Fin n)) (hs : S ≠ Finset.univ)
 
 end
 
+section
+open ReceiverOnset ReceiverOnset.Directional
+/-- In the reciprocal receiver model, the same calibrated probe gives zero
+on a blank receiver and reproduces its scalar input after two training steps
+and any finite lineage of the specified partition and recovery protocol.
+The test holds the carrier at zero before the next update. One cell here
+counts a scalar channel, with no claim about its bit precision. -/
+theorem receiver_code_event {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (u : E) (hu : ‖u‖ = 1) {x y : ℝ}
+    (hx : 3 / 4 ≤ x) (hx' : x ≤ 1) (hy : 3 / 4 ≤ y) (hy' : y ≤ 1)
+    (path : List Bool) :
+    let initial := liftState u (blank x y)
+    let acquired := followFieldFissions path (evolve (evolve initial))
+    let test := fun (r : E) (z : ℝ) => (evolve (⟨0, (z / 4) • u, r⟩ : ReceiverOnset.Directional.Field E)).x
+    CodeShadow.cellsWritten (influence initial.r) = 0 ∧
+    CodeShadow.cellsWritten (influence acquired.r) = 1 ∧
+    ∀ z : ℝ, -1 ≤ z → z ≤ 1 → test initial.r z = 0 ∧ test acquired.r z = z := by
+  intro initial acquired test
+  have hi : initial.r = 0 := zero_smul ℝ u
+  have ha : acquired = liftState u trained := by
+    unfold acquired initial
+    rw [form_direction u hu hx hx' hy hy', ← formedAlong_eq u hu]
+    exact direction_persists_through_partition u hu path |>.trans (formedAlong_eq u hu).symm
+  have hr : acquired.r = u := by rw [ha]; exact one_smul ℝ u
+  have hc := formed_channel_cells u hu hx hx' hy hy'
+  rw [form_direction u hu hx hx' hy hy'] at hc
+  refine ⟨hc.1, by rw [ha]; exact hc.2, ?_⟩
+  intro z hlo hhi
+  rw [hi, hr]
+  simp only [test, evolve_uses_influence,
+    zero_div, zero_add, influence_apply, real_inner_smul_right, real_inner_self_eq_norm_sq, hu]
+  rw [show 4 * (z / 4 * (1 : ℝ) ^ 2) = z by ring]
+  exact ⟨by norm_num [clip], clip_of_mem hlo hhi⟩
+end
+
 /-- **Spine Item 3 — Mobile sector:** any finite cut of a forward or injective whole with
 persistent memory merges produces an unbounded update-sensitive clock `updateCutTime` bounded in
 erased bits and Landauer heat by `CutStepThermodynamicModel` while exporting merged distinctions
@@ -776,7 +812,8 @@ def MobileSectorClause : Prop :=
       type_of% (prime_record_return u m₀ θ extra)) ∧
   (type_of% exact_alignment_ae_absent) ∧
   (type_of% no_strict_phase_descent) ∧
-  (type_of% (@parity_response))
+  (type_of% (@parity_response)) ∧
+  (type_of% (@receiver_code_event))
 
 /-- **Spine Item 4 — Records:** Clausius entropy production equals KL divergence for Gibbs
 relaxation and `(⟨W⟩ - ΔF) / T` for detailed-balance protocols (`GibbsClausius`); Premise P
@@ -1155,7 +1192,7 @@ theorem emergent_spacetime (P : SpinePremises) :
           Premises.FW.no_selection_from_record past bath hcap overflow⟩,
       fun nontrivial => Premises.FW.no_self_record nontrivial,
       fun u m₀ θ extra => prime_record_return u m₀ θ extra,
-      exact_alignment_ae_absent, no_strict_phase_descent, @parity_response⟩
+      exact_alignment_ae_absent, no_strict_phase_descent, @parity_response, @receiver_code_event⟩
   · -- Item 4: Records
     exact ⟨fun p E => GibbsClausius.relaxation_production_eq_kl p E,
       fun P_prot => GibbsClausius.equilibrium_production P_prot,
@@ -1651,6 +1688,7 @@ end Unification.Spine
 #print axioms Unification.Spine.no_strict_phase_descent
 #print axioms Unification.Spine.equilibrium_response
 #print axioms Unification.Spine.parity_response
+#print axioms Unification.Spine.receiver_code_event
 #print axioms Unification.Spine.emergent_spacetime
 #print axioms Unification.Spine.turbulent_record_exceeds_horizon
 #print axioms Unification.Spine.turbulent_record_exceeds_kerrNewman
