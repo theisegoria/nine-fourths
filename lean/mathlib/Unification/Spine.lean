@@ -759,7 +759,8 @@ theorem phase_descent_zero {V D : ℝ → ℝ} (h : ContinuousLyapunovDescent V 
     (rep : ∀ t, V t = F (θ + primeFlow t)) (t : ℝ) : V t = 0 := by
   have hm : AntitoneOn (fun s => F (θ + primeFlow s)) (Ici 0) := by
     intro a _ b _ hab
-    rw [← rep, ← rep]
+    change F (θ + primeFlow b) ≤ F (θ + primeFlow a)
+    rw [← rep b, ← rep a]
     exact h.antitone hab
   have hc : V = fun _ => F θ := funext fun s =>
     (rep s).trans (no_strict_phase_descent F hF θ hm _ _)
@@ -790,7 +791,7 @@ theorem phase_pair_synchronous {E : Type} [NormedAddCommGroup E] [InnerProductSp
 
 /-- One positive-payoff replicator step weights receiver types by their row
 payoffs. With fixed probes, recovery preserves every type's response, so the
-between-group covariance must outweigh the negative within-group term
+sum of between-group and mean within-group covariances is positive
 exactly when the mean response rises. Group labels partition types. -/
 theorem recovered_response_rises_iff {A B E : Type} [Fintype A] [Fintype B]
     [DecidableEq B] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
