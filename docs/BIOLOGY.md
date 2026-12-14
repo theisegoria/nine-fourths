@@ -103,8 +103,8 @@ concerns generic measurements of smooth deterministic dynamics.
 Coverage poses a second problem. A trace with $T$ readings, $m+1$ readings
 per window and lag $L$ supplies at most $T-mL$ complete windows when one
 window fits. If one decoded point per window must cover a $d$-dimensional
-sup-norm ball of radius $r$ to within $ε/2$, the trace needs at least
-$mL+(⌊r/ε⌋+1)^d$ readings. This bound uses a grid in the target set.
+closed sup-norm ball of radius $r>0$ to within $ε/2$ for $ε>0$, the trace needs at least
+$mL+(⌊r/ε⌋+1)^d$ readings. The grid term grows exponentially in $d$ when $r ≥ ε$.
 It makes no assumption about independence or mixing. The relevant dimension
 belongs to the region to be covered. Counting atomic coordinates alone
 cannot establish it.

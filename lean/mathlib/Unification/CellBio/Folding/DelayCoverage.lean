@@ -6,8 +6,9 @@ import Unification.BitFromIt.DimensionLadder
 
 A trace of length T supplies at most T minus the span of a delay window
 complete windows, with subtraction truncated at zero. If one decoded point
-per window covers a d-dimensional sup-norm ball at radius ε/2, an explicit
-grid gives an exponential lower bound on T. This bound is for coverage,
+per window covers a closed d-dimensional sup-norm ball of positive radius r
+to within ε/2 for ε > 0, an explicit grid gives a lower bound on T. Its
+grid term grows exponentially with d when r ≥ ε. This bound is for coverage,
 without any independence assumption. It does not bound the time to estimate
 a single mean, or assert that a particular protein fills such a ball.
 
@@ -54,5 +55,17 @@ theorem identical_traces {H : Type*} [Fintype H] [DecidableEq H]
     (fun n : ℕ => occupancy (folded H) ((evolve (exampleStep f))^[n] p)) := by
   funext n
   linarith [example_occupancy g p n, example_occupancy f p n]
+
+/-- Even a decoder of the whole occupancy history cannot distinguish a
+fixed hidden bit from an alternating one. -/
+theorem no_hidden_decoder (p : ProbDist (Bool × Bool))
+    (decode : (ℕ → ℝ) → (Bool → Bool)) :
+    ¬ ∀ g : Bool → Bool, decode (fun n : ℕ =>
+      occupancy (folded Bool) ((evolve (exampleStep g))^[n] p)) = g := by
+  intro correct
+  have he : (id : Bool → Bool) = Bool.not :=
+    (correct id).symm.trans ((congrArg decode (identical_traces id Bool.not p)).trans
+      (correct Bool.not))
+  exact Bool.false_ne_true (congrFun he false)
 
 end Unification.CellBio.Folding
