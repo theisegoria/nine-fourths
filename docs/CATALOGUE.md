@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **705 files**, **17,359 theorems and lemmas**, **399,565 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **705 files**, **17,359 theorems and lemmas**, **399,569 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (488 files, 13,200 theorems/lemmas, 304,931 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (488 files, 13,200 theorems/lemmas, 304,935 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -125,7 +125,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Chemistry/Balance.lean`](../lean/mathlib/Unification/CellBio/Chemistry/Balance.lean) (3 theorems) — Stoichiometric balance with measured exchange — A linear stoichiometric map sends signed reaction extents to changes in species amounts.
 - [`CellBio/Folding/Basin.lean`](../lean/mathlib/Unification/CellBio/Folding/Basin.lean) (13 theorems) — When folded occupancy predicts its own evolution — A finite state can encode many coordinates, including the environment. Fix a subset of states called folded.
 - [`CellBio/Folding/DelayCoverage.lean`](../lean/mathlib/Unification/CellBio/Folding/DelayCoverage.lean) (3 theorems) — What a delay trace can resolve — A trace of length T supplies at most T minus the span of a delay window complete windows, with subtraction truncated at zero.
-- [`CellBio/Motors/CiliaHopf.lean`](../lean/mathlib/Unification/CellBio/Motors/CiliaHopf.lean) (23 theorems) — Eukaryotic Cilia: Dynein Sliding-Control Hopf Instability — **Tier A** — standard biophysics (reduced two-variable axonemal dynein sliding-control oscillator, cf. Camalet, Jülicher & Prost 1999, *Phys. Rev.
+- [`CellBio/Motors/CiliaHopf.lean`](../lean/mathlib/Unification/CellBio/Motors/CiliaHopf.lean) (23 theorems) — Jacobian Signs and Hopf Conditions for Ciliary Sliding Control — **Tier A** — The reduced two-variable dynein system has a transverse trace crossing with positive determinant under the dynamic-recovery...
 - [`CellBio/Motors/ConformationalSpread.lean`](../lean/mathlib/Unification/CellBio/Motors/ConformationalSpread.lean) (34 theorems) — CW/CCW Switching as Conformational Spread on the C-Ring — **Tier A** — standard statistical mechanics and biophysics (1D periodic Ising / conformational spread model of the bacterial flagellar switch complex)...
 - [`CellBio/Motors/Cooption.lean`](../lean/mathlib/Unification/CellBio/Motors/Cooption.lean) (4 theorems) — Stepwise Co-Option Reachability on Subset Assembly Graphs — **Tier A** — elementary finite graph reachability (exaptation / co-option assembly pathways for multi-part molecular machines; cf.
 - [`CellBio/Motors/Energetics.lean`](../lean/mathlib/Unification/CellBio/Motors/Energetics.lean) (15 theorems) — Energetics of Rotary Molecular Motors (Bacterial Flagellar Motor & Archaellum) — **Tier A** — standard equilibrium and nonequilibrium biophysics, upstreamable, no programme ontology.
