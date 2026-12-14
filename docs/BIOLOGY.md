@@ -1,0 +1,35 @@
+# Cell biology
+
+Import [Unification.CellBio](../lean/mathlib/Unification/CellBio.lean) for the
+whole section, or follow a link below for a narrower dependency. Each constraint
+applies to models satisfying the hypotheses in that file.
+
+| Layer | Existing modules | What follows | Next question |
+| --- | --- | --- | --- |
+| Chemistry and reaction networks | [Kinetic cycle](../lean/mathlib/Unification/CellBio/Motors/KineticCycle.lean), [thermal bounds](../lean/mathlib/Unification/GibbsClausius.lean) | Detailed balance forces cycle closure. A strictly positive state distribution gives nonnegative entropy production. | Which conserved totals rule out a proposed reaction trajectory? |
+| Membranes and transport | [Membrane](../lean/mathlib/NeuroImaging/Bio/Membrane.lean), [cable](../lean/mathlib/NeuroImaging/Bio/Cable.lean), [diffusion](../lean/mathlib/NeuroImaging/Bio/Diffusion.lean), [transport](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [turnover](../lean/mathlib/Unification/ReceiverOnset/Turnover.lean) | A model transfer rate peaks at a specific driving energy. A trained receiver recovers in two steps after one slot is erased. With only one of three slots left, it cannot recover. | How does a pump change the passive equilibrium? |
+| Motors | [All eight modules](../lean/mathlib/Unification/CellBio/Motors.lean) | The energy budget bounds torque and gives a minimum ion count per revolution. | Which measured loads violate the budget? |
+| Codes and proofreading | [Copying](../lean/mathlib/Unification/CodesFromCollisions.lean), [proofreading](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [timing](../lean/mathlib/Unification/CodeTiming.lean), [geometry](../lean/mathlib/Unification/CodeLayerGeometry.lean), [shadow](../lean/mathlib/Unification/CodeShadow.lean) | Repeated discrimination reduces error geometrically in the stated model. A target error places a lower bound on free energy. | What changes with correlated copying errors? |
+| Sensing and feedback | [Feedback](../lean/mathlib/Unification/FeedbackBound.lean), [receivers](../lean/mathlib/Unification/ReceiverOnset.lean), [Classical](../lean/mathlib/Unification/Signalling/Classical.lean), [Record](../lean/mathlib/Unification/Signalling/Record.lean), [SelfOpaque](../lean/mathlib/Unification/Signalling/SelfOpaque.lean) | Mutual information bounds the work advantage available from feedback under the finite protocol assumptions. | When can two sensors share that advantage? |
+| Regulatory networks | No dedicated module yet | No result yet. | Recover individuals from means and omissions, quantify nonlinear error and ambiguity, test whether snapshots reveal circulation, bound message iteration and verify subnetwork search. |
+| Multicellular life and ageing | [ComplexityProfile](../lean/mathlib/Unification/Multicellular/ComplexityProfile.lean), [Contract](../lean/mathlib/Unification/Multicellular/Contract.lean), [Surveillance](../lean/mathlib/Unification/Multicellular/Surveillance.lean), [Ageing](../lean/mathlib/Unification/Multicellular/Ageing.lean), [HonestLimit](../lean/mathlib/Unification/Multicellular/HonestLimit.lean) | A lagging marker can stay above a threshold after the underlying declining quantity crosses it. | Which paired measurements reveal the decline? |
+| Origins | [Code formation](../lean/mathlib/Unification/CodeOrigin.lean) | A finite interior can run out of room for distinct histories even when a summary still fits. | Can a product accumulate over wet–dry cycles with and without carry-over? |
+| Neural imaging | [Biological physics](../lean/mathlib/NeuroImaging/Bio.lean) | The diffusion and vascular models relate physiological parameters to measurable signals. | Which parameter changes leave the signal unchanged? |
+| Population change | [Selection](../lean/mathlib/Unification/Anthro/Price.lean), [replicator dynamics](../lean/mathlib/Games/Replicator.lean), [cyclic competition](../lean/mathlib/Games/RockPaperScissors.lean) | The change in a mean trait splits into selection and transmission terms. | Can distinct mixtures produce the same trend? |
+
+## Thesis
+
+A measurement is a record of a larger state. The [finite measurement
+limit](../lean/mathlib/Unification/Multicellular/HonestLimit.lean) gives one
+precise case. When there are fewer possible readings than states, some states
+share a reading. Applying that interpretation to a particular tissue requires
+a choice of states and a measurement map.
+
+## Related work elsewhere
+
+This scope check compares the stated results and available module lists. None
+of these projects is a dependency.
+
+- [Reaction network theory](https://github.com/akutuva21/crnt-lean) studies how reaction structure constrains dynamics. [Chemistry foundations](https://github.com/FormalChem/FormalChem) includes stoichiometry and detailed balance. Both are relevant to conservation laws.
+- [Computing with reaction networks](https://arxiv.org/abs/2607.13531) treats computation and population protocols, including limits of stochastic dynamics.
+- [Quartet identifiability](https://github.com/vltanh/lean4-allman2023) and [quartet reconstruction](https://github.com/formal-phylogenetics/lean4-tob-qmc) concern tree structure inferred from gene topologies. The observations here are edge weights averaged across samples.
