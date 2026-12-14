@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **683 files**, **16,933 theorems and lemmas**, **381,513 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **684 files**, **16,939 theorems and lemmas**, **381,602 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 466 files, 12,775 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 467 files, 12,781 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (466 files, 12,775 theorems/lemmas, 286,893 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (467 files, 12,781 theorems/lemmas, 286,982 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -132,6 +132,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Motors/TorqueSpeed.lean`](../lean/mathlib/Unification/CellBio/Motors/TorqueSpeed.lean) (25 theorems) — Torque–Speed Curve of a Two-Step Stator Cycle — **Tier A** — standard biophysics (stator mechanochemical kinetics), upstreamable, no programme ontology.
 - [`CellBio/Motors.lean`](../lean/mathlib/Unification/CellBio/Motors.lean) — Cell Biology — Flagellar and Ciliary Molecular Motors (Layer 1 Aggregator) — **Tier A** — standard biophysics, statistical mechanics, and chemical kinetics, upstreamable, no nine-fourths programme ontology.
 - [`CellBio/Networks/AggregateRecord.lean`](../lean/mathlib/Unification/CellBio/Networks/AggregateRecord.lean) (12 theorems) — Individual networks from population means — For at least two samples the mean and the corresponding leave-one-out mean recover each individual exactly.
+- [`CellBio/Networks/Circulation.lean`](../lean/mathlib/Unification/CellBio/Networks/Circulation.lean) (6 theorems) — What stationary snapshots miss — For a finite jump process with bidirectional support and a strictly positive stationary distribution, time reversal preserves that distribution and negates every edge current.
 - [`CellBio.lean`](../lean/mathlib/Unification/CellBio.lean) — Cell biology — This index collects constraints on molecular cycles, membrane transport, motors, copying, sensing, cell lineages and populations. Each result applies under the assumptions of its own model.
 - [`CenteredKernel.lean`](../lean/mathlib/Unification/CenteredKernel.lean) (9 theorems) — Centered torus Laplacian — For `N > 0` and a primitive `N`-th root `ζ`, the Fourier multiplier is the squared centered row frequency plus the squared least-absolute diagonal residue.
 - [`CertaintyFront.lean`](../lean/mathlib/Unification/CertaintyFront.lean) (55 theorems) — Certainty Fronts from Threshold Crossings and Concentration of Measure — Formalizes how a threshold crossing event diffuses certainty outwards via concentration of measure.
