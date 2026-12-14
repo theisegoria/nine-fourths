@@ -11,7 +11,7 @@ applies to models satisfying the hypotheses in that file.
 | Motors | [All eight modules](../lean/mathlib/Unification/CellBio/Motors.lean) | The energy budget bounds torque and gives a minimum ion count per revolution. | Which measured loads violate the budget? |
 | Codes and proofreading | [Copying](../lean/mathlib/Unification/CodesFromCollisions.lean), [proofreading](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [timing](../lean/mathlib/Unification/CodeTiming.lean), [geometry](../lean/mathlib/Unification/CodeLayerGeometry.lean), [shadow](../lean/mathlib/Unification/CodeShadow.lean) | Repeated discrimination reduces error geometrically in the stated model. A target error places a lower bound on free energy. | What changes with correlated copying errors? |
 | Sensing and feedback | [Feedback](../lean/mathlib/Unification/FeedbackBound.lean), [receivers](../lean/mathlib/Unification/ReceiverOnset.lean), [signals](../lean/mathlib/Unification/Signalling/) | Mutual information bounds the work advantage available from feedback under the finite protocol assumptions. | When can two sensors share that advantage? |
-| Regulatory networks | [Population means](../lean/mathlib/Unification/CellBio/Networks/AggregateRecord.lean) | Means and omissions recover individuals. The mean alone leaves a full network free for each additional sample. | Test whether snapshots reveal circulation, bound message iteration and verify subnetwork search. |
+| Regulatory networks | [Population means](../lean/mathlib/Unification/CellBio/Networks/AggregateRecord.lean), [circulation](../lean/mathlib/Unification/CellBio/Networks/Circulation.lean) | Means and omissions recover individuals. The mean alone leaves a full network free for each additional sample. | Bound message iteration and verify subnetwork search. |
 | Multicellular life and ageing | [Complexity, contract, surveillance, ageing and measurement limits](../lean/mathlib/Unification/Multicellular/) | A lagging marker can stay above a threshold after the underlying declining quantity crosses it. | Which paired measurements reveal the decline? |
 | Origins | [Code formation](../lean/mathlib/Unification/CodeOrigin.lean) | A finite interior can run out of room for distinct histories even when a summary still fits. | Can a product accumulate over wet–dry cycles with and without carry-over? |
 | Neural imaging | [Biological physics](../lean/mathlib/NeuroImaging/Bio.lean) | The diffusion and vascular models relate physiological parameters to measurable signals. | Which parameter changes leave the signal unchanged? |
@@ -27,6 +27,14 @@ mean, no named sample is determined when there is at least one edge. For $d$
 edges the space of compatible real weights has dimension $(N-1)d$.
 Squaring the means before reconstruction changes the answer. With two edge
 values $x,y$, the estimate minus the omitted sample’s square is $-(x-y)^2/2$.
+
+## Can snapshots reveal the direction of a cycle?
+
+A three-state ring with clockwise rate two and counterclockwise rate one
+spends a third of its time in each state at stationarity. Swapping the rates
+leaves that distribution unchanged and reverses the current from $1/3$ to
+$-1/3$. Even perfect knowledge of all simultaneous state frequencies cannot
+distinguish the two. Ordered transitions can distinguish them.
 
 ## Thesis
 
