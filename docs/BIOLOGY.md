@@ -25,7 +25,7 @@ sample $q$ on every edge. For normalized weights, both the omitted weight and
 the remaining mass must be nonzero to use the weighted formula. With only the
 mean, no named sample is determined when there is at least one edge. For $d$
 edges the space of compatible real weights has dimension $(N-1)d$.
-Squaring the means before reconstruction changes the answer. With two edge
+Squaring the means before reconstruction can change the answer. With two edge
 values $x,y$, the estimate minus the omitted sample’s square is $-(x-y)^2/2$.
 
 ## Thesis

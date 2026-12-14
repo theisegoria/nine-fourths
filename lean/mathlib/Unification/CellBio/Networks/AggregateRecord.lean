@@ -12,11 +12,13 @@ import Mathlib.Tactic.FinCases
 
 For at least two samples the mean and the corresponding leave-one-out mean
 recover each individual exactly. This gives the linear core of sample-specific
-network reconstruction. For two samples, squaring the mean introduces an
+network reconstruction. For two samples, squaring both means gives an
 error of minus half the squared edge difference. A nonlinear estimator must
-account for this discrepancy. The families with a given mean form an affine
-space with one free network per sample after the first. With at least one
-edge, the mean alone cannot recover even one named sample. Supplying all
+account for this discrepancy. For a positive sample count the families
+with a given mean form an affine space. For finitely many edges its dimension
+is the number of edges times the number of samples after the first. With
+at least two samples and one edge, the mean alone cannot recover even one
+named sample. Supplying all
 leave-one-out means makes the observation injective.
 
 **THESIS.** A population network is a record of many individuals. The
