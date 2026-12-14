@@ -25,7 +25,7 @@ sample $q$ on every edge. For normalized weights, both the omitted weight and
 the remaining mass must be nonzero to use the weighted formula. With only the
 mean, no named sample is determined when there is at least one edge. For $d$
 edges the space of compatible real weights has dimension $(N-1)d$.
-Squaring the means before reconstruction changes the answer. With two edge
+Squaring the means before reconstruction can change the answer. With two edge
 values $x,y$, the estimate minus the omitted sample’s square is $-(x-y)^2/2$.
 
 ## Can snapshots reveal the direction of a cycle?
@@ -34,11 +34,11 @@ A three-state ring with clockwise rate two and counterclockwise rate one
 spends a third of its time in each state at stationarity. Swapping the rates
 leaves that distribution unchanged and reverses the current from $1/3$ to
 $-1/3$. Even perfect knowledge of all simultaneous state frequencies cannot
-distinguish the two. Ordered transitions can distinguish them.
+distinguish the two. The sign proof uses net current, which requires information about ordered transitions.
 
 ## When can iteration stop?
 
-For a linear message update with fixed evidence, sum the absolute values of
+For a finite nonempty edge set with fixed evidence, sum the absolute values of
 the incoming coefficients for each edge. If every sum is at most $k < 1$,
 all initial scores converge to the same fixed point. Divide the largest
 absolute change in the last update by $1-k$ to bound the previous estimate’s

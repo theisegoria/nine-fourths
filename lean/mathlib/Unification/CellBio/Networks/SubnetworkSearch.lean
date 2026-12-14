@@ -81,5 +81,18 @@ theorem stable_winner {x y : E → ℝ} {ε : ℝ} (hε : 0 ≤ ε)
     · exact le_of_eq (congrArg (score y) he)
     · exact (strict u hu he).le
 
+/-- A stopping test for the winning subset, using just one more update. -/
+theorem certified_stop [Fintype E] (a : E → E → ℝ) (b x : E → ℝ)
+    {k : NNReal} (hk : k < 1) (rows : ∀ i, ∑ j, |a i j| ≤ (k : ℝ))
+    {s : Finset E} (hs : s ∈ candidates pool budget ok)
+    (gap : ∀ t ∈ candidates pool budget ok, t ≠ s →
+      score x t + 2 * budget * (dist x (messageStep a b x) / (1 - (k : ℝ))) < score x s) :
+    ∃ z, messageStep a b z = z ∧ ∀ t, t ∈ winners pool budget ok z ↔ t = s := by
+  obtain ⟨z,hz,_,_,bound⟩ := message_limit a b hk rows
+  refine ⟨z,hz,stable_winner pool budget ok (dist_nonneg.trans (bound x)) ?_ hs gap⟩
+  intro i
+  rw [← Real.dist_eq]
+  exact (dist_le_pi_dist x z i).trans (bound x)
+
 end Unification.CellBio.Networks
 end

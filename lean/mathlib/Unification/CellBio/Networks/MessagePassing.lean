@@ -6,8 +6,8 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 /-!
 # Iterative inference of edge scores
 
-Each edge receives a fixed evidence score and weighted messages from other
-edges. If every absolute row sum is bounded by the same number below one,
+On a finite edge set each edge receives fixed evidence and messages from
+edges, possibly including itself. If every absolute row sum is bounded by the same number below one,
 the update has a unique fixed point and every initial estimate converges to
 it. Two successive iterates bound the remaining error. The bound concerns
 numerical convergence. It gives no guarantee of biological accuracy.
