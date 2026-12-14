@@ -807,6 +807,9 @@ theorem recovered_response_rises_iff {A B E : Type} [Fintype A] [Fintype B]
   intro z child w q s
   have same : child = z := by
     funext i
+    exact congrArg (fun s => weakProbeOutput s (probe i))
+      ((direction_persists_through_partition (u i) (hu i) (path i)).trans
+        (formedAlong_eq (u i) (hu i)).symm)
   have hw : wMean s q w = G.expectedPayoff x x := by
     exact (bilinearPayoff_eq_sum_rowPayoff G.payoff x x).symm
   have eq : wMean s (discreteReplicatorStep G hpos x).prob child = descendantMean s q w z := by

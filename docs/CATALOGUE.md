@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **690 files**, **16,987 theorems and lemmas**, **382,468 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **690 files**, **16,988 theorems and lemmas**, **382,477 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -12,7 +12,7 @@ Generated from module docstrings across `lean/`: **690 files**, **16,987 theorem
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
-- [Mathlib root and scripts (`lean/mathlib`)](#mathlib-root-and-scripts-leanmathlib) — 47 files, 556 theorems/lemmas
+- [Mathlib root and scripts (`lean/mathlib`)](#mathlib-root-and-scripts-leanmathlib) — 47 files, 557 theorems/lemmas
 - [BioSystems companion (`lean/pulse`)](#biosystems-companion-leanpulse) — 97 files, 2,264 theorems/lemmas
 - [Riemann hypothesis bridge (`lean/rh-bridge`)](#riemann-hypothesis-bridge-leanrh-bridge) — 7 files, 23 theorems/lemmas
 - [Matrix-multiplication exponent bridge (`lean/omega-bridge`)](#matrix-multiplication-exponent-bridge-leanomega-bridge) — 6 files, 30 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (473 files, 12,829 theorems/lemmas, 287,848 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (473 files, 12,829 theorems/lemmas, 287,851 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -577,7 +577,7 @@ Vendored upstream formalizations used by the main library. (13 files, 435 theore
 
 ## Mathlib root and scripts (`lean/mathlib`)
 
-Root import files, central audit, and metadata scripts. (47 files, 556 theorems/lemmas, 17,004 lines.)
+Root import files, central audit, and metadata scripts. (47 files, 557 theorems/lemmas, 17,010 lines.)
 
 - [`Audit.lean`](../lean/mathlib/Audit.lean) — Smoke
 - [`Games/Contest.lean`](../lean/mathlib/Games/Contest.lean) (10 theorems) — Contest Success Functions and Symmetric Tullock Contests — General mathematical properties of power-law contest success functions and symmetric `n`-player Tullock lottery contests (Tullock 1980).
@@ -585,7 +585,7 @@ Root import files, central audit, and metadata scripts. (47 files, 556 theorems/
 - [`Games/Papers/CoordinationProblem.lean`](../lean/mathlib/Games/Papers/CoordinationProblem.lean) (5 theorems) — Authority Gradients, Protocol Ratchets, and Task-Channel Matching — Formal core of authority gradients, protocol ratchets, and task–channel matching.
 - [`Games/Papers/DimensionalCollapseStrategic.lean`](../lean/mathlib/Games/Papers/DimensionalCollapseStrategic.lean) (9 theorems) — Cross-Domain Cascade and Operational Dimensional Contraction — Formal core of cross-domain cascade and operational dimensional contraction in coupled strategic domains.
 - [`Games/Papers/FractalCooperation.lean`](../lean/mathlib/Games/Papers/FractalCooperation.lean) (6 theorems) — Fractal Basins of Cooperation: Price Equation and Network Effective Dimensionality — Formal core of network effective dimensionality and cooperation persistence in the Price equation.
-- [`Games/Papers/GameTheoreticFalsifiability.lean`](../lean/mathlib/Games/Papers/GameTheoreticFalsifiability.lean) (8 theorems) — The Limits of Falsifiability in High-Dimensional Social Games — Formal core of structural non-identifiability and endpoint-projection bounds in high-dimensional social games.
+- [`Games/Papers/GameTheoreticFalsifiability.lean`](../lean/mathlib/Games/Papers/GameTheoreticFalsifiability.lean) (9 theorems) — The Limits of Falsifiability in High-Dimensional Social Games — Formal core of structural non-identifiability and endpoint-projection bounds in high-dimensional social games.
 - [`Games/Papers/NegativeSumConversion.lean`](../lean/mathlib/Games/Papers/NegativeSumConversion.lean) (15 theorems) — Negative-Sum Conversion and Dual-Function Costly Signalling — Formal core of negative-sum conversion thresholds and dual-function costly signalling.
 - [`Games/Papers/PaddingHoldupInsurance.lean`](../lean/mathlib/Games/Papers/PaddingHoldupInsurance.lean) (10 theorems) — Insulation: Opacity-Feedback Contests over Unpinned Prices — Formal core of Tullock-contest insulation and the self-feeding opacity feedback loop.
 - [`Games/Papers/ReplacementPoolOrganizes.lean`](../lean/mathlib/Games/Papers/ReplacementPoolOrganizes.lean) (7 theorems) — When the Replacement Pool Organizes: Selectorate Theory and Elite Overproduction — Formal core of selectorate theory, elite overproduction, and counter-elite coordination.
