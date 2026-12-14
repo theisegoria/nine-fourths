@@ -1,6 +1,6 @@
 import Unification.MixtureKraft
 import Unification.Spine.MarkovChain
-import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # When folded occupancy predicts its own evolution
@@ -102,6 +102,43 @@ theorem hidden_state_error (i j : X) (same : i ∈ B ↔ j ∈ B) (predict : ℝ
   rw [abs_sub_comm _ z] at h
   linarith [le_max_left |z - occupancy B (K i)| |z - occupancy B (K j)|,
     le_max_right |z - occupancy B (K i)| |z - occupancy B (K j)|]
+
+/-- Changing the speed of both transitions leaves their equilibrium ratio intact. -/
+theorem same_weight {a b c : ℝ} (hc : c ≠ 0) :
+    stationaryA (c * a) (c * b) = stationaryA a b := by
+  unfold stationaryA
+  rw [← mul_add, mul_div_mul_left _ _ hc]
+
+/-! A finite example with arbitrarily many hidden coordinates. The first bit
+is the fold label. Hidden coordinates can follow any deterministic update.
+The example is a mathematical control for interpreting occupancy data. -/
+
+variable {H : Type*} [Fintype H] [DecidableEq H]
+
+def folded (H : Type*) [Fintype H] : Finset (Bool × H) :=
+  univ.filter fun x => x.1 = true
+
+def exampleStep (g : H → H) (x : Bool × H) : ProbDist (Bool × H) :=
+  mixDist (t := if x.1 then 7 / 8 else 3 / 8)
+    (by split <;> norm_num) (by split <;> norm_num)
+    (ProbDist.pointMass (true, g x.2)) (ProbDist.pointMass (false, g x.2))
+
+theorem example_occupancy (g : H → H) (p : ProbDist (Bool × H)) (n : ℕ) :
+    occupancy (folded H) ((evolve (exampleStep g))^[n] p) - 3 / 4 =
+      (1 / 2 : ℝ)^n * (occupancy (folded H) p - 3 / 4) := by
+  have rows : ∀ i, occupancy (folded H) (exampleStep g i) =
+      if i ∈ folded H then 1 - 1 / 8 else 3 / 8 := by
+    rintro ⟨u,h⟩
+    cases u <;> simp [exampleStep, occupancy, mixDist, sum_add_distrib, ← mul_sum,
+      ProbDist.pointMass, folded] <;> norm_num
+  have hr := relaxation (folded H) (exampleStep g) (a := 3 / 8) (b := 1 / 8)
+    rows (by norm_num) p n
+  norm_num [stationaryA] at hr ⊢
+  exact hr
+
+theorem hidden_update (g : H → H) (x : Bool × H) :
+    occupancy (univ.filter fun y : Bool × H => y.2 = g x.2) (exampleStep g x) = 1 := by
+  simp [exampleStep, occupancy, mixDist, sum_add_distrib, ← mul_sum, ProbDist.pointMass]
 
 end Unification.CellBio.Folding
 end

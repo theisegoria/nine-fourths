@@ -8,6 +8,7 @@ applies to models satisfying the hypotheses in that file.
 | --- | --- | --- | --- |
 | Chemistry and reaction networks | [Balance](../lean/mathlib/Unification/CellBio/Chemistry/Balance.lean), [kinetic cycle](../lean/mathlib/Unification/CellBio/Motors/KineticCycle.lean), [thermal bounds](../lean/mathlib/Unification/GibbsClausius.lean) | Detailed balance forces cycle closure. A strictly positive state distribution gives nonnegative entropy production. | Which compatible changes also respect irreversible steps? |
 | Membranes and transport | [Membrane](../lean/mathlib/NeuroImaging/Bio/Membrane.lean), [cable](../lean/mathlib/NeuroImaging/Bio/Cable.lean), [diffusion](../lean/mathlib/NeuroImaging/Bio/Diffusion.lean), [transport](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [turnover](../lean/mathlib/Unification/ReceiverOnset/Turnover.lean) | A model transfer rate peaks at a specific driving energy. A trained receiver recovers in two steps after one slot is erased. With only one of three slots left, it cannot recover. | How does a pump change the passive equilibrium? |
+| Protein folding | [Basin occupancy](../lean/mathlib/Unification/CellBio/Folding/Basin.lean) | An exact two-state law for every preparation requires equal probabilities of entering the folded set from states with the same label. | How large is the prediction error when these probabilities differ? |
 | Motors | [All eight modules](../lean/mathlib/Unification/CellBio/Motors.lean) | The energy budget bounds torque and gives a minimum ion count per revolution. | Which measured loads violate the budget? |
 | Codes and proofreading | [Copying](../lean/mathlib/Unification/CodesFromCollisions.lean), [proofreading](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [timing](../lean/mathlib/Unification/CodeTiming.lean), [geometry](../lean/mathlib/Unification/CodeLayerGeometry.lean), [shadow](../lean/mathlib/Unification/CodeShadow.lean) | Repeated discrimination reduces error geometrically in the stated model. A target error places a lower bound on free energy. | What changes with correlated copying errors? |
 | Sensing and feedback | [Feedback](../lean/mathlib/Unification/FeedbackBound.lean), [receivers](../lean/mathlib/Unification/ReceiverOnset.lean), [Classical](../lean/mathlib/Unification/Signalling/Classical.lean), [Record](../lean/mathlib/Unification/Signalling/Record.lean), [SelfOpaque](../lean/mathlib/Unification/Signalling/SelfOpaque.lean) | Mutual information bounds the work advantage available from feedback under the finite protocol assumptions. | When can two sensors share that advantage? |
@@ -72,6 +73,24 @@ $b/(1-ρ)$. With full retention it grows by $b$ per cycle. For a total
 conserved by the reactions, the added amount must come from net exchange.
 These assumptions do not establish that a particular chemical system has
 positive yield or retention.
+
+## What attracts during folding?
+
+Choose a set of conformations to call folded and fix the observation interval.
+If every outside state enters with probability $a$ and every inside state
+exits with probability $b$, folded occupancy approaches $a/(a+b)$ whenever
+$0 < a+b < 2$. The deviation is multiplied by $1-a-b$ each step. The
+equilibrium fraction alone cannot distinguish a fast exchange from a slow
+one. In the worked example the deviation from three quarters halves each
+step, even if arbitrarily many hidden coordinates keep cycling.
+
+There is a test for the two-state description. If two preparations with the
+same label differ by $d$ in their probability of being folded one step later,
+any prediction from that label alone misses by at least $d/2$ for one of
+them. This is the finite [lumpability condition](https://math.pku.edu.cn/teachers/yaoy/Fall2011/Kemeny-Snell_Chapter6.3-4.pdf)
+applied to a chosen basin. Compare [transition path analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC1100744/)
+and [single-molecule tests of a reduced coordinate](https://www.nature.com/articles/nphys3677).
+These results do not select a native structure or establish a mechanism for a particular protein.
 
 ## Thesis
 
