@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **669 files**, **16,719 theorems and lemmas**, **377,511 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **670 files**, **16,729 theorems and lemmas**, **377,690 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 452 files, 12,561 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 453 files, 12,571 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (452 files, 12,561 theorems/lemmas, 282,903 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (453 files, 12,571 theorems/lemmas, 283,081 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -519,6 +519,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`ZetaHorizon/NewtonMobius.lean`](../lean/mathlib/Unification/ZetaHorizon/NewtonMobius.lean) (14 theorems) — Newton power sums, Mobius closed-point counts, and finite-record horizons — Connects the computable Newton power-sum recurrence `powerSum q a b c j` directly to the actual complex roots `α : Fin 6 → ℂ` of...
 - [`ZetaHorizon/ReciprocalSextic.lean`](../lean/mathlib/Unification/ZetaHorizon/ReciprocalSextic.lean) (12 theorems) — Reciprocal sextics and the critical-circle cubic reduction — For a positive integer `q` and integer coefficients `(a, b, c)`, consider the `q`-reciprocal sextic polynomial
 - [`ZetaHorizon.lean`](../lean/mathlib/Unification/ZetaHorizon.lean) — Finite zeta records and the critical circle — Umbrella module for `Unification.ZetaHorizon`: exact cubic critical-circle reduction for reciprocal sextics, Newton power sums and Mobius closed-point counts...
+- [`ZetaResidue.lean`](../lean/mathlib/Unification/ZetaResidue.lean) (10 theorems) — Smooth-cut residues and the Riemann zeta value — Summing infinitely many modes through any smooth cut leaves a cut-dependent part plus a cut-independent residue.
 
 ## Speculative models (`lean/mathlib/Speculative`)
 
@@ -556,7 +557,7 @@ Vendored upstream formalizations used by the main library. (13 files, 435 theore
 
 ## Mathlib root and scripts (`lean/mathlib`)
 
-Root import files, central audit, and metadata scripts. (47 files, 556 theorems/lemmas, 16,992 lines.)
+Root import files, central audit, and metadata scripts. (47 files, 556 theorems/lemmas, 16,993 lines.)
 
 - [`Audit.lean`](../lean/mathlib/Audit.lean) — Smoke
 - [`Games/Contest.lean`](../lean/mathlib/Games/Contest.lean) (10 theorems) — Contest Success Functions and Symmetric Tullock Contests — General mathematical properties of power-law contest success functions and symmetric `n`-player Tullock lottery contests (Tullock 1980).
