@@ -26,7 +26,7 @@ sample $q$ on every edge. For normalized weights, both the omitted weight and
 the remaining mass must be nonzero to use the weighted formula. With only the
 mean, no named sample is determined when there is at least one edge. For $d$
 edges the space of compatible real weights has dimension $(N-1)d$.
-Squaring the means before reconstruction can change the answer. With two edge
+Squaring the means before reconstruction can change the answer. For two samples with edge
 values $x,y$, the estimate minus the omitted sample’s square is $-(x-y)^2/2$.
 
 ## Can snapshots reveal the direction of a cycle?
@@ -79,10 +79,11 @@ positive yield or retention.
 Choose a set of conformations to call folded and fix the observation interval.
 If every outside state enters with probability $a$ and every inside state
 exits with probability $b$, folded occupancy approaches $a/(a+b)$ whenever
-$0 < a+b < 2$. The deviation is multiplied by $1-a-b$ each step. The
-equilibrium fraction alone cannot distinguish a fast exchange from a slow
-one. In the worked example the deviation from three quarters halves each
-step, even if arbitrarily many hidden coordinates keep cycling.
+$0 < a+b < 2$. The deviation is multiplied by $1-a-b$ each step. For example, entry and exit probabilities of $3/8$ and $1/8$ give the same
+limiting fraction as $3/16$ and $1/16$. The first pair halves the deviation
+at each step. The second retains three quarters of it. The worked example
+uses the first pair and allows any finite deterministic hidden dynamics.
+One hidden bit can alternate forever.
 
 There is a test for the two-state description. If two individual states with the
 same label differ by $d$ in their probability of being folded one step later,

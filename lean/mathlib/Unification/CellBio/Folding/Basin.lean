@@ -104,7 +104,8 @@ theorem hidden_state_error (i j : X) (same : i ∈ B ↔ j ∈ B) (predict : ℝ
   linarith [le_max_left |z - occupancy B (K i)| |z - occupancy B (K j)|,
     le_max_right |z - occupancy B (K i)| |z - occupancy B (K j)|]
 
-/-- A common nonzero rescaling preserves the stationary weight formula. -/
+/-- Algebraic rescaling of the formula. Only valid probabilities with a
+positive sum have the two-state interpretation. -/
 theorem same_weight {a b c : ℝ} (hc : c ≠ 0) :
     stationaryA (c * a) (c * b) = stationaryA a b := by
   unfold stationaryA
@@ -160,8 +161,16 @@ theorem hidden_path (g : H → H) (x : Bool × H) (n : ℕ) (s : Finset H) :
     by_cases hy : g y.2 ∈ s <;>
       simp [exampleStep, mixDist, sum_add_distrib, ProbDist.pointMass, hy]
 
-/-- A hidden bit changes with certainty at every step even as folded occupancy
-approaches three quarters. -/
+theorem example_limit (g : H → H) (p : ProbDist (Bool × H)) :
+    Tendsto (fun n : ℕ => occupancy (folded H) ((evolve (exampleStep g))^[n] p))
+      atTop (𝓝 (3 / 4 : ℝ)) := by
+  have he := fun n => sub_eq_iff_eq_add.mp (example_occupancy g p n)
+  simp_rw [he]
+  have hp : Tendsto (fun n : ℕ => (1 / 2 : ℝ)^n) atTop (𝓝 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+  simpa using (hp.mul_const (occupancy (folded H) p - 3 / 4)).add_const (3 / 4)
+
+/-- The probability of a true hidden bit switches between zero and one. -/
 theorem alternating_bit (x : Bool × Bool) (n : ℕ) :
     let p := fun m : ℕ => occupancy (univ.filter fun y : Bool × Bool => y.2 ∈ ({true} : Finset Bool))
       ((evolve (exampleStep Bool.not))^[m] (ProbDist.pointMass x))
