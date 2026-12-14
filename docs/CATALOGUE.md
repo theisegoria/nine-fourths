@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **688 files**, **16,966 theorems and lemmas**, **382,118 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **688 files**, **16,967 theorems and lemmas**, **382,125 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 471 files, 12,808 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 471 files, 12,809 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (471 files, 12,808 theorems/lemmas, 287,498 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (471 files, 12,809 theorems/lemmas, 287,505 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -255,7 +255,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`Hinge.lean`](../lean/mathlib/Unification/Hinge.lean) (25 theorems) — The Hinge of the Unification Library: Hypotheses (H1) and (H2) — > "it all hinges on the idea that turbulence is a high dimensional system upstream of 4D > spacetime, and that intelligence is turbulence tied...
 - [`HorizonCoherence.lean`](../lean/mathlib/Unification/HorizonCoherence.lean) (9 theorems) — Coherence capacity at a horizon — This is a toy-model correspondence. The Page envelope is the Rényi-2 bound of `PageCurve`'s finite unitary model.
 - [`Hurwitz.lean`](../lean/mathlib/Unification/Hurwitz.lean) (22 theorems) — Hurwitz's theorem: √5 is the best constant, and φ is why — **BRIDGE** (Hurwitz 1891, Mathematische Annalen 39, 279–284).
-- [`InfiniteWhole.lean`](../lean/mathlib/Unification/InfiniteWhole.lean) (148 theorems) — The Continuum Fluid Whole Has No Finite Record (Infinite-Matrix Law, Measurement Time, and Synchronisation) — The full 3D Fourier triad law on finitely supported modes over `ℤ³` and matrix multiplication on...
+- [`InfiniteWhole.lean`](../lean/mathlib/Unification/InfiniteWhole.lean) (149 theorems) — The Continuum Fluid Whole Has No Finite Record (Infinite-Matrix Law, Measurement Time, and Synchronisation) — The full 3D Fourier triad law on finitely supported modes over `ℤ³` and matrix multiplication on...
 - [`Interlock.lean`](../lean/mathlib/Unification/Interlock.lean) (21 theorems) — Cut-Clock Interlock: Reversible Whole, `d = 3` Maintenance, `Re^(9/4)` Clock Advance, and Horizon Cap — This module proves the first genuine multi-domain interlock theorem (`cut_clock_interlock`), together...
 - [`InterlockChains.lean`](../lean/mathlib/Unification/InterlockChains.lean) (18 theorems) — Genuine Single-Conclusion Cross-Domain Interlock Chains (`I1–I3`) — This module replaces the audited conjunction bundles (`CrossDomainInterlock.*_bundle`, `Chain.unification_bundle`, `Spine.*_bundle`) with...
 - [`Jacobson.lean`](../lean/mathlib/Unification/Jacobson.lean) (27 theorems) — Jacobson's Thermodynamic Derivation of Einstein's Equation (1995) — This module formalizes the logical structure of Jacobson's 1995 argument.

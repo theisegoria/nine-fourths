@@ -712,7 +712,8 @@ end
 
 section
 open ReceiverOnset ReceiverOnset.Directional
-/-- In the reciprocal receiver model, the same calibrated probe gives zero
+/-- For initial amplitudes x and y in [3/4, 1], the calibrated probe (z/4)u
+along the trained unit direction u, with z in [-1, 1], gives zero
 on a blank receiver and reproduces its scalar input after two training steps
 and any finite lineage of the specified partition and recovery protocol.
 The test holds the carrier at zero before the next update. One cell here
