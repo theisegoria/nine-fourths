@@ -876,6 +876,74 @@ theorem full_record_dense_tail (a : ℝ) :
   exact dense_primeFlow_tail a
 
 section
+open BitFromIt.InformationVsIdea
+local instance : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
+
+/-- One scalar prime flow realises any prescribed pattern of parity bits on
+finitely many disjoint blocks of clocks, with bounded gaps for that query.
+In each block one may simultaneously prescribe any proper subset of the raw
+bits. Constant targets give agreement across blocks. The detector is fixed
+before the query. Recurring agreement alone implies no causal interaction,
+learned decoder, spatial adjacency or permanent synchronisation. -/
+theorem prime_block_codes {B n : ℕ} (p : (Fin B × Fin n) ↪ Nat.Primes)
+    (c : Phase) (hc : c ≠ 0) (S : Fin B → Finset (Fin n))
+    (hs : ∀ b, S b ≠ Finset.univ) (v : Fin B → Fin n → Bool) (code : Fin B → Bool) :
+    ∃ L : ℝ, 0 < L ∧ ∀ a : ℝ, ∃ t ∈ Set.Ioc a (a + L), ∀ b : Fin B,
+      let word := fun i : Fin n =>
+        ThresholdRecord.threshold (dist c 0 / 2) (dist (primeFlow t (p (b, i))) 0)
+      (∀ i ∈ S b, word i = v b i) ∧ signParity word = code b := by
+  classical
+  have complete : ∀ b, ∃ x : Fin n → Bool,
+      (∀ i ∈ S b, x i = v b i) ∧ signParity x = code b := by
+    intro b
+    by_cases h : signParity (v b) = code b
+    · exact ⟨v b, fun _ _ => rfl, h⟩
+    have hmiss : ∃ j, j ∉ S b := by
+      by_contra! hall
+      exact hs b (Finset.eq_univ_iff_forall.mpr hall)
+    obtain ⟨j, hj⟩ := hmiss
+    refine ⟨flipCoord j (v b), ?_, ?_⟩
+    · intro i hi
+      have hij : i ≠ j := fun e => hj (e ▸ hi)
+      simp [flipCoord, hij]
+    · rw [signParity_flipCoord]
+      revert h
+      cases signParity (v b) <;> cases code b <;> decide
+  choose x hx hcode using complete
+  let ε := dist c 0 / 2
+  have he : 0 < ε := half_pos (dist_pos.mpr hc)
+  let center := fun bit : Bool => if bit then c else (0 : Phase)
+  have decode (bit : Bool) (z : Phase) (hz : dist z (center bit) < ε) :
+      ThresholdRecord.threshold ε (dist z 0) = bit := by
+    cases bit
+    · exact Bool.eq_false_of_not_eq_true fun h =>
+        (not_le.mpr (show dist z 0 < ε from hz)) ((ThresholdRecord.threshold_fires _ _).mp h)
+    · apply (ThresholdRecord.threshold_fires _ _).mpr
+      change dist z c < dist c 0 / 2 at hz
+      have h := dist_triangle c z 0
+      rw [dist_comm c z] at h
+      unfold ε
+      linarith
+  let s := Finset.univ.image (fun k => p k)
+  let aim := fun k : Fin B × Fin n => center (x k.1 k.2)
+  let θ : TimeKronecker.Torus s := fun q => Function.extend p aim (fun _ => 0) q.val
+  obtain ⟨L, hL, hvisit⟩ := TimeKronecker.visits_relatively_dense θ he
+  refine ⟨L, hL, fun a => ?_⟩
+  obtain ⟨t, ht, hit⟩ := hvisit a
+  refine ⟨t, ht, ?_⟩
+  intro b word
+  have hword : word = x b := by
+    funext i
+    have hp : p (b, i) ∈ s := Finset.mem_image.mpr ⟨(b, i), Finset.mem_univ _, rfl⟩
+    have hd : dist (primeFlow t (p (b, i))) (θ ⟨p (b, i), hp⟩) < ε := hit ⟨p (b, i), hp⟩
+    change dist (primeFlow t (p (b, i))) (Function.extend p aim (fun _ => 0) (p (b, i))) < ε at hd
+    rw [p.injective.extend_apply] at hd
+    exact decode (x b i) (primeFlow t (p (b, i))) hd
+  rw [hword]
+  exact ⟨hx b, hcode b⟩
+end
+
+section
 open scoped ENNReal
 open MeanDimension MeanDimensionMaps MeanDimensionFlow MeanDimensionCoords
 open BitFromIt.DimensionLadder RecordMultiplicity
@@ -1259,6 +1327,7 @@ def MobileSectorClause : Prop :=
   (type_of% (@receiver_code_event)) ∧
   (type_of% (@echo_overlap_gap)) ∧
   (type_of% full_record_dense_tail) ∧
+  (type_of% (@prime_block_codes)) ∧
   (type_of% (@finite_trace_cannot_repair)) ∧
   (type_of% (@delayed_drive_ambiguity)) ∧
   (type_of% (@delayed_threshold_blind_spot)) ∧
@@ -1647,7 +1716,7 @@ theorem emergent_spacetime (P : SpinePremises) :
       fun nontrivial => Premises.FW.no_self_record nontrivial,
       fun u m₀ θ extra => prime_record_return u m₀ θ extra,
       exact_alignment_ae_absent, no_strict_phase_descent, @parity_response, @receiver_code_event,
-      @echo_overlap_gap, full_record_dense_tail, @finite_trace_cannot_repair,
+      @echo_overlap_gap, full_record_dense_tail, @prime_block_codes, @finite_trace_cannot_repair,
       @delayed_drive_ambiguity, @delayed_threshold_blind_spot,
       @annotated_record_bound, @prime_slip_write_window,
       @phase_ess_stationary, @phase_pair_synchronous, @recovered_response_rises_iff⟩
@@ -2166,6 +2235,7 @@ end Unification.Spine
 #print axioms Unification.Spine.echo_overlap_gap
 #print axioms Unification.Spine.full_record_dense_tail
 #print axioms Unification.Spine.finite_trace_cannot_repair
+#print axioms Unification.Spine.prime_block_codes
 #print axioms Unification.Spine.delayed_drive_range
 #print axioms Unification.Spine.delayed_drive_ambiguity
 #print axioms Unification.Spine.threshold_bit_step
