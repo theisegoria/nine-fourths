@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **690 files**, **16,988 theorems and lemmas**, **382,478 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **690 files**, **16,992 theorems and lemmas**, **382,525 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 473 files, 12,829 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 473 files, 12,833 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (473 files, 12,829 theorems/lemmas, 287,852 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (473 files, 12,833 theorems/lemmas, 287,899 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -350,7 +350,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`PrimePhaseCycles.lean`](../lean/mathlib/Unification/PrimePhaseCycles.lean) (9 theorems) — Finite families of prime phases — The angular frequency of a prime mode is `Primes.modeEnergy p = log p`. Unique factorization gives rational independence.
 - [`PrimeRecordResolution.lean`](../lean/mathlib/Unification/PrimeRecordResolution.lean) (4 theorems) — Relative resolution of the Chebyshev prime record — Schoenfeld's explicit estimate supplies the analytic input. Squaring its relative error envelope gives a sufficient scale for any requested tolerance.
 - [`PrimeRooted.lean`](../lean/mathlib/Unification/PrimeRooted.lean) (43 theorems) — Rational rank of integer logarithms — The logarithms of the integers in `[2,N]` span a rational vector space of dimension `π(N)`. The logarithms of the primes at most `N` form a basis.
-- [`PrimeTicks.lean`](../lean/mathlib/Unification/PrimeTicks.lean) (20 theorems) — Prime ticks — For positive `n`, each prime power `p^k` dividing `n`, with `k ≥ 1`, contributes `log p` to the divisor sum `delivered n = log n`.
+- [`PrimeTicks.lean`](../lean/mathlib/Unification/PrimeTicks.lean) (21 theorems) — Prime ticks — For positive `n`, each prime power `p^k` dividing `n`, with `k ≥ 1`, contributes `log p` to the divisor sum `delivered n = log n`.
 - [`PrimeTorusBridges.lean`](../lean/mathlib/Unification/PrimeTorusBridges.lean) (29 theorems) — Prime clocks and the torus library — The prime clocks of `NestedTorus` and `PrimePeriodClocks` meet a vendored torus library: non-resonance, the lock lattice, almost periodic return and the 2-adic solenoid.
 - [`PrimeZeroModes.lean`](../lean/mathlib/Unification/PrimeZeroModes.lean) (2 theorems) — The term indexed by a zero ρ in the explicit formula for ψ has the form `x^ρ / ρ`, up to sign and multiplicity. Here we evaluate one mode at a time.
 - [`Primes.lean`](../lean/mathlib/Unification/Primes.lean) (92 theorems) — Primes, the Riemann Gas, and Loop Traces: Bridge to the Nine-Fourths Library — > "the key thing about code forming is that codes create timeless high dimensional structure, > thus generating complex shadows of...
@@ -393,7 +393,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`RegistrationAssistedTransport.lean`](../lean/mathlib/Unification/RegistrationAssistedTransport.lean) (60 theorems) — Registration-Assisted Transport, Rate Turnovers, and Paid Proofreading — This module formalises five physical-chemistry and biophysics mechanisms grounded in the spine's finite-dimensional pinching...
 - [`RegistrationCount.lean`](../lean/mathlib/Unification/RegistrationCount.lean) (54 theorems) — Registration Count, Threshold Crossing, and the Active-Set Turbulence Floor — Upstream sits an infinitely dimensional reversible whole; downstream sits 4-dimensional spacetime; the thermodynamics of the...
 - [`RegistrationSpine/ClockShadow.lean`](../lean/mathlib/Unification/RegistrationSpine/ClockShadow.lean) (35 theorems) — A corner in a two-channel record and its removal by one delay — The state space may be infinite dimensional. The extremum on each fibre is an actual maximum, not a limiting supremum.
-- [`RegistrationSpine/PrimeTime.lean`](../lean/mathlib/Unification/RegistrationSpine/PrimeTime.lean) (24 theorems) — Inverse concentration, prime returns and the order of time — Variance is squared norm in a real space of centred signals.
+- [`RegistrationSpine/PrimeTime.lean`](../lean/mathlib/Unification/RegistrationSpine/PrimeTime.lean) (25 theorems) — Inverse concentration, prime returns and the order of time — Variance is squared norm in a real space of centred signals.
 - [`RegistrationSpine/TimingEcho.lean`](../lean/mathlib/Unification/RegistrationSpine/TimingEcho.lean) (43 theorems) — One clock, a delayed challenge and a dimension test — The first preparation and the later probe use the same pulse at different delays.
 - [`RenormalizationAsCut.lean`](../lean/mathlib/Unification/RenormalizationAsCut.lean) (19 theorems) — Renormalisation as a moving cut — A coarse-graining step is the registrar redrawing its cut one level up; irrelevant directions are deep levels that participate but cannot be recorded; running couplings are...
 - [`ResetFromCollisions.lean`](../lean/mathlib/Unification/ResetFromCollisions.lean) (49 theorems) — Deriving the `ν k²` Reset Law from Bath Collisions and Pinning Both Factors of `9 / 4 = 3 × 3 / 4` — This module discharges the residual **H2'** (`StosszahlFromErasure.MomentumFluxViscousIdentification`) and...
@@ -458,7 +458,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`Spine/MarkovChain.lean`](../lean/mathlib/Unification/Spine/MarkovChain.lean) (6 theorems) — Two-State Markov Chain Stationarity — Exact detailed-balance and uniqueness theorems for the stationary distribution of a two-state Markov chain (or continuous-time two-state jump process) with off-diagonal...
 - [`Spine/RingContagion.lean`](../lean/mathlib/Unification/Spine/RingContagion.lean) (7 theorems) — Threshold-1 Contagion and Best-Response Spread on a Cycle — Deterministic nearest-neighbor contagion on the discrete cycle `ZMod N`: each vertex takes value `true` at the next step if at least one of its two...
 - [`Spine/Torus.lean`](../lean/mathlib/Unification/Spine/Torus.lean) (1 theorem) — Integer characters and annihilators of the unit torus — Integer characters on the finite-dimensional unit torus and their span annihilators.
-- [`Spine.lean`](../lean/mathlib/Unification/Spine.lean) (27 theorems) — The Canonical Spine Capstone (`Unification.Spine.emergent_spacetime`) — This module is the **single canonical entry point** of the `nine-fourths` Lean 4 + Mathlib library.
+- [`Spine.lean`](../lean/mathlib/Unification/Spine.lean) (29 theorems) — The Canonical Spine Capstone (`Unification.Spine.emergent_spacetime`) — This module is the **single canonical entry point** of the `nine-fourths` Lean 4 + Mathlib library.
 - [`StateFormation/Cycles.lean`](../lean/mathlib/Unification/StateFormation/Cycles.lean) (41 theorems) — State formation: saturating extraction and the Hopf instability threshold — In the consumer–resource (Rosenzweig–MacArthur) form, a complexity reservoir `C` (the high-dimensional activity of individuals)...
 - [`StateFormation/Signature.lean`](../lean/mathlib/Unification/StateFormation/Signature.lean) (22 theorems) — State formation: critical slowing down and scalar AR(1) proxies — As tightness `τ` approaches `τ*` from below, the linear return rate tends to zero and the recovery time diverges.
 - [`StateFormation/Yield.lean`](../lean/mathlib/Unification/StateFormation/Yield.lean) (18 theorems) — State formation: short-run extraction vs. sustainable yield — A complexity reservoir `C` (the high-dimensional activity of individuals) regenerates logistically at rate `r * C * (1 - C / K)`.

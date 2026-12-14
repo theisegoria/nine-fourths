@@ -166,6 +166,11 @@ theorem distinct_children {B r i j : ℕ} (hb : 0 < B)
 /-- Each prime-power return contributes one copy of log p. -/
 def record (n : ℕ) := ∑ k ∈ n.divisors, ArithmeticFunction.vonMangoldt k
 
+theorem record_eq_sum (n : ℕ) :
+    record n = ∑ k ∈ n.divisors, ArithmeticFunction.vonMangoldt k := rfl
+
+#print axioms record_eq_sum
+
 theorem integer_return {n : ℕ} (hn : 0 < n) : exp (record n) = n := by
   unfold record
   rw [ArithmeticFunction.vonMangoldt_sum,exp_log (by positivity)]

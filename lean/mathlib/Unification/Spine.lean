@@ -1,3 +1,6 @@
+import Unification.TimeRecordWeights
+import Unification.ShearClockGenerator
+import Unification.PrimeTicks
 import Unification.Chain
 import Unification.Quantum
 import Unification.InfiniteWhole
@@ -752,6 +755,38 @@ section
 open Games.Core Games.Replicator TimeInfiniteD FeedbackBound Anthro.Price
 open ReceiverOnset.Directional
 
+open TimeRecordWeights ShearClockGenerator in
+/-- At prime labels the full cyclic record, its support, and any resolving
+shear band recover the same generator. No equality at composite labels is assumed. -/
+theorem resolved_prime_clock {K : ℕ} (p : Nat.Primes) (hp : p.val ≤ K) :
+    connected full p.val = connected (support full) p.val ∧
+    connected (support full) p.val = ShearPrimeRecord.logSlope K p.val ∧
+    ShearPrimeRecord.logSlope K p.val = logRate (primeMode p hp) ∧
+    logRate (primeMode p hp) = PrimeTicks.delivered p.val := by
+  have h16 : ¬ 16 ∣ p.val := by
+    intro hd
+    have he := (Nat.dvd_prime_two_le p.property (show 2 ≤ 16 by decide)).mp hd
+    exact (by decide : ¬ Nat.Prime 16) (he.symm ▸ p.property)
+  rw [full_weight_of_not_dvd p.property.pos h16, support_full,
+    bare_agrees_shear p.property.pos hp, ShearPrimeRecord.logSlope_eq_vonMangoldt K _ p.property.pos hp,
+    ArithmeticFunction.vonMangoldt_apply_prime p.property, primeMode_rate, PrimeTicks.delivered_eq_log]
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+open TimeRecordWeights in
+/-- Reconstruct a dense tail from full record coefficients. The band grows
+with the prime, so this makes no infinite resolution claim for a fixed detector. -/
+theorem full_record_dense_tail (a : ℝ) :
+    Dense ((fun t : ℝ => fun p : Nat.Primes =>
+      (↑(t * connected full p.val) : TimeInfiniteD.Phase)) '' Set.Ici a) := by
+  have h : (fun t : ℝ => fun p : Nat.Primes =>
+      (↑(t * connected full p.val) : TimeInfiniteD.Phase)) = primeFlow := by
+    funext t p
+    obtain ⟨h₁, h₂, h₃, h₄⟩ := resolved_prime_clock (K := p.val) p le_rfl
+    change (↑(t * connected full p.val) : TimeInfiniteD.Phase) = ↑(t * Real.log (p.val : ℝ))
+    rw [h₁, h₂, h₃, h₄, PrimeTicks.delivered_eq_log]
+  rw [h]
+  exact dense_primeFlow_tail a
+
 /-- A strict Lyapunov observable of an instantaneous continuous prime phase
 readout must already vanish. This assumes the representation for all real times. -/
 theorem phase_descent_zero {V D : ℝ → ℝ} (h : ContinuousLyapunovDescent V D)
@@ -897,6 +932,7 @@ def MobileSectorClause : Prop :=
   (type_of% no_strict_phase_descent) ∧
   (type_of% (@parity_response)) ∧
   (type_of% (@receiver_code_event)) ∧
+  (type_of% full_record_dense_tail) ∧
   (type_of% (@phase_ess_stationary)) ∧
   (type_of% (@phase_pair_synchronous)) ∧
   (type_of% (@recovered_response_rises_iff))
@@ -1279,7 +1315,7 @@ theorem emergent_spacetime (P : SpinePremises) :
       fun nontrivial => Premises.FW.no_self_record nontrivial,
       fun u m₀ θ extra => prime_record_return u m₀ θ extra,
       exact_alignment_ae_absent, no_strict_phase_descent, @parity_response, @receiver_code_event,
-      @phase_ess_stationary, @phase_pair_synchronous, @recovered_response_rises_iff⟩
+      full_record_dense_tail, @phase_ess_stationary, @phase_pair_synchronous, @recovered_response_rises_iff⟩
   · -- Item 4: Records
     exact ⟨fun p E => GibbsClausius.relaxation_production_eq_kl p E,
       fun P_prot => GibbsClausius.equilibrium_production P_prot,
@@ -1790,6 +1826,8 @@ end Unification.Spine
 #print axioms Unification.Spine.zeitlin_wholesSync
 #print axioms Unification.Spine.spine_of_coherent_bundle
 
+#print axioms Unification.Spine.resolved_prime_clock
+#print axioms Unification.Spine.full_record_dense_tail
 #print axioms Unification.Spine.phase_descent_zero
 #print axioms Unification.Spine.phase_ess_stationary
 #print axioms Unification.Spine.phase_pair_synchronous
