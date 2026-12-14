@@ -7,11 +7,12 @@ import Mathlib.Analysis.SpecificLimits.Normed
 
 A finite state can encode many coordinates, including the environment.
 Fix a subset of states called folded. Its probability follows a specified
-two-state update for every initial distribution exactly when the probability
-of landing inside is constant within each of the two groups. Under this
+two-state update for every initial distribution exactly when each outside
+state enters with the specified probability and each inside state leaves
+with the specified probability. Under this
 condition, if the sum of entry and exit probabilities lies strictly between
 zero and two, occupancy converges geometrically to the stationary weight.
-Individual states need never settle. If two states with the same label
+A hidden bit can alternate forever. If two states with the same label
 give different next occupancies, every prediction based only on the present
 occupancy incurs at least half their gap on one of those preparations.
 
@@ -103,7 +104,7 @@ theorem hidden_state_error (i j : X) (same : i ∈ B ↔ j ∈ B) (predict : ℝ
   linarith [le_max_left |z - occupancy B (K i)| |z - occupancy B (K j)|,
     le_max_right |z - occupancy B (K i)| |z - occupancy B (K j)|]
 
-/-- Changing the speed of both transitions leaves their equilibrium ratio intact. -/
+/-- A common nonzero rescaling preserves the stationary weight formula. -/
 theorem same_weight {a b c : ℝ} (hc : c ≠ 0) :
     stationaryA (c * a) (c * b) = stationaryA a b := by
   unfold stationaryA
@@ -139,6 +140,35 @@ theorem example_occupancy (g : H → H) (p : ProbDist (Bool × H)) (n : ℕ) :
 theorem hidden_update (g : H → H) (x : Bool × H) :
     occupancy (univ.filter fun y : Bool × H => y.2 = g x.2) (exampleStep g x) = 1 := by
   simp [exampleStep, occupancy, mixDist, sum_add_distrib, ← mul_sum, ProbDist.pointMass]
+
+/-- From a specified starting state the hidden coordinate follows its own
+dynamics at every observation time. -/
+theorem hidden_path (g : H → H) (x : Bool × H) (n : ℕ) (s : Finset H) :
+    occupancy (univ.filter fun y : Bool × H => y.2 ∈ s)
+      ((evolve (exampleStep g))^[n] (ProbDist.pointMass x)) =
+      if g^[n] x.2 ∈ s then 1 else 0 := by
+  induction n generalizing s with
+  | zero => simp [occupancy_point]
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', occupancy_step, Function.iterate_succ_apply' g]
+    have hh := ih (univ.filter fun h => g h ∈ s)
+    simp only [mem_filter, mem_univ, true_and] at hh
+    rw [← hh]
+    unfold occupancy
+    rw [sum_filter]
+    refine sum_congr rfl fun y _ => ?_
+    by_cases hy : g y.2 ∈ s <;>
+      simp [exampleStep, mixDist, sum_add_distrib, ← mul_sum, ProbDist.pointMass, hy]
+
+/-- A hidden bit changes with certainty at every step even as folded occupancy
+approaches three quarters. -/
+theorem alternating_bit (x : Bool × Bool) (n : ℕ) :
+    let p := fun m : ℕ => occupancy (univ.filter fun y : Bool × Bool => y.2 ∈ ({true} : Finset Bool))
+      ((evolve (exampleStep Bool.not))^[m] (ProbDist.pointMass x))
+    |p (n + 1) - p n| = 1 := by
+  dsimp only
+  rw [hidden_path, hidden_path, Function.iterate_succ_apply']
+  cases Bool.not^[n] x.2 <;> norm_num
 
 end Unification.CellBio.Folding
 end

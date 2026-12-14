@@ -8,7 +8,7 @@ applies to models satisfying the hypotheses in that file.
 | --- | --- | --- | --- |
 | Chemistry and reaction networks | [Balance](../lean/mathlib/Unification/CellBio/Chemistry/Balance.lean), [kinetic cycle](../lean/mathlib/Unification/CellBio/Motors/KineticCycle.lean), [thermal bounds](../lean/mathlib/Unification/GibbsClausius.lean) | Detailed balance forces cycle closure. A strictly positive state distribution gives nonnegative entropy production. | Which compatible changes also respect irreversible steps? |
 | Membranes and transport | [Membrane](../lean/mathlib/NeuroImaging/Bio/Membrane.lean), [cable](../lean/mathlib/NeuroImaging/Bio/Cable.lean), [diffusion](../lean/mathlib/NeuroImaging/Bio/Diffusion.lean), [transport](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [turnover](../lean/mathlib/Unification/ReceiverOnset/Turnover.lean) | A model transfer rate peaks at a specific driving energy. A trained receiver recovers in two steps after one slot is erased. With only one of three slots left, it cannot recover. | How does a pump change the passive equilibrium? |
-| Protein folding | [Basin occupancy](../lean/mathlib/Unification/CellBio/Folding/Basin.lean) | An exact two-state law for every preparation requires equal probabilities of entering the folded set from states with the same label. | How large is the prediction error when these probabilities differ? |
+| Protein folding | [Basin occupancy](../lean/mathlib/Unification/CellBio/Folding/Basin.lean) | An exact two-state law for every preparation requires equal next-step folded probabilities for states with the same label. | Which additional measurement best separates states with different exit probabilities? |
 | Motors | [All eight modules](../lean/mathlib/Unification/CellBio/Motors.lean) | The energy budget bounds torque and gives a minimum ion count per revolution. | Which measured loads violate the budget? |
 | Codes and proofreading | [Copying](../lean/mathlib/Unification/CodesFromCollisions.lean), [proofreading](../lean/mathlib/Unification/RegistrationAssistedTransport.lean), [timing](../lean/mathlib/Unification/CodeTiming.lean), [geometry](../lean/mathlib/Unification/CodeLayerGeometry.lean), [shadow](../lean/mathlib/Unification/CodeShadow.lean) | Repeated discrimination reduces error geometrically in the stated model. A target error places a lower bound on free energy. | What changes with correlated copying errors? |
 | Sensing and feedback | [Feedback](../lean/mathlib/Unification/FeedbackBound.lean), [receivers](../lean/mathlib/Unification/ReceiverOnset.lean), [Classical](../lean/mathlib/Unification/Signalling/Classical.lean), [Record](../lean/mathlib/Unification/Signalling/Record.lean), [SelfOpaque](../lean/mathlib/Unification/Signalling/SelfOpaque.lean) | Mutual information bounds the work advantage available from feedback under the finite protocol assumptions. | When can two sensors share that advantage? |
@@ -35,7 +35,7 @@ A three-state ring with clockwise rate two and counterclockwise rate one
 spends a third of its time in each state at stationarity. Swapping the rates
 leaves that distribution unchanged and reverses the current from $1/3$ to
 $-1/3$. Even perfect knowledge of all simultaneous state frequencies cannot
-distinguish the two. The sign proof uses net current, which requires information about ordered transitions.
+distinguish the two. The proof rules out even a universally correct sign prediction from occupancy alone.
 
 ## When can iteration stop?
 
@@ -84,10 +84,10 @@ equilibrium fraction alone cannot distinguish a fast exchange from a slow
 one. In the worked example the deviation from three quarters halves each
 step, even if arbitrarily many hidden coordinates keep cycling.
 
-There is a test for the two-state description. If two preparations with the
+There is a test for the two-state description. If two individual states with the
 same label differ by $d$ in their probability of being folded one step later,
 any prediction from that label alone misses by at least $d/2$ for one of
-them. This is the finite [lumpability condition](https://math.pku.edu.cn/teachers/yaoy/Fall2011/Kemeny-Snell_Chapter6.3-4.pdf)
+them. This is the finite [lumpability condition](https://people.nmsu.edu/jtian/publications/2006-3.pdf)
 applied to a chosen basin. Compare [transition path analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC1100744/)
 and [single-molecule tests of a reduced coordinate](https://www.nature.com/articles/nphys3677).
 These results do not select a native structure or establish a mechanism for a particular protein.
