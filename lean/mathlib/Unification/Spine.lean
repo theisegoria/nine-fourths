@@ -1325,8 +1325,8 @@ def MobileSectorClause : Prop :=
   (type_of% no_strict_phase_descent) ∧
   (type_of% (@parity_response)) ∧
   (type_of% (@receiver_code_event)) ∧
-  (type_of% (@ReceiverOnset.Basin.clocks_write)) ∧
-  (type_of% (@ReceiverOnset.Basin.separate_quiet)) ∧
+  (type_of% (@ReceiverOnset.Basin.clocks_write.{0})) ∧
+  (type_of% (@ReceiverOnset.Basin.separate_quiet.{0})) ∧
   (type_of% (@echo_overlap_gap)) ∧
   (type_of% full_record_dense_tail) ∧
   (type_of% (@prime_block_codes)) ∧
@@ -1718,7 +1718,7 @@ theorem emergent_spacetime (P : SpinePremises) :
       fun nontrivial => Premises.FW.no_self_record nontrivial,
       fun u m₀ θ extra => prime_record_return u m₀ θ extra,
       exact_alignment_ae_absent, no_strict_phase_descent, @parity_response, @receiver_code_event,
-      @ReceiverOnset.Basin.clocks_write, @ReceiverOnset.Basin.separate_quiet,
+      @ReceiverOnset.Basin.clocks_write.{0}, @ReceiverOnset.Basin.separate_quiet.{0},
       @echo_overlap_gap, full_record_dense_tail, @prime_block_codes, @finite_trace_cannot_repair,
       @delayed_drive_ambiguity, @delayed_threshold_blind_spot,
       @annotated_record_bound, @prime_slip_write_window,
