@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **710 files**, **17,557 theorems and lemmas**, **403,435 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **711 files**, **17,593 theorems and lemmas**, **404,124 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 493 files, 13,398 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 494 files, 13,434 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (493 files, 13,398 theorems/lemmas, 308,796 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (494 files, 13,434 theorems/lemmas, 309,485 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -475,6 +475,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`StatAudit/Index.lean`](../lean/mathlib/Unification/StatAudit/Index.lean) (1 theorem) — Index of machine-checked statistical blind spots — A structured catalogue inside Lean naming each blind spot proved in `Unification.StatAudit`: its identifier, the statistic evaluated, the property that...
 - [`StatAudit/LinearFit.lean`](../lean/mathlib/Unification/StatAudit/LinearFit.lean) (18 theorems) — Product-moment correlation versus independence (linear-fit blind spot) — Zero linear (product-moment) correlation does not imply statistical independence.
 - [`StatAudit/Parity.lean`](../lean/mathlib/Unification/StatAudit/Parity.lean) (11 theorems) — Proper-subset marginals versus joint independence (parity blind spot) — For `n ≥ 2` fair bits, the uniform distribution on all `2^n` strings and the uniform distribution on the `2^(n - 1)` even-parity strings...
+- [`StatAudit/RankOneSample.lean`](../lean/mathlib/Unification/StatAudit/RankOneSample.lean) (36 theorems) — Rank-one per-sample covariance estimates (leave-one-out blind spot) — This module describes a family of per-sample covariance estimates built from one sample plus a leave-one-out population term, and proves...
 - [`StatAudit/Snapshot.lean`](../lean/mathlib/Unification/StatAudit/Snapshot.lean) (13 theorems) — Stationary snapshot versus cycle current (snapshot blind spot) — A one-time stationary distribution on a finite state space cannot distinguish a detailed-balanced (zero-current) process from a driven cycle...
 - [`StatAudit/StoppingRule.lean`](../lean/mathlib/Unification/StatAudit/StoppingRule.lean) (10 theorems) — Proportional likelihoods versus tail p-values (stopping-rule blind spot) — Observing `s` successes and `k ≥ 1` failures under a fixed-sample design (`n = s + k` trials) and under a stop-at-`k`-th-failure...
 - [`StatAudit.lean`](../lean/mathlib/Unification/StatAudit.lean) — Statistics audit — Machine-checked blind spots for common statistical summaries.
