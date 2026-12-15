@@ -391,6 +391,7 @@ import Unification.MasonRecords
 import Unification.PrimeRooted
 import Unification.PrimeBathArrow
 import Unification.StrongCouplingAreaLaw
+import Unification.WindingNumbers
 import Unification.CollectiveRegistration
 import Unification.RobustRegistration
 import Unification.CollectiveCut
