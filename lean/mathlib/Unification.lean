@@ -83,6 +83,7 @@ import Unification.ClockRecordTransfer
 import Unification.ClockCylinderScale
 import Unification.ThetaRecordQuotient
 import Unification.AnnularVoltageClock
+import Unification.MetabolicDimension
 import Unification.Metatime
 import Unification.Collapse
 import Unification.Scale
