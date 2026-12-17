@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,062 files**, **35,874 theorems and lemmas**, **763,482 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,067 files**, **35,906 theorems and lemmas**, **764,070 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 845 files, 31,715 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 850 files, 31,747 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (845 files, 31,715 theorems/lemmas, 668,794 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (850 files, 31,747 theorems/lemmas, 669,377 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -268,6 +268,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`FoldCollectiveReset.lean`](../lean/mathlib/Unification/FoldCollectiveReset.lean) (5 theorems) — The price of losing one participant in a collective code — Draw uniform shares in a finite abelian group. One stored symbol is their sum.
 - [`FoldContactReset.lean`](../lean/mathlib/Unification/FoldContactReset.lean) (7 theorems) — What can a partner still supply when a record is cleared? — Use the same finite joint state space for both strokes. The first coordinate is the stored word. The second is what remains at the partner.
 - [`FoldContinuousExchange.lean`](../lean/mathlib/Unification/FoldContinuousExchange.lean) (10 theorems) — Synchronising an open common motion by exporting disagreement — Two positions are q+d and q-d. The midpoint q follows the autonomous oscillator.
+- [`FoldEntrain.lean`](../lean/mathlib/Unification/FoldEntrain.lean) (9 theorems) — A structural match describes motion on the synchronized graph. It does not put an arbitrary receiver on that graph.
 - [`FoldExchange.lean`](../lean/mathlib/Unification/FoldExchange.lean) (10 theorems) — A reversible exchange hidden behind a scalar record — The visible coordinate exchanges amplitude with two one-sided reservoirs.
 - [`FoldLastCopy.lean`](../lean/mathlib/Unification/FoldLastCopy.lean) (5 theorems) — Clearing the last copy — For two finite systems, the least heat of successive resets with side information is independent of their order. A whole family of responses to one shared input can be cleared together.
 - [`FoldOpenOscillator.lean`](../lean/mathlib/Unification/FoldOpenOscillator.lean) (14 theorems) — Rest and a complete oscillation from the same state — The law is autonomous. Its restoring term is continuous and fails local Lipschitz regularity at the origin. A pulse can start and end at rest.
@@ -275,6 +276,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`FoldRegularChoice.lean`](../lean/mathlib/Unification/FoldRegularChoice.lean) (7 theorems) — Two ways to make the same oscillator deterministic — Round the square root on the nonnegative half line. Two constant forces differing by 2ε select rest and a full periodic orbit.
 - [`FoldRelayHeat.lean`](../lean/mathlib/Unification/FoldRelayHeat.lean) (6 theorems) — Resetting a collective symbol through a noisy chain — Local phase preferences are independent and uniform. The contact is the endpoint of the phase chain, initialised at zero.
 - [`FoldSharedMotion.lean`](../lean/mathlib/Unification/FoldSharedMotion.lean) (5 theorems) — An open common motion with a fixed relation — Two populations experience a force at their midpoint and a linear restoring force in their separation.
+- [`FoldTask.lean`](../lean/mathlib/Unification/FoldTask.lean) (4 theorems) — A disturbance is revealed after a population has been recruited. What must it be able to do, across all possible disturbances? An action can be acceptable in several situations.
 - [`ForcedRecurrence.lean`](../lean/mathlib/Unification/ForcedRecurrence.lean) (65 theorems) — Forced recurrence — For fixed `0 < ε < 1`, cube volume shrinks as `ε ^ d`. Assuming the reciprocal-measure formula for that cube, the mean return time grows as `ε ^ (-d)`.
 - [`ForwardHorizon.lean`](../lean/mathlib/Unification/ForwardHorizon.lean) (34 theorems) — Forward prediction horizon from high dimension — For `N > 0` free oscillators with frequencies in `[0, F]` (`F > 0`) and any phase tolerance `η > 0`, some nonzero signed combination with coefficients in...
 - [`Foundations.lean`](../lean/mathlib/Unification/Foundations.lean) (21 theorems) — Oscillatory Foundations: Zero-Box Weyl Mode Root and Cross-Domain Spine — This module builds a zero-box Weyl mode-counting root and cross-domain spine on top of the domain modules...
@@ -330,6 +332,9 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`MidpointUnroll.lean`](../lean/mathlib/Unification/MidpointUnroll.lean) (104 theorems) — Fixed-Iteration Modin–Viviani Isospectral Midpoint Unrolling and Complexity Floor — Machine-checked formalization showing that every fixed-`k` Picard unrolling of the Modin–Viviani implicit isospectral...
 - [`MixingEntropy.lean`](../lean/mathlib/Unification/MixingEntropy.lean) (5 theorems) — Shannon entropy under mixing — A finite record with `n` entries has Shannon entropy at most `log n`. Uniform weights attain the bound. A doubly stochastic matrix preserves total weight and cannot lower entropy.
 - [`MixtureKraft.lean`](../lean/mathlib/Unification/MixtureKraft.lean) (27 theorems) — Mixture Erasure, Prefix-Free Kraft Coding, Infinite Shor Periods, and Loop-Trace Sharpness — This module closes four results connecting registration thermodynamics, variable-length coding, periodic residue...
+- [`ModeLock.lean`](../lean/mathlib/Unification/ModeLock.lean) (7 theorems) — Support module.
+- [`ModePersistence.lean`](../lean/mathlib/Unification/ModePersistence.lean) (6 theorems) — Retention under changing detuning — Use the phase measured from the chosen branch and the memory in its orientation. Shifting the phase by π and negating the memory preserves the two equations.
+- [`ModeRepertoire.lean`](../lean/mathlib/Unification/ModeRepertoire.lean) (6 theorems) — How many independent signed relations can a feedback budget hold? — Each relation uses the pure phase and memory law of ModeLock. A disturbance is a constant detuning chosen after the gains are allocated.
 - [`ModularTime.lean`](../lean/mathlib/Unification/ModularTime.lean) (45 theorems) — Modular time, KMS equilibrium, and the infinite-dimensional trace obstruction — In finite dimension, the Gibbs state `ρ = exp(-β H) / tr(exp(-β H))` is positive definite of unit trace, its modular flow equals...
 - [`MonogamyCHSH.lean`](../lean/mathlib/Unification/MonogamyCHSH.lean) (11 theorems) — CHSH monogamy — The quadratic bound of Toner and Verstraete (arXiv:quant-ph/0611001, Theorem 1) holds for six local Hermitian involutions and a single shared state.
 - [`Moonshine/GradedCount.lean`](../lean/mathlib/Unification/Moonshine/GradedCount.lean) (11 theorems) — A whole indexed by grade and the dimensions of its finite-dimensional cuts. The bosonic cuts use the occupation-number basis of the weighted polynomial algebra.
@@ -949,7 +954,7 @@ Vendored upstream formalizations used by the main library. (13 files, 435 theore
 
 ## Mathlib root and scripts (`lean/mathlib`)
 
-Root import files, central audit, and metadata scripts. (47 files, 557 theorems/lemmas, 17,072 lines.)
+Root import files, central audit, and metadata scripts. (47 files, 557 theorems/lemmas, 17,077 lines.)
 
 - [`Audit.lean`](../lean/mathlib/Audit.lean) — Smoke
 - [`Games/Contest.lean`](../lean/mathlib/Games/Contest.lean) (10 theorems) — Contest Success Functions and Symmetric Tullock Contests — General mathematical properties of power-law contest success functions and symmetric `n`-player Tullock lottery contests (Tullock 1980).
