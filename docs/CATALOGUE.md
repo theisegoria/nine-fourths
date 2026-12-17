@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,072 files**, **35,932 theorems and lemmas**, **764,557 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,074 files**, **35,941 theorems and lemmas**, **764,776 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 855 files, 31,773 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 857 files, 31,782 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (855 files, 31,773 theorems/lemmas, 669,859 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (857 files, 31,782 theorems/lemmas, 670,076 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -157,6 +157,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CertaintyFront.lean`](../lean/mathlib/Unification/CertaintyFront.lean) (55 theorems) — Certainty Fronts from Threshold Crossings and Concentration of Measure — Formalizes how a threshold crossing event diffuses certainty outwards via concentration of measure.
 - [`Chain.lean`](../lean/mathlib/Unification/Chain.lean) (20 theorems) — The Unification Chain: Four Bridges and the Master Theorem — This module packages four bridge results under shared hypotheses, including the two central hinge hypotheses...
 - [`ChainBoundary.lean`](../lean/mathlib/Unification/ChainBoundary.lean) (5 theorems) — When does a record of the surroundings become a liability? — Fix the chain shape and a finite set of messages about the environment. Let f be the conditional probability of a later event given each message.
+- [`ChainCapacity.lean`](../lean/mathlib/Unification/ChainCapacity.lean) (5 theorems) — A target named before the surroundings are known — One word is written for the request. A later observation may be any joint state. The receiver can use both to choose its binary action.
 - [`ChainMemory.lean`](../lean/mathlib/Unification/ChainMemory.lean) (4 theorems) — What a previous observation adds at equilibrium — At a fixed current reading, consider the same target event one step before and one step after.
 - [`ChainRequest.lean`](../lean/mathlib/Unification/ChainRequest.lean) (6 theorems) — What the identity of a requested outcome adds — At a fixed start each task j has two potential values, retaining the current environment or drawing a fresh one.
 - [`ChainRevaluation.lean`](../lean/mathlib/Unification/ChainRevaluation.lean) (5 theorems) — What can one exclusion tell us about a later outcome? — A finite transient band has continuation operator K and immediate success probability g.
@@ -276,6 +277,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`FoldEntrain.lean`](../lean/mathlib/Unification/FoldEntrain.lean) (9 theorems) — A structural match describes motion on the synchronized graph. It does not put an arbitrary receiver on that graph.
 - [`FoldExchange.lean`](../lean/mathlib/Unification/FoldExchange.lean) (10 theorems) — A reversible exchange hidden behind a scalar record — The visible coordinate exchanges amplitude with two one-sided reservoirs.
 - [`FoldLastCopy.lean`](../lean/mathlib/Unification/FoldLastCopy.lean) (5 theorems) — Clearing the last copy — For two finite systems, the least heat of successive resets with side information is independent of their order. A whole family of responses to one shared input can be cleared together.
+- [`FoldListening.lean`](../lean/mathlib/Unification/FoldListening.lean) (4 theorems) — A fixed rule listens before the challenge is known. Each sample removes incompatible candidates. Binary actions permit a sharp test of the resulting population against every bounded disturbance.
 - [`FoldOpenOscillator.lean`](../lean/mathlib/Unification/FoldOpenOscillator.lean) (14 theorems) — Rest and a complete oscillation from the same state — The law is autonomous. Its restoring term is continuous and fails local Lipschitz regularity at the origin. A pulse can start and end at rest.
 - [`FoldPhaseRelay.lean`](../lean/mathlib/Unification/FoldPhaseRelay.lean) (8 theorems) — A collective phase from local contacts — At each link a finite phase is shifted by the local offset and then passed on or replaced by a uniform draw.
 - [`FoldRegularChoice.lean`](../lean/mathlib/Unification/FoldRegularChoice.lean) (7 theorems) — Two ways to make the same oscillator deterministic — Round the square root on the nonnegative half line. Two constant forces differing by 2ε select rest and a full periodic orbit.
@@ -959,7 +961,7 @@ Vendored upstream formalizations used by the main library. (13 files, 435 theore
 
 ## Mathlib root and scripts (`lean/mathlib`)
 
-Root import files, central audit, and metadata scripts. (47 files, 557 theorems/lemmas, 17,082 lines.)
+Root import files, central audit, and metadata scripts. (47 files, 557 theorems/lemmas, 17,084 lines.)
 
 - [`Audit.lean`](../lean/mathlib/Audit.lean) — Smoke
 - [`Games/Contest.lean`](../lean/mathlib/Games/Contest.lean) (10 theorems) — Contest Success Functions and Symmetric Tullock Contests — General mathematical properties of power-law contest success functions and symmetric `n`-player Tullock lottery contests (Tullock 1980).
