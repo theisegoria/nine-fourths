@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,075 files**, **35,947 theorems and lemmas**, **764,927 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,076 files**, **35,949 theorems and lemmas**, **764,986 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 858 files, 31,788 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 859 files, 31,790 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (858 files, 31,788 theorems/lemmas, 670,226 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (859 files, 31,790 theorems/lemmas, 670,284 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -160,6 +160,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`ChainCapacity.lean`](../lean/mathlib/Unification/ChainCapacity.lean) (5 theorems) — A target named before the surroundings are known — One word is written for the request. A later observation may be any joint state. The receiver can use both to choose its binary action.
 - [`ChainJoint.lean`](../lean/mathlib/Unification/ChainJoint.lean) (6 theorems) — Two contacts exposed, one tested — A partner presents a cue. A binary writer recruits one of two responses. The payoff is observed after the choice.
 - [`ChainMemory.lean`](../lean/mathlib/Unification/ChainMemory.lean) (4 theorems) — What a previous observation adds at equilibrium — At a fixed current reading, consider the same target event one step before and one step after.
+- [`ChainRecall.lean`](../lean/mathlib/Unification/ChainRecall.lean) (2 theorems) — The value of remembering a contact before a disturbance — The score of an action at a record and a later observation is its total successful mass there. Empty groups contribute zeros.
 - [`ChainRequest.lean`](../lean/mathlib/Unification/ChainRequest.lean) (6 theorems) — What the identity of a requested outcome adds — At a fixed start each task j has two potential values, retaining the current environment or drawing a fresh one.
 - [`ChainRevaluation.lean`](../lean/mathlib/Unification/ChainRevaluation.lean) (5 theorems) — What can one exclusion tell us about a later outcome? — A finite transient band has continuation operator K and immediate success probability g.
 - [`ChainSignal.lean`](../lean/mathlib/Unification/ChainSignal.lean) (6 theorems) — Choosing whether to keep the present surroundings — A reader can retain the present direction or accept a fresh draw at the same shape. In the first calculation it acts just once.
@@ -962,7 +963,7 @@ Vendored upstream formalizations used by the main library. (13 files, 435 theore
 
 ## Mathlib root and scripts (`lean/mathlib`)
 
-Root import files, central audit, and metadata scripts. (47 files, 557 theorems/lemmas, 17,085 lines.)
+Root import files, central audit, and metadata scripts. (47 files, 557 theorems/lemmas, 17,086 lines.)
 
 - [`Audit.lean`](../lean/mathlib/Audit.lean) — Smoke
 - [`Games/Contest.lean`](../lean/mathlib/Games/Contest.lean) (10 theorems) — Contest Success Functions and Symmetric Tullock Contests — General mathematical properties of power-law contest success functions and symmetric `n`-player Tullock lottery contests (Tullock 1980).
