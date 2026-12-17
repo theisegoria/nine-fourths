@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,076 files**, **35,949 theorems and lemmas**, **764,986 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,077 files**, **35,966 theorems and lemmas**, **765,223 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 859 files, 31,790 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 860 files, 31,807 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 13 files, 435 theorems/lemmas
@@ -65,7 +65,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (26 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (859 files, 31,790 theorems/lemmas, 670,284 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (860 files, 31,807 theorems/lemmas, 670,520 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -185,6 +185,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`ClockTraceCounting.lean`](../lean/mathlib/Unification/ClockTraceCounting.lean) (12 theorems) — Counting logarithmic clock modes — The positive labels are `1,…,N`, including the stationary mode at label one. A record with a nonzero component at each distinct energy can see all these frequencies.
 - [`Clocks.lean`](../lean/mathlib/Unification/Clocks.lean) (48 theorems) — Clocks, Shift Invariance, and Orbit Sections — Formalization of Assignment A (`Clocks.lean`) for the unification library:
 - [`ClosureRigidity.lean`](../lean/mathlib/Unification/ClosureRigidity.lean) (49 theorems) — Closure Rigidity on the Sphere: Every Structure-Preserving Closure Is Zeitlin's and Pays `ω` — This module formalizes the complexity chain and delimiting counterexamples answering the objection that the `N^ω`...
+- [`CodeDepth.lean`](../lean/mathlib/Unification/CodeDepth.lean) (17 theorems) — The cost and reach of nested codes — For `q, b ≥ 2`, a depth-`k` symbol spans `b^k` letters. Exactly `q` of the `q^(b^k)` words are valid, and a positive population `n` supports depths through `⌊log_b n⌋`.
 - [`CodeLayerGeometry.lean`](../lean/mathlib/Unification/CodeLayerGeometry.lean) (20 theorems) — Code-Layer Geometry: Discarded vs. Inherited Codes and Tree Structure — Two systems can both carry an unrecorded state too large for any finite record and still differ in what the record does next: discarding...
 - [`CodeOrigin.lean`](../lean/mathlib/Unification/CodeOrigin.lean) (14 theorems) — The first code at capacity — Life's first mark is coherence. Codes form at the boundary of a coherent chemistry once its interior fills, without assuming a replicator.
 - [`CodeSelection.lean`](../lean/mathlib/Unification/CodeSelection.lean) (22 theorems) — Which code forms? — At the same capacity, different records answer different queries. A reliable cue improves accuracy, and a strictly fitter code spreads from any positive share.
@@ -963,7 +964,7 @@ Vendored upstream formalizations used by the main library. (13 files, 435 theore
 
 ## Mathlib root and scripts (`lean/mathlib`)
 
-Root import files, central audit, and metadata scripts. (47 files, 557 theorems/lemmas, 17,086 lines.)
+Root import files, central audit, and metadata scripts. (47 files, 557 theorems/lemmas, 17,087 lines.)
 
 - [`Audit.lean`](../lean/mathlib/Audit.lean) — Smoke
 - [`Games/Contest.lean`](../lean/mathlib/Games/Contest.lean) (10 theorems) — Contest Success Functions and Symmetric Tullock Contests — General mathematical properties of power-law contest success functions and symmetric `n`-player Tullock lottery contests (Tullock 1980).
