@@ -438,6 +438,9 @@ import Unification.LedgerFromRecords
 import Unification.AreaFromCut
 import Unification.RateDimension
 import Unification.ForwardHorizon
+import Unification.EventCount
+import Unification.SharedEvent
+import Unification.ThresholdFromLandauer
 import Unification.HorizonLimit
 import Unification.SectorJoin
 import Unification.ChainJoint
