@@ -100,6 +100,8 @@ import Unification.Spine
 import Unification.SpineFromCells
 import Unification.SpineFromRecords
 import Unification.SpineWitness
+import Unification.SpineWitnessCurved
+import Unification.SpineWitnessMatter
 import Unification.Correspondence
 import Unification.OrderFinding
 import Unification.Synchrony
@@ -389,7 +391,6 @@ import Unification.CubeHypercontractive
 import Unification.CubeConcentration
 import Unification.CubeHoeffding
 import Unification.CubeMcDiarmid
-import Unification.FlatLimit
 import Unification.AlignmentPoints
 import Unification.FareyLocks
 import Unification.Hurwitz
@@ -437,6 +438,7 @@ import Unification.AreaFromCut
 import Unification.RateDimension
 import Unification.ForwardHorizon
 import Unification.SectorJoin
+import Unification.SpineWitnessFamily
 import Unification.EncounterLoop
 import Unification.ArrayKernel
 import Unification.ArrayRingLoss
