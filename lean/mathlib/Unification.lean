@@ -438,6 +438,9 @@ import Unification.AreaFromCut
 import Unification.RateDimension
 import Unification.ForwardHorizon
 import Unification.SectorJoin
+import Unification.ChainMemory
+import Unification.ChainBoundary
+import Unification.ChainRevaluation
 import Unification.ModeLock
 import Unification.FoldEntrain
 import Unification.FoldTask
