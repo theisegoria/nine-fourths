@@ -259,6 +259,7 @@ import Unification.PhysicsSpine
 import Unification.WriteResetCycle
 import Unification.GaussianEngine
 import Unification.EntropyCertificate
+import Unification.Bridges.EntropyCertificateGibbs
 import Unification.EntropyCertificateFeedback
 import Unification.LyapunovExponentAccounting
 import Unification.SliceVsContainerDelta
