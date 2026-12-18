@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,414 files**, **39,629 theorems and lemmas**, **828,087 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,415 files**, **39,663 theorems and lemmas**, **828,621 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 28 files, 339 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,174 files, 35,109 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,175 files, 35,143 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 11 files, 195 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
@@ -67,7 +67,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (28 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,174 files, 35,109 theorems/lemmas, 725,491 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,175 files, 35,143 theorems/lemmas, 726,024 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -225,6 +225,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`Complexity/Tracking.lean`](../lean/mathlib/Unification/Complexity/Tracking.lean) (35 theorems) — Solving versus Tracking: Conjugate Evolution and One-Registration Readout — Ontological frame (author's thesis): although a finite polynomial procedure cannot solve an infinite-dimensional problem source, one...
 - [`ComplexityEngine.lean`](../lean/mathlib/Unification/ComplexityEngine.lean) (16 theorems) — The complexity engine: laws of one expansion-then-collapse cycle — The working substance of the complexity engine is a whole that is never read; the only measurable quantity is the record a readout writes from...
 - [`CondensateSurface.lean`](../lean/mathlib/Unification/CondensateSurface.lean) (29 theorems) — Full-rank cuts, threshold registers and horizon budgets — For each alphabet size `n ≥ 2` there is a positive area whose gravitational bit budget equals `log₂ n`.
+- [`CondensationAxis.lean`](../lean/mathlib/Unification/CondensationAxis.lean) (34 theorems) — The condensation axis of the prime system — The prime system has one level `log n` for every `n ≥ 1`; the level of `n` is the sum of the prime levels `log p` given by its factorisation...
 - [`ConstraintSplitCascade.lean`](../lean/mathlib/Unification/ConstraintSplitCascade.lean) (8 theorems) — Split-cascade balance and finite common causes — Two-channel conservation fixes the residual flux. For finite nonempty `Λ`, the Gaussian formula exceeds `log |Λ|` when `√(1 − |Λ|⁻²) < |ρ| < 1`.
 - [`ContinuumDiffusion.lean`](../lean/mathlib/Unification/ContinuumDiffusion.lean) (33 theorems) — One continuum shear trace has a viscous limit and infinite linear dimension — For positive streaming d and relaxation r the heat approximation has rate d²/(2r).
 - [`ContinuumShear.lean`](../lean/mathlib/Unification/ContinuumShear.lean) (15 theorems) — One continuum shear model has infinitely many observable directions — A constant-rate exchange operator averages over one fixed circle of velocity labels. Streaming uses their cosine.
@@ -1290,7 +1291,7 @@ Vendored upstream formalizations used by the main library. (15 files, 498 theore
 
 ## Mathlib root and scripts (`lean/mathlib`)
 
-Root import files, central audit, and metadata scripts. (56 files, 666 theorems/lemmas, 19,374 lines.)
+Root import files, central audit, and metadata scripts. (56 files, 666 theorems/lemmas, 19,375 lines.)
 
 - [`Audit.lean`](../lean/mathlib/Audit.lean) — Smoke
 - [`Games/Contest.lean`](../lean/mathlib/Games/Contest.lean) (10 theorems) — Contest Success Functions and Symmetric Tullock Contests — General mathematical properties of power-law contest success functions and symmetric `n`-player Tullock lottery contests (Tullock 1980).
