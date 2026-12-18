@@ -54,6 +54,14 @@ import Unification.ShearPrimeRecord
 import Unification.TorusArithmeticShells
 import Unification.TorusShellTransfer
 import Unification.TorusMatchedTransfer
+import Unification.KineticFold
+import Unification.KineticExchange
+import Unification.ExchangeDiffusion
+import Unification.ContinuumShear
+import Unification.ContinuumDiffusion
+import Unification.SpectralDefect
+import Unification.ShearClosure
+import Unification.FourierBudget
 import Unification.AdvectedEulerSensor
 import Unification.EulerProbeDimension
 import Unification.AgencyClause
