@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,421 files**, **39,854 theorems and lemmas**, **831,725 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,423 files**, **39,973 theorems and lemmas**, **833,415 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 28 files, 339 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,181 files, 35,334 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,183 files, 35,453 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 11 files, 195 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
@@ -67,7 +67,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (28 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,181 files, 35,334 theorems/lemmas, 729,124 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,183 files, 35,453 theorems/lemmas, 730,812 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -583,6 +583,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`MeasurementAsErasure.lean`](../lean/mathlib/Unification/MeasurementAsErasure.lean) (99 theorems) — Measurement as Erasure (Finite-Dimensional Block-Diagonalisation Cut) — Formalizes finite-dimensional quantum measurement as block-diagonalisation erasure at a cut...
 - [`MeasurementCentre.lean`](../lean/mathlib/Unification/MeasurementCentre.lean) (78 theorems) — What measurement is, as matrix math — Reading (Ian Todd, 4 Dec 2026: "Which tells you something about what measurement *is* in terms of high and variably dimensional matrix math").
 - [`MechanismBudgets.lean`](../lean/mathlib/Unification/MechanismBudgets.lean) (25 theorems) — What a measured cycle can pay for — Bounds on what a kinetic cycle's measured current and affinity can pay for.
+- [`MergingRecord.lean`](../lean/mathlib/Unification/MergingRecord.lean) (79 theorems) — The merging record: registrations made when content is left in the whole — A registration is a collapse: it identifies histories that were distinct (`RegistrationCore.tick_iff_collapse`).
 - [`MeshBridge.lean`](../lean/mathlib/Unification/MeshBridge.lean) (71 theorems) — 3-Space Mesh Packing Law and the Kolmogorov Turbulence Bridge — This module connects Quentin F.
 - [`MetabolicDimension.lean`](../lean/mathlib/Unification/MetabolicDimension.lean) (38 theorems) — Metabolic Rate Bounds Represented Dimension — One Landauer is `k_B T ln 2` of heat: the least heat delivered to a bath at temperature `T` when one unpredictable bit is written and reset.
 - [`Metatime.lean`](../lean/mathlib/Unification/Metatime.lean) (24 theorems) — Change and Intrinsic Arrow Upstream of Records (Metatime) — A completed write has an integer index. The real argument of a trajectory labels its states before any writes are counted.
@@ -1192,6 +1193,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`TickLower.lean`](../lean/mathlib/Unification/TickLower.lean) (2 theorems) — Lower bound for the mean dimension of an iterate — Control the first k iterates as a single continuous map into a finite product.
 - [`TickUpper.lean`](../lean/mathlib/Unification/TickUpper.lean) (1 theorem) — Observing every k-th tick — For an original horizon n, use the least m with n ≤ k m. The m sampled ticks all fall inside the original horizon.
 - [`TimeEquidistributed.lean`](../lean/mathlib/Unification/TimeEquidistributed.lean) (33 theorems) — Equidistribution on finite prime tori — For each cutoff `P`, the time average of every continuous observable of the prime phases converges to its integral under the product Haar law.
+- [`TimeFromCancellation.lean`](../lean/mathlib/Unification/TimeFromCancellation.lean) (40 theorems) — Time from cancellation: the two nine-fourths built from the ontology — The whole is reversible; its amplitudes carry sign and cancel.
 - [`TimeFromReversibleWhole.lean`](../lean/mathlib/Unification/TimeFromReversibleWhole.lean) (127 theorems) — Time at a Finite Cut over Forward, Injective, and Reversible Wholes — This module formalizes cut-side logical irreversibility, update-sensitive merged-bit time, export of erased distinctions into the unread...
 - [`TimeInfiniteD.lean`](../lean/mathlib/Unification/TimeInfiniteD.lean) (33 theorems) — The prime flow and first visits to the opposite phase — Finite-support characters separate points of the product of all prime circles.
 - [`TimeKronecker.lean`](../lean/mathlib/Unification/TimeKronecker.lean) (12 theorems) — How often one time line visits a box of prime phases — For a finite prime set `s`, the time density of visits to any open box of angular radius `ε > 0` is `min(1, ε/π) ^ s.card`. Visits have bounded gaps.
@@ -1297,7 +1299,7 @@ Vendored upstream formalizations used by the main library. (15 files, 498 theore
 
 ## Mathlib root and scripts (`lean/mathlib`)
 
-Root import files, central audit, and metadata scripts. (56 files, 666 theorems/lemmas, 19,379 lines.)
+Root import files, central audit, and metadata scripts. (56 files, 666 theorems/lemmas, 19,381 lines.)
 
 - [`Audit.lean`](../lean/mathlib/Audit.lean) — Smoke
 - [`Games/Contest.lean`](../lean/mathlib/Games/Contest.lean) (10 theorems) — Contest Success Functions and Symmetric Tullock Contests — General mathematical properties of power-law contest success functions and symmetric `n`-player Tullock lottery contests (Tullock 1980).
