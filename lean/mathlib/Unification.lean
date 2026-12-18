@@ -66,6 +66,7 @@ import Unification.SpectralDefect
 import Unification.ShearClosure
 import Unification.FourierBudget
 import Unification.AdvectedEulerSensor
+import Unification.Bridges.EulerSensorMoments
 import Unification.EulerProbeDimension
 import Unification.AgencyClause
 import Unification.ClockScaleComposition
