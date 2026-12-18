@@ -247,6 +247,10 @@ import Unification.RegistrationHeat.Saturation
 import Unification.RegistrationHeat.QuantumClausius
 import Unification.RegistrationHeat.RankRecord
 import Unification.RegistrationHeat.Witness
+import Unification.RegistrationHeat.MergingHorizon
+import Unification.RegistrationHeat.Weighted
+import Unification.RegistrationHeat.WitnessCovariant
+import Unification.RegistrationHeat.WitnessExtended
 import Unification.RegistrationHeat
 import Unification.Folds
 import Unification.CommitLaw
