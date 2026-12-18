@@ -259,6 +259,7 @@ import Unification.RegistrationHeat.FieldCapstone
 import Unification.RegistrationHeat.WitnessContinuum
 import Unification.RegistrationHeat.WitnessMetric
 import Unification.RegistrationHeat.EmitterRecord
+import Unification.RegistrationHeat.LeastCost
 import Unification.RegistrationHeat
 import Unification.Folds
 import Unification.CommitLaw
