@@ -55,6 +55,7 @@ import Unification.TorusArithmeticShells
 import Unification.TorusShellTransfer
 import Unification.TorusMatchedTransfer
 import Unification.AdvectedEulerSensor
+import Unification.EulerProbeDimension
 import Unification.AgencyClause
 import Unification.ClockScaleComposition
 import Unification.ShearClockGenerator
