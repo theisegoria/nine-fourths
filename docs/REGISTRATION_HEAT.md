@@ -2,7 +2,7 @@
 
 Premises are in [ONTOLOGY.md](ONTOLOGY.md) (0, 1, 6 and 13 here) and the shared model in [REGISTRATION_CORE.md](REGISTRATION_CORE.md). Time is a `RegistrationCore.TickCount`. This page joins that count to heat: the only place heat is paid is where a count advances, and the law that charges it is the same in a finite quantum cut and at a local Rindler horizon.
 
-Lean: `Unification/RegistrationHeat/Law.lean` (the structure and the law), `RegistrationHeat/Collapse.lean` (finite cut and quantum history), `RegistrationHeat/Capacity.lean` (a record of finite capacity), `RegistrationHeat/Oscillator.lean` (the heat of dephasing from the prime oscillators), `RegistrationHeat/QuantumBound.lean` (the quantum form, and Clausius proved), `RegistrationHeat/ClockCost.lean` (premise 13 as a theorem), `RegistrationHeat/Horizon.lean` (lost registrations, Unruh rate, Jacobson), `Unification/RegistrationHeat.lean` (registration clock ledger and the one law), `RegistrationHeat/Pencil.lean` (a pencil's bits as its emitters' lost registrations, the heat law derived, the area law split), `RegistrationHeat/AreaCut.lean` (lost registrations across a lattice cut).
+Lean: `Unification/RegistrationHeat/Law.lean` (the structure and the law), `RegistrationHeat/Collapse.lean` (finite cut and quantum history), `RegistrationHeat/Capacity.lean` (a record of finite capacity), `RegistrationHeat/Oscillator.lean` (the heat of dephasing from the prime oscillators), `RegistrationHeat/QuantumBound.lean` (the quantum form, and Clausius proved), `RegistrationHeat/CutRecord.lean` (the record is a finite cut's memory; correlated labels), `RegistrationHeat/WholeRecord.lean` (the capacity of the record of the bilinear whole), `RegistrationHeat/QuantumCut.lean` (the quantum corollaries of both), `RegistrationHeat/KrausBound.lean` (Kraus instruments; the multi-step bound of a quantum history), `RegistrationHeat/ClockCost.lean` (premise 13 as a theorem), `RegistrationHeat/Horizon.lean` (lost registrations, Unruh rate, Jacobson), `Unification/RegistrationHeat.lean` (registration clock ledger and the one law), `RegistrationHeat/Pencil.lean` (a pencil's bits as its emitters' lost registrations, the heat law derived, the area law split), `RegistrationHeat/AreaCut.lean` (lost registrations across a lattice cut), `RegistrationHeat/Balance.lean` (the horizon balance: matter and geometry counts, Einstein's equation as their equality).
 
 ## The law
 
@@ -62,7 +62,7 @@ The whole is the prime torus with its reversible flow; a cut keeps a finite set 
 | `not_injective_of_card_lt`, `not_injective_of_exponent_lt` | Pigeonhole: a record with fewer states than labels merges distinct labels; no readout of the `n³` triples into at most `n^w` cells is injective for `w < 3`, `n ≥ 2`. | THEOREM |
 | `unregisteredBits_ge_of_card_le`, `readout_elapsed_ge_exponent`, `readout_heat_ge_exponent` | Into at most `n^w` cells: at least `(3 − w) log₂ n` bits unregistered; the readout cut's count advances by at least that; every process implementing the readout pays at least `k_B T ln 2 · (3 − w) log₂ n` (`collapse_heat_ge`). | THEOREM |
 | `TripleCoupling.forced_merge` | The above for the triple-coupled modes: the collapse separates the `n³` triples, the label carries `3 ln n`, and absorbing it into a record of at most `n^w` states costs at least `k_B T (3 − w) ln n` per collapse. At `w = 9/4`: `(3/4) ln n`. | THEOREM |
-| `RecordHistory`, `RecordHistory.fresh` | A record of states `R` receiving one label per step, each step a second-law process. `fresh`: the arriving label is independent of the record's content (premise 7: new information comes from upstream). | Definition, NAMED HYPOTHESIS |
+| `RecordHistory`, `RecordHistory.fresh` | A record of states `R` receiving one label per step, each step a second-law process. `fresh`: the arriving label is independent of the record's content. §A3 removes both the given `R` and `fresh`. | Definition, NAMED HYPOTHESIS (special case of §A3) |
 | `RecordHistory.heat_ge` | Between steps `p ≤ q`: heat `+ k_B T ×` (record's entropy gain) `≥ k_B T ×` (label information that arrived). | THEOREM |
 | `heat_ge_sub_capacity`, `heat_ge_of_full` | The heat falls short of `k_B T ×` label information by at most `k_B T ln \|R\|` over any stretch, however long; once the record is full (entropy `ln \|R\|`), not at all. | THEOREM |
 | `heat_ge_triples` | Uniform labels on the `n³` triples into a record of at most `n^w` states: `t` steps export at least `k_B T (3t − w) ln n`. | THEOREM |
@@ -84,7 +84,71 @@ This subsection uses the standard formalism: density matrices, the spectral theo
 | `quantum_clausius_sub_capacity` | Heat `≥ k_B T (ΔS_vN − ln \|R\|)`. | THEOREM |
 | `quantum_clausius_of_full`, `quantum_heat_law` | Once the record is full, heat `≥ T k_B ΔS_vN`, the heat of `quantumHeat`: `δQ ≥ T dS`, from the second law. | THEOREM |
 
-What the proof uses about the pointer. No reset to a standard state is assumed. Each step is a second-law process that takes (record content, label) to the record after absorbing the label (the label's carrier left at a fixed state, `slot`, because the label is now in the record). Two conditions enter: `fresh` (the label is independent of the record's content), used for the history bounds only, not for the per-collapse bound `absorb_heat_ge_label`; and, for the exact Clausius relation over a stretch, that the record is full at its start. Without the second condition the exact obstruction is the record's entropy gain, `k_B T (H(rec_q) − H(rec_p))`, which lies in `[−k_B T ln |R|, k_B T ln |R|]`: a record can take up to `log₂ |R|` bits without paying for them yet. The proved statement in that case is `δQ + T dS_record ≥ T dS_produced`.
+What the proof uses about the pointer. No reset to a standard state is assumed. Each step is a second-law process that takes (record content, label) to the record after absorbing the label (the label's carrier left at a fixed state, `slot`, because the label is now in the record). In this subsection two conditions enter: `fresh` (the label is independent of the record's content), used for the history bounds only, not for the per-collapse bound `absorb_heat_ge_label`, and removed in §A3 and §A5; and, for the exact Clausius relation over a stretch, that the record is full at its start. Without the second condition the exact obstruction is the record's entropy gain, `k_B T (H(rec_q) − H(rec_p))`, which lies in `[−k_B T ln |R|, k_B T ln |R|]`: a record can take up to `log₂ |R|` bits without paying for them yet. The proved statement in that case is `δQ + T dS_record ≥ T dS_produced`.
+
+### A3. The record is a finite cut's memory, and labels may be correlated
+
+Oscillator side only: Shannon entropy, the second law, and `TimeFromReversibleWhole.FiniteCut`. No density matrix is used.
+
+**Conditional entropy.** For a joint distribution `J` of (record content, label), `condEntropy J = −Σ J(r, b) ln (J(r, b) / J₁(r))`, the standard `H(label | record)`; `mutualInfo J = H(label) − H(label | record)`.
+
+| Theorem | Statement | Status |
+| --- | --- | --- |
+| `shannonEntropy_eq_add_condEntropy` | Chain rule: `H(record, label) = H(record) + H(label \| record)`. | THEOREM |
+| `condEntropy_nonneg`, `condEntropy_le`, `mutualInfo_nonneg` | `0 ≤ H(label \| record) ≤ H(label)`. | THEOREM |
+| `condEntropy_eq_iff_indep` | `H(label \| record) = H(label)` exactly when the joint is the product of its marginals. `fresh` is exactly the case of equality. | THEOREM |
+| `CorrRecordHistory` | A record of states `R` receiving one label per step with an arbitrary joint law `joint k` of (record content, label); each step a second-law process; no independence assumed. | Definition |
+| `CorrRecordHistory.heat_ge` | Between steps `p ≤ q`: heat `+ k_B T ×` (record's entropy gain) `≥ k_B T Σₖ H(labelₖ \| recordₖ)`. | THEOREM |
+| `heat_ge_sub_capacity`, `heat_ge_of_full`, `heat_unbounded` | The deficit is at most `k_B T ln \|R\|`; none once the record is full; if every label adds at least `ε > 0` nats beyond what the record holds, the heat exceeds every bound. | THEOREM |
+| `RecordHistory.toCorr`, `toCorr_condInfo`, `condEntropy_eq_iff_fresh` | A `RecordHistory` is the case in which every joint is a product; then `Σ H(label \| record) = Σ H(label)` and the mutual information is zero, so `RecordHistory.heat_ge` is the special case. A step is fresh exactly when equality holds. | THEOREM |
+| `cutJoint`, `cutMem`, `cutMem_succ` | For a `ForwardWhole`, a `FiniteCut` with finite memory `M` and finite observations, an initial memory, and a finitely supported law of the whole's state: the law of (memory, observation) at step `k`, and the memory's law at `k + 1` is its image under the cut's own update `C.u`. | Definition, THEOREM |
+| `CutRegistrar` | At every step a second-law process on (memory, observation carrier) takes `cutJoint k` to the updated memory, with the carrier at `slot`. The only physical assumption. | NAMED HYPOTHESIS |
+| `CutRegistrar.toHistory`, `heat_ge`, `heat_ge_sub_capacity` | The cut's registrations form a `CorrRecordHistory` whose record is the memory: heat `≥ k_B T (Σₖ H(obsₖ \| memₖ) − ln \|M\|)`. The capacity is `\|M\|` by the definition of a cut. | THEOREM |
+| `CutRegistrar.heat_unbounded` | A finite cut whose observations keep adding `ε > 0` nats beyond its memory pays without bound. | THEOREM |
+| `CutRegistrar.step_heat_ge_merged` | Each step exports at least `k_B T ×` the entropy the update removes from (memory, observation), which is never negative. | THEOREM |
+| `labelCut`, `labelCut_label_eq` | A cut observing `labelBlock s κ` of the mode the whole presents: its observation at step `k` has the law `labelDist s κ` of that mode's law. The cut's labels are the collapse labels of `collapse_coupledModes`. | Definition, THEOREM |
+| `labelCut_triple_heat_ge` | For the triple-coupled whole with uniform modes and labels independent of the memory, `t` steps export at least `k_B T (3t ln n − ln \|M\|)`; with `\|M\| ≤ n^w`, at least `k_B T (3t − w) ln n`. | THEOREM |
+
+So "the environment is a record of finite capacity" is no longer an assumption: a registration is made by a finite cut, the record is its memory, and its capacity is `|M|`. What remains assumed about the physical process is `CutRegistrar`: one second-law process per step, from the actual joint law of (memory, observation) to the updated memory. Which mode the whole presents at each step (`mode`) and the law of the whole's state are data of the instance, not hypotheses about the cut.
+
+### A4. The capacity of the record of the bilinear whole
+
+| Theorem | Statement | Status |
+| --- | --- | --- |
+| `decomp_separated`, `separated_decomp` | A `NineFourthsTime.Decomp K n ι` (the whole's terms, cancellation allowed) and a `Whole.Separated` computation of the matrix product with the same terms give each other. | THEOREM |
+| `separatedRank_le_card`, `exists_rankOptimal` | Every whole over `K` has at least `R(n) = Whole.separatedRank K n` terms; some whole has exactly `R(n)`. | THEOREM |
+| `WholeRecord` | The record registers each history (index triple) in the one term that covers it, and every term registers some history. `UniformCover` with `T > 0` implies it (`UniformCover.wholeRecord`). | NAMED HYPOTHESIS |
+| `WholeRecord.registrations_eq` | The record of the whole has exactly one cell per term. | THEOREM |
+| `WholeRecord.cells_ge` | Over `ℝ`, `n ≥ 1`: at least `R(n) ≥ n^{9/4}` cells. No record of a whole over `ℝ` has cell exponent below `9/4`. | THEOREM |
+| `TripleCoupling.absorb_heat_ge_card` | Absorbing the uniform triple label into a record of `\|R\|` states costs at least `k_B T (3 ln n − ln \|R\|)`. | THEOREM |
+| `rankRecord_heat_ge` | Into a record with one state per term of a whole with `R(n)` terms: at least `k_B T ln (n³/R(n))`, with `(3/4 − ε) ln n − ln C_ε ≤ ln (n³/R(n)) ≤ (3/4) ln n`. | THEOREM |
+| `log_bestTicks_div_log_tendsto`, `log_bestTicks_tendsto_of_matMulExponent` | `ln (n³/R(n)) / ln n → 3/4`; under `MatMulExponent ω`, `→ 3 − ω`. | THEOREM |
+| `productReadout_not_wholeRecord` | For `n ≥ 2` and every whole over `ℝ` with `WholeRecord`: the product readout `C_ij` has fewer cells than the whole's record, and it puts two histories that the whole registers in different terms into one cell. | THEOREM |
+| `productRecord_heat_ge`, `rankRecord_floor_lt_product` | Into the `n²` cells of the product readout the forced heat is `k_B T ln n`; for `n ≥ 2` that exceeds `k_B T ln (n³/R(n))`. | THEOREM |
+
+What is forced and what is a reading. Forced, given `WholeRecord`: cells `=` terms `≥ R(n) ≥ n^{9/4}`, so `w ≥ 9/4` for every whole over `ℝ`. Forced for the cheapest whole, the one with `R(n)` terms: cells `≤ R(n)`, the cell exponent is `9/4` in the limit and the forced heat per collapse is `k_B T (3/4 + o(1)) ln n`. At a finite `n` the record has `R(n)` cells, not `n^{9/4}`; `n^{9/4} ≤ R(n)` is all the library gives exactly. Two readings remain, neither a theorem here: that the whole is the cheapest one (premise 13: the whole pays only for what is registered), and that a physical registration records the whole's terms rather than the job's output. The product readout answers the second question one way only: it is a record of the output, not of the whole's terms, and it merges terms the whole keeps apart.
+
+A record that cannot cancel and computes the job by itself (`ZeroSumFree`) needs `n³` terms (`card_triples_le_rank`). The record of the whole registers the whole's terms and leaves the cancellation in the whole.
+
+### A5. Quantum corollaries of A3
+
+Standard formalism: `vonNeumann_pinch_sub_le` and its Kraus form (`KrausBound.lean`). No strong subadditivity of quantum entropy is used.
+
+| Theorem | Statement | Status |
+| --- | --- | --- |
+| `CorrRecordedQuantumHistory`, `quantum_clausius_corr` | The pinching labels of a `QuantumHistory` are the labels of a `CorrRecordHistory`. Between steps `p ≤ q`: heat `+ k_B T ΔH(record) ≥ k_B T (ΔS_vN − Σₖ I(labelₖ; recordₖ))`. | Definition, THEOREM |
+| `quantum_clausius_corr_sub_capacity` | Heat `≥ k_B T (ΔS_vN − Σₖ I(labelₖ; recordₖ) − ln \|R\|)`. | THEOREM |
+| `RecordedQuantumHistory.toCorr`, `toCorr_sharedInfo` | With fresh labels the mutual-information term is zero: §A2 is the special case. | THEOREM |
+| `CutRecordedQuantumHistory`, `cut_quantum_clausius` | A quantum history whose labels are a finite cut's observations (`CutRegistrar`): heat `≥ k_B T (ΔS_vN − Σₖ I(obsₖ; memₖ) − ln \|M\|)`. | Definition, THEOREM |
+| `cut_quantum_heat_law` | With each observation independent of the memory: heat `≥ k_B T (ΔS_vN − ln \|M\|)`, in bits `k_B T ln 2 (Δ entropyCount − log₂ \|M\|)`. The capacity is the cut's memory; `n^w` is the case `\|M\| ≤ n^w`. | THEOREM |
+
+| `KrausFamily`, `vonNeumann_kraus_sub_le` | For any Kraus operators (`Σ_b K_bᴴ K_b = 1`): `S(Σ_b K_b ρ K_bᴴ) − S(ρ) ≤ H(p)`, `p(b) = tr(K_b ρ K_bᴴ)`. The `X Xᴴ` proof of `vonNeumann_pinch_sub_le` with Kraus operators in place of projectors; no strong subadditivity. | THEOREM |
+| `QuantumHistory.seqOp`, `seqOp_complete`, `state_mat_eq_seq` | The first `t` steps of a quantum history are one instrument with operators `Π_{b_{t−1}} U_{t−1} ⋯ Π_{b₀} U₀`, complete, giving the state after `t` steps. `seqDist t` is the sequential (Lüders) law of the outcomes. | Definition, THEOREM |
+| `QuantumHistory.entropy_le_seqDist` | `S(ρ_t) − S(ρ₀) ≤ H(b₀, …, b_{t−1})`. | THEOREM |
+| `seqDist_init`, `seqDist_last`, `seqDist_succ`, `seqDist_eq_sum` | Marginals are consistent; the outcome of step `t` has the block distribution of `pre t`; `H(b₀ … b_{t−1}) = Σ_{k<t} H(b_k \| b₀ … b_{k−1})`. | THEOREM |
+| `QuantumHistory.entropy_le_sum_condEntropy` | `S(ρ_t) − S(ρ₀) ≤ Σ_{k<t} H(b_k \| b₀ … b_{k−1})`, each term at most `H(b_k)`. A record that keeps every outcome needs no freshness. | THEOREM |
+
+NOT SHOWN (quantum side). For a record of fixed capacity with correlated labels, the statement without the mutual-information term, heat `+ k_B T ΔH(record) ≥ k_B T ΔS_vN`. With `entropy_le_sum_condEntropy` proved, what is missing is exactly: (i) a model in which the record's content at step `k` is a function `f(b₀ … b_{k−1})` of the history's own earlier outcomes, with their sequential law `seqDist` (in `CorrRecordHistory` and `CutRegistrar` the joint law of record and label is an input, not derived from the quantum history); and (ii) the classical inequality `H(b_k | f(b_{<k})) ≥ H(b_k | b_{<k})` (classical strong subadditivity, provable by the Gibbs argument used for `condEntropy_eq_iff_indep`, not yet written). Without (i) the bound fails: a record whose initial content is a copy of the first label can absorb it at no heat while the pinching of `|+⟩` produces `ln 2` (a sketch, not formalised).
 
 ## B. A clock costs
 
@@ -187,11 +251,122 @@ What is proved about area against volume. Locality in the interval is proved: on
 
 The obstruction is exact. A density counted in whole registrars with fixed bits each cannot give the area law on the whole null cone unless `δA = 0` there, because `δA` is quadratic in the generator's normalisation and a natural number cannot be. An area law that holds needs one of: the per-emitter window `Δ/τ₀` scaling as `t²` with the generator, real-valued counts of lost ticks (which `lostCount` already is), or the area law only on a finite fan (`AreaFromCut.FanCounts`, consistent with nonzero counts by `AreaFromCut.nonzero_fan_cells`).
 
+## D″. The horizon balance: two registration counts, and Einstein's equation as their equality
+
+Lean: `RegistrationHeat/Balance.lean`.
+
+Two counts are kept apart, each with its own hypotheses, and no relation between them is built into either.
+
+* **Matter side** (`LostRegistrars.bits`, D′): the registrations lost with the emitters that cross the pencil of a null generator `k`, each counted on its own clock after its own crossing. An increment of a `TickCount`, so never negative.
+* **Geometry side** (`CrossSection.gained`): the change over the pencil of the number of registrars held on the horizon's cross-section. Signed.
+
+**The balance** (`RegistrationBalance`): on every null generator the two are equal. In entropy units it is `ln 2 · bits = η δA` with `η = σ ln 2` (`balance_iff_area_law`).
+
+### (a) The count over a pencil of extent ε
+
+An emitter whose clock reads `r` per unit label, ticking every `τ₀`, crossing at label `s` of a pencil that ends at `ε`, loses `r (ε − s)/τ₀` ticks (`lostTicksAt`; for a linear clock this is `emitter_elapsed_crossing`, see `EmitterFamily.pencilBits_linear`).
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| `wedge_integral`, `continuumBits_eq` | Crossings at density `ν` per unit label on `[0, ε]`: `ν ∫₀^ε r (ε − s)/τ₀ ds = ν r ε²/(2τ₀)`. | THEOREM |
+| `continuumBits_smul`, `continuumBits_smul_rates` | Extent `|t| ε`, or the same window read on the generator `t k` (density and clock rate per unit label each times `|t|`): the count is multiplied by `t²`, as `δA` is (`deltaA_smul`). | THEOREM |
+| `pencilWeight`, `continuumBits_eq_weight` | With `n` crossings per unit label per unit cross-section `A`: bits `= (n r/τ₀) × A ∫₀^ε (ε − s) ds`. The second factor is Jacobson's pencil weight `c = ∫(−λ) dλ dA`, with `λ = s − ε`, so it is the weight that multiplies `k·R k` in `δA` and `k·T k` in `δQ`. | THEOREM |
+| `ContinuumPencils.weight_eq` | The horizon's `c` is the continuum pencil's weight. | NAMED HYPOTHESIS |
+| `ContinuumPencils.bits_eq_weight`, `area_law_iff` | The continuum count is `(n r/τ₀) c`. On a null `k`, bits `= σ δA` exactly when `n r/τ₀ = σ k·R k`: `c` cancels and the area law is a local statement. | THEOREM |
+| `ContinuumPencils.Covariant`, `bits_smul`, `area_law_smul` | If `n r` scales as `t²` under `k ↦ t k`, the count is quadratic along every null ray, and the area law at `k` gives it at every `t k`. | Definition, THEOREM |
+| `ContinuumPencils.exists_area_law` | For every horizon geometry with `k·R k ≥ 0` on the null cone and every `σ ≥ 0` there are covariant continuum pencils, with nonnegative density on the cone, whose count is `σ δA` on the whole null cone. For `σ > 0` the count is nonzero wherever `δA ≠ 0`. | THEOREM |
+| `EmitterFamily.pencilBits_linear` | Starting at the bifurcation, all across by `q`, one tick `τ₀`, clocks reading `r` per label from crossing labels `s i`: bits `= ∑ r (q − s i)/τ₀`. | THEOREM |
+| `sum_evenly_spaced`, `EmitterFamily.pencilBits_evenly_spaced` | `N` emitters crossing evenly spaced (midpoints of `N` equal parts of `[p, q]`) lose exactly `N r (q − p)/(2τ₀)` bits. | THEOREM |
+| `evenly_spaced_eq_continuum` | At `N = ν (q − p)` this is the continuum count, and it is `N² · r/(2ντ₀)`. | THEOREM |
+| `square_crossings_vanish`, `LostRegistrars.evenly_spaced_vanish` | Whole emitters, evenly spaced at one density `ν` per unit label, with one `r` and one `τ₀` for every generator: the area law on the whole null cone forces `N k = 0` and `δA = 0` on every null `k`. | THEOREM (obstruction) |
+
+**Check of the lead's (a).** The quadratic scaling is true and is now a theorem, in the continuum and as an exact sum for evenly spaced crossings. It is consistent with the area law on the whole cone (`exists_area_law`), where integer crossings were not. What fails is the claim that the real-valued lost count is enough by itself. With whole emitters at a fixed density per unit label, the number crossing is tied to the extent, `N = ν ε`, and the evenly spaced sum is `N²` times a fixed amount. That is a natural number times a constant, so `integer_crossings_vanish` applies again (`evenly_spaced_vanish`). The obstruction goes away only when the number of crossings is real-valued, a density, so that the pencil's extent can be any real number. A finite family whose crossing labels are not evenly spaced is not covered by this obstruction.
+
+### (b) The geometry count
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| `CrossSection` | For each pencil: a density `σ > 0`, an interval of label, the cross-section's area and the registrars it holds, along the label. | Structure |
+| `CrossSection.density` | Registrars held `= σ ×` area. | NAMED HYPOTHESIS |
+| `CrossSection.area_change` | Over the interval the area changes by Raychaudhuri's `δA = c (k·R k)`. | NAMED HYPOTHESIS |
+| `CrossSection.gained`, `gained_eq` | The registrars gained over the interval are `σ δA` on every null `k`. | Definition, THEOREM |
+| `CrossSection.lattice`, `lattice_gained` | MODEL: one registrar per site of spacing `a`. `density` holds with `σ = 1/a²`, and the count is the change in the number of sites. The area change is still the input. | Construction, THEOREM |
+
+Sign convention. `gained > 0` means the cross-section holds more registrars at the end of the pencil than at the start. In the lead's wording these are registrars that the outside can no longer read through the cross-section. `δA ≥ 0` is what accompanies matter crossing under the null energy condition.
+
+### (c) The balance and Einstein's equation
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| `RegistrationBalance L C` | `L.bits k = C.gained k` on every null `k`. | NAMED HYPOTHESIS (as an input) |
+| `balance_iff_area_law` | The balance is `ln 2 · bits = (σ ln 2) δA`. | THEOREM |
+| `clausius_of_balance`, `balance_of_clausius`, `balance_iff_clausius` | With reversible emitters and `flux_is_lost_heat`, the balance is exactly Jacobson's Clausius relation `δQ = T_U η δA` with `η = σ ln 2`. | THEOREM |
+| `balance_iff_einstein_pointwise`, `einstein_unique_of_balance` | `d ≥ 3`, same hypotheses: the balance holds on every null generator exactly when `(2π/ħσ ln 2) T = R + f G` for some `f`, and then `f` is unique. | THEOREM |
+| `balance_iff_einstein`, `balance_iff_einstein_standard`, `newtonG_density` | On a connected region with `SpacetimeHorizonField` (conservation, the contracted Bianchi identity, metric compatibility, connectedness), with matter and geometry counts at every point under the hypotheses above and one density `σ`: the balance at every point holds exactly when `R − ½(tr R) G + Λ G = 8π G_N T` at every point for some `Λ`, with `G_N = 1/(4ħσ ln 2)`. | THEOREM |
+| `balance_iff_null_einstein` | Given the heat law, the balance is `(2π/ħσ ln 2) k·T k = k·R k` on the null cone: the null–null component of Einstein's equation. | THEOREM |
+| `balance_density_unique` | Two geometry counts that balance the same matter count on a null `k` with `δA ≠ 0` have the same `σ`. | THEOREM |
+| `geometryWithRicci`, `LostRegistrars.transport`, `balance_not_from_matter` | If the balance holds and some null pencil loses a nonzero number of bits, the geometry with the same matter, flux and temperature and curvature `2R` carries the same matter count with every hypothesis of `LostRegistrars`. No geometry count on it at the same density balances. | THEOREM |
+
+Every hypothesis of the main theorem `balance_iff_einstein`, listed:
+1. `d ≥ 3`.
+2. `SpacetimeHorizonField`: Jacobson's geometric fields (`heat_flux`, `unruh_temp`, `raychaudhuri_area`) at every point, plus conservation, the contracted Bianchi identity, metric compatibility and connectedness.
+3. At every point, `LostRegistrars`, with the named `flux_is_lost_heat`, emitters at `T_U` with `k_B = 1`, and `Reversible`.
+4. At every point, `CrossSection`, with the named `density` and `area_change`, and one `σ > 0` for all points.
+
+The equivalence is then a theorem: Einstein's equation holds exactly when the two registration counts balance.
+
+**Does the balance follow from anything already here?** No. The proof of that is `balance_iff_null_einstein` together with `balance_not_from_matter`. Given the heat law, the balance has exactly the content of the null–null field equation. The matter side's hypotheses do not involve the curvature, so a geometry with different curvature satisfies all of them while the balance fails. The registration core gives a split of each emitter's count, `inside = outside record + lost` (`lostCount_eq`, with the record derived from light rays in `record_eq_outsideRecord`). It says nothing about where the lost part is held. The balance is the statement that the lost part is held on the horizon's cross-section, at `σ` registrars per unit area. It is a conservation law for registrations across a horizon: what the outside loses from crossing matter, the cross-section gains. READING: this matches the ontology's row that nothing is lost from the whole, only from the measured shadow, and locates where the lost registrations are held. The location and the density `σ` are the remaining physical input.
+
+### (d) Where δA < 0 or the flux is negative
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| `CrossSection.gained_neg_of_shrinking` | Where `δA < 0` the geometry count is negative. | THEOREM |
+| `balance_fails_of_shrinking` | There the two counts cannot balance: the matter count is never negative. | THEOREM |
+| `balance_nullConvergence` | The balance implies `k·R k ≥ 0` on the null cone. (`k·T k ≥ 0` already follows from `flux_is_lost_heat` alone: `LostRegistrars.nullEnergy`.) | THEOREM |
+| `flux_ne_lostHeat`, `area_law_fails_of_shrinking` (D′) | Where `k·T k < 0` no family at `T_U` has the flux as its lost heat; where `δA < 0` no count satisfies the area law. | THEOREM |
+
+What each count does. The matter count stays a `TickCount` everywhere, because a registration is never undone. The geometry count follows the area and can go negative: a shrinking cross-section holds fewer registrars. So where the area shrinks, the balance as stated, a monotone count equal to a signed one, fails. A signed version would need registrations that return to the outside, and nothing in the registration core has them.
+
+### (e) The flux identification and the boost weight
+
+| Result | Statement | Status |
+| --- | --- | --- |
+| `EmitterFamily.lostHeat_linear` | Reversible emitters at `T`, `k_B = 1`, linear clocks: the lost heat over `[p, q]` is `∑ T ln 2 · r (q − s i)/τ₀`. Each share is weighted by `q − s i`, Jacobson's boost weight `−λ`. | THEOREM |
+| `boostFlux` | `∑ κ E i (q − s i)`: the boost-weighted energy of the crossing emitters. | Definition |
+| `FluxIsBoostEnergy` | `δQ` is that boost-weighted energy: the matter crossing the pencil is these emitters. | NAMED HYPOTHESIS |
+| `EnergyIsTickCost` | `κ E = T ln 2 · r/τ₀`: boost energy times `κ` equals the Landauer cost per tick times ticks per unit label. | NAMED HYPOTHESIS |
+| `lostTicks_eq_boost`, `energy_of_boostFlux` | Under `EnergyIsTickCost` the lost heat is `boostFlux`. Conversely, with one energy for all emitters and nonzero total weight, lost heat `=` boost flux forces `EnergyIsTickCost`. | THEOREM |
+| `flux_is_lost_heat_of_boost` | `FluxIsBoostEnergy` and `EnergyIsTickCost`, together with reversibility, bifurcation, all across and linear clocks, give the field `flux_is_lost_heat` for the pencil. | THEOREM |
+| `ContinuumPencils.flux_iff` | In the continuum, `δQ = T_U ln 2 · bits` on a null `k` exactly when `κ k·T k = T_U ln 2 · n r/τ₀`. `c` cancels, so the condition is the same for every extent. | THEOREM |
+
+**Answer to (e).** The weighting is a theorem: lost ticks and Jacobson's boost-weighted flux carry the same weight `(end − crossing label)`, and in the continuum the same `c`. The identification is still a hypothesis, but it is reduced from an equation between two integrals over the pencil to two local statements: `FluxIsBoostEnergy` (the crossing matter is the emitters) and the per-emitter constant `EnergyIsTickCost`. With `T = T_U` and `τ₀ = ħ/T_U` (`thermalTick_eq`), `EnergyIsTickCost` reads `E = (ln 2/2π) T_U r` (`energyIsTickCost_unruh`, THEOREM).
+
+### NOT SHOWN
+
+* The balance itself. Given the rest, it is equivalent to the field equation.
+* That the registrations lost from crossing matter are held on the cross-section. `lostCount_eq` does not locate them.
+* `CrossSection.density` with a value of `σ` derived from the core, and `CrossSection.area_change` derived from a geometry of the cross-section along the label.
+* That the named hypotheses can all hold at once with a nonzero crossing: a `LostRegistrars` and a `CrossSection` on one horizon geometry that balance with nonzero bits. `exists_area_law` gives this for the continuum count, not for a family of `Emitter` ledgers.
+* A signed balance where `δA < 0`.
+* `FluxIsBoostEnergy` and `EnergyIsTickCost` from a model of the matter.
+* Unequal crossing densities along the pencil. The continuum results assume one density and one clock rate per pencil.
+
+### Referee objections (D″)
+
+These are objections an outside referee would raise. Where I hold a view of my own it is marked.
+
+1. **The balance is Einstein's equation restated** (referee). *My view:* yes, and it is proved as such (`balance_iff_null_einstein`). What the restatement adds is the form of the input: an equality of two counts, each defined without the other, so the field equation becomes a conservation law for registrations across a horizon, with `G_N` fixed by the density of registrars, `1/(4ħσ ln 2)`.
+2. **Real-valued crossings are a continuum idealisation** (referee). `evenly_spaced_vanish` shows that whole emitters at a fixed density fail on the whole cone. The continuum count is the expected number of crossings. *My view:* the null cone's rescaling symmetry is what demands a density, and a density per unit label is how a count is read along a label that is not a time.
+3. **The covariance hypothesis is chosen to make the scaling work** (referee). `Covariant` is what rescaling the generator does to a density and a clock rate per unit label (`continuumBits_smul_rates`). It is stated as a property of the pencils, not proved from a model of how the label is attached to the emitters.
+4. **`σ` is an input** (referee). As in D′. The balance fixes it uniquely (`balance_density_unique`) but does not compute it. Bekenstein–Hawking would need `σ ln 2 = 1/(4ħG_N)`.
+5. **Independence through doubling the curvature** (referee). `balance_not_from_matter` varies `R` with the matter held fixed. That shows the balance is not a consequence of the matter-side hypotheses. It does not show that no other premise of the programme implies it.
+
 ## E. One law
 
 `one_heat_law`: for a finite quantum history and a horizon pencil under the null energy condition, both ledgers satisfy heat `= k_B T ln 2 ×` registrations between any two moments; the quantum ledger exports heat at a step exactly when there was coherence across the blocks the cut distinguishes, and none exactly when the state was block-diagonal; the horizon ledger exports heat exactly when `η δA > 0`, and its temperature is `ħ` times the Unruh count's tick rate. `no_registration_no_heat_no_time` holds for every instance, including `cutHeat` and `clockHeat`.
 
-Named hypotheses in the family: `NullEnergy`, `PencilRegistration.area_law`, `LostRegistrars.flux_is_lost_heat` (which implies `NullEnergy` for its pencils), `LostRegistrars.LostBitsPerArea` (which gives `area_law`), `SpeedLimit`, `RecordHistory.fresh`, `TripleCoupling` (inhabited), and the existing `Schwarzschild.OutsideSignalsGlobal`.
+Named hypotheses in the family: `NullEnergy`, `PencilRegistration.area_law`, `LostRegistrars.flux_is_lost_heat` (which implies `NullEnergy` for its pencils), `LostRegistrars.LostBitsPerArea` (which gives `area_law`), `RegistrationBalance` with `CrossSection.density` and `CrossSection.area_change` (D″), `ContinuumPencils.weight_eq`, `FluxIsBoostEnergy` and `EnergyIsTickCost` (which give `flux_is_lost_heat`), `SpeedLimit`, `RecordHistory.fresh` (now a special case: §A3), `CutRegistrar`, `WholeRecord`, `UniformCover` and `MatMulExponent` (both implying or used beside `WholeRecord`), `TripleCoupling` (inhabited), and the existing `Schwarzschild.OutsideSignalsGlobal`.
 
 The quantum ledger is still stated with equality in `one_heat_law`; `RecordedQuantumHistory.quantum_heat_law` proves that every implementation whose labels enter a full record of finite capacity exports at least that ledger's heat. The `clockedBits` computer is a model, not a hypothesis about nature.
 
@@ -199,7 +374,7 @@ The quantum ledger is still stated with equality in `one_heat_law`; `RecordedQua
 
 These are objections an outside referee would raise. Where I hold a view of my own it is marked.
 
-1. **Dephasing need not export heat** (referee). Pure dephasing can conserve the system's energy; the standard account puts the entropy increase into system–environment correlations, not into heat. *My view:* the heat is not paid by the dephasing itself but by the record that receives its label. §A1–A2 prove that a record of finite capacity must merge what it cannot hold, and that the second law then charges at least `k_B T ΔS_vN` once the record is full (`quantum_heat_law`). What is not shown is that a given physical environment is such a record; an environment with unbounded capacity defers the heat indefinitely, and the theorem says so (`δQ + T dS_record ≥ T dS_produced`).
+1. **Dephasing need not export heat** (referee). Pure dephasing can conserve the system's energy; the standard account puts the entropy increase into system–environment correlations, not into heat. *My view:* the heat is not paid by the dephasing itself but by the record that receives its label. §A1–A2 prove that a record of finite capacity must merge what it cannot hold, and that the second law then charges at least `k_B T ΔS_vN` once the record is full (`quantum_heat_law`). §A3 makes the record the memory of the finite cut that registers, so its capacity is `|M|` by definition; what is assumed is `CutRegistrar`, one second-law process per step. A referee may still ask whether a given laboratory environment registers through a finite cut; an environment with unbounded memory defers the heat indefinitely, and the theorem says so (`δQ + T dS_record ≥ T dS_produced`).
 2. **The uniform prior is a choice** (referee). `collapse_heat_ge` starts from the uniform distribution on the compatible states. From a non-uniform prior the floor is `k_B T ×` the entropy drop, which can be less than `k_B T ln 2 ×` the merged-state bits, because `stepMergedBits` counts states, not probability. *My view:* `absorb_heat_ge` and `RecordHistory.heat_ge` take the actual distributions, so their floor is the entropy of the labels, not a count of states; the uniform prior enters only `collapse_heat_ge` and `readout_heat_ge_exponent`.
 3. **The clocked computer is a straw man** (referee). Real clocked logic need not erase every register at every tick (clock gating, event-driven design). The theorem is about the floor of a computer that does; the programme's claim is that the whole is the limit in which nothing unregistered is paid for.
 4. **The area law is the whole content of Jacobson** (referee). With `η` an input, the registration reading adds a temperature with a tick-rate interpretation and a monotone count, not the Einstein equation itself. *Status after D′:* the heat law is now derived from the emitters' ledgers; the area law is reduced to `LostBitsPerArea`, a density that fixes `η`, and that density is still an input.
@@ -208,10 +383,11 @@ These are objections an outside referee would raise. Where I hold a view of my o
 9. **The lattice is a model** (referee). `cut_bits` uses nearest-neighbour registration on a cubic box; the cross-section count would change for long-range registration, where the outside registers deep sites directly.
 6. **The speed-limit constant** (referee). Margolus–Levitin gives the crossover `(2 ln 2/π) k_B T/ħ`, not `k_B T/ħ`. The identification of a tick with one thermal time remains a premise outside the Unruh case.
 7. **Units** (referee). The horizon instance uses `k_B = c = 1` with `ħ` explicit; the quantum instance keeps `k_B` free. The law is the same; the instances do not share a unit convention.
-8. **Freshness is assumed** (referee). `RecordHistory.fresh` makes each label independent of what the record holds. If the same basis is measured twice the second label is a copy of the first and the record need not pay again; in that case the pinching produces no entropy either, but the history bound as stated does not cover correlated labels. The per-collapse bound `absorb_heat_ge_label` needs no freshness.
+8. **Freshness is assumed** (referee). Answered on the oscillator side: `CorrRecordHistory.heat_ge` holds for arbitrary joint laws with `H(label | record)` in place of `H(label)`, and freshness is exactly the case of equality (`condEntropy_eq_iff_indep`). If the same basis is measured twice the second label is a copy of what the record holds, `H(label | record) = 0`, and nothing more is charged. On the quantum side, for a record that keeps every outcome, `entropy_le_sum_condEntropy` bounds the entropy produced by `Σ H(b_k | b_{<k})` with no freshness; for a record of fixed capacity the corollary carries a mutual-information correction (`quantum_clausius_corr`), and removing it is NOT SHOWN (§A5).
 9. **The carrier's final state** (referee). The process ends with the label's carrier at `slot`. A referee may call that a reset. *My view:* it is the statement that the label has entered the record; a carrier that kept the label would be part of the record, and its states would count in `|R|`.
-10. **Where `n^{9/4}` comes from** (referee). The record's capacity `n^w` is an input to `forced_merge` and `heat_ge_triples`; that the record of the bilinear whole has `n^{9/4}` cells is the rank optimum of `MergingRecord` and `NineFourthsTime` (with `UniformCover`), not derived here. The bounds hold for every `w`; `9/4` is the programme's value.
+10. **Where `n^{9/4}` comes from** (referee). `forced_merge` and `heat_ge_triples` take `n^w` as an input. §A4 derives what the model fixes: the record of a whole over `ℝ` (`WholeRecord`) has one cell per term, so at least `R(n) ≥ n^{9/4}` cells; for the cheapest whole the cells are `R(n)` and the forced heat per collapse is `k_B T ln (n³/R(n))`, exponent `3/4` in the limit. The choice of the cheapest whole is a reading of premise 13, not a theorem.
 11. **Product structure** (referee). `TripleCoupling` ties a collapse's blocks to `n × n × n` by coupling each mode through a product of three primes outside the cut. It is inhabited for every `n` and cut, but a given system has to be coupled this way; equal weights are a condition on the state.
+12. **The product readout records the output in `n² < n^{9/4}` cells** (referee). *Answer, proved:* for `n ≥ 2` and every whole over `ℝ`, the product readout puts two histories that the whole registers in different terms into one cell (`productReadout_not_wholeRecord`). It is a record of the job's output, not of the whole's terms, and its floor per collapse from the second law is `k_B T ln n`, above the floor `k_B T ln (n³/R(n)) ≤ k_B T (3/4) ln n` of the whole's record (`productRecord_heat_ge`, `rankRecord_floor_lt_product`). *My view:* what a physical registration records, the terms or the output, is the open question; the theorems settle what each costs and which one is the record of the whole.
 
 ## What would count as a checkable prediction
 
@@ -222,8 +398,10 @@ These are objections an outside referee would raise. Where I hold a view of my o
 
 ## Next steps
 
-* Correlated labels: replace `RecordHistory.fresh` by the conditional entropy of each label given the record, and prove the history bound with the multi-step form `S(ρ_t) − S(ρ_0) ≤ H(labels₁..t)` (needs strong subadditivity or Araki–Lieb, not yet in the library).
-* Derive the record's capacity `n^{9/4}` inside the torus model rather than taking it from the rank optimum.
+* Quantum side of correlated labels for a record of fixed capacity (§A5 NOT SHOWN): classical strong subadditivity `H(Y | f(X)) ≥ H(Y | X)`, and a model that makes a finite cut's memory a function of the history's own outcomes with their law `seqDist`.
+* `WholeRecord` for a rank-optimal whole: whether some whole with `R(n)` terms has every term registering a history (`exists_rankOptimal` gives the terms, not the covering).
+* A concrete `ForwardWhole` presenting fresh triple modes at every step, so that `labelCut_triple_heat_ge` is instantiated, not only stated.
 * Derive the area law, or a bound of either sign, from the cut-counting in `AreaFromCut`.
-* Derive `LostBitsPerArea` from a geometry of crossing: emitters at a fixed density per unit area on the pencil's cross-section, with the window `Δ` from the pencil's affine extent, so that bits and `δA = c (k·R k)` share the same `c`. The obstruction `integer_crossings_vanish` says the window must carry the `t²` scaling.
+* Done in D″ for the continuum: bits and `δA` share `c` (`continuumBits_eq_weight`) and the count has the `t²` scaling. Still open: whether the cross-section holds the lost registrations (the balance), and `σ`.
+* Inhabit the full set of D″ hypotheses with `Emitter` ledgers: one horizon geometry, a `LostRegistrars` and a `CrossSection` that balance with nonzero bits.
 * A horizon geometry along the label (`HorizonGeometry` at each moment of the pencil's history), so that `flux_is_lost_heat` is stated per sub-interval and the history ledger is tied to `δQ` at every moment, not only over one interval.
