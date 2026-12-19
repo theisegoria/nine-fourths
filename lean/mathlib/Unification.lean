@@ -325,6 +325,7 @@ import Unification.Geometry.SymmetricCentre
 import Unification.RegistrationHeat.BallDeficit
 import Unification.RegistrationHeat.HorizonForced
 import Unification.RegistrationHeat.UnboundedModes
+import Unification.RegistrationHeat.LinkHamiltonian
 import Unification.RegistrationHeat
 import Unification.Folds
 import Unification.CommitLaw
