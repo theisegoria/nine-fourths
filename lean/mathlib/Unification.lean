@@ -310,6 +310,8 @@ import Unification.RegistrationHeat.AlignmentDensity
 import Unification.RegistrationHeat.FoldThermo
 import Unification.RegistrationHeat.FoldDecoherence
 import Unification.RegistrationHeat.FoldDecoherencePrime
+import Unification.RegistrationHeat.CutEntropy
+import Unification.RegistrationHeat.CutEquilibrium
 import Unification.RegistrationHeat
 import Unification.Folds
 import Unification.CommitLaw
