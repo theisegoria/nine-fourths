@@ -2,7 +2,7 @@
 
 Premises are in [ONTOLOGY.md](ONTOLOGY.md) (0, 1, 6 and 13 here) and the shared model in [REGISTRATION_CORE.md](REGISTRATION_CORE.md). Time is a `RegistrationCore.TickCount`. This page joins that count to heat: the only place heat is paid is where a count advances, and the law that charges it is the same in a finite quantum cut and at a local Rindler horizon.
 
-Lean: `Unification/RegistrationHeat/Law.lean` (the structure and the law), `RegistrationHeat/Collapse.lean` (finite cut and quantum history), `RegistrationHeat/Capacity.lean` (a record of finite capacity), `RegistrationHeat/Oscillator.lean` (the heat of dephasing from the prime oscillators), `RegistrationHeat/QuantumBound.lean` (the quantum form, and Clausius proved), `RegistrationHeat/CutRecord.lean` (the record is a finite cut's memory; correlated labels), `RegistrationHeat/WholeRecord.lean` (the capacity of the record of the bilinear whole), `RegistrationHeat/QuantumCut.lean` (the quantum corollaries of both), `RegistrationHeat/KrausBound.lean` (Kraus instruments; the multi-step bound of a quantum history), `RegistrationHeat/QuantumClausius.lean` (classical strong subadditivity; the record of a quantum history; Clausius without the mutual-information term; the link to the horizon cut), `RegistrationHeat/RankRecord.lean` (the record of a rank-optimal whole), `RegistrationHeat/RelEntConvex.lean` (joint convexity of quantum relative entropy; the entropy a unitary-then-pinching step produces is convex in the state), `RegistrationHeat/KrausConvex.lean` (the entropy any instrument produces is convex in the state: `KrausGainConvex` proved), `RegistrationHeat/QuantumStretch.lean` (the stretch bound; two records of one history; a prior correlated through a state; the horizon's quantum step without `start_zero`, realised on the witness), `RegistrationHeat/EntangledMemory.lean` (a memory that starts entangled with the system: the law unchanged, the conditional form corrected, a Bell-pair counterexample, the horizon's step), `RegistrationHeat/ClockCost.lean` (premise 13 as a theorem), `RegistrationHeat/Horizon.lean` (lost registrations, Unruh rate, Jacobson), `Unification/RegistrationHeat.lean` (registration clock ledger and the one law), `RegistrationHeat/Pencil.lean` (a pencil's bits as its emitters' lost registrations, the heat law derived, the area law split), `RegistrationHeat/AreaCut.lean` (lost registrations across a lattice cut), `RegistrationHeat/Balance.lean` (the horizon balance: matter and geometry counts, Einstein's equation as their equality), `RegistrationHeat/Saturation.lean` (the horizon as a record: the balance as saturation less merging, the finite-record obstruction), `RegistrationHeat/Witness.lean` (the capstones' hypotheses inhabited), `RegistrationHeat/MergingHorizon.lean` (the merging record on the horizon: the stored fraction, the two branches, the area exponents), `RegistrationHeat/EmitterRecord.lean` (the horizon record built from the emitters' ticks: one bit per tick at most, `labels_are_lost` on one pencil, the stored fraction from the write map, the capacity per gained registrar, the bath), `RegistrationHeat/Weighted.lean`, `WitnessCovariant.lean`, `WitnessExtended.lean` (D⁶), `Geometry/FieldRegion.lean`, `Geometry/SmoothRegion.lean`, `Geometry/ConformalFRW.lean`, `RegistrationHeat/FieldCapstone.lean`, `WitnessContinuum.lean`, `WitnessMetric.lean` (D⁸: the field step on admissible fields, a continuum region, a curvature computed from a metric), `RegistrationHeat/LeastCost.lean` (premise 13 applied to the horizon family: the forced heat, the least-heat selection, the readout cost with the clock), `RegistrationHeat/LightSubstrate.lean` and `RegistrationHeat/LightRecord.lean` (§L: light as the substrate pattern the record does not measure), `RegistrationHeat/MatterSubstrate.lean` and `RegistrationHeat/MatterHorizon.lean` (M: matter as the energy the record's cut ties up), `RegistrationHeat/Ringdown.lean` (Q: ringdown, a horizon that has not finished measuring), `RegistrationHeat/ModularFlow.lean` and `RegistrationHeat/EntropyFirstLaw.lean` (T: the record's time is its modular flow; the 2π and saturation).
+Lean: `Unification/RegistrationHeat/Law.lean` (the structure and the law), `RegistrationHeat/Collapse.lean` (finite cut and quantum history), `RegistrationHeat/Capacity.lean` (a record of finite capacity), `RegistrationHeat/Oscillator.lean` (the heat of dephasing from the prime oscillators), `RegistrationHeat/QuantumBound.lean` (the quantum form, and Clausius proved), `RegistrationHeat/CutRecord.lean` (the record is a finite cut's memory; correlated labels), `RegistrationHeat/WholeRecord.lean` (the capacity of the record of the bilinear whole), `RegistrationHeat/QuantumCut.lean` (the quantum corollaries of both), `RegistrationHeat/KrausBound.lean` (Kraus instruments; the multi-step bound of a quantum history), `RegistrationHeat/QuantumClausius.lean` (classical strong subadditivity; the record of a quantum history; Clausius without the mutual-information term; the link to the horizon cut), `RegistrationHeat/RankRecord.lean` (the record of a rank-optimal whole), `RegistrationHeat/RelEntConvex.lean` (joint convexity of quantum relative entropy; the entropy a unitary-then-pinching step produces is convex in the state), `RegistrationHeat/KrausConvex.lean` (the entropy any instrument produces is convex in the state: `KrausGainConvex` proved), `RegistrationHeat/QuantumStretch.lean` (the stretch bound; two records of one history; a prior correlated through a state; the horizon's quantum step without `start_zero`, realised on the witness), `RegistrationHeat/EntangledMemory.lean` (a memory that starts entangled with the system: the law unchanged, the conditional form corrected, a Bell-pair counterexample, the horizon's step), `RegistrationHeat/ClockCost.lean` (premise 13 as a theorem), `RegistrationHeat/Horizon.lean` (lost registrations, Unruh rate, Jacobson), `Unification/RegistrationHeat.lean` (registration clock ledger and the one law), `RegistrationHeat/Pencil.lean` (a pencil's bits as its emitters' lost registrations, the heat law derived, the area law split), `RegistrationHeat/AreaCut.lean` (lost registrations across a lattice cut), `RegistrationHeat/Balance.lean` (the horizon balance: matter and geometry counts, Einstein's equation as their equality), `RegistrationHeat/Saturation.lean` (the horizon as a record: the balance as saturation less merging, the finite-record obstruction), `RegistrationHeat/Witness.lean` (the capstones' hypotheses inhabited), `RegistrationHeat/MergingHorizon.lean` (the merging record on the horizon: the stored fraction, the two branches, the area exponents), `RegistrationHeat/EmitterRecord.lean` (the horizon record built from the emitters' ticks: one bit per tick at most, `labels_are_lost` on one pencil, the stored fraction from the write map, the capacity per gained registrar, the bath), `RegistrationHeat/Weighted.lean`, `WitnessCovariant.lean`, `WitnessExtended.lean` (D⁶), `Geometry/FieldRegion.lean`, `Geometry/SmoothRegion.lean`, `Geometry/ConformalFRW.lean`, `RegistrationHeat/FieldCapstone.lean`, `WitnessContinuum.lean`, `WitnessMetric.lean` (D⁸: the field step on admissible fields, a continuum region, a curvature computed from a metric), `RegistrationHeat/LeastCost.lean` (premise 13 applied to the horizon family: the forced heat, the least-heat selection, the readout cost with the clock), `RegistrationHeat/LightSubstrate.lean` and `RegistrationHeat/LightRecord.lean` (§L: light as the substrate pattern the record does not measure), `RegistrationHeat/MatterSubstrate.lean` and `RegistrationHeat/MatterHorizon.lean` (M: matter as the energy the record's cut ties up), `RegistrationHeat/Ringdown.lean` (Q: ringdown, a horizon that has not finished measuring), `RegistrationHeat/ModularFlow.lean` and `RegistrationHeat/EntropyFirstLaw.lean` (T: the record's time is its modular flow; the 2π and saturation), `Quantum/BornFromHeat.lean` (S: the weights of a registration, fixed by the record's blindness to what it does not read), `Quantum/BlindCycle.lean` (S′: the cycle form is the count form; a non-blind rule that satisfies it).
 
 ## The law
 
@@ -2996,6 +2996,229 @@ The Raychaudhuri equation along a whole generator from a metric (the library has
 
 1. **The bridges are algebra** (referee). They are; their content is which programme statement each standard result fixes: `σ` (`bitsPerArea_unique`), saturation as a rate and not over a stretch (`window_saturates_iff`, `casini_eq_iff`), monotone counts as the area theorem (`monotone_area_of_tickCount`), and the speed limit as a theorem.
 2. **The Schwarzschild ledger's heat is energy taken in, not exported** (referee). `RegistrationHeat.heat` is the energy that pays for registrations. At a horizon it is the energy that crosses, as in Jacobson's `δQ` and `flux_is_lost_heat`.
+
+## S. The weights of a registration from the heat law
+
+Lean: `Unification/Quantum/BornFromHeat.lean`.
+
+The question (owner, 19 December 2026): what blocks the sentence "quantum mechanics is thermodynamic"? In the library the Born weights came from Busch's theorem (`Quantum.EffectProbability.born_rule`), whose inputs are positivity, normalisation and finite additivity on effects, while the heat-law sections A to A8 and L take density matrices with the weights `tr(ρP)` as given. This section asks which of the record's own conditions fix the weights, and whether the second law is one of them.
+
+### (a) What a weight rule is
+
+A whole changes reversibly; a cut reads some of its modes; a registration is a dimensional collapse of the whole onto alternatives. A **weight rule** gives the weights with which the alternatives occur in the record. The record's averaged state is the weighted mixture, and its count is computed from those weights. In Lean (`WeightRule`) the rule takes the state of a finite whole, written in the coordinates `c : α → ℂ` of the alternatives of a **complete** registration (each alternative is one mode of the whole), and returns a probability vector on `α`. Nothing assumes the weights are `‖c a‖²`. The f-rules `f(‖c_a‖²) / Σ_b f(‖c_b‖²)` (`fRule`) and the power rules `|c_a|^k / Σ_b |c_b|^k` (`powerRule k`) are instances.
+
+When two cuts register the parts `ι` and `κ` of one whole, the registration of the whole is joint: alternatives `(i, k)`. The record of the cut that reads `ι` is the joint record with the alternatives of `κ` forgotten, `marginal R Ψ i = Σ_k weight(Ψ)(i, k)`. That is how a classical record is coarse-grained, and it relates alternatives of one registration only.
+
+### (b) The conditions, in the programme's terms
+
+| Condition | Statement | Status |
+| --- | --- | --- |
+| H1 `Blind` | The record of the cut reading `ι` depends only on the state it reads, `reduced Ψ` (`ρ_ι`). This is §L's blindness (`record_blind_iff`: a record that reads through `π` keeps the same history exactly when the read sector does) stated for weighted records. It is the programme's form of no-signalling. | NAMED HYPOTHESIS |
+| `UnreadBlind` | A reversible change `U` of the unread part (`unread U Ψ`, `Uᴴ U = 1`) leaves the record of the read part. `reduced_unread` proves that `U` leaves `ρ_ι`; `blind_unreadBlind`: `Blind` contains `UnreadBlind`. The converse is the uniqueness of purifications, which is not formalised here. | NAMED HYPOTHESIS; inclusion THEOREM |
+| H1′ `Unoccupied` | Adjoining alternatives in which the whole has no amplitude leaves the weights of the others. The whole has infinitely many modes (premise 4); a finite cut's weights cannot depend on how many of them are unoccupied. | NAMED HYPOTHESIS |
+| `PhaseBlind` | A change of phase of each alternative's amplitude leaves the weights. This is H1 for reversible change inside an alternative, which the registration does not read. | NAMED HYPOTHESIS |
+| `Relabel` | The weights do not depend on the names of the alternatives. | NAMED HYPOTHESIS |
+| H2 (count form) | A registration does not lower a cut's count: the entropy of the cut's record is at least the entropy of the state the cut held. Section A's ledger has this for the weights `tr(ρP)` (`vonNeumann_pinch_ge`). | Prose only; its violation on two witnesses is a THEOREM (e) |
+| H3 | Registering in two stages gives the weights of registering at once when nothing is merged between the stages. | Not used. See (c) |
+
+### (c) H3 is additivity renamed
+
+Summing the two-stage weights over the second stage gives: the weight of a coarse alternative equals the sum of the weights of the fine alternatives it contains. For a complete registration that is finite additivity on commuting projections, the case of Busch's (and Gleason's) additivity for one orthogonal decomposition and its coarse-grainings. H3 together with `Relabel` already gives the weights `‖c a‖²` by the argument in (d), so it would put the conclusion into the input. It is not assumed. `W_coarse` proves it from H1, H1′ and `Relabel`.
+
+### (d) THEOREM: the weights are `‖c_a‖²`
+
+| Theorem | Statement | Status |
+| --- | --- | --- |
+| `weight_eq_W` | With `PhaseBlind`, the weights depend on the state only through the branch weights `‖c a‖²`: `weight c = W (‖c‖²)`, where `W p` is the rule on the real amplitudes `√p`. | THEOREM |
+| `W_pad` | With `Relabel` and `Unoccupied`, a branch-weight vector with zeros adjoined along an injection keeps its weights, and the adjoined alternatives get weight zero. | THEOREM |
+| `W_coarse` | **Additivity derived.** With `Relabel`, `Unoccupied` and `Blind`, for every coarse-graining `π : α → β`, the weight of `b` under the coarse branch weights equals the sum of the fine weights over `π⁻¹ b`. Proof: two states of the whole `β × (α ⊕ β)`, one carrying the fine branches of `b` in the unread part and one carrying the coarse branch in a single unread mode, have the same `ρ_β` (`reduced_sqrt`); `Blind` equates their records; `W_pad` reads each record. | THEOREM |
+| `W_swap`, `W_uniform` | Equal branch weights get equal weights; uniform branch weights get uniform weights. | THEOREM |
+| `W_rational` | Branch weights `m a / N` get the weights `m a / N` (coarse-grain the uniform vector on `Σ a, Fin (m a)`). | THEOREM |
+| `W_eq_g`, `g_mono`, `g_eq` | Every weight is the weight `g(t)` of a branch of weight `t` against the rest; `g` is monotone (two coarse-grainings of `(s, t − s, 1 − t)`) and equals `t` on rationals, so `g(t) = t` for every `t ∈ [0, 1]`. Monotonicity replaces any continuity condition. | THEOREM |
+| `born_of_blind` | **A weight rule with `PhaseBlind`, `Relabel`, `Blind` and `Unoccupied` gives every alternative of every complete registration of every finite whole the weight `‖c_a‖²`.** The number of alternatives is any finite number, two included. | THEOREM |
+| `bornRule_phaseBlind`, `bornRule_relabel`, `bornRule_blind`, `bornRule_unoccupied` | The rule `‖c_a‖²` has all four properties, so the hypotheses are consistent. | THEOREM |
+| `fRule_linear` | An f-rule with `Blind` and `f 0 = 0` has `f x = 2 f(1/2) x` on `[0, 1)`. | THEOREM |
+
+Dimension two. Gleason's theorem needs a space of dimension at least three, because in dimension two additivity on one decomposition constrains nothing across decompositions. Here the cut may have two alternatives: the constraint comes from the unread part of the whole, through `Blind`, and the whole in `W_coarse` always has more than two modes.
+
+### (e) Violation witnesses
+
+| Theorem | Statement | Status |
+| --- | --- | --- |
+| `Ψw`, `Hw`, `Φw`, `Hw_unitary`, `witness_step`, `witness_reduced` | Two qubits. The read qubit `ι`, the unread qubit `κ`; `Ψw = (3/5)|00⟩ + (4/5)|1⟩(3/5|0⟩ + 4/5|1⟩)`. `Hw = [[3/5, 4/5], [4/5, −3/5]]` is a rational reflection of `κ` (`Hwᴴ Hw = 1`) exchanging `|0⟩` and `3/5|0⟩ + 4/5|1⟩`; `Φw = (1 ⊗ Hw) Ψw = (3/5)|0⟩(3/5|0⟩ + 4/5|1⟩) + (4/5)|10⟩`. The cut reading `ι` holds the same state in both. | Definition, THEOREM |
+| `power_not_unreadBlind`, `power_not_blind` | For every real `k ≠ 0, 2` the power rule violates `UnreadBlind` on this witness, so it violates H1. With `A = (9/25)^{k/2}`, `B = (16/25)^{k/2}` the two records of `ι` agree exactly when `AB((A + B)² − 1) = 0`, that is when `(3/5)^k + (4/5)^k = 1` (`pyth`): the 3-4-5 triangle, true only at `k = 2`. | THEOREM |
+| `power_zero_not_unoccupied` | `k = 0` (every alternative weighted alike) violates `Unoccupied` instead. | THEOREM |
+| `powerRule_two` | `k = 2` is the rule `‖c_a‖²`. | THEOREM |
+| `depol_phaseBlind`, `depol_relabel`, `depol_blind`, `depol_not_unoccupied` | The rule `(1 − l)‖c_a‖² + l/|α|` has `PhaseBlind`, `Relabel` and `Blind` but not `Unoccupied` for `l > 0`. `Unoccupied` is independent of the other three, and needed. | THEOREM |
+| `Ψ4`, `power_four_lowers_count` | `k = 4`, the whole `(3/5)|00⟩ + (4/5)|11⟩`: the cut reading the first qubit holds `diag(9/25, 16/25)` (`Ψ4_reduced`); the record of the joint registration gives it weights `(81/337, 256/337)`, whose binary entropy is lower. The cut's count falls (H2 count form violated). | THEOREM |
+| `Ψ1`, `power_one_lowers_count` | `k = 1`, the whole `(4/5)|0⟩(3/5|0⟩ + 4/5|1⟩) + (3/5)|1⟩|2⟩` (qubit and qutrit): the cut holds `diag(16/25, 9/25)` (`Ψ1_reduced`); its record has weights `(28/43, 15/43)`, binary entropy lower. | THEOREM |
+
+READING. A power rule with `k > 2` concentrates the record on the larger branch; with `k < 2` it favours a branch that is split into more pieces in the unread part. Either way the record of the cut depends on what the cut does not read, and on these witnesses the cut's count goes down.
+
+### (f) The second law does not select the weights
+
+The flattened rule `flatRule`: `f(x) = x` for `x ≤ 1/2`, `f(x) = x (3/2 − x)` for `1/2 < x ≤ 1`. It has `PhaseBlind`, `Relabel` and `Unoccupied` (`flatRule_*`) and violates `Blind` (`flat_not_blind`: `f(3/4) = 9/16 ≠ 3/4`). THEOREM.
+
+NOT SHOWN in Lean (argument): it satisfies H2 in count form for every whole and every pair of cuts. At most one alternative `x₀` of a joint registration has branch weight `v > 1/2`; every other is weighted linearly. So the record of a cut is the vector `p` of row sums (the diagonal of `ρ_ι`) with mass `δ = v (v − 1/2)` removed from the row `i₀` containing `x₀` and every entry renormalised: `w_{i₀} = (p_{i₀} − δ)/(1 − δ)`, `w_j = p_j/(1 − δ)`. Since `δ ≤ 2 p_{i₀} − 1`, `w_{i₀}` stays the largest entry, and every partial sum of the largest entries of `w` is at most that of `p`: `w` is majorised by `p`, so `H(w) ≥ H(p) ≥ S(ρ_ι)`. The cut's count never falls.
+
+So the second law in count form does not fix the weights: a rule can obey it for every cut and still not be `‖c_a‖²`. What fixes them is H1, that a cut's record is a function of what the cut reads.
+
+COMPARISON. Peres (1989) showed that a nonlinear modification of quantum mechanics that could distinguish two preparations with the same density matrix would let a cycle with semipermeable membranes violate the second law. The premise of that argument, that the thermodynamic state of a system is fixed by its density matrix, is H1 read thermodynamically: the cut's thermodynamic state is fixed by what it reads. Hänggi and Wehner (2013) derive a similar link between a violation of the uncertainty relations and a violation of the second law. Section S′ asks whether a cycle turns a violation of H1 into net negative heat at one temperature. It does not in any ledger whose entropy is a state function: the swap rule violates H1 and satisfies the cycle form (`cycleForm_not_blind`).
+
+### (g) What the theorem covers, and the rung
+
+* **Complete registrations.** `WeightRule` gives weights to alternatives that are single modes of the whole, and a cut's coarser record is the marginal of a joint complete registration. A registration whose alternatives have dimension greater than one with the rest left unregistered (the label blocks of §A1) needs two further steps, NOT SHOWN in Lean: covariance under every reversible change inside each alternative (the general form of `PhaseBlind`), which makes the weights a function of the branch weights and the dimensions of the alternatives; and `Unoccupied` applied inside an alternative, which removes the dimensions. Alternatively, a block registration is the marginal of a complete one when the cut's weights do not depend on whether an unread part is registered by another cut; that condition is additivity over refinements on an unread tensor factor and is not used.
+* **Inputs that remain.** Complex amplitudes; the whole as a tensor product of the parts the cuts read; unitary change; the rule taking the state's coordinates in the registration's basis (covariance under the whole's unitaries). None of these is derived.
+* **Rung.** Every whole in the Lean is finite. The ontology's modes are infinite-dimensional. What transfers: each hypothesis is required only on wholes with finitely many occupied modes, which are states of the infinite whole too, and with `Unoccupied` a statement about a finite whole is a statement about the same state in any larger one. The conclusion concerns the branch weights of finitely many alternatives, which is what a readout with finitely many outcomes produces whatever the dimension of the whole: its components `Π_b ψ` are mutually orthogonal and finitely many. NOT SHOWN: a rule defined for states with infinitely many occupied modes, or registrations with infinitely many outcomes.
+
+### (h) Compatibility with the other pieces
+
+* **Section A.** The ledger of A to A8 uses the pinching with weights `tr(ρP)`. Section S supplies those weights for complete registrations under H1 and H1′; nothing in A changes.
+* **Section L.** `record_blind_iff` is a statement about deterministic records reading through a map `π`. `Blind` is the same statement for the weights of a probabilistic record. The two agree in content but are different Lean objects: NOT SHOWN, a lemma deriving `Blind` from `record_blind_iff` applied to records that store the alternative registered.
+* **Busch's theorem.** `EffectProbability.born_rule` assumes additivity on all effects and gets `tr(ρE)` for every effect. Section S assumes no additivity and gets `‖c_a‖²` for complete registrations; it says nothing about effects that are not projections.
+
+### Verdict
+
+* "The quantum rules for observation are the second law applied to registrations" is **not** a theorem, and on the evidence of (f) it is not true in the count form of the second law: the flattened rule keeps every cut's count from falling and does not give the weights `‖c_a‖²`.
+* What is a theorem (`born_of_blind`): **given complex amplitudes, the whole as a tensor product of what the cuts read, and unitary change, the weights of every complete registration are `‖c_a‖²` exactly when the record of each cut depends only on what that cut reads (H1, the programme's no-signalling, §L's blindness), does not count unoccupied modes (H1′), and does not see the phases inside an alternative or the names of the alternatives.** Additivity, the input of Busch's theorem, is derived (`W_coarse`).
+* Which conditions are thermodynamic: H1 can be read as "a cut's thermodynamic state is fixed by what it reads", the premise of Peres's second-law argument; it is not the second law itself. H1′ is the infinite-dimensional whole: a finite cut cannot count modes nothing occupies. The second law in count form excludes the power rules on the witnesses of (e) but does not select the weights.
+* New or known: a formalisation of a known line of argument. COMPARISON: Zurek's derivation from envariance (2003, 2005) uses phase invariance (here `PhaseBlind`), invariance under swaps undone on the environment (here `Blind`), fine-graining with an ancilla to reach rational weights (here `W_coarse`, `W_rational`) and continuity (here replaced by monotonicity, `g_mono`). Gleason's theorem and Busch (2003) assume additivity. What is specific here: `Unoccupied` is isolated as the condition that zero amplitude carries no weight, and shown independent (`depol_*`); the derivation is machine-checked; the 3-4-5 witness rules out every power rule `k ≠ 0, 2` on one two-qubit whole.
+
+### Referee objections (S)
+
+1. **"`marginal` already assumes additivity"** (referee). It sums the weights of alternatives of one joint registration, which is how a classical record is coarse-grained. Busch's additivity relates the weights of different registrations; here that relation (`W_coarse`) is proved, by comparing two different wholes with the same reduced state.
+2. **"`Unoccupied` is noncontextuality in disguise"** (referee). It concerns only alternatives with zero amplitude. The depolarised rule satisfies everything else and fails it, so it carries content the others lack; it does not say that the weight of an occupied alternative is independent of the rest of the registration.
+3. **"A cut's entropy may fall when it becomes correlated with another record"** (referee, against reading (e) as a second-law violation). The joint record's entropy rises in both witnesses; standard thermodynamics allows a marginal to fall. My view, labelled as mine: under premise 6 each cut keeps its own count, so a fall in one cut's count with no registration it pays for is a violation of that cut's ledger. This is the programme's reading, not the textbook one, and (f) shows it does not select the weights anyway.
+
+### Next steps (S)
+
+1. The cycle: done in S′, with a negative result. The cycle form is the count form, and the swap rule violates H1 while satisfying it.
+2. Block registrations: formalise covariance inside an alternative and `Unoccupied` inside an alternative, covering the label blocks of §A1.
+3. Derive `Blind` from `record_blind_iff`.
+
+## S′. The cycle
+
+Lean: `Unification/Quantum/BlindCycle.lean`.
+
+The question left by S: does a weight rule that is not blind to the unread part run a cycle at one temperature that exports net negative heat? If so, `Blind` would follow from the second law in cycle form (Kelvin), and "the weights of a registration are forced by the second law" would be a theorem. COMPARISON, labelled: Peres (1989) showed that nonlinear variants of the Schrödinger evolution violate the second law; Hänggi and Wehner (2013) link a violation of the uncertainty relations to one; the standard link between signalling and work runs a Szilard engine on a signalled bit.
+
+**Answer: no.** In every ledger in which entropy is a function of the state, the cycle form is equivalent to the count form, and a rule that signals can satisfy the count form wherever `‖c_a‖²` does. The second law excludes a rule only where the rule lowers some count. It does not exclude signalling.
+
+### (a) The cycle form, and how it differs from the count form
+
+| Statement | Content | Status |
+| --- | --- | --- |
+| `Ledger`, `Run`, `CycleForm` | A ledger has states, an entropy `S` (nats) and allowed steps `x ⟶ y`, each exporting a heat `q` (units of `k_B T`) to one bath. A run is a chain of steps. **Cycle form:** no closed run exports net negative heat. | Definition |
+| `StepClausius` | Every step exports at least the entropy it removes, `S x − S y ≤ q`. | Definition |
+| `run_clausius`, `cycleForm_of_stepClausius` | Clausius for each step, against one state function, gives the cycle form (by telescoping). | THEOREM |
+| `stepClausius_of_cycleForm`, `negative_cycle` | The converse holds for a step that can be undone at its floor (`Reversal`): the cycle form gives Clausius for that step, and a step below its floor, once undone, is a closed run with negative heat. | THEOREM |
+| `landauerLedger_cycleForm` | The library's `Landauer.ThermodynamicProcess` (one bath, the second law as its one field) is such a ledger, so chains of these processes satisfy the cycle form. This formalises the standard step from Clausius to Kelvin. | THEOREM |
+| `RegLedger`, `toLedger` | A registration ledger on a whole `ι × κ`. A cut's entropy is a function `σ` of the state it reads, `ρ_ι` (Peres's premise, granted in full). A record's entropy is its Shannon entropy. Any other steps are allowed: reversible changes, Landauer processes, preparations. The rule `R` adds the registrations `cut Ψ ⟶ record (marginal R Ψ)`, each exporting the entropy it produces, `H(record) − σ(ρ_ι)` (the programme's floor, `RegistrationHeat.Reversible`). | Definition |
+| `CountForm` | The count form of S: `σ(ρ_ι) ≤ H(marginal R Ψ)` for every whole. A registration does not lower the cut's count below the entropy of what it read. | Definition |
+| `cycleForm_of_countForm` | If the other steps obey Clausius, the count form gives the cycle form. | THEOREM |
+| `countForm_of_cycleForm`, `cycleForm_iff_countForm` | The cycle form gives the count form for every registration that can be undone at its floor. | THEOREM, under `Restorable` (NAMED HYPOTHESIS) |
+
+How the two forms differ. The count form is a statement about each registration taken alone. The cycle form is a statement about closed runs. In a ledger whose entropy is a state function, they differ only by reversibility: the count form implies the cycle form unconditionally, and the converse needs the registration to be undone at its floor. `RegistrationHeat` itself satisfies the cycle form by construction: its count is a `TickCount` and `heat_mono` gives nonnegative heat over every stretch. A rule whose count falls therefore cannot be written in that ledger, and `RegLedger` exists to let such rules be stated and refuted.
+
+### (b) The engines: where the cycle form bites
+
+`witnessLedger`: `σ` is the entropy of the diagonal of `ρ_ι`, which for a diagonal state is its von Neumann entropy. Its other steps prepare any whole from any record at the floor. This ledger is `Restorable`, so in it the cycle form is the count form (`witness_cycleForm_iff`), and the rule `‖c_a‖²` satisfies it (`born_witness_cycleForm`, with equality: `H_born`).
+
+| Theorem | Statement | Status |
+| --- | --- | --- |
+| `power_four_engine` | `k = 4`, the whole `Ψ4`. The cut holds `diag(9/25, 16/25)`. Registration lowers its count from `h(9/25)` to `h(81/337)`; preparing `Ψ4` again at the floor closes the run with negative heat `2(h(81/337) − h(9/25))`. | THEOREM |
+| `power_one_engine` | `k = 1`, the whole `Ψ1`: the same, from `h(16/25)` to `h(28/43)`. | THEOREM |
+| `power_gt_two_not_cycleForm` | Every power rule with `k > 2` violates the cycle form, on `Ψ4`: the record `A/(A + B)` with `A = (9/25)^{k/2}` and `B = (16/25)^{k/2}` lies below `9/25` because `9^{k/2−1} < 16^{k/2−1}`. | THEOREM |
+
+These engines turn a lowered count into heat. None of them uses the unread part.
+
+### (c) The signalling engine, computed
+
+The engine named in S: two cuts, `A` reading `ι` and `B` holding the unread `κ`. Alice's classical bit `b` chooses whether to apply the reflection `Hw` to `κ` in `Ψ4`. The state `ρ_ι` that `A` reads is the same either way (`reduced_unread`).
+
+The rule that signals is `swapRule` (d). Under it, `A`'s record flips from `(16/25, 9/25)` to `(9/25, 16/25)` (`swap_signal`), so the bit is written into `A`'s record with no exchange through the cut. With `b` uniform, `A`'s record averaged over the bit is `(1/2, 1/2)`, with entropy `ln 2`, while given the bit its entropy is `h(9/25) ≈ 0.653`. The mutual information is `I = ln 2 − h(9/25) ≈ 0.040` nats (`swap_bit_in_record`). Under `‖c_a‖²` it is zero.
+
+The cycle at the floors, in units of `k_B T`:
+
+| Step | Heat, swap rule | Heat, `‖c_a‖²` |
+| --- | --- | --- |
+| Szilard: write the uniform bit `b` | `−ln 2` | `−ln 2` |
+| Reflect `κ` if `b = 1` (reversible, unread) | `0` | `0` |
+| Register `A`: the joint (bit, record) entropy minus that of (bit, cut) | `0` | `0` |
+| Erase the bit using `A`'s record | `ln 2 − I` | `ln 2` |
+| Erase `A`'s record | `ln 2` | `h(9/25)` |
+| Prepare `Ψ4` again | `−h(9/25)` | `−h(9/25)` |
+| **Net** | **`0`** | **`0`** |
+
+The `I` that the signal saves when the bit is erased is paid back exactly when `A`'s record is erased: the bit that arrived in the record raised its entropy by `I`. Run in either order, the cycle exports zero at the floors. The registration step has the same joint entropy under both rules: for every classical label and every family of wholes, the joint record of (label, cut) has the Born entropy (`swap_labelled_entropy`). So a bit that crosses with no exchange is not free energy in any ledger whose entropy is a state function, and the Szilard closing step does not produce negative heat.
+
+### (d) The swap rule: not blind, and invisible to every such ledger
+
+`swapRule`: when exactly two alternatives are occupied, each gets the branch weight of the other, `1 − ‖c_a‖²`; otherwise every alternative gets `‖c_a‖²`.
+
+| Theorem | Statement | Status |
+| --- | --- | --- |
+| `swapRule_phaseBlind`, `swapRule_relabel`, `swapRule_unoccupied` | It has `PhaseBlind`, `Relabel` and `Unoccupied`. | THEOREM |
+| `swap_signal`, `swap_not_unreadBlind`, `swap_not_blind` | On `Ψ4` the reflection `Hw` of the unread qubit flips the read qubit's record (`Φ4` has four occupied alternatives and gets the Born weights). It violates `UnreadBlind` and hence `Blind`. | THEOREM |
+| `swapWeight_two`, `swap_push_perm` | For every whole and every coarse-graining `π` of its registration, the swap rule's record is a permutation of the record of `‖c_a‖²`. | THEOREM |
+| `swap_marginal_perm`, `swap_sum`, `swap_entropy` | Every cut's record is a permutation of its Born record. Every symmetric function of it (its Shannon entropy, every count) takes the Born value. | THEOREM |
+| `swap_count_blind` | Its counts are blind: two wholes in which the cut reads the same state give records of equal entropy. Its records are not blind. | THEOREM |
+| `swap_countForm_iff`, `swap_cycleForm`, `swap_cycleForm_of_born`, `swap_witness_cycleForm` | In every registration ledger, the swap rule satisfies the count form exactly when `‖c_a‖²` does. When the other steps obey Clausius it then satisfies the cycle form; in particular it does so whenever the Born registrations satisfy the cycle form and are restorable. | THEOREM |
+| `cycleForm_not_blind` | **There is a rule with `PhaseBlind`, `Relabel` and `Unoccupied` that violates `UnreadBlind` and satisfies the cycle form in every registration ledger whose other steps obey Clausius and in which `‖c_a‖²` satisfies the count form.** The cycle form does not imply `UnreadBlind`. | THEOREM |
+
+So the general theorem asked for ("any weight rule violating `UnreadBlind` violates the cycle form") is false in this ledger, and the swap rule is a machine-checked counterexample. Unlike the flattened rule of S(f), whose count form is only argued, the swap rule's count form is a theorem.
+
+### (e) Where Peres's line stops
+
+COMPARISON. Peres's cycle needs a step that separates two preparations of a system with the same density matrix **before** they are registered: semipermeable membranes. In his setting the step exists because the nonlinear evolution makes the two preparations orthogonal. A weight rule leaves the reversible change unitary and alters only the weights of a registration, and a registration is a dimensional collapse. No step separates two wholes with the same `ρ_ι` without registering them, so no membrane exists. The membrane step (a reversible step that writes which preparation the cut holds, at no cost) is exactly the input the programme does not supply. NOT SHOWN: a Lean statement of the membrane step and of Peres's cycle under it.
+
+### (f) The other inputs
+
+| Statement | Content | Status |
+| --- | --- | --- |
+| `ZeroWeight` | An alternative with zero amplitude has weight zero. | Definition |
+| `BranchPays` | An outcome of positive weight is at least one registration (one tick of a `RegistrationHeat` ledger) whose heat is drawn from the energy of its own branch, `ε ‖c_a‖²`. | NAMED HYPOTHESIS |
+| `zeroWeight_of_branchPays` | `BranchPays ⇒ ZeroWeight`, by `TickAction.bits_le_budget` at `E = 0`: an empty mode holds no energy and pays for no bit. | THEOREM |
+| `zeroWeight_of_unoccupied` | `Unoccupied` (with `PhaseBlind`, `Relabel`) contains `ZeroWeight`. | THEOREM |
+| `primeRule_*`, `zeroWeight_not_enough` | `primeRule`: `|c_a|⁴` normalised when the number of alternatives is prime, `‖c_a‖²` otherwise. It has `PhaseBlind`, `Relabel`, `Blind` and `ZeroWeight`, and violates `Unoccupied` and the Born weights (`81/337 ≠ 9/25` on the qubit `(3/5, 4/5)`). | THEOREM |
+
+READING. A joint registration of two cuts with at least two alternatives each has a composite number of alternatives, so `Blind` never compares a registration with a prime number of alternatives to anything. `Unoccupied` is the condition that ties registrations with different numbers of alternatives together. The energy budget supplies `ZeroWeight`, an empty alternative is never recorded, and that is strictly weaker. `Unoccupied` itself is a statement about the infinite whole (premise 4): how many of its unoccupied modes a registration lists is not physical. The budget is not what supplies it. `PhaseBlind` and `Relabel` are symmetry inputs: `PhaseBlind` is blindness to a reversible change inside an alternative, and `Relabel` says the names of alternatives are not physical.
+
+### (g) Compatibility with premise 6
+
+Premise 6 says that two systems share time only to the extent that they register each other: it is stated for counts. `swap_count_blind` shows that the swap rule keeps every count blind (a cut's count depends only on what it reads), yet `swap_not_blind` shows that it changes the content of a cut's record through an unregistered, reversible change of another part. The two pieces become compatible with `born_of_blind` exactly when premise 6 holds for the contents of records as well as their counts: no system's record changes except through what it registers. Then `Blind` is premise 6, and the Born weights follow from premises 4 and 6 and the symmetries. Whether premise 6 is meant this way is the author's statement to make. It is not added here.
+
+### Verdict (S′)
+
+* **Plain words.** A record that is not blind to the unread part does not, by that alone, run a cycle with negative heat. In every ledger whose entropy is a function of the state (the cut's entropy a function of what it reads), the second law in cycle form is equivalent to the count form, and a rule can signal while keeping every count at its Born value (the swap rule). The second law excludes the rules that lower a count (`k > 2`, `k = 4`, `k = 1`). It does not exclude signalling, because a bit that arrives in a record without exchange raises that record's entropy by exactly the information it carries.
+* **The exact theorem available** remains `born_of_blind` from S: *given complex amplitudes, the whole as a tensor product of what the cuts read, and unitary change, the weights of every complete registration are `‖c_a‖²` under `Blind`, `Unoccupied`, `PhaseBlind` and `Relabel`.* The second law is not among its inputs. It is a consequence for the Born weights (the ledger of section A), and by `cycleForm_not_blind` it cannot replace `Blind`. The remaining inputs:
+  * `Blind`: the locality of records, which is premise 6 for contents (g).
+  * `Unoccupied`: a statement about the infinite whole. The budget gives only `ZeroWeight` (f).
+  * `PhaseBlind`, `Relabel`: symmetries.
+* **"The quantum rules for observation are the second law applied to registrations"** is not a theorem. In the form "the second law forces the weights" it is refuted in Lean (`cycleForm_not_blind`). The sentence the Lean supports is: *the quantum rules for observation are the locality of records applied to registrations of an infinite whole; the second law is then satisfied, and on its own it excludes only the rules that lower a count.*
+* **Known or new.** (a) formalises standard thermodynamics: Clausius for each step against a state function is equivalent to Kelvin given reversibility. (e) is a reading of Peres's argument and names its non-thermodynamic input, the membrane. The swap rule as a counterexample to "second law ⇒ no-signalling" was not looked up in the literature for this section, so its novelty is not claimed.
+
+### Referee objections (S′)
+
+1. **"Your ledger is too weak: Peres's cycle uses membranes"** (referee). Yes, and that is the result: the membrane is the input that the second law needs and that a registration, being a collapse, does not supply (e).
+2. **"An adaptive protocol (later steps chosen by earlier records) distinguishes the swap rule from Born"** (referee). It does, in its statistics. Its heat still obeys the cycle form, because every step of a run in a `RegLedger` obeys Clausius against one state function (`cycleForm_of_countForm`). That is the content of the theorem.
+3. **"`σ` might not be the von Neumann entropy"** (referee). Every theorem in (a) and (d) holds for any `σ` that is a function of `ρ_ι`. Only the engines in (b) fix `σ` (the diagonal entropy), and on the diagonal states they use, it is the von Neumann entropy.
+
+### NOT SHOWN (S′)
+
+* The membrane step and Peres's cycle under it, in Lean.
+* Power rules with `0 < k < 2` other than `k = 1`: count lowering on `Ψ1` (argued by convexity of `(4/5)^t + (16/15)^t`, not in Lean). `k < 0`.
+* One ledger containing wholes of several shapes `ι × κ`. The proof is the same step by step (each registration step is Clausius), but it is not stated as one Lean theorem.
+* Wholes with infinitely many occupied modes (rung: everything is finite, as in S).
+
+### Next steps (S′)
+
+1. The author's statement on (g): does premise 6 cover the contents of records? If it does, `Blind` is a premise and `born_of_blind` reads as Born from premises 4 and 6.
+2. Formalise the membrane step and Peres's cycle, to show what it adds and that it is not supplied by a registration.
+
+### Settled by the premises (lead, 19 December 2026)
+
+S′(g) asks whether premise 6 covers a record's contents. The author's instruction on being asked was to check the ontology, and the premises answer it. Premise 6: "Two systems share time only to the extent that they register each other." Premise 21: the thermodynamics of a fold "is impossible to measure from the outside". A record whose contents changed through a reversible change of a part it does not read would share something with that part without registering it. So `Blind`, contents included, is premise 6 read with premise 21; the swap rule (`swapRule`) is excluded by premise 6 and not by the second law. With premise 4 (the infinite whole, which supplies `Unoccupied`) and the two symmetries, `born_of_blind` gives the weights `‖c_a‖²`. The sentence the theorems support: the quantum weights are the locality of records, applied to registrations of an infinite whole; the second law then holds, and on its own excludes only rules that lower a count. That `Blind` is premise 6 is a reading of the author's words by the lead, not a theorem.
 
 ## E. One law
 
