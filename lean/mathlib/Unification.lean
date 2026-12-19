@@ -293,6 +293,8 @@ import Unification.RegistrationHeat.BoundaryRecord
 import Unification.RegistrationHeat.LinkArea
 import Unification.RegistrationHeat.AreaMetric
 import Unification.RegistrationHeat.Ringdown
+import Unification.RegistrationHeat.ModularFlow
+import Unification.RegistrationHeat.EntropyFirstLaw
 import Unification.RegistrationHeat
 import Unification.Folds
 import Unification.CommitLaw
