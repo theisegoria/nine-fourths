@@ -301,6 +301,15 @@ import Unification.RegistrationHeat.SpeedLimits
 import Unification.Geometry.FocusingTheorem
 import Unification.Quantum.BornFromHeat
 import Unification.Quantum.BlindCycle
+import Unification.Handover
+import Unification.RegistrationHeat.AreaMetricLorentz
+import Unification.RegistrationHeat.LinkCrofton
+import Unification.RegistrationHeat.LinkMetricField
+import Unification.RegistrationHeat.AlignmentThreshold
+import Unification.RegistrationHeat.AlignmentDensity
+import Unification.RegistrationHeat.FoldThermo
+import Unification.RegistrationHeat.FoldDecoherence
+import Unification.RegistrationHeat.FoldDecoherencePrime
 import Unification.RegistrationHeat
 import Unification.Folds
 import Unification.CommitLaw
