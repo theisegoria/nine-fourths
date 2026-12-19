@@ -312,6 +312,9 @@ import Unification.RegistrationHeat.FoldDecoherence
 import Unification.RegistrationHeat.FoldDecoherencePrime
 import Unification.RegistrationHeat.CutEntropy
 import Unification.RegistrationHeat.CutEquilibrium
+import Unification.Geometry.StaticEinstein
+import Unification.RegistrationHeat.LapseRate
+import Unification.RegistrationHeat.LostCapacity
 import Unification.RegistrationHeat
 import Unification.Folds
 import Unification.CommitLaw
