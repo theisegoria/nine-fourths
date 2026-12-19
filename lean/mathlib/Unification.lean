@@ -295,6 +295,10 @@ import Unification.RegistrationHeat.AreaMetric
 import Unification.RegistrationHeat.Ringdown
 import Unification.RegistrationHeat.ModularFlow
 import Unification.RegistrationHeat.EntropyFirstLaw
+import Unification.RegistrationHeat.SchwarzschildMechanics
+import Unification.RegistrationHeat.CasiniBound
+import Unification.RegistrationHeat.SpeedLimits
+import Unification.Geometry.FocusingTheorem
 import Unification.RegistrationHeat
 import Unification.Folds
 import Unification.CommitLaw
