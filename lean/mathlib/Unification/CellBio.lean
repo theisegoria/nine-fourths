@@ -5,6 +5,7 @@ import Unification.Anthro.Price
 import Unification.CellBio.Motors
 import Unification.CellBio.Folding.DelayCoverage
 import Unification.CellBio.Folding.DisorderedExchange
+import Unification.CellBio.Folding.CoordinatedCoverage
 import Unification.CellBio.Folding.Basin
 import Unification.CellBio.Origins.WetDry
 import Unification.CellBio.Chemistry.Balance
