@@ -65,7 +65,7 @@ theorem renewing_identity_iff [Fintype X] [Fintype S]
     (forall_congr' fun r => tenure_iff K (owner r) (B r))
 
 /-- At each state and action choose between two kernels. If both give
-the same visible transitions and admit the same reserve potential,
+the same visible transitions and share the same reserve potential,
 every such mixture preserves the visible response and service. -/
 theorem mixed_service [Fintype X] [Fintype S] (read : X → S)
     (K H loss : A → X → X → ℝ) (M : A → S → S → ℝ) (q : A → X → ℝ)
