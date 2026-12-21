@@ -49,8 +49,8 @@ theorem falling_total (h : b+c ≤ 2*a) (hd : 2*d < b+c) :
 
 variable {a b c d : ℝ}
 
-/-- The residual is multiplied by a positive factor below one.
-The factor approaches one near extinction. -/
+/-- Exact multiplier for the residual from the interior equilibrium.
+The convergence proof below bounds it along each positive orbit. -/
 theorem residual (ha : 0 < a) (hd : 0 < d) (hb : d < b) {r : ℝ} (hr : 0 < r) :
     update a b c d r - (c-a)/(b-d) =
       (a+d*r)/(a+b*r) * (r-(c-a)/(b-d)) := by
@@ -62,8 +62,8 @@ theorem residual (ha : 0 < a) (hd : 0 < d) (hb : d < b) {r : ℝ} (hr : 0 < r) :
   have hz := div_mul_cancel₀ (c-a) h.ne'
   linarith only [congrArg (fun t : ℝ => r*t) hz]
 
-/-- Each type does better when rare. Every positive finite starting odds
-then converges geometrically, with a bound depending on the start. -/
+/-- When each type does better when rare, all positive finite starting odds
+converge to the same equilibrium. The proof uses a start-dependent bound. -/
 theorem coexistence (ha : 0 < a) (hd : 0 < d) (hc : a < c) (hb : d < b)
     {r : ℝ} (hr : 0 < r) :
     Tendsto (fun n : ℕ => (update a b c d)^[n] r) atTop (𝓝 ((c-a)/(b-d))) := by

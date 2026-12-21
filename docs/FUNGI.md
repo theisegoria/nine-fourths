@@ -15,8 +15,12 @@ For snowflake yeast, see [fragmentation and recruitment](#when-do-more-fragments
 For mycorrhizal networks, see [particle traffic and cargo](#which-way-does-the-cargo-move).
 
 For changes across transfers, see [rank reversals](#can-one-frequency-forecast-cover-every-line),
-[shared environments](#can-a-changing-environment-explain-the-reversals)
-and [neutral drift](#how-often-can-drift-reverse-the-ranks).
+[shared environments](#can-a-changing-environment-explain-the-reversals),
+[neutral drift](#how-often-can-drift-reverse-the-ranks) and
+[selection with drift](#what-if-selection-brings-the-lines-closer).
+
+[Reproduce the comparisons](#reproducing-the-comparisons) or browse the
+[Lean modules](../lean/mathlib/Unification/CellBio/Fungi).
 
 ## Observations
 
@@ -731,3 +735,69 @@ the data. It omits observation noise and does not estimate selection,
 ancestry, effective population size or the number of generations per
 transfer. A biological interpretation needs independent information
 about those quantities.
+
+## What if selection brings the lines closer?
+
+The deterministic ordering result and the neutral calculation leave
+room for selection and drift to act together. Suppose both founders in
+a mixed pair produce 1 + b units each and like pairs produce one per
+founder. Here b denotes a bonus, so the four coefficients in PairOutput
+are (1, 1 + b, 1 + b, 1). Selection alone moves interior frequencies
+towards one half when b is positive. Independent draws from those
+closer distributions can then exchange the ranks.
+
+[The combined calculation](../checks/verify_fungal_joint.py) applies this
+rule before each of ten independent resampling steps per line. It also
+models the final score as a separate binomial draw from each endpoint,
+using the reported sample sizes of 295 and 500 for lines 16 and 12.
+The table gives the probability of a reversal by at least 29 percentage
+points for those two lines at an illustrative N of 100.
+
+| Mixed-pair bonus | Underlying fractions | Scored fractions |
+|---:|---:|---:|
+| 0 | 0.0566% | 0.0606% |
+| 0.1 | 0.1032% | 0.1133% |
+| 1 | 0.0978% | 0.1598% |
+
+The ordering of the two positive bonuses changes when scoring is included.
+A stronger pull towards the centre can also reduce the spread of the
+underlying fractions. Scoring noise need not raise the probability in
+every case. For example, at N = 20 with no bonus it falls from 5.64% to
+5.34%.
+
+There are five pairs starting at least 37 points apart among the six
+low-relatedness lines without pooled morphotypes. For N = 100 and b = 1
+the chance that at least one of those pairs shows a scored reversal of
+29 points or more lies between 0.1598% and 0.6003% (rounded). The maximum
+individual probability and the sum give the two bounds even when pairs
+share a line. The cutoffs and the pair of interest were chosen from the
+same table. These are sensitivity calculations for specified models.
+They do not correct for that choice or uncertainty in the initial scores.
+Neither the bonus nor N was fitted to the observations.
+
+## Reproducing the comparisons
+
+The [offline suite](../checks/fungal_suite.py) runs the numerical checks
+and follows the fungal imports from the cell biology index. It requires
+Python 3.10 or newer, NumPy and SciPy. Supply the original
+[Figure 1 workbook](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-021-21050-5/MediaObjects/41467_2021_21050_MOESM6_ESM.xlsx)
+and a directory containing the three
+[Figure 4 files](https://github.com/dibbelab/Cycloop/tree/ea26553465cac600f14cbc109b83c9a42da15e39/Computational_Analysis/Cycling/Output_data)
+named in [the phase reader](../checks/verify_fungal_harmonics.py).
+The readers verify the four file digests before analysis. The transfer
+comparison uses [transcribed Table 1 values](../checks/verify_fungal_ranks.py).
+From the repository root run
+
+```sh
+python3 checks/fungal_suite.py /path/to/workbook.xlsx /path/to/Output_data
+```
+
+The catalogue counts four private helper proofs in addition to the 64
+public results. The Lean proofs cover the stated mathematical models. The Python checks
+cover data extraction, reported examples and numerical comparisons. To
+check the proofs through their shared import, run the following from
+the repository root with the project's Lean toolchain and dependencies.
+
+```sh
+(cd lean/mathlib && lake build Unification.CellBio)
+```

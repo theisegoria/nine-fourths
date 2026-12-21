@@ -7,7 +7,9 @@ Draw a first founder at random. With probability p draw the second
 independently from the first founder's communication group, otherwise
 from the whole population. Within each group the focal fraction is x.
 Group weights sum to one. The sampling rule is an assumption. Observed
-communication frequencies alone do not specify it.
+communication frequencies alone do not specify it. Interpret weights as
+nonnegative and p and group fractions as values in the unit interval.
+The gain comparison inherits the linear patch yield assumption.
 -/
 
 noncomputable section

@@ -3,6 +3,14 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-!
+# Counterflow and cargo in a hypha
+
+Pooling counts loses the distinction between opposite crossings within
+a time bin and reversals across bins. Independently bounded loads give
+a separate test for the direction of net cargo transport.
+-/
+
 namespace CellBio.Fungi.NetFlow
 
 private lemma self_eq_min_add_posPart (u v : ℝ) :

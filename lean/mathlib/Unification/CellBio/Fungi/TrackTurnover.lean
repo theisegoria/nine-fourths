@@ -8,6 +8,8 @@ Use unnormalised sums of unit phasors. Their lengths equal cell count
 times mean phase coherence. Leaving and entering tracks can each change
 that length by at most one per track. A larger drop forces a decline
 among the shared tracks even without matching their individual phases.
+This interpretation requires a correct partition into shared and unique
+tracks at each observation.
 -/
 
 namespace CellBio.Fungi.TrackTurnover

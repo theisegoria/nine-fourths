@@ -5,8 +5,8 @@ import Unification.AlignmentArrow
 
 The phase velocity at one time follows the equal-frequency Kuramoto
 field. This local law does not assume that any yeast trace obeys it.
-The directed projection of the second harmonic keeps the phase of the
-second moment relative to the first, even when the reference axis rotates.
+The drift formula uses one real projection of the second harmonic
+relative to the first. This projection alone does not recover the phase.
 -/
 
 noncomputable section

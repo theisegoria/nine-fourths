@@ -38,8 +38,8 @@ theorem allocation_invisible (u x : ℝ) :
   unfold total
   ring
 
-/-- Two declining yield curves agree everywhere. Only the first allocation
-makes both types increase when rare. -/
+/-- The two allocations give the same declining yield curve and move
+initial odds of one third in opposite directions. -/
 theorem same_curve_distinct_drift :
     StrictAntiOn (total 4 2 5 1) (Set.Icc 0 1) ∧
     (∀ x, total 4 2 5 1 x = total 4 4 3 1 x) ∧
