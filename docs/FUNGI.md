@@ -19,6 +19,17 @@ The last comparison uses the whole competition mixture. A nuclear fraction
 inside a fused mycelium has a different denominator. The reported crossover
 belongs to that comparison. It supplies no universal constant for fungi.
 
+## What two tip records can tell us
+
+[TipCoordination](../lean/mathlib/Unification/CellBio/Fungi/TipCoordination.lean)
+uses a common observation window. If each tip is active at two of four
+ticks, they can be active together every time or take turns perfectly.
+For activity sets A and B the number of ticks with exactly one active tip
+is |A| + |B| − 2|A ∩ B|. It cannot exceed either the total active count or
+the total inactive count. Reordering paired ticks preserves this number,
+so an alternating sequence and two long blocks can score equally well.
+The statistic tests complementarity. A test of switching needs temporal order.
+
 ## A model of frequency dependence
 
 [PairOutput](../lean/mathlib/Unification/CellBio/Fungi/PairOutput.lean)
@@ -46,6 +57,34 @@ For example, take (a,b,c,d) = (4,2,5,1). Starting at one quarter B,
 the next fraction is 8/29 and the limiting fraction is one half.
 Expected output falls from 29/8 towards 3. These numbers illustrate
 the model. They were chosen independently of the reported crossover.
+
+## What changes when founders occupy different patches?
+
+[PatchShare](../lean/mathlib/Unification/CellBio/Fungi/PatchShare.lean)
+considers a separate model. Give each patch weight proportional to its
+starting size. Let x denote its focal fraction, m the weighted mean across
+patches and V the weighted variance. Suppose the patch produces B − cx
+units per founder and the focal lineage receives x(B − cx) + kx(1 − x).
+Only use parameters for which both lineages have nonnegative output in
+each patch and pooled output is positive.
+
+After pooling, the focal fraction rises exactly when
+
+**k m(1 − m) > (k + c) V.**
+
+At fixed m and positive k and c, variation between patches reduces the
+within-patch gain from mixed membership and gives less weight among
+descendants to patches with many focal founders. Both effects enter the
+same threshold. For two equally large patches with B = 4, c = 2 and k = 1,
+the starting mean is one half in both rows.
+
+| Initial fractions | Variance | Pooled focal fraction |
+| --- | ---: | ---: |
+| 1/4 and 3/4 | 1/16 | 25/48 |
+| 1/8 and 7/8 | 9/64 | 85/192 |
+
+These are illustrative calculations. Patch variance is a property of the
+initial distribution. The model does not derive it from tip recognition.
 
 ## Interpretation and limits
 

@@ -1,6 +1,6 @@
 """Cross-check paired-founder formulas against direct pooling of ordered pairs."""
 from fractions import Fraction as F
-from itertools import product
+from itertools import product, combinations_with_replacement
 
 
 def pooled(a, b, c, d, x):
@@ -10,7 +10,22 @@ def pooled(a, b, c, d, x):
     return output_b / (output_a + output_b), (output_a + output_b) / 2
 
 
+def patch_checks():
+    for i, j in combinations_with_replacement(range(17), 2):
+        x, y = F(i, 16), F(j, 16)
+        m = (x + y) / 2
+        variance = ((x - m)**2 + (y - m)**2) / 2
+        total = 8 - 2 * (x + y)
+        share = sum(t * (4 - 2*t) + t * (1 - t) for t in (x, y)) / total
+        assert (share - m) * total == 2 * (m * (1 - m) - 3 * variance)
+        if (i, j) == (4, 12):
+            assert share == F(25, 48)
+        if (i, j) == (2, 14):
+            assert share == F(85, 192)
+
+
 def main():
+    patch_checks()
     cases = 0
     for a, b, c, d in product(range(1, 7), repeat=4):
         if c <= a or b <= d:

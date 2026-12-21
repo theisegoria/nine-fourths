@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,543 files**, **44,146 theorems and lemmas**, **905,670 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,545 files**, **44,154 theorems and lemmas**, **905,794 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 28 files, 339 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,303 files, 39,626 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,305 files, 39,634 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 11 files, 195 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
@@ -67,7 +67,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (28 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,303 files, 39,626 theorems/lemmas, 802,952 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,305 files, 39,634 theorems/lemmas, 803,076 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -156,6 +156,8 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Folding/JointRenewal.lean`](../lean/mathlib/Unification/CellBio/Folding/JointRenewal.lean) (47 theorems) — A fresh joint signal can target replacement at fixed mean turnover.
 - [`CellBio/Folding/RenewingIdentity.lean`](../lean/mathlib/Unification/CellBio/Folding/RenewingIdentity.lean) (4 theorems) — Functional identity with continuing turnover — A role has an occupant at each observed state. A change of occupant ends a tenure even if the previous occupant returns later. The deadline counts transitions.
 - [`CellBio/Fungi/PairOutput.lean`](../lean/mathlib/Unification/CellBio/Fungi/PairOutput.lean) (4 theorems) — Frequency dependence in paired founders — Each founder encounters an independent partner from the current population. An A founder produces a or b units with an A or B partner.
+- [`CellBio/Fungi/PatchShare.lean`](../lean/mathlib/Unification/CellBio/Fungi/PatchShare.lean) (5 theorems) — Pooling across fungal patches — Weights describe initial patch sizes. The output of a patch per initial founder is B − c x. The focal lineage receives its proportional share plus k x (1 − x).
+- [`CellBio/Fungi/TipCoordination.lean`](../lean/mathlib/Unification/CellBio/Fungi/TipCoordination.lean) (3 theorems) — Joint tip activity from paired observations — A and B are ticks with a signal at the respective tips. Their symmetric difference counts ticks with exactly one active tip.
 - [`CellBio/Motors/CiliaHopf.lean`](../lean/mathlib/Unification/CellBio/Motors/CiliaHopf.lean) (23 theorems) — Jacobian Signs and Hopf Conditions for Ciliary Sliding Control — **Tier A** — The reduced two-variable dynein system has a transverse trace crossing with positive determinant under the dynamic-recovery...
 - [`CellBio/Motors/ConformationalSpread.lean`](../lean/mathlib/Unification/CellBio/Motors/ConformationalSpread.lean) (34 theorems) — CW/CCW Switching as Conformational Spread on the C-Ring — **Tier A** — standard statistical mechanics and biophysics (1D periodic Ising / conformational spread model of the bacterial flagellar switch complex)...
 - [`CellBio/Motors/Cooption.lean`](../lean/mathlib/Unification/CellBio/Motors/Cooption.lean) (4 theorems) — Stepwise Co-Option Reachability on Subset Assembly Graphs — **Tier A** — elementary finite graph reachability (exaptation / co-option assembly pathways for multi-part molecular machines; cf.

@@ -3,6 +3,8 @@ import Games.Replicator
 import Games.RockPaperScissors
 import Unification.Anthro.Price
 import Unification.CellBio.Fungi.PairOutput
+import Unification.CellBio.Fungi.PatchShare
+import Unification.CellBio.Fungi.TipCoordination
 import Unification.CellBio.Motors
 import Unification.CellBio.Folding.DelayCoverage
 import Unification.CellBio.Folding.DisorderedExchange
