@@ -90,6 +90,40 @@ The next share rises in one model and falls in the other. Where the
 output law acts matters even when the composition, sampling law, output
 coefficients and total production agree.
 
+## What can a pooled protein trace reveal?
+
+[Live imaging in Neurospora](https://pubmed.ncbi.nlm.nih.gov/42154498/)
+found heterogeneous expression of the clock gene *frq*, synchronous
+nuclear localisation of its protein FRQ and exchange of clock components.
+These are three distinct observations. Consider what would survive if
+only the total nuclear signal were retained.
+
+[ClockExchange](../lean/mathlib/Unification/CellBio/Fungi/ClockExchange.lean)
+isolates one process. Two nuclei initially contain amounts x and y.
+In a short interval without synthesis each retains a fraction a or b
+of its starting amount, with an additional net transfer q(x − y) from
+the first to the second. Take 0 ≤ q ≤ min(a,b) and a,b ≤ 1. The first
+total after the update is ax + by for every q.
+
+* With equal retention, the total after n intervals is aⁿ(x + y).
+  The difference is (a − 2q)ⁿ(x − y). For a = 1, a pair starting at
+  (1,0) can stay there, equalise in one step or swap places at every
+  step. The pooled trace is constantly one in all three cases.
+* With unequal known retention, two successive totals determine both
+  initial amounts. Changing the transfer coefficient from r to q changes
+  the third total by (b − a)(q − r)(x − y). A difference in retention
+  makes internal exchange visible when the starting amounts differ.
+  Near equal retention the reconstruction amplifies measurement error.
+
+This directly applies the physics library's kernel criterion. The hidden
+difference (1,−1) stays hidden precisely when a = b. Under that condition
+even an arbitrarily long exact total cannot distinguish persistent
+heterogeneity from complete mixing. The example models redistribution
+during a fixed interval. It leaves synthesis, feedback, cytoplasmic
+storage and the origin of the daily rhythm open. The coefficients are
+illustrative. [Exact arithmetic checks](../checks/verify_fungal_exchange.py)
+cover 1,375 traces.
+
 ## Comparison with the physics model
 
 The [physics premises](ONTOLOGY.md) describe a reversible whole, local

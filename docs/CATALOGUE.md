@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,559 files**, **44,214 theorems and lemmas**, **906,890 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,560 files**, **44,219 theorems and lemmas**, **906,977 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 28 files, 339 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,319 files, 39,694 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,320 files, 39,699 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 11 files, 195 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
@@ -67,7 +67,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (28 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,319 files, 39,694 theorems/lemmas, 804,172 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,320 files, 39,699 theorems/lemmas, 804,259 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -156,6 +156,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Folding/JointRenewal.lean`](../lean/mathlib/Unification/CellBio/Folding/JointRenewal.lean) (47 theorems) — A fresh joint signal can target replacement at fixed mean turnover.
 - [`CellBio/Folding/RenewingIdentity.lean`](../lean/mathlib/Unification/CellBio/Folding/RenewingIdentity.lean) (4 theorems) — Functional identity with continuing turnover — A role has an occupant at each observed state. A change of occupant ends a tenure even if the previous occupant returns later. The deadline counts transitions.
 - [`CellBio/Fungi/Assortment.lean`](../lean/mathlib/Unification/CellBio/Fungi/Assortment.lean) (5 theorems) — Communication groups and paired founders — Draw a first founder at random. With probability p draw the second independently from the first founder's communication group, otherwise from the whole population.
+- [`CellBio/Fungi/ClockExchange.lean`](../lean/mathlib/Unification/CellBio/Fungi/ClockExchange.lean) (5 theorems) — What a pooled clock protein measurement can resolve — Two nuclear compartments retain fractions a and b of their initial amounts. A net transfer q times the initial difference moves between them.
 - [`CellBio/Fungi/ClusterRenewal.lean`](../lean/mathlib/Unification/CellBio/Fungi/ClusterRenewal.lean) (4 theorems) — Recruitment timing in a cluster life cycle — Compare successful recruits by age of the parent cluster. A uniform one-step delay and a common multiplier on viable recruitment are model assumptions.
 - [`CellBio/Fungi/GroupYield.lean`](../lean/mathlib/Unification/CellBio/Fungi/GroupYield.lean) (6 theorems) — What changing partners can explain — All founders enter pairs with equal weight. A mixed pair contributes the average of its two members' outputs. Pairing may depend on the population composition.
 - [`CellBio/Fungi/NetFlow.lean`](../lean/mathlib/Unification/CellBio/Fungi/NetFlow.lean) (5 theorems) — Counterflow and cargo in a hypha — Pooling counts loses the distinction between opposite crossings within a time bin and reversals across bins.
