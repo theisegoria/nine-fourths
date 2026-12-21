@@ -24,7 +24,40 @@ def patch_checks():
             assert share == F(85, 192)
 
 
+def group_checks():
+    """Enumerate ordered draws by origin and lineage independently of the moments."""
+    count = 0
+    for weights, shares in [
+        ([F(1, 2)] * 2, [F(1, 6), F(5, 6)]),
+        ([F(1, 3), F(2, 3)], [F(1, 3)] * 2),
+        ([F(1, 6), F(1, 3), F(1, 2)], [F(0), F(2, 3), F(1)]),
+        ([F(1)], [F(0)]),
+        ([F(1)], [F(1)]),
+    ]:
+        m = sum(w*x for w, x in zip(weights, shares))
+        g = sum(w*(x-m)**2 for w, x in zip(weights, shares))
+        for j in range(13):
+            p = F(j, 12)
+            masses = [F(0)] * 3
+            for i, u in enumerate(shares):
+                for h, v in enumerate(shares):
+                    pair = weights[i] * ((1-p)*weights[h] + p*(i == h))
+                    for first, second in product((0, 1), repeat=2):
+                        masses[first+second] += pair * (u if first else 1-u) * (v if second else 1-v)
+            assert min(masses) >= 0 and sum(masses) == 1
+            assert masses[2] == m*m + p*g
+            total = sum(w*(2-F(i, 2)) for i, w in enumerate(masses))
+            focal = F(5, 4)*masses[1] + masses[2]
+            assert total == 2-m
+            assert 2*(focal-m*total) == m*(1-m)-3*p*g
+            if g == F(1, 9) and m == F(1, 2):
+                assert focal / total == m + (3-4*p)/36
+            count += 1
+    print(f"{count} group and preference combinations checked by ordered draws")
+
+
 def main():
+    group_checks()
     patch_checks()
     cases = 0
     for a, b, c, d in product(range(1, 7), repeat=4):
