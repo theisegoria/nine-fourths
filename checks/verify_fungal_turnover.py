@@ -41,6 +41,10 @@ def analyze(name, folder):
         shared = (cb/n)**2-(ca/n)**2
         entry_term = rb**2-(cb/n)**2
         assert abs(exit_term+shared+entry_term-(rb**2-ra**2)) < EPS
+        for delta in (0.001, 0.01, 0.05):
+            counts[f'whole>{delta}'] += int(ra**2-rb**2 > delta)
+            counts[f'shared>{delta}'] += int(-shared > delta)
+            counts[f'both>{delta}'] += int(ra**2-rb**2 > delta and -shared > delta)
         for key, include in [('shared', True), ('large', n >= 20),
                              ('same', a.keys() == b.keys())]:
             if not include:

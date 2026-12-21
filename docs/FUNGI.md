@@ -6,6 +6,11 @@ spores assigned to a lineage and the colony's total output. To compare
 signalling across partners, retain which observations occurred together.
 A separate activity count for each tip loses that information.
 
+For population data, see the [yield comparison](#a-check-against-the-published-yields).
+For budding yeast, see the [phase records](#what-a-single-synchrony-score-misses),
+[tracking analysis](#how-much-can-changing-membership-explain) and
+[forecast comparison](#retrospective-forecast-comparison).
+
 ## Observations
 
 | Scale | Reported result | Distinction to retain |
@@ -127,7 +132,7 @@ straight line joining the two pure-population yields. For fixed outputs,
 
 Here a, b, c and d have the meanings in the paired-founder table.
 Both lineages having an advantage when rare puts every interior yield
-above the line. A linear yield cannot give both strict advantages.
+above the line. With fixed pair outputs, a linear yield cannot give both strict advantages.
 Even without those advantages, the difference cannot change sign inside
 the interval. Conversely, redistributing a mixed pair’s output between
 the two lineages can reverse their relative success without changing
@@ -225,8 +230,8 @@ ten frequencies. Each point uses the inset’s own error bar.
 All eight interior inset means lie below the line joining the inset’s own
 endpoints. All eight sensitivity ranges include zero. The inset samples
 a narrower range of mixtures, so it cannot settle the high-frequency
-crossing seen in the main panel. The cubic’s better fit on the main panel
-did not transfer by either measure. This retrospective check offers no
+crossing seen in the main panel. Without recalibration for differences between experiments, the cubic
+from the main panel performed worse on both inset measures. This retrospective check offers no
 basis for inferring a three-founder mechanism.
 
 ### Why a cubic cannot identify the mechanism
@@ -368,9 +373,20 @@ change. A fall among retained tracks can coexist with a rise overall.
 
 Across the 1,240 transitions retaining at least 20 labels, 709 have a
 shared-track decline. Of the 608 full-frame declines in that subset,
-451 persist among the shared tracks. A drop means a decrease in S
-larger than 10⁻¹². Repeated frames and overlapping cohorts make these
-descriptive counts dependent.
+451 persist among the shared tracks. A drop means a decrease in estimated S larger than 10⁻¹². This cutoff
+guards against floating-point roundoff. It cannot distinguish changes
+in the underlying phases from estimation noise. Repeated frames and
+overlapping cohorts make these descriptive counts dependent.
+
+The following sensitivity check applies larger absolute cutoffs to the
+same 1,346 comparisons. The last column requires both decreases to exceed
+the stated cutoff on the same step. None is a calibrated noise threshold.
+
+| Cutoff in squared coherence | Full-frame drops | Shared-track drops | Both |
+| ---: | ---: | ---: | ---: |
+| 0.001 | 633 | 710 | 449 |
+| 0.01 | 421 | 394 | 246 |
+| 0.05 | 108 | 88 | 55 |
 
 [TrackTurnover](../lean/mathlib/Unification/CellBio/Fungi/TrackTurnover.lean)
 also gives a test requiring only the two aggregate readings and overlap
