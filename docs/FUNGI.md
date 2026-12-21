@@ -14,6 +14,8 @@ For budding yeast, see the [phase records](#what-a-single-synchrony-score-misses
 For snowflake yeast, see [fragmentation and recruitment](#when-do-more-fragments-compensate-for-a-delay).
 For mycorrhizal networks, see [particle traffic and cargo](#which-way-does-the-cargo-move).
 
+For changes across transfers, see [rank reversals](#can-one-frequency-forecast-cover-every-line).
+
 ## Observations
 
 | Scale | Reported result | Distinction to retain |
@@ -566,3 +568,62 @@ does not settle who wins under frequency-dependent competition.
 
 Run `python3 checks/verify_fungal_renewal.py` for exact comparisons
 across 16,128 constructed cases.
+
+## Can one frequency forecast cover every line?
+
+In [Bastiaans et al. (2016), Table 1](https://doi.org/10.1038/ncomms11435),
+two *Neurospora* lines in the low-relatedness treatment exchanged ranks.
+In line 16 the frequency of the low-yield morphotype rose from 15% at
+transfer 31 to 38% at transfer 41. In line 12 it fell from 52% to 9%.
+These frequencies describe scored cultures. They do not directly measure
+the fraction of nuclei within a mycelium.
+
+[RankReversal](../lean/mathlib/Unification/CellBio/Fungi/RankReversal.lean)
+shows that the paired-founder model preserves frequency order across
+any common number of updates with shared coefficients, provided a > 0
+and the other outputs are nonnegative. This holds even when both types
+benefit from rarity. Two populations can approach one another without
+ever crossing. The gaps in this example are large enough to
+distinguish these possibilities. Moving each of the four observations
+by less than 14.5 percentage points preserves the reversal. This bound
+uses half the smaller of the two gaps, 37 and 29 points.
+
+### How well could a more flexible curve do?
+
+Hold the starting values fixed. Among *all* nondecreasing forecasts,
+the smallest possible maximum absolute error is half the largest downward
+gap between end values ordered by start. Any fitted pair must absorb
+that gap. Conversely, at each start take the largest observed end value
+at or below that start, subtract the error allowance and clip at zero.
+The proof of `fit_iff` shows why that single curve suffices.
+
+| Lines in Table 1 | Largest reversal | Best maximum error | Lower bound allowing rounding |
+|---|---|---:|---:|
+| All eight low-relatedness lines | 13 and 9 | 32 points | 31.63 points |
+| Six after excluding pooled morphotypes | 16 and 15 | 16.5 points | 16.10 points |
+| Three listed high-relatedness lines | None | 0 | 0 |
+
+The rounding check allows every integer count consistent with the
+reported sample size and nearest percentage, including ties. Lines 11
+and 13 combine multiple morphotypes. The 16 versus 15 comparison depends
+on a small initial gap, which is why the two-time check above uses lines
+16 and 12. The table includes only lines with qualifying morphotypes.
+A perfect fit to three selected lines cannot establish a treatment effect.
+
+[Reproduce the calculations](../checks/verify_fungal_ranks.py) with
+`python3 checks/verify_fungal_ranks.py`. As a separate sensitivity check,
+assume independent binomial draws within each line and time, with fixed
+classification. Exact one-sided binomial tails place the initial proportions
+for lines 16 and 12 on opposite sides of 30%, and the final proportions
+on opposite sides of 23% in reverse order. Each worst-case tail is below
+0.05/64, using two tails for 16 lines at two times. This amounts to
+inverting simultaneous conservative binomial intervals. Dependence among
+cultures or changing classification can invalidate that interpretation.
+The deterministic error bounds require no sampling model.
+
+**Thesis.** The same frequency label can group different biological
+states. To decide whether it is useful for forecasting, check whether a
+single update law transfers across lines. A rank reversal leaves several
+possibilities open, including different morphotypes, differing partner
+composition, stochastic change and a shared law that is nonmonotone.
+It gives no estimate of the number of hidden variables.
