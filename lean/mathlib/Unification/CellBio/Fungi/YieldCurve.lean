@@ -51,6 +51,21 @@ theorem same_curve_distinct_drift :
   · norm_num [update]
   · norm_num [update]
 
+/-- Interior mixtures cannot lie on opposite sides of the endpoint chord
+for a single fixed allocation. The hypotheses can use any two frequencies. -/
+theorem no_opposite_gaps {x y : ℝ} (hx : x ∈ Set.Ioo (0 : ℝ) 1)
+    (hy : y ∈ Set.Ioo (0 : ℝ) 1)
+    (below : total a b c d x < (1-x)*total a b c d 0 + x*total a b c d 1)
+    (above : (1-y)*total a b c d 0 + y*total a b c d 1 < total a b c d y) :
+    False := by
+  have hn := sub_neg.mpr below
+  have hp := sub_pos.mpr above
+  rw [chord_gap] at hn hp
+  rcases le_total 0 ((c-a)+(b-d)) with h | h
+  · exact hn.not_ge (mul_nonneg (mul_pos hx.1 (sub_pos.mpr hx.2)).le h)
+  · exact hp.not_ge (mul_nonpos_of_nonneg_of_nonpos (mul_pos hy.1 (sub_pos.mpr hy.2)).le h)
+
+#print axioms no_opposite_gaps
 #print axioms chord_gap
 #print axioms midpoint_excess_iff
 #print axioms linear_excludes_mutual_invasion
