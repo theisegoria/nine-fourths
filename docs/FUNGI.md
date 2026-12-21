@@ -1,5 +1,7 @@
 # Fungal coordination and reproductive conflict
 
+[What counts as one fungus?](FUNGAL_ONTOLOGY.md) connects the molecular studies to the physics assumptions.
+
 In *Neurospora crassa*, a lineage can gain a larger share of a shrinking
 spore pool. To compare success across scales, retain both the fraction of
 spores assigned to a lineage and the colony's total output. To compare
@@ -792,7 +794,7 @@ From the repository root run
 python3 checks/fungal_suite.py /path/to/workbook.xlsx /path/to/Output_data
 ```
 
-The catalogue counts four private helper proofs in addition to the 64
+The catalogue counts four private helper proofs in addition to the 68
 public results. The Lean proofs cover the stated mathematical models. The Python checks
 cover data extraction, reported examples and numerical comparisons. To
 check the proofs through their shared import, run the following from

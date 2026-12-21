@@ -10,7 +10,7 @@ import Unification.CellBio.Fungi.PhaseWitness
 import Unification.CellBio.Fungi.TrackTurnover
 import Unification.CellBio.Fungi.PhaseHarmonics
 import Unification.CellBio.Fungi.YieldContrast
-import Unification.CellBio.Fungi.Assortment
+import Unification.CellBio.Fungi.ReproductiveUnit
 import Unification.CellBio.Fungi.TipCoordination
 import Unification.CellBio.Motors
 import Unification.CellBio.Folding.DelayCoverage
