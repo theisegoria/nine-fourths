@@ -2,6 +2,7 @@ import NeuroImaging.Bio
 import Games.Replicator
 import Games.RockPaperScissors
 import Unification.Anthro.Price
+import Unification.CellBio.Fungi.NetFlow
 import Unification.CellBio.Fungi.PhaseWitness
 import Unification.CellBio.Fungi.TrackTurnover
 import Unification.CellBio.Fungi.PhaseHarmonics
