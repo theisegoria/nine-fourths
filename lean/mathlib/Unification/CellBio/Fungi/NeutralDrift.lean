@@ -3,8 +3,8 @@ import Unification.Anthro.Price
 /-!
 # Large rank changes under drift
 
-For two observed fractions, a positive gap threshold distinguishes the two
-opposite fixation outcomes. Bound the discrepancy before fixation by the
+For two observed fractions, a gap threshold strictly between zero and one
+distinguishes the two opposite fixation outcomes. Bound the discrepancy before fixation by the
 remaining within-line variation. The bound itself allows dependence.
 -/
 

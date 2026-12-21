@@ -52,7 +52,8 @@ theorem triple_gap (a b c d x : ℝ) :
   ring
 
 /-- The same curve also arises from independent pairs with a mixed
-output that depends linearly on the surrounding composition. -/
+output that depends linearly on the surrounding composition. Biological
+use requires checking that this output stays nonnegative. -/
 theorem contextual_pair (a b c d x : ℝ) :
     triple a b c d x =
       paired a ((1-x)*((3*b-a)/2)+x*((3*c-d)/2)) d x (2*x*(1-x)) := by
