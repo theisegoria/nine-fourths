@@ -40,8 +40,8 @@ theorem transverse (C S x : ℝ) :
   have h : Real.sin x ^ 2 = 1 - Real.cos x ^ 2 := by
     linarith only [Real.sin_sq_add_cos_sq x]
   ring_nf
-  <;> rw [h]
-  <;> ring
+  rw [h]
+  ring
 
 /-- Instantaneous slope of squared coherence. No integration or
 forecast accuracy is assumed. All cells have the same intrinsic rate. -/
@@ -73,7 +73,7 @@ theorem slope (hN : 1 ≤ N) (θ : ℝ → Fin N → ℝ) (K ω t : ℝ)
       2*C*(∑ i, -Real.sin (θ t i)*v i) + 2*S*(∑ i, Real.cos (θ t i)*v i) =
       K/(N : ℝ)*((N : ℝ)*(C^2+S^2) - (∑ i, ((C^2-S^2)*Real.cos (2*θ t i) +
         2*C*S*Real.sin (2*θ t i)))) := by
-    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    rw [Finset.mul_sum _ _ (2*C), Finset.mul_sum _ _ (2*S), ← Finset.sum_add_distrib]
     calc
       _ = ∑ i, (2*ω*(S*Real.cos (θ t i)-C*Real.sin (θ t i)) +
           K/(N : ℝ)*(C^2+S^2-((C^2-S^2)*Real.cos (2*θ t i)+2*C*S*Real.sin (2*θ t i)))) := by
@@ -95,6 +95,38 @@ theorem slope (hN : 1 ≤ N) (θ : ℝ → Fin N → ℝ) (K ω t : ℝ)
   field_simp
   <;> ring
 
+/-- The moment appearing in the slope is bounded by squared coherence. -/
+theorem projection_le (hN : 1 ≤ N) (θ : Fin N → ℝ) :
+    projection θ ≤ orderParamSq θ := by
+  let C := ∑ i, Real.cos (θ i)
+  let S := ∑ i, Real.sin (θ i)
+  have hn : 0 < (N : ℝ) := by exact_mod_cast (show 0 < N from hN)
+  unfold projection
+  apply (div_le_iff₀ (pow_pos hn 3)).mpr
+  calc
+    _ ≤ ∑ _i : Fin N, (C^2+S^2) := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      have h := transverse C S (θ i)
+      have hp : 0 ≤ 2*(S*Real.cos (θ i) - C*Real.sin (θ i))^2 :=
+        mul_nonneg (by norm_num) (sq_nonneg _)
+      rw [h] at hp
+      exact sub_nonneg.mp hp
+    _ = _ := by
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+        show C^2+S^2 = _ from cartesian hN θ]
+      ring
+
+/-- A decline in exact squared coherence cannot occur on a fixed,
+equal-frequency trajectory with nonnegative coupling. -/
+theorem no_decline (hN : 1 ≤ N) (θ : ℝ → Fin N → ℝ) (K ω : ℝ) (hk : 0 ≤ K)
+    (motion : ∀ t i, HasDerivAt (fun u => θ u i)
+      (kuramotoField K (fun _ => ω) (θ t) i) t) :
+    Monotone (fun u => orderParamSq (θ u)) :=
+  monotone_of_hasDerivAt_nonneg (fun t => slope hN θ K ω t (motion t))
+    (fun t => mul_nonneg hk (sub_nonneg.mpr (projection_le hN (θ t))))
+
+#print axioms projection_le
+#print axioms no_decline
 #print axioms cartesian
 #print axioms transverse
 #print axioms slope
