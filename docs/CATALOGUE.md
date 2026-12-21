@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,557 files**, **44,207 theorems and lemmas**, **906,734 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,558 files**, **44,210 theorems and lemmas**, **906,805 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 28 files, 339 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,317 files, 39,687 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,318 files, 39,690 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 11 files, 195 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
@@ -67,7 +67,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (28 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,317 files, 39,687 theorems/lemmas, 804,016 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,318 files, 39,690 theorems/lemmas, 804,087 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -159,6 +159,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Fungi/ClusterRenewal.lean`](../lean/mathlib/Unification/CellBio/Fungi/ClusterRenewal.lean) (4 theorems) — Recruitment timing in a cluster life cycle — Compare successful recruits by age of the parent cluster. A uniform one-step delay and a common multiplier on viable recruitment are model assumptions.
 - [`CellBio/Fungi/GroupYield.lean`](../lean/mathlib/Unification/CellBio/Fungi/GroupYield.lean) (6 theorems) — What changing partners can explain — All founders enter pairs with equal weight. A mixed pair contributes the average of its two members' outputs. Pairing may depend on the population composition.
 - [`CellBio/Fungi/NetFlow.lean`](../lean/mathlib/Unification/CellBio/Fungi/NetFlow.lean) (5 theorems) — Support module.
+- [`CellBio/Fungi/NeutralDrift.lean`](../lean/mathlib/Unification/CellBio/Fungi/NeutralDrift.lean) (3 theorems) — Large rank changes under drift — For two observed fractions, a positive gap threshold distinguishes the two opposite fixation outcomes.
 - [`CellBio/Fungi/PairOutput.lean`](../lean/mathlib/Unification/CellBio/Fungi/PairOutput.lean) (4 theorems) — Frequency dependence in paired founders — Each founder encounters an independent partner from the current population. An A founder produces a or b units with an A or B partner.
 - [`CellBio/Fungi/PatchShare.lean`](../lean/mathlib/Unification/CellBio/Fungi/PatchShare.lean) (3 theorems) — Pooling across fungal patches — Weights describe initial patch sizes. The output of a patch per initial founder is B − c x. The focal lineage receives its proportional share plus k x (1 − x).
 - [`CellBio/Fungi/PhaseDrift.lean`](../lean/mathlib/Unification/CellBio/Fungi/PhaseDrift.lean) (5 theorems) — Directional phase information and instantaneous coherence drift — The phase velocity at one time follows the equal-frequency Kuramoto field. This local law does not assume that any yeast trace obeys it.

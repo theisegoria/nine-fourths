@@ -14,8 +14,9 @@ For budding yeast, see the [phase records](#what-a-single-synchrony-score-misses
 For snowflake yeast, see [fragmentation and recruitment](#when-do-more-fragments-compensate-for-a-delay).
 For mycorrhizal networks, see [particle traffic and cargo](#which-way-does-the-cargo-move).
 
-For changes across transfers, see [rank reversals](#can-one-frequency-forecast-cover-every-line)
-and [shared environments](#can-a-changing-environment-explain-the-reversals).
+For changes across transfers, see [rank reversals](#can-one-frequency-forecast-cover-every-line),
+[shared environments](#can-a-changing-environment-explain-the-reversals)
+and [neutral drift](#how-often-can-drift-reverse-the-ranks).
 
 ## Observations
 
@@ -672,3 +673,61 @@ specified radius. That radius is a sensitivity measure, not a confidence
 interval. Independent sampling of descendants can scramble ranks even
 under identical rules. Line-specific interactions or a different
 frequency response could also account for these data.
+
+## How often can drift reverse the ranks?
+
+Consider lines 16 and 12 in [Bastiaans et al., Table 1](https://doi.org/10.1038/ncomms11435).
+Treat the reported starting fractions 0.15 and 0.52 as exact. Call the
+later fractions X and Y. After ten transfers the reported gap was
+0.38 − 0.09 = 0.29. How often would independent drift alone generate
+that much separation in the opposite direction?
+
+Use the [neutral Wright–Fisher model](https://ocw.mit.edu/courses/hst-508-quantitative-genomics-fall-2005/aad420032640a927d69dc1a8b2a08750_hst508lecture1.pdf)
+as a comparison. Each line independently draws N times from its current
+composition at each step. Assume one such step per transfer. N measures
+the strength of resampling in this model. The number of cultures scored
+in the paper describes observation precision and does not supply N.
+
+| Assumed N | Any reversal X > Y | X − Y ≥ 0.29 | Both X ≥ 0.38 and Y ≤ 0.09 |
+|---:|---:|---:|---:|
+| 5 | 9.48% | 8.29% | 6.95% |
+| 10 | 13.23% | 9.24% | 4.61% |
+| 20 | 13.84% | 5.64% | 1.82% |
+| 50 | 7.96% | 0.901% | 0.183% |
+| 100 | 2.85% | 0.0566% | 0.00544% |
+| 200 | 0.420% | 0.000233% | 0.00000536% |
+
+The first two columns peak at different sizes on this grid. At small N,
+many outcomes are ties at zero or one. Also, only multiples of 1/N can
+occur, so a fixed cutoff can change its meaning abruptly. The third
+column asks for movement past both individual endpoints. A pair can
+have a large gap while missing one endpoint.
+
+### Why some reversals survive long periods of neutral drift
+
+Write H(x) = x(1 − x). [NeutralDrift](../lean/mathlib/Unification/CellBio/Fungi/NeutralDrift.lean)
+proves a bound for any joint distribution on finite support. For a fixed
+threshold 0 < d < 1,
+
+    min(d, 1 − d) |Pr(X − Y ≥ d) − E[X(1 − Y)]| ≤ E[H(X) + H(Y)].
+
+At fixation X and Y each take only zero or one. The indicator of a
+large positive gap then agrees exactly with X(1 − Y). The inequality
+quantifies the error while either line remains mixed.
+
+Under independent neutral sampling the cross moment stays at
+0.15 × (1 − 0.52) = 0.072. The first two binomial moments give a
+factor of 1 − 1/N per step for expected H, as formalised conditionally
+in `variation_decay`. Iterating this identity and taking the limit on
+paper gives **7.2%** for any fixed positive threshold below one as
+time tends to infinity at fixed finite N. The bound need not be tight
+after ten steps. It does not cover the strict zero-threshold event.
+
+[The calculation](../checks/verify_fungal_drift.py) propagates both full
+probability distributions, checks the moments and uses rational arithmetic
+to cross-check the large-gap probability through N = 10. Run it with
+NumPy and SciPy. The comparison selects a pair and thresholds after seeing
+the data. It omits observation noise and does not estimate selection,
+ancestry, effective population size or the number of generations per
+transfer. A biological interpretation needs independent information
+about those quantities.
