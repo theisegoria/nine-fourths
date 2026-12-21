@@ -24,7 +24,7 @@ FILES = {
 }
 
 
-def frames(name, folder):
+def tracked_frames(name, folder):
     if folder:
         data = (folder/name).read_bytes()
     else:
@@ -39,7 +39,15 @@ def frames(name, folder):
         angles = np.atleast_1d(frame.stimaf)
         if angles.size:
             assert angles.ndim == 1 and np.isfinite(angles).all()
-            yield i, angles
+            labels = np.atleast_1d(frame.trackedCELLS)
+            assert labels.shape == angles.shape and np.isfinite(labels).all()
+            assert len(set(labels)) == len(labels) and np.all(labels == labels.astype(int))
+            yield i, labels.astype(int), angles
+
+
+def frames(name, folder):
+    for i, _, angles in tracked_frames(name, folder):
+        yield i, angles
 
 
 def summarize(angles):
