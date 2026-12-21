@@ -6,7 +6,7 @@ before display is rational. Support indices refer to rows sorted by frequency.
 from fractions import Fraction as F
 from math import comb, prod
 
-from verify_fungal_yields import read_rows
+from verify_fungal_yields import gaps, read_workbook, sheet
 
 
 def basis(n, x):
@@ -54,8 +54,9 @@ def certify(rows, support):
 
 
 def main():
-    rows = read_rows()
-    quadratic, _ = certify(rows, [0, 6, 8, 10])
+    workbook = read_workbook()
+    rows = sheet(workbook)
+    quadratic, pair = certify(rows, [0, 6, 8, 10])
     cubic, (a, b, c, d) = certify(rows, [0, 2, 7, 8, 10])
     assert F(999, 1000) < cubic < 1 < quadratic
     # The alternative mixed-pair output is positive over the full interval.
@@ -63,7 +64,16 @@ def main():
     for x in rows:
         mixed = ((1-x)*(3*b-a) + x*(3*c-d))/2
         assert (1-x)**2*a + 2*x*(1-x)*mixed + x**2*d == dot(basis(3, x), (a,b,c,d))
-    print("Both representations coincide at all reported frequencies.")
+    print("Both representations coincide at all main-panel frequencies.")
+    inset = sheet(workbook, inset=True)
+    assert all(g < 0 and lo < 0 < hi for _, g, lo, hi in gaps(inset))
+    for coefs, expected in [(pair, 8), ((a, b, c, d), 7)]:
+        n = len(coefs)-1
+        errors = {x: abs(dot(basis(n, x), coefs)-y)/h for x, (y, h) in inset.items()}
+        hits = sum(v <= 1 for v in errors.values())
+        assert hits == expected
+        print(f"Inset without refitting, degree {n}: {hits}/{len(inset)} inside, "
+              f"maximum {float(max(errors.values())):.5f} half-widths")
 
 
 if __name__ == "__main__":

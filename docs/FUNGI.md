@@ -160,6 +160,89 @@ the linear patch yield above also cannot reproduce the observed curvature
 at fixed m, even if pairing changes. A richer yield model would need an
 independent biological justification.
 
+## Can changing partners explain the crossing?
+
+[GroupYield](../lean/mathlib/Unification/CellBio/Fungi/GroupYield.lean)
+allows any distribution of pair types at each frequency. Suppose every
+founder enters one equally weighted pair. Write v for the fraction of
+pairs that are mixed and h for mean output per founder in a mixed pair.
+Conservation fixes the two pure-pair fractions at 1 − x − v/2 and x − v/2.
+Subtracting the endpoint line gives
+
+**W(x) − L(x) = v [h − (a + d)/2].**
+
+Even if v changes arbitrarily with composition, it cannot be negative.
+So changing partners alone cannot explain a crossing with fixed outputs.
+Unpaired founders, different contributions per patch, and a changing
+environment can all take a population outside these assumptions.
+
+### How much flexibility is needed?
+
+Compare two descriptive models on the 11 main Figure 1b means. Within
+each model, founders are independent draws and the mean yield conditional
+on group composition is fixed. Each candidate curve gets a score equal
+to its largest absolute deviation from a reported mean divided by that
+point’s error-bar half-width. A score of one just reaches a bar.
+
+| Independent draws | Lowest possible score | Conditional yields from zero to all focal founders |
+| --- | ---: | --- |
+| Two | 1.328625180 | 4.28466, 2.42200, 0.51770 |
+| Three | 0.999167323 | 4.64734, 2.29940, 2.17318, 0.50504 |
+
+The best quadratic needs bars about 33% wider. The cubic fits with only
+0.083% of a bar to spare at its tightest points. This is an in-sample
+comparison using the printed numbers as given. It is sensitive to rounding
+and cannot establish a biological group size or predict a new sample.
+
+[YieldContrast](../lean/mathlib/Unification/CellBio/Fungi/YieldContrast.lean)
+proves a lower bound. Choose signed weights whose weighted sum against
+each composition probability vanishes. Every predicted curve then has
+weighted sum zero. If y denotes the reported means and e their bar
+half-widths, every score is at least |Σ wᵢ yᵢ| / Σ |wᵢ| eᵢ when the
+denominator is positive.
+
+The [exact arithmetic check](../checks/verify_fungal_contrast.py) verifies
+these cancellations on four frequencies for pairs and five for triples.
+It then finds nonnegative conditional yields attaining the respective
+lower bounds across all 11 frequencies. Lean checks the general triple
+identity and error inequality. Python checks the workbook arithmetic.
+From the repository root run `python3 checks/verify_fungal_contrast.py`.
+The script accepts the original workbook path as an optional argument
+and verifies its digest before reading it.
+
+### A separate experiment in the same paper
+
+The authors describe the Figure 1b inset as a separate experiment.
+After fitting both curves on the main panel, the script reads the
+**Figure 1b (insert)** sheet and evaluates the same coefficients on its
+ten frequencies. Each point uses the inset’s own error bar.
+
+| Main-panel fit | Inset means within one half-width of the prediction | Largest deviation in half-widths |
+| --- | ---: | ---: |
+| Quadratic | 8 of 10 | 1.98107 |
+| Cubic | 7 of 10 | 2.19693 |
+
+All eight interior inset means lie below the line joining the inset’s own
+endpoints. All eight sensitivity ranges include zero. The inset samples
+a narrower range of mixtures, so it cannot settle the high-frequency
+crossing seen in the main panel. The cubic’s better fit on the main panel
+did not transfer by either measure. This retrospective check offers no
+basis for inferring a three-founder mechanism.
+
+### Why a cubic cannot identify the mechanism
+
+For triple outputs a, b, c, d in order of focal founder count, let a mixed
+pair instead have mean output
+
+**h(x) = [(1 − x)(3b − a) + x(3c − d)] / 2.**
+
+With the same pure yields a and d, independent pairs reproduce the full
+triple curve at every x. In the fitted example this mixed output stays
+positive. Group size and the response of a mixed pair to its surroundings
+are therefore distinct explanations of the same aggregate observation.
+An independent record of local group composition and its associated output
+would help separate them.
+
 ## Interpretation and limits
 
 [FractalCooperation](../lean/mathlib/Games/Papers/FractalCooperation.lean)

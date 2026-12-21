@@ -16,22 +16,23 @@ SOURCE = "https://media.springernature.com/original/springer-static/esm/art%3A10
 DIGEST = "db13e4f00013d3bcd63c3d0c2f85710af22f38c018c14bdecc484c5c29abc47e"
 
 
-def sheet(data):
+def sheet(data, *, inset=False):
+    number, title, size = (4, "Figure 1b (insert)", 10) if inset else (3, "Figure 1b", 11)
     if sha256(data).hexdigest() != DIGEST:
         raise ValueError("Workbook changed. Review the source and column meanings.")
     with ZipFile(BytesIO(data)) as book:
         names = ET.fromstring(book.read("xl/workbook.xml")).findall(".//{*}sheet")
-        assert names[2].get("name") == "Figure 1b"
+        assert names[number-1].get("name") == title
         labels = ["".join(item.itertext()) for item in ET.fromstring(book.read("xl/sharedStrings.xml"))]
         cells = {}
-        for cell in ET.fromstring(book.read("xl/worksheets/sheet3.xml")).findall(".//{*}c"):
+        for cell in ET.fromstring(book.read(f"xl/worksheets/sheet{number}.xml")).findall(".//{*}c"):
             value = cell.findtext("{*}v")
             if value:
                 cells[cell.get("r")] = labels[int(value)] if cell.get("t") == "s" else F(value)
-    assert cells["A1"] == "Figure 1b"
+    assert cells["A1"] == title
     assert [cells[col+"2"] for col in "BCD"] == ["so_start_freq", "avg", "CI95"]
-    rows = {cells[f"B{i}"]: (cells[f"C{i}"], cells[f"D{i}"]) for i in range(3, 14)}
-    assert len(rows) == 11 and min(rows) == 0 and max(rows) == 1
+    rows = {cells[f"B{i}"]: (cells[f"C{i}"], cells[f"D{i}"]) for i in range(3, size+3)}
+    assert len(rows) == size and min(rows) == 0 and max(rows) == 1
     return rows
 
 
@@ -45,17 +46,17 @@ def gaps(rows):
             yield x, gap, gap-radius, gap+radius
 
 
-def read_rows():
+def read_workbook():
     if len(sys.argv) == 2:
         data = Path(sys.argv[1]).read_bytes()
     else:
         with urlopen(SOURCE, timeout=30) as response:
             data = response.read(5_000_001)
-    return sheet(data)
+    return data
 
 
 def main():
-    results = list(gaps(read_rows()))
+    results = list(gaps(sheet(read_workbook())))
     print("initial fraction, gap, lower, upper")
     for row in results:
         print(", ".join(f"{float(v):.5f}" for v in row))
