@@ -14,7 +14,8 @@ For budding yeast, see the [phase records](#what-a-single-synchrony-score-misses
 For snowflake yeast, see [fragmentation and recruitment](#when-do-more-fragments-compensate-for-a-delay).
 For mycorrhizal networks, see [particle traffic and cargo](#which-way-does-the-cargo-move).
 
-For changes across transfers, see [rank reversals](#can-one-frequency-forecast-cover-every-line).
+For changes across transfers, see [rank reversals](#can-one-frequency-forecast-cover-every-line)
+and [shared environments](#can-a-changing-environment-explain-the-reversals).
 
 ## Observations
 
@@ -627,3 +628,47 @@ single update law transfers across lines. A rank reversal leaves several
 possibilities open, including different morphotypes, differing partner
 composition, stochastic change and a shared law that is nonmonotone.
 It gives no estimate of the number of hidden variables.
+
+## Can a changing environment explain the reversals?
+
+In the same [published table](https://doi.org/10.1038/ncomms11435),
+lines 15 and 9 kept their order (16% versus 87%, then 5% versus 36%).
+Lines 16 and 12 reversed theirs. None of these four lines pools the
+multiple morphotypes flagged in the table. The combination of outcomes
+is more informative than either pair alone.
+
+[SharedSchedule](../lean/mathlib/Unification/CellBio/Fungi/SharedSchedule.lean)
+lets all four paired-founder outputs change every round. After reproduction,
+a fraction u of type A switches to B and a fraction v of B switches to A.
+Both fractions can also change every round. Every line experiences the same
+sequence. This is a deterministic model of expected proportions. Mutation
+is one possible interpretation of switching. The table supplies no mutation
+rates.
+
+The selection step strictly preserves order for finite nonnegative odds
+when a and c are positive and b and d are nonnegative. In frequencies the
+switching step sends p to u + (1 − u − v)p. In odds, `run_gap` proves
+that the final difference between two lines equals their initial difference
+times a strictly positive factor times the product of (1 − u − v) across
+rounds. The positive factor can depend on the pair. The product is shared.
+The model assumes u < 1 to keep odds finite.
+
+* A positive product preserves every strict rank.
+* A negative product reverses every strict rank.
+* A zero product makes all lines coincide from then on.
+
+For lines 15 and 9, reversing or erasing the order requires at least 15.5
+percentage points of error somewhere across the four observations. For
+lines 16 and 12, preserving or erasing the order requires at least 14.5.
+Thus even allowing either sign, no shared schedule fits all four lines
+with every error below **14.5 percentage points**. This is a lower bound.
+The model need not attain it.
+
+[The exact check](../checks/verify_fungal_switching.py) pools offspring
+directly for 3,375 three-round schedules and tests all six pairs among
+four starting odds. It also checks both orientations against Table 1.
+The calculation allows arbitrary error in either direction up to the
+specified radius. That radius is a sensitivity measure, not a confidence
+interval. Independent sampling of descendants can scramble ranks even
+under identical rules. Line-specific interactions or a different
+frequency response could also account for these data.
