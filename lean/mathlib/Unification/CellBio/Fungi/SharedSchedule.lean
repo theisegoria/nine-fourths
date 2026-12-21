@@ -63,7 +63,9 @@ theorem selection_gap (t : Round) (hr : 0 ≤ r) (hs : 0 ≤ s) :
       (mul_pos t.ha t.hc) (mul_nonneg (mul_nonneg t.ha.le t.hd) (add_nonneg hr hs)))
       (mul_nonneg (mul_nonneg (mul_nonneg t.hb t.hd) hr) hs)) (mul_pos ds dr)
   · unfold update
-    field_simp
+    rw [div_mul_eq_mul_div, eq_div_iff (mul_pos ds dr).ne', sub_mul,
+      ← mul_assoc, div_mul_cancel₀ _ ds.ne',
+      mul_comm (t.a + t.b*s) (t.a + t.b*r), ← mul_assoc, div_mul_cancel₀ _ dr.ne']
     ring
 
 theorem step_gap (t : Round) (hr : 0 ≤ r) (hs : 0 ≤ s) :
