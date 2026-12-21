@@ -88,6 +88,78 @@ the starting mean is one half in both rows.
 These are illustrative calculations. Patch variance is a property of the
 initial distribution. The model does not derive it from tip recognition.
 
+## When communication groups matter
+
+[Assortment](../lean/mathlib/Unification/CellBio/Fungi/Assortment.lean)
+connects partner choice to the patch comparison. Draw the first founder
+at random. With probability p, draw the second independently from the
+first founder’s communication group. Otherwise draw independently from
+the whole population. Each pair forms a patch. This is a proposed sampling
+law. Heller et al. report cross-group communication, including a group
+that interacts with several others. A group label alone cannot specify
+the probability of forming a pair.
+
+Let m be the population fraction of the focal lineage and G the variance
+of that fraction across communication groups, weighted by group size.
+The probability that both founders are focal is m² + pG. The variance
+of the focal fraction **among pairs** is therefore [m(1−m) + pG]/2.
+The distinction matters even under random pairing, which leaves a
+sampling variance of m(1−m)/2. Substituting in the patch result gives
+the exact condition for an increase in focal share,
+
+**(k − c)m(1 − m) > (k + c)pG.**
+
+When every group has the same composition, preference has no effect on
+this comparison. For two equally common groups with focal fractions 1/6
+and 5/6, take B = 2, c = 1 and k = 2. The next share is 1/2 + (3 − 4p)/36.
+It rises to 7/12 under random pairing and falls to 17/36 under exclusive
+within-group pairing. The direction changes at p = 3/4. This example
+holds the composition of the groups fixed for one round. It does not
+predict how those groups form or persist.
+
+## A check against the published yields
+
+[YieldCurve](../lean/mathlib/Unification/CellBio/Fungi/YieldCurve.lean)
+gives a diagnostic for the independent pairing model. Let L(x) be the
+straight line joining the two pure-population yields. For fixed outputs,
+
+**W(x) − L(x) = x(1 − x)[(c − a) + (b − d)].**
+
+Here a, b, c and d have the meanings in the paired-founder table.
+Both lineages having an advantage when rare puts every interior yield
+above the line. A linear yield cannot give both strict advantages.
+Even without those advantages, the difference cannot change sign inside
+the interval. Conversely, redistributing a mixed pair’s output between
+the two lineages can reverse their relative success without changing
+any total yield. A declining yield alone cannot diagnose exploitation.
+
+The [published source workbook](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-021-21050-5/MediaObjects/41467_2021_21050_MOESM6_ESM.xlsx)
+contains a main sheet named **Figure 1b** and a separate inset. The
+[reproduction script](../checks/verify_fungal_yields.py) checks the
+workbook digest and uses the main sheet only. It uses the recorded
+starting fractions and the reported yield scale. Six of nine interior
+means lie below the endpoint line and three above. The observed means
+therefore cannot be interpolated exactly by a single fixed pair law.
+
+For each mean y with plotted half-width h, allow y to range from y − h
+to y + h. Vary both endpoint means over their own bars as well. The
+following are all the interior points whose gap retains its sign.
+
+| Starting fraction | Mean minus line | Smallest gap | Largest gap |
+| ---: | ---: | ---: | ---: |
+| 0.25373 | −0.74540 | −1.44354 | −0.04726 |
+| 0.49223 | −0.25212 | −0.48752 | −0.01671 |
+| 0.78502 | +0.28469 | +0.00871 | +0.56067 |
+
+These are sensitivity ranges at fixed starting fractions. The authors
+report pointwise 95% confidence intervals from three biological replicates.
+The ranges share endpoints and have no assigned simultaneous confidence
+level. The comparison neither rejects a population law at a specified
+significance level nor identifies a cause of the departures. In particular,
+the linear patch yield above also cannot reproduce the observed curvature
+at fixed m, even if pairing changes. A richer yield model would need an
+independent biological justification.
+
 ## Interpretation and limits
 
 [FractalCooperation](../lean/mathlib/Games/Papers/FractalCooperation.lean)
