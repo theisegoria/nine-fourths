@@ -57,8 +57,10 @@ theorem residual (ha : 0 < a) (hd : 0 < d) (hb : d < b) {r : ℝ} (hr : 0 < r) :
   have h := sub_pos.mpr hb
   have h' : 0 < a+b*r := add_pos ha (mul_pos (hd.trans hb) hr)
   unfold update
-  field_simp
-  <;> ring
+  rw [div_sub' h'.ne', div_mul_eq_mul_div]
+  apply congrArg (fun t : ℝ => t / (a+b*r))
+  have hz := div_mul_cancel₀ (c-a) h.ne'
+  linarith only [congrArg (fun t : ℝ => r*t) hz]
 
 /-- Each type does better when rare. Every positive finite starting odds
 then converges geometrically, with a bound depending on the start. -/
