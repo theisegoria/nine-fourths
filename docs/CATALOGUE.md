@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,551 files**, **44,179 theorems and lemmas**, **906,241 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,553 files**, **44,188 theorems and lemmas**, **906,378 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 28 files, 339 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,311 files, 39,659 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,313 files, 39,668 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 11 files, 195 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
@@ -67,7 +67,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (28 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,311 files, 39,659 theorems/lemmas, 803,523 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,313 files, 39,668 theorems/lemmas, 803,660 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -161,7 +161,9 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Fungi/PatchShare.lean`](../lean/mathlib/Unification/CellBio/Fungi/PatchShare.lean) (3 theorems) — Pooling across fungal patches — Weights describe initial patch sizes. The output of a patch per initial founder is B − c x. The focal lineage receives its proportional share plus k x (1 − x).
 - [`CellBio/Fungi/PhaseDrift.lean`](../lean/mathlib/Unification/CellBio/Fungi/PhaseDrift.lean) (5 theorems) — Directional phase information and instantaneous coherence drift — The phase velocity at one time follows the equal-frequency Kuramoto field. This local law does not assume that any yeast trace obeys it.
 - [`CellBio/Fungi/PhaseHarmonics.lean`](../lean/mathlib/Unification/CellBio/Fungi/PhaseHarmonics.lean) (3 theorems) — Variation in pairwise alignment during the yeast cell cycle — Each frame of estimated cell phases defines a population of ordered pairs, including the diagonal.
+- [`CellBio/Fungi/PhaseWitness.lean`](../lean/mathlib/Unification/CellBio/Fungi/PhaseWitness.lean) (5 theorems) — Equal harmonic magnitudes and different instantaneous slopes — Two eight-cell configurations place all phase estimates on the cardinal axes. Their squared first and second harmonic magnitudes agree exactly.
 - [`CellBio/Fungi/TipCoordination.lean`](../lean/mathlib/Unification/CellBio/Fungi/TipCoordination.lean) (3 theorems) — Joint tip activity from paired observations — A and B are ticks with a signal at the respective tips. Their symmetric difference counts ticks with exactly one active tip.
+- [`CellBio/Fungi/TrackTurnover.lean`](../lean/mathlib/Unification/CellBio/Fungi/TrackTurnover.lean) (4 theorems) — Phase coherence when the tracked population changes — Use unnormalised sums of unit phasors. Their lengths equal cell count times mean phase coherence.
 - [`CellBio/Fungi/YieldContrast.lean`](../lean/mathlib/Unification/CellBio/Fungi/YieldContrast.lean) (2 theorems) — A lower bound for the error of every triple yield curve — A contrast is a weighted sum of reported means. Choose weights for which each of the four composition probabilities sums to zero after weighting.
 - [`CellBio/Fungi/YieldCurve.lean`](../lean/mathlib/Unification/CellBio/Fungi/YieldCurve.lean) (6 theorems) — What a yield curve can rule out — A comparison of a balanced mixture with the two pure populations constrains the sum of the two rare-type advantages in the paired-founder model.
 - [`CellBio/Motors/CiliaHopf.lean`](../lean/mathlib/Unification/CellBio/Motors/CiliaHopf.lean) (23 theorems) — Jacobian Signs and Hopf Conditions for Ciliary Sliding Control — **Tier A** — The reduced two-variable dynein system has a transverse trace crossing with positive determinant under the dynamic-recovery...

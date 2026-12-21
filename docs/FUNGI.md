@@ -327,8 +327,10 @@ instant, the instantaneous derivative is
 For example, count cells at phases 0, π, π/2 and 3π/2 in that order.
 Counts (4, 2, 1, 1) and (2, 0, 3, 3) both give |Z₁| = 1/4 and |Z₂| = 1/2.
 The second harmonic changes sign. At unit coupling the slopes of S are
-1/32 and 3/32. The Python check evaluates this constructed example
-directly from the velocities. It is independent of the recordings.
+1/32 and 3/32. [PhaseWitness](../lean/mathlib/Unification/CellBio/Fungi/PhaseWitness.lean)
+checks the magnitudes and proves the two slopes conditional on the stated
+instantaneous velocity law. The Python check evaluates the same constructed
+example directly from the velocities. It is independent of the recordings.
 
 The formula has no division by S and applies even at zero coherence.
 If the law holds throughout the trajectory with nonnegative K, S cannot
@@ -340,6 +342,57 @@ successive steps of recordings f–j, k–o and p–t respectively. Restricting
 to steps with unchanged cell counts gives 14/32, 11/19 and 18/39.
 Equal counts do not guarantee equal membership. These estimates cannot
 be read literally as exact trajectories of that simple model.
+
+### How much can changing membership explain?
+
+The public [tracking code](https://raw.githubusercontent.com/dibbelab/Cycloop/ea26553465cac600f14cbc109b83c9a42da15e39/Illustrative_Platform_Code/Reference_Oscillator/ctrlRefOsc.m)
+stores labels and phase estimates in the same order after exclusions.
+The [turnover check](../checks/verify_fungal_turnover.py) verifies that
+the arrays have equal lengths and labels are unique in each frame.
+It compares adjacent frames within each recording. Of 90 transitions
+with equal counts, only five have identical sets of labels. One of the
+1,347 transitions has no common labels and is excluded from comparisons
+on the intersection.
+
+Let C be the labels present in both frames. Evaluate squared coherence S
+on the full first frame, restrict to C, advance to the second frame on C,
+then include the new labels. The three changes add exactly to the observed
+change. A fall among retained tracks can coexist with a rise overall.
+
+| Figure 4 panels | Nonempty intersections | Full-frame drops | Shared-track drops | Drops in both | Forced by bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| f–j | 448 | 208 | 264 | 172 | 15 |
+| k–o | 449 | 223 | 280 | 170 | 0 |
+| p–t | 449 | 229 | 219 | 142 | 2 |
+| Total | 1,346 | 660 | 763 | 484 | 17 |
+
+Across the 1,240 transitions retaining at least 20 labels, 709 have a
+shared-track decline. Of the 608 full-frame declines in that subset,
+451 persist among the shared tracks. A drop means a decrease in S
+larger than 10⁻¹². Repeated frames and overlapping cohorts make these
+descriptive counts dependent.
+
+[TrackTurnover](../lean/mathlib/Unification/CellBio/Fungi/TrackTurnover.lean)
+also gives a test requiring only the two aggregate readings and overlap
+counts. For frame sizes n and m, mean phase coherences R and R′, and
+c common labels, form
+
+**nR − mR′ − (n + m − 2c).**
+
+Each lost or entering unit phasor can change the length of a sum by at
+most one. The expression therefore bounds from below the drop in the
+length of the common cohort’s phasor sum. A positive value forces a drop
+in the cohort’s coherence, since its size is fixed. It also lower-bounds
+the sum of the straight-line distances travelled by the shared unit
+phasors. The last column counts values above 10⁻⁹. This is a sufficient
+test and misses many drops visible with track-level data.
+
+The comparison concerns recorded labels. Tracking error, selective
+visibility, changing neighbours and the phase estimator itself can affect
+the result. An intersection of two lists of labels does not establish
+that the corresponding cells form a closed population. For reproduction,
+run `python3 checks/verify_fungal_turnover.py` with the same optional
+input directory as the harmonic check.
 
 ### Retrospective forecast comparison
 
