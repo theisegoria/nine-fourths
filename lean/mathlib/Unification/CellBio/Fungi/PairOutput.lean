@@ -33,7 +33,7 @@ theorem pooled_odds (x : ℝ) (hx : x < 1) :
   unfold update
   rw [show c+d*(x/(1-x)) = (c*(1-x)+d*x)/(1-x) by field_simp,
       show a+b*(x/(1-x)) = (a*(1-x)+b*x)/(1-x) by field_simp]
-  rw [div_mul_div_comm, div_div_eq_mul_div, mul_assoc, mul_div_mul_right _ _ h]
+  rw [← mul_div_assoc, div_div_div_cancel_right₀ h, div_mul_eq_mul_div, div_div]
 
 theorem falling_total (h : b+c ≤ 2*a) (hd : 2*d < b+c) :
     StrictAntiOn (total a b c d) (Set.Icc 0 1) := by
