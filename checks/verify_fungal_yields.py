@@ -45,13 +45,17 @@ def gaps(rows):
             yield x, gap, gap-radius, gap+radius
 
 
-def main():
+def read_rows():
     if len(sys.argv) == 2:
         data = Path(sys.argv[1]).read_bytes()
     else:
         with urlopen(SOURCE, timeout=30) as response:
             data = response.read(5_000_001)
-    results = list(gaps(sheet(data)))
+    return sheet(data)
+
+
+def main():
+    results = list(gaps(read_rows()))
     print("initial fraction, gap, lower, upper")
     for row in results:
         print(", ".join(f"{float(v):.5f}" for v in row))

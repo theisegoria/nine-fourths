@@ -9,6 +9,7 @@ population composition. Only the three composition-specific outputs
 are held fixed across populations.
 -/
 
+noncomputable section
 namespace CellBio.Fungi.GroupYield
 
 /-- The fraction v in mixed pairs can be arbitrary. The remaining
