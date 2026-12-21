@@ -75,6 +75,37 @@ theorem fit_iff {ι : Type*} (x y : ι → ℝ) (hy : ∀ i, y i ∈ Set.Icc (0 
         · exact add_nonneg he (hy j).1
         · linarith only [h i j hi]
 
+/-- Even if both observations can move, a large enough reversal survives.
+Only order preservation on the two latent points is required. -/
+theorem two_time_bound {x₁ x₂ y₁ y₂ u v p q e : ℝ}
+    (hx₁ : |u - x₁| ≤ e) (hx₂ : |v - x₂| ≤ e)
+    (hy₁ : |p - y₁| ≤ e) (hy₂ : |q - y₂| ≤ e)
+    (h : u ≤ v → p ≤ q) :
+    min (x₂ - x₁) (y₁ - y₂) ≤ 2 * e := by
+  rcases le_total u v with huv | hvu
+  · exact (min_le_right _ _).trans (by
+      linarith only [h huv, (abs_le.mp hy₁).1, (abs_le.mp hy₂).2])
+  · exact (min_le_left _ _).trans (by
+      linarith only [hvu, (abs_le.mp hx₁).2, (abs_le.mp hx₂).1])
+
+/-- Express the iterated odds in frequency units for two mixed starts. -/
+theorem forecast_order {x y : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (hd : 0 ≤ d) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y < 1) (n : ℕ) :
+    let u := (update a b c d)^[n] (x / (1-x))
+    let v := (update a b c d)^[n] (y / (1-y))
+    u / (1+u) ≤ v / (1+v) := by
+  have hp := sub_pos.mpr (hxy.trans_lt hy)
+  have ho : x / (1-x) ≤ y / (1-y) := by
+    apply (div_le_div_iff₀ hp (sub_pos.mpr hy)).mpr
+    linarith only [hxy]
+  obtain ⟨hu, huv⟩ := iterate_order ha hb hc hd (div_nonneg hx hp.le) ho n
+  have hv := hu.trans huv
+  dsimp only
+  apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+  linarith only [huv]
+
+#print axioms two_time_bound
+#print axioms forecast_order
 #print axioms update_order
 #print axioms iterate_order
 #print axioms fit_iff
