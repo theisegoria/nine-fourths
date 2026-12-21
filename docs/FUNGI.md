@@ -26,7 +26,7 @@ uses a common observation window. If each tip is active at two of four
 ticks, they can be active together every time or take turns perfectly.
 For activity sets A and B the number of ticks with exactly one active tip
 is |A| + |B| − 2|A ∩ B|. It cannot exceed either the total active count or
-the total inactive count. Reordering paired ticks preserves this number,
+the total inactive count. One consequence on paper is that reordering paired ticks preserves this number,
 so an alternating sequence and two long blocks can score equally well.
 The statistic tests complementarity. A test of switching needs temporal order.
 
@@ -48,9 +48,11 @@ and b > d. Each type then has the higher expected output when rare.
 The equilibrium odds are z = (c−a)/(b−d). Each round multiplies the
 signed distance from z by (a+dr)/(a+br), strictly between zero and one.
 Along the trajectory this factor is bounded above by its value at the
-smaller of the starting and equilibrium odds. Every mixed start therefore
-converges without crossing the equilibrium. Pure starts lack a second
-lineage and remain pure.
+smaller of the starting and equilibrium odds. Lean proves convergence in odds for
+every mixed start. The factor also shows why the trajectory cannot cross
+the equilibrium. Converting odds back to fractions via r/(1+r) preserves
+the limit. Pure starts lie outside the convergence theorem. They remain
+pure by direct counting because the model has no mutation or immigration.
 
 A separate condition, 2d < b+c ≤ 2a, makes W strictly decreasing.
 For example, take (a,b,c,d) = (4,2,5,1). Starting at one quarter B,
