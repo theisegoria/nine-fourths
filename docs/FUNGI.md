@@ -243,6 +243,73 @@ are therefore distinct explanations of the same aggregate observation.
 An independent record of local group composition and its associated output
 would help separate them.
 
+## What a single synchrony score misses
+
+A second example comes from budding yeast, *Saccharomyces cerevisiae*.
+[Perrino et al. (2021)](https://doi.org/10.1038/s41467-021-22689-w)
+report cell-cycle synchrony using estimated phases. For phases θⱼ
+write R₁ for the magnitude of the mean of exp(iθⱼ) and R₂ for the same
+calculation with each angle doubled. Doubling maps opposite phases to
+the same angle. A high R₂ can thus accompany a low R₁.
+
+For a uniformly drawn ordered pair of cells, including pairs of a cell
+with itself, let A = cos(θⱼ − θᵢ). [AlignmentArrow](../lean/mathlib/Unification/AlignmentArrow.lean)
+gives E[A] = R₁². [PhaseHarmonics](../lean/mathlib/Unification/CellBio/Fungi/PhaseHarmonics.lean)
+uses the double-angle identity to obtain
+
+**Var(A) = (1 + R₂²)/2 − R₁⁴.**
+
+This lets a biologist calculate the spread in pair alignment from two
+sums over cells. The second harmonic is a second moment of a pair
+statistic. It does not establish an irreducible interaction among three
+or more cells, and neither number identifies individual partners.
+
+### Reading the published phase estimates
+
+The [reanalysis](../checks/verify_fungal_harmonics.py) follows the
+[authors’ phase field and indexing](https://github.com/dibbelab/Cycloop/blob/ea26553465cac600f14cbc109b83c9a42da15e39/Computational_Analysis/Cycling/process_output_data.m).
+It uses all three Figure 4 files under Cycling/Output_data and reads
+PhaseMAT.stimaf. Each file contains 500 frames with 450 nonempty phase
+arrays. On every nonempty frame, direct enumeration of the ordered pairs
+agrees with both moment formulas to absolute tolerance 10⁻¹².
+
+For example, frames 110 and 119 of panels k–o each have 68 estimated
+phases. R₁ is 0.14299 and 0.14293 respectively. R₂ changes from 0.11732
+to 0.47596 and the variance of A changes from 0.50646 to 0.61285.
+Removing each cell’s comparison with itself gives 0.49949 and 0.60746.
+For this extra check the script subtracts the N diagonal contributions
+of one from each raw moment sum and divides by N(N−1), then recomputes
+the variance. It checks this against enumeration for every frame with
+N > 1. This is a numerical check outside the Lean statement.
+
+The original comparison is the largest variance difference among the matched frames in
+this recording. The typical difference is smaller.
+
+Within each file, match frames with exactly the same number of phases,
+at least 20, and an absolute R₁ difference of at most 0.01. Each pair
+of frames is counted once. The last column repeats the median using a
+tolerance of 0.005.
+
+| Figure 4 panels | Matches | Median absolute variance difference | Largest | Tighter matches and median |
+| --- | ---: | ---: | ---: | ---: |
+| f–j | 17 | 0.01313 | 0.14975 | 9, 0.01476 |
+| k–o | 23 | 0.01413 | 0.10639 | 9, 0.01647 |
+| p–t | 30 | 0.02386 | 0.07716 | 16, 0.02341 |
+
+As another summary, among frames with at least 20 phases and
+0.1 ≤ R₁ < 0.2, the 10th, 50th and 90th percentiles of R₂ were
+(0.152, 0.282, 0.355) in f–j (40 frames), (0.172, 0.247, 0.403)
+in k–o (73 frames) and (0.253, 0.327, 0.381) in p–t (173 frames).
+The count cutoff, band and tolerances are exploratory choices. Frames
+are serially dependent and may appear in several comparisons. Cell
+identities need not match. This describes the recorded estimates and
+cannot distinguish intrinsic coupling from a shared external drive.
+
+With NumPy and SciPy available, run `python3 checks/verify_fungal_harmonics.py`
+from the repository root. Supply a directory of the three original MAT
+files as an optional argument for offline use. The script checks each
+file’s digest before loading it.
+
 ## Interpretation and limits
 
 [FractalCooperation](../lean/mathlib/Games/Papers/FractalCooperation.lean)
