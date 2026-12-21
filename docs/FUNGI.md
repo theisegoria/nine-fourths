@@ -11,6 +11,7 @@ For budding yeast, see the [phase records](#what-a-single-synchrony-score-misses
 [tracking analysis](#how-much-can-changing-membership-explain) and
 [forecast comparison](#retrospective-forecast-comparison).
 
+For snowflake yeast, see [fragmentation and recruitment](#when-do-more-fragments-compensate-for-a-delay).
 For mycorrhizal networks, see [particle traffic and cargo](#which-way-does-the-cargo-move).
 
 ## Observations
@@ -523,3 +524,45 @@ decision and lose what another decision needs. Counts and load bounds
 can settle the direction of net transport while leaving the timing of
 reversals entirely open. Whether a fungal network uses such a distinction
 to regulate trade remains a biological question.
+
+## When do more fragments compensate for a delay?
+
+[Ratcliff and colleagues](https://doi.org/10.1073/pnas.1115323109)
+observed snowflake yeast clusters releasing smaller clusters that grew
+before reproducing. They linked cell death to separation and a change
+in relative offspring size. [Pentz and colleagues](https://doi.org/10.1098/rsif.2016.0121)
+also examined how the ages of cells differ between parents and offspring.
+These observations motivate separate questions about the cause of cell
+death and its consequences for the lineage.
+
+[ClusterRenewal](../lean/mathlib/Unification/CellBio/Fungi/ClusterRenewal.lean)
+uses the [Leslie renewal equation](../lean/mathlib/Unification/Spine/LeslieMatrix.lean).
+At each parent age t starting at 1, count expected successful recruits
+per original parent, including survival to that age. The growth factor
+λ is the unique positive number for which the sum of those counts
+discounted by λ to the power t equals one. The schedule has finite
+support, nonnegative entries and at least one positive entry.
+
+Suppose every recruitment moves one time step later and viable output
+at each age changes by a common factor k. The discounted sum at the
+old growth factor becomes k/λ. Since this sum decreases with the trial
+growth factor, the new growth factor is higher exactly when **k > λ**.
+For a declining population even unchanged recruitment can clear that
+threshold. Slower decline still need not mean persistence.
+
+With a fixed divisible offspring budget, let c be the new cost per
+fragment divided by the old cost and p the corresponding ratio of
+establishment probabilities. Then k = p/c. If λ = 1.5 and the cost
+halves, survival must exceed 75% of its old value. At 70% the population
+produces 40% more viable recruits over a lifetime and still grows more
+slowly. These numbers illustrate the model. The papers do not establish
+a uniform delay, a fixed budget or a particular survival ratio.
+
+For a biologist comparing two cluster types, record both the age at
+which a daughter joins the reproducing population and how many daughters
+reach that point. Use the full schedules if different ages shift by
+different amounts. A growth-rate comparison in a fixed environment
+does not settle who wins under frequency-dependent competition.
+
+Run `python3 checks/verify_fungal_renewal.py` for exact comparisons
+across 16,128 constructed cases.
