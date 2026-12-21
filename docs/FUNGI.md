@@ -11,6 +11,8 @@ For budding yeast, see the [phase records](#what-a-single-synchrony-score-misses
 [tracking analysis](#how-much-can-changing-membership-explain) and
 [forecast comparison](#retrospective-forecast-comparison).
 
+For mycorrhizal networks, see [particle traffic and cargo](#which-way-does-the-cargo-move).
+
 ## Observations
 
 | Scale | Reported result | Distinction to retain |
@@ -483,3 +485,41 @@ partners that each partner's separate record loses. Alternation is a
 candidate relation. Establishing a code would also require evidence that a
 reader uses that relation and that its use affects subsequent interactions.
 The population model leaves this link open.
+
+## Which way does the cargo move?
+
+In [*A travelling-wave strategy for plant–fungal trade*](https://doi.org/10.1038/s41586-025-08614-x),
+the travelling wave describes the advance of a growing fungal network.
+Inside the network particles moved in both directions. The authors analysed
+over 100,000 trajectories and reported mean speeds towards the tips about
+30% higher than towards the roots early in development (Fig. 5).
+A speed ratio alone leaves open how many particles crossed a section
+and what each carried.
+
+[NetFlow](../lean/mathlib/Unification/CellBio/Fungi/NetFlow.lean)
+gives two tests for a record that includes crossings. Choose one section
+of a hypha, fix its orientation and count tipward and rootward crossings
+in each time bin. Count repeated crossings each time. Write the two
+counts as U and V and call their minimum the number of matched pairs.
+
+* Two bins with counts (5,5) and (5,5) give the same pooled totals
+  as (10,0) and (0,10). The first record contains ten matched pairs
+  within bins. In the second all ten arise from a reversal between bins.
+  In general, subtract the within-bin matches in each bin. The smaller
+  of the two remaining directional totals is exactly the number of extra
+  matches created by pooling (`pooled_overlap`). Even a match within a
+  bin leaves timing unresolved at finer scales.
+* Suppose the mean amount carried per crossing in either direction can
+  vary independently between L and H. For total counts U and V, the
+  possible net tipward amount lies between LU − HV and HU − LV.
+  Both endpoints are attainable (`cargo_bounds`). Net tipward transport is
+  guaranteed precisely when LU > HV (`forward_iff`). For example,
+  13 tipward and 10 rootward crossings with loads between 1 and 2 allow
+  anything from −7 to +16 units. These are illustrative counts, independent
+  of the published speed ratio. The bounds cover only the tracked cargo.
+
+**Thesis.** A compact record can preserve enough information for one
+decision and lose what another decision needs. Counts and load bounds
+can settle the direction of net transport while leaving the timing of
+reversals entirely open. Whether a fungal network uses such a distinction
+to regulate trade remains a biological question.
