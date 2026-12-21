@@ -310,6 +310,96 @@ from the repository root. Supply a directory of the three original MAT
 files as an optional argument for offline use. The script checks each
 file’s digest before loading it.
 
+## Can the second harmonic predict the next change?
+
+Write Z₁ and Z₂ for the complex averages before taking absolute values.
+Let S = |Z₁|². The quantity D = Re(conj(Z₁)² Z₂) records the orientation of
+the second harmonic relative to the first. Rotating every phase together
+leaves D unchanged. Even knowing both magnitudes need not fix D.
+
+[PhaseDrift](../lean/mathlib/Unification/CellBio/Fungi/PhaseDrift.lean)
+uses the existing Kuramoto velocity field for a fixed population with
+a common intrinsic frequency and coupling K. If this law holds at one
+instant, the instantaneous derivative is
+
+**dS/dt = K(S − D).**
+
+For example, count cells at phases 0, π, π/2 and 3π/2 in that order.
+Counts (4, 2, 1, 1) and (2, 0, 3, 3) both give |Z₁| = 1/4 and |Z₂| = 1/2.
+The second harmonic changes sign. At unit coupling the slopes of S are
+1/32 and 3/32. The Python check evaluates this constructed example
+directly from the velocities. It is independent of the recordings.
+
+The formula has no division by S and applies even at zero coherence.
+If the law holds throughout the trajectory with nonnegative K, S cannot
+decrease. Changes in population membership, heterogeneous intrinsic rates,
+external inputs and estimation error can all matter in the yeast data.
+
+The estimated S falls by more than 10⁻¹² on 208, 223 and 229 of the 449
+successive steps of recordings f–j, k–o and p–t respectively. Restricting
+to steps with unchanged cell counts gives 14/32, 11/19 and 18/39.
+Equal counts do not guarantee equal membership. These estimates cannot
+be read literally as exact trajectories of that simple model.
+
+### Retrospective forecast comparison
+
+The [forecast check](../checks/verify_fungal_forecast.py) predicts the
+change in S five frames ahead. Persistence predicts zero change.
+The baseline uses S at the current frame, one frame ago and five frames
+ago, plus log cell count. Three separate extensions add |Z₂|, D or the
+imaginary component Q = Im(conj(Z₁)² Z₂). Q tests whether the particular
+direction selected by the differential equation matters. It may itself
+carry information.
+
+The table reports root mean squared errors for S. Lower values are better.
+Each fit standardises using training rows alone, centres the response and
+uses ridge regression with penalty one on the sum of squared errors.
+Predictions are unclipped.
+
+| Evaluation | Panels | Persistence | Baseline | Add magnitude | Add D | Add Q |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Later frames | f–j | 0.04248 | 0.05918 | 0.04149 | 0.06256 | 0.07372 |
+| Later frames | k–o | 0.05305 | 0.05936 | 0.06008 | 0.06113 | 0.06730 |
+| Later frames | p–t | 0.01189 | 0.03233 | 0.03097 | 0.02776 | 0.02693 |
+| Held-out recording | f–j | 0.12849 | 0.11221 | 0.11156 | 0.11196 | 0.10952 |
+| Held-out recording | k–o | 0.05409 | 0.05350 | 0.05193 | 0.05299 | 0.05100 |
+| Held-out recording | p–t | 0.06554 | 0.06133 | 0.06754 | 0.06067 | 0.05827 |
+
+For later frames, both training origins and targets lie in the first
+300 nonempty frames. The last 150 supply 145 forecast origins and their
+targets. The baseline and its extensions include frame number in this
+comparison. For held-out recordings, the other two entire recordings
+supply training examples. Frame number is omitted and the test has
+440 forecast origins. The two evaluations answer different questions.
+
+D improves slightly on the baseline in each held-out recording, but Q
+does better in all three. In the main table D trails persistence on all three later-frame tests.
+The script also reports one- and ten-frame horizons and penalties of
+0.1 and 10. At ten frames D beats Q in the held-out k–o recording.
+With penalty 10, D beats persistence on later k–o frames but falls
+slightly behind the baseline.
+There are only three recordings, targets overlap and the published phase
+estimates are treated as given. This retrospective exercise does not
+establish that the model describes the cells’ interaction mechanism.
+
+As a sensitivity check, requiring at least 20 estimated phases at each
+forecast origin leaves 384, 440 and 416 held-out origins. D now improves
+on the baseline in two of three recordings. Q beats D in two of three.
+The same filter changes the f–j later-frame baseline error from 0.05918
+to 0.22002 even though all 145 test frames remain. Removing 56 training
+examples has a large effect on extrapolation with frame number included.
+
+A further check drops frame number from all later-frame fits, since test
+times lie beyond the range seen in training. The f–j baseline error now
+changes from 0.04705 to 0.03967 under the same filter. The deterioration
+therefore depends on the choice of model. Without frame number and with
+all origins, Q beats D on all three later tests at five frames and unit
+penalty. Q also beats persistence on f–j and k–o but trails it on p–t.
+These checks were prompted by the first results and are exploratory.
+
+Run `python3 checks/verify_fungal_forecast.py` with the same dependencies
+and optional data directory as the harmonic check.
+
 ## Interpretation and limits
 
 [FractalCooperation](../lean/mathlib/Games/Papers/FractalCooperation.lean)
