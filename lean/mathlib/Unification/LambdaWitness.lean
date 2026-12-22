@@ -2,19 +2,21 @@ import Unification.LambdaOrbits
 import Unification.Geometry.ConformallyFlat
 
 /-!
-# A region with a positive cosmological constant
+# A region with a cosmological constant
 
-`LambdaOrbits.StaticPatchLimit` takes a region that solves Einstein's equation with constant `Λ`.
-This module constructs one for every `d ≥ 3` and every real `Λ`, so the premises of
-`LambdaOrbits.staticPatch_stable_iff_three` can be met with `Λ > 0`.
+`LambdaOrbits.staticPatch_stable_iff_three` assumes a `StaticPatchLimit` on a region, together with
+Einstein's equation with constant `Λ` there. This module constructs both for every `d ≥ 3` and every
+real `Λ`, so the two assumptions can be met together with `Λ > 0`.
 
 The metric is `e^{2φ} η` on `ℝ^(d+1)` with `φ(x) = -(Λ / (2 d (d - 1))) η(x, x)`. At the origin the
-chart is normal, the Ricci tensor is `(2Λ / (d - 1)) η` (`ricci_at_origin`), and the scalar curvature
-has zero gradient (`scalar_deriv`). The stress-energy is zero.
+chart is normal (`normal`), the Ricci tensor is `4 k (n - 1) η` for `n = d + 1` and
+`k = Λ / (2 d (d - 1))` (`ricci_at_origin`), which is `(2Λ / (d - 1)) η`, and the scalar curvature has
+zero gradient (`scalar_deriv`). The stress-energy is zero.
 
-The region samples this metric at one event, the origin. The metric is not the de Sitter metric away
-from the origin, and the potential comes from `LambdaOrbits.canonicalStaticPatch`. This is a
-consistency model of the premises.
+The region has one point, the origin. Its divergence and exterior derivative are the zero maps, which
+is what a one-point region requires, and the radial chart is constant. The potential is the formula of
+`LambdaOrbits.canonicalStaticPatch` and is not computed from the metric. The metric is not the de
+Sitter metric away from the origin. This is a consistency model of the premises.
 -/
 
 noncomputable section
@@ -60,9 +62,6 @@ theorem normal (k : ℝ) : NormalAt (metric (quad n k)) 0 where
     by_cases h : a = e <;> simp [minkowskiMatrix, sign, h]
   dg_zero i a b := by simp [D_g, D_quad_zero]
 
-variable [NeZero n]
-
-omit [NeZero n] in
 theorem gamma_quad (k : ℝ) (a b c : Fin n) : gamma (metric (quad n k)) a b c =
     C (δ a b * (-2 * k * eta c)) * coord c + C (δ a c * (-2 * k * eta b)) * coord b -
       C (minkowskiMatrix n b c * eta a * (-2 * k * eta a)) * coord a := by
@@ -86,7 +85,7 @@ theorem ev_D_D_gamma (k : ℝ) (j i a b c : Fin n) :
     ev 0 (D j (D i (gamma (metric (quad n k)) a b c))) = 0 := by
   simp [gamma_quad, D_mul, D_coord]
 
-/-- The Ricci tensor at the origin is `4 k (n - 1) η`. -/
+/-- The Ricci tensor of `e^{2φ} η` at the origin, with `φ = quad n k`, is `4 k (n - 1) η`. -/
 theorem ricci_at_origin (k : ℝ) :
     atPoint 0 (ricci (metric (quad n k))) = (4 * k * ((n : ℝ) - 1)) • minkowskiMatrix n := by
   ext b t
@@ -122,8 +121,10 @@ theorem scalar_deriv (k : ℝ) (b : Fin n) :
     simp [ricci, riemann, D_mul, ev_D_D_gamma, gamma_zero (normal k)]
   simp [scalarCurvature, D_mul, hinv, hric]
 
-/-- Through the origin, `k = e^{-2φ} u` with constant `u` is a null geodesic congruence with zero
-optical tensor. -/
+variable [NeZero n]
+
+/-- For a constant null vector `u`, the field `e^{-2φ} u` with `φ = quad n k` is a null geodesic
+congruence, and its optical tensor vanishes at the origin. -/
 def equilibrium (k : ℝ) (u : Vec n) (hu : IsNull u) :
     Equilibrium (metric (quad n k)) 0 u where
   k := rescale (quad n k) fun a => C (u a)
@@ -156,7 +157,8 @@ where
     unfold eta
     by_cases hi : i.val = 0 <;> simp [hi]
 
-/-- The one-event vacuum region with the metric `e^{2φ} η` at the origin. -/
+/-- The one-point region with zero stress-energy and the metric `e^{2φ} η` at the origin,
+`φ = quad n k`. The divergence and the exterior derivative are zero maps. -/
 def region (n : ℕ) [NeZero n] (k : ℝ) : Region PUnit n where
   metric _ := metric (quad n k)
   origin _ := 0
@@ -171,7 +173,8 @@ def region (n : ℕ) [NeZero n] (k : ℝ) : Region PUnit n where
   div_scalar_metric _ := rfl
   connected_const f _ := ⟨f PUnit.unit, fun _ => rfl⟩
 
-/-- Measurers on the region, with every constant set to one. -/
+/-- A `MeasurerField` on the region, with every positive scale set to one, zero heat flux and the
+congruences of `equilibrium`. -/
 def field (n : ℕ) [NeZero n] (k : ℝ) : MeasurerField (region n k) where
   ℓ _ := 1
   ℓ_pos _ := one_pos
@@ -190,10 +193,11 @@ def field (n : ℕ) [NeZero n] (k : ℝ) : MeasurerField (region n k) where
     change 0 = _ * (u ⬝ᵥ ((0 : Matrix (Fin n) (Fin n) ℝ) *ᵥ u))
     simp
 
-/-- The coefficient of the metric that carries the cosmological constant `Λ`. -/
+/-- The coefficient `Λ / (2 d (d - 1))` of the conformal factor. It is used for `d ≥ 3`. -/
 def coeff (d : ℕ) (Λ : ℝ) : ℝ := Λ / (2 * (d : ℝ) * ((d : ℝ) - 1))
 
-/-- **The region solves Einstein's vacuum equation with cosmological constant `Λ`.** -/
+/-- **For `d ≥ 3` and every real `Λ`, the region solves Einstein's equation with cosmological constant
+`Λ` and zero stress-energy at its one point.** -/
 theorem einstein {d : ℕ} (hd : 3 ≤ d) (Λ κ : ℝ) (x : PUnit) :
     (region (d + 1) (coeff d Λ)).R x -
         ((1 / 2 : ℝ) * minkowskiTrace ((region (d + 1) (coeff d Λ)).R x)) •
@@ -222,14 +226,15 @@ theorem einstein {d : ℕ} (hd : 3 ≤ d) (Λ κ : ℝ) (x : PUnit) :
   field_simp
   ring
 
-/-- **The premises of `StaticPatchLimit` hold on a region with cosmological constant `Λ`,** for a
-source of unit mass and unit-sphere area one. -/
+/-- **For `d ≥ 3`, the premises of `StaticPatchLimit` hold on this region,** with `sourceMass` and
+`unitSphereArea` equal to one, a constant radial chart and the potential of `canonicalStaticPatch`. -/
 def patch {d : ℕ} (hd : 3 ≤ d) (Λ : ℝ) :
     StaticPatchLimit d (region (d + 1) (coeff d Λ)) (field (d + 1) (coeff d Λ)) :=
   canonicalStaticPatch hd _ _ (einstein hd Λ _) 1 1 one_pos one_pos (fun _ => PUnit.unit)
     fun _ _ _ => rfl
 
-/-- On this region with `Λ > 0`, a stable circular orbit exists if and only if `d = 3`. -/
+/-- For `d ≥ 3`, `Λ > 0` and `m > 0`, the potential of `patch` admits a stable circular orbit for some
+angular momentum and radius if and only if `d = 3`. -/
 theorem patch_stable_iff_three {d : ℕ} (hd : 3 ≤ d) {Λ : ℝ} (hΛ : 0 < Λ) {m : ℝ} (hm : 0 < m) :
     (∃ L r : ℝ, IsStableCircularOrbit m L (patch hd Λ).potential r) ↔ d = 3 :=
   staticPatch_stable_iff_three hd (patch hd Λ) hΛ (einstein hd Λ _) hm

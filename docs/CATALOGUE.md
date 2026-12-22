@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,566 files**, **44,373 theorems and lemmas**, **910,128 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,566 files**, **44,373 theorems and lemmas**, **910,133 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -67,7 +67,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (28 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,326 files, 39,853 theorems/lemmas, 807,404 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,326 files, 39,853 theorems/lemmas, 807,409 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -581,7 +581,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`KineticFold.lean`](../lean/mathlib/Unification/KineticFold.lean) (21 theorems) — Free particles and loss of a single velocity graph — The projected graph first loses differentiability and then ceases to be single-valued. The full phase curve stays regular and injective.
 - [`KirillovFloor.lean`](../lean/mathlib/Unification/KirillovFloor.lean) (7 theorems) — The SU(2) Kirillov floor — The orbit of a vector under determinant-one linear isometries of Euclidean three-space is a sphere. The proof uses Mathlib's `Submodule.reflection_sub` and `Submodule.det_reflection`.
 - [`LambdaOrbits.lean`](../lean/mathlib/Unification/LambdaOrbits.lean) (21 theorems) — Circular orbits with a positive cosmological constant — `LedgerOrbit.WeakFieldLimit` sets `Λ = 0`. This module drops that premise.
-- [`LambdaWitness.lean`](../lean/mathlib/Unification/LambdaWitness.lean) (11 theorems) — A region with a positive cosmological constant — `LambdaOrbits.StaticPatchLimit` takes a region that solves Einstein's equation with constant `Λ`.
+- [`LambdaWitness.lean`](../lean/mathlib/Unification/LambdaWitness.lean) (11 theorems) — A region with a cosmological constant — `LambdaOrbits.staticPatch_stable_iff_three` assumes a `StaticPatchLimit` on a region, together with Einstein's equation with constant `Λ` there.
 - [`Landauer.lean`](../lean/mathlib/Unification/Landauer.lean) (43 theorems) — Landauer's Principle from the Second Law of Thermodynamics — This module derives Landauer's bound `Q ≥ k_B T ln 2` per erased or registered bit from a single physical principle — the Second Law of...
 - [`LatticeGauge2D.lean`](../lean/mathlib/Unification/LatticeGauge2D.lean) (32 theorems) — Exact 2D area law — On a finite rectangular lattice with free boundary and cyclic gauge group ℤ/Nℤ of order N ≥ 1, a rectangular Wilson loop of charge `r` and area `A` has Gibbs expectation `c_r(β)^A`.
 - [`LatticeLinking.lean`](../lean/mathlib/Unification/LatticeLinking.lean) (32 theorems) — Winding and linking in a finite cubic box — Signed phase winding around a primal loop equals the intersection of the loop with any dual surface spanning the defect.
