@@ -110,8 +110,8 @@ connect the argument to Navier–Stokes blow-up and the prime clocks. The last a
 unification of physics through one heat law for a quantum collapse and for a horizon; its Lean names refer to revision
 `d7ae5b3e`. Main has since cut that appendix's structures to one ball and one whole. The metric is no longer given: it is the one
 whose spacelike areas the links count, which at each point says the same as a Lorentzian metric (`LinkField.metric_iff`).
-With three stated assumptions about the limit of the cuts (what the links lose, one cosmological constant, and that links
-and matter balance), the heat of every whole reads one conserved stress and Einstein's equation holds on the chart
+With three stated assumptions about the limit of the cuts (what the links lose, one cosmological constant, and that
+nothing is wasted), the heat of every whole reads one conserved stress and Einstein's equation holds on the chart
 (`field_equation_of_links`). Four dimensions are put in, and the three assumptions are open ([docs/REGISTRATION_HEAT.md](docs/REGISTRATION_HEAT.md)). The premises are in
 [docs/ONTOLOGY.md](docs/ONTOLOGY.md) and the shared core of counts in
 [docs/REGISTRATION_CORE.md](docs/REGISTRATION_CORE.md).
@@ -233,7 +233,7 @@ Every theorem in Lean is conditional on explicit premises listed in [docs/PREMIS
 ## Check it yourself
 
 <!-- stats -->
-1,553 Lean files, 43,984 theorems and lemmas, 903,333 lines across `lean/` (`lean/core`: 9 files / 433; `Whole/`: 28 files / 339; `Unification/`: 1,313 files / 39,464; `Speculative/`: 11 files / 195; `Vendor/`: 15 files / 498; `lean/pulse`: 98 files / 2,271; bridges and helpers: 79 files / 784).
+1,555 Lean files, 44,084 theorems and lemmas, 906,234 lines across `lean/` (`lean/core`: 9 files / 433; `Whole/`: 28 files / 339; `Unification/`: 1,315 files / 39,564; `Speculative/`: 11 files / 195; `Vendor/`: 15 files / 498; `lean/pulse`: 98 files / 2,271; bridges and helpers: 79 files / 784).
 <!-- /stats -->
 
 ```sh
