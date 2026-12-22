@@ -265,11 +265,6 @@ import Unification.RegistrationHeat.RankRecord
 import Unification.RegistrationHeat.Witness
 import Unification.RegistrationHeat.MergingHorizon
 import Unification.RegistrationHeat.Weighted
-import Unification.RegistrationHeat.WitnessCovariant
-import Unification.RegistrationHeat.FieldCapstone
-import Unification.RegistrationHeat.WitnessMetric
-import Unification.RegistrationHeat.WitnessFrame
-import Unification.RegistrationHeat.WitnessSplit
 import Unification.RegistrationHeat.EmitterRecord
 import Unification.RegistrationHeat.LeastCost
 import Unification.RegistrationHeat.HorizonClock
@@ -328,11 +323,9 @@ import Unification.RegistrationHeat.BoostedDeficit
 import Unification.RegistrationHeat.RindlerModes
 import Unification.RegistrationHeat.LinkCone
 import Unification.RegistrationHeat.LinkMetric
-import Unification.RegistrationHeat.HotSide
 import Unification.RegistrationHeat.InfiniteLadder
 import Unification.RegistrationHeat.Ball
 import Unification.RegistrationHeat.WeakLinks
-import Unification.RegistrationHeat.IntegerLadder
 import Unification.RegistrationHeat.Whole
 import Unification.Geometry.ConformalBall
 import Unification.RegistrationHeat.BallModular
