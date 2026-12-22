@@ -15,11 +15,16 @@ import Unification.Cosmology
    `V_eff''(r) = (4 - d) k r^(-d) - 4 h` (`secondDeriv_at_circularOrbit_lambda`).
    For `d ≥ 1` and `k, h > 0`, a stable circular orbit exists if and only
    if `d < 4` (`exists_stable_iff_lt_four`). At `d = 4` the `Λ = 0` value is exactly zero, and any `h > 0`
-   makes it strictly negative (`four_marginal_then_unstable`).
+   makes it strictly negative (`secondDeriv_at_circularOrbit_four`).
 3. **Size of the stable region (Section 3).** At `d = 3` a circular orbit is stable if and only if
    `4 h r³ < k`. The attractive field vanishes at `h r³ = k`, so the stable region ends at
    `4^(-1/3)` of that radius. With `h = H²` for the de Sitter rate, the condition reads
    `4 c² Λ r³ < 3 k`.
+
+The potential of `StaticPatchLimit` is per unit mass. The circular and stable radii of `vEff m L V`
+depend on `L` and `m` only through `L² / m`, which is the squared angular momentum per unit mass of
+a body of mass `m` with potential energy `m V`. `LambdaWitness` constructs a region with `Λ > 0`
+that meets the premises.
 
 The field is the linearised static one, so the statements concern radii well inside the
 cosmological horizon. The outer edge of stable orbits in Schwarzschild–de Sitter spacetime is known
@@ -41,7 +46,8 @@ open Unification.EffectiveDimensionOrbits
 /-! ## Section 1: the static field of a point mass with `Λ` -/
 
 /-- Einstein's equation with cosmological constant `Λ` at a point whose stress-energy has vanishing
-diagonal gives `R₀₀ = -2Λ / (d - 1)` in `d + 1` spacetime dimensions. -/
+diagonal gives `R₀₀ = -2Λ / (d - 1)` in `d + 1` spacetime dimensions, `d ≥ 3`, in a frame where the
+metric is Minkowski's. -/
 theorem ricci00_vacuum_lambda {d : ℕ} (hd : 3 ≤ d)
     {R T : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ} {Λ κ : ℝ}
     (hEin : R - ((1 / 2 : ℝ) * minkowskiTrace R) • minkowskiMatrix (d + 1) +
@@ -67,7 +73,8 @@ theorem ricci00_vacuum_lambda {d : ℕ} (hd : 3 ≤ d)
   left
   nlinarith
 
-/-- The coefficient `2Λ / (d (d - 1))` of the outward linear field. At `d = 3` it is `Λ / 3`. -/
+/-- The coefficient `2Λ / (d (d - 1))` of the outward linear field. At `d = 3` it is `Λ / 3`.
+It is used for `d ≥ 2`; Lean's division makes it zero at `d = 0` and `d = 1`. -/
 def lambdaRate (d : ℕ) (Λ : ℝ) : ℝ := 2 * Λ / ((d : ℝ) * ((d : ℝ) - 1))
 
 theorem lambdaRate_three (Λ : ℝ) : lambdaRate 3 Λ = Λ / 3 := by
@@ -78,7 +85,7 @@ theorem lambdaRate_pos {d : ℕ} (hd : 3 ≤ d) {Λ : ℝ} (hΛ : 0 < Λ) : 0 < 
   have : 0 < (d : ℝ) - 1 := by linarith
   unfold lambdaRate; positivity
 
-/-- At `d = 3`, `c² · lambdaRate 3 Λ` is the square of the de Sitter rate of `Cosmology`. -/
+/-- At `d = 3` with `Λ > 0`, `c² · lambdaRate 3 Λ` is the square of the de Sitter rate of `Cosmology`. -/
 theorem sq_mul_lambdaRate_three (pc : BlackHole.PhysicalConstants) {Λ : ℝ} (hΛ : 0 < Λ) :
     pc.c ^ 2 * lambdaRate 3 Λ = (Cosmology.deSitterHubble pc Λ) ^ 2 := by
   rw [lambdaRate_three, Cosmology.deSitterHubble_sq pc hΛ]; ring
@@ -146,7 +153,7 @@ theorem hasLambdaLaw_zero_iff (d : ℕ) (k : ℝ) (U : ℝ → ℝ) :
   simp [HasLambdaLaw, HasGaussLaw]
 
 /-- **The `Λ` field derived from Einstein's equation.** Under the static vacuum and linearisation
-premises of `StaticPatchLimit`, Einstein's equation with constant `Λ` gives
+premises of `StaticPatchLimit`, with `d ≥ 3`, Einstein's equation with constant `Λ` gives
 `V'(r) = G_d M r^(1-d) - (2Λ / (d (d - 1))) r` for every `r > 0`. -/
 theorem staticPatch_field {X : Type*} {d : ℕ} (hd : 3 ≤ d)
     {s : Geometry.Region X (d + 1)} {ms : MeasurerField s} (sp : StaticPatchLimit d s ms) {Λ : ℝ}
@@ -222,10 +229,10 @@ private lemma flux_canonicalPotential {d : ℕ} (hd : 3 ≤ d) (A G M h : ℝ) {
   rw [hsplit]
   field_simp
 
-/-- **The premises follow from Einstein's equation and an exterior vacuum.** For any region that
-satisfies Einstein's equation with constant `Λ` and any radial chart through vacuum, the potential
-`-G_d M r^(2-d) / (d - 2) - (Λ / (d (d - 1))) r²` inhabits `StaticPatchLimit`. This module does not
-construct a region with `Λ > 0`. -/
+/-- **A potential that meets the premises.** Let `d ≥ 3` and `A, M > 0`, and let a region satisfy
+Einstein's equation with constant `Λ`, with vanishing diagonal stress-energy along `radialPoint`.
+Then the potential `-G_d M r^(2-d) / (d - 2) - (Λ / (d (d - 1))) r²` satisfies the premises of
+`StaticPatchLimit`. The potential is given by this formula, not computed from the region's metric. -/
 def canonicalStaticPatch {X : Type*} {d : ℕ} (hd : 3 ≤ d)
     (s : Geometry.Region X (d + 1)) (ms : MeasurerField s) {Λ : ℝ}
     (hEin : ∀ x : X,
@@ -320,16 +327,16 @@ theorem unstable_of_four_le {d : ℕ} (hd : 4 ≤ d) {m k h L r : ℝ} {U : ℝ 
     mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (by linarith) hk.le) hp.le
   linarith
 
-/-- **The marginal case.** In four dimensions a circular orbit has `V_eff'' = 0` when `h = 0` and
-`V_eff'' = -4 h` in general, so any `h > 0` makes it strictly unstable. -/
-theorem four_marginal_then_unstable {m k h L r : ℝ} {U : ℝ → ℝ}
+/-- **The marginal case.** In four dimensions a circular orbit has `V_eff'' = -4 h`. This is zero at
+`h = 0` and negative for every `h > 0`. -/
+theorem secondDeriv_at_circularOrbit_four {m k h L r : ℝ} {U : ℝ → ℝ}
     (hU : HasLambdaLaw 4 k h U) (hm : 0 < m) (hcirc : IsCircularOrbit m L U r) :
     deriv (deriv (vEff m L U)) r = -(4 * h) := by
   rw [secondDeriv_at_circularOrbit_lambda hU hm hcirc]
   push_cast; ring
 
-/-- Below four dimensions, every radius with `4 h r^d < (4 - d) k` carries a stable circular orbit
-for some angular momentum `L > 0`. -/
+/-- For `m, k, r > 0` and any `d` and `h`, a radius with `4 h r^d < (4 - d) k` carries a stable
+circular orbit for some angular momentum `L > 0`. -/
 theorem exists_stable_orbit {d : ℕ} {m k h r : ℝ} {U : ℝ → ℝ}
     (hU : HasLambdaLaw d k h U) (hm : 0 < m) (hk : 0 < k) (hr : 0 < r)
     (hwin : 4 * h * r ^ d < (4 - (d : ℝ)) * k) :
@@ -381,8 +388,9 @@ theorem staticPatch_stable_iff_three {X : Type*} {d : ℕ} (hd : 3 ≤ d)
     (lambdaRate_pos hd hΛ)]
   omega
 
-/-- With `k, h > 0`, transience of the simple random walk on `ℤ^d` together with a stable circular
-orbit holds if and only if `d = 3`. -/
+/-- With `m, k, h > 0`, summable return probabilities of the simple random walk on `ℤ^d`
+(`RecordEscapes d`) together with a stable circular orbit hold if and only if `d = 3`. Calling the
+walk a record is a reading. -/
 theorem escapes_and_stable_iff_three {d : ℕ} {m k h : ℝ} {U : ℝ → ℝ}
     (hU : HasLambdaLaw d k h U) (hm : 0 < m) (hk : 0 < k) (hh : 0 < h) :
     (RecordEscapes d ∧ ∃ L r : ℝ, IsStableCircularOrbit m L U r) ↔ d = 3 := by
@@ -414,7 +422,7 @@ theorem attractive_iff_three {k h r : ℝ} (hr : 0 < r) :
   constructor <;> intro h1 <;> linarith [show h * r * r ^ 2 = h * r ^ 3 by ring]
 
 /-- With `h = H²` for the de Sitter rate `H = c √(Λ/3)`, the stability condition in three
-dimensions is `4 c² Λ r³ < 3 k`. For a point mass `k = G M`. -/
+dimensions is `4 c² Λ r³ < 3 k`. For a point mass and a potential per unit mass, `k = G M`. -/
 theorem stable_iff_deSitter (pc : BlackHole.PhysicalConstants) {Λ : ℝ} (hΛ : 0 < Λ)
     {m k L r : ℝ} {U : ℝ → ℝ}
     (hU : HasLambdaLaw 3 k ((Cosmology.deSitterHubble pc Λ) ^ 2) U) (hm : 0 < m)
@@ -436,7 +444,7 @@ end Unification.LambdaOrbits
 #print axioms Unification.LambdaOrbits.secondDeriv_at_circularOrbit_lambda
 #print axioms Unification.LambdaOrbits.stable_iff_lambda
 #print axioms Unification.LambdaOrbits.unstable_of_four_le
-#print axioms Unification.LambdaOrbits.four_marginal_then_unstable
+#print axioms Unification.LambdaOrbits.secondDeriv_at_circularOrbit_four
 #print axioms Unification.LambdaOrbits.exists_stable_orbit
 #print axioms Unification.LambdaOrbits.exists_stable_iff_lt_four
 #print axioms Unification.LambdaOrbits.staticPatch_stable_iff_three

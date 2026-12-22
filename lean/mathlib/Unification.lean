@@ -594,6 +594,7 @@ import Unification.RegistrationSpine.PrimeTime
 import Unification.BlowupOctaves
 import Unification.EffectiveDimensionOrbits
 import Unification.LambdaOrbits
+import Unification.LambdaWitness
 import Unification.PhaseSlipClock
 import Unification.SurprisalUniqueness
 import Unification.ModularTime

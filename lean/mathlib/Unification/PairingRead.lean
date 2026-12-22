@@ -6,22 +6,24 @@ import Unification.MeasurementAsErasure
 N. Craig's Hamiltonian lattice construction of chiral gauge theory ("Hamiltonian Formulation of
 Chiral Lattice Gauge Theories", 2026) gaps the mirror fermions with a pairing field whose direction
 is kept in superposition. Each direction `x` is entangled with the fermion vacuum
-`Ω x = V x Ω₀` that it selects. This module treats one node with `N` directions and a
-finite-dimensional fermion space.
+`Ω x = V x Ω₀` that it selects. This module treats one node with `N ≥ 1` directions, a
+finite-dimensional fermion space, unitary `V x` and a unit vector `Ω₀`. A read is modelled by the
+pinching `pinchDensity Prod.fst`, and the record by the distribution `blockDist Prod.fst`.
 
 1. **The dressed vacuum costs nothing (Section 1).** The projector `dressedProj V` has entries
    `(1/N) V x (V y)ᴴ`, the finite form of the paper's Eq. (5). It fixes
    `Φ = N^(-1/2) ∑ₓ |x⟩ ⊗ Ω x` (`dressedProj_mulVec_pairedVacuum`), so the node energy
    `δ (1 - Tr (P ρ))` vanishes there.
 2. **After a read of the direction the energy is fixed (Section 2).** For every state `ρ`, the
-   pinched state has node energy exactly `δ (1 - 1/N)` (`nodeEnergy_read`). An incomplete read of
-   strength `η` on the paired vacuum costs `η δ (1 - 1/N)` (`nodeEnergy_partialRead`).
+   pinched state has node energy exactly `δ (1 - 1/N)` (`nodeEnergy_read`). The energy
+   is affine along the line from the paired vacuum to its read state (`nodeEnergy_partialRead`).
 3. **The record holds `log₂ N` bits (Section 3).** The directions are equally likely in the paired
    vacuum, so the record has entropy `log₂ N` and resetting it costs at least `k_B T ln N`
    (`reset_heat_ge`).
-4. **One pair averages to zero and two pairs do not (Section 4).** Over the `4 n` directions
+4. **Averages over directions (Section 4).** Over the `4 n` directions
    `i^s e_a` in `ℂⁿ`, the averages of `X_a` and `X_a X_b` vanish, and the average of `X_a conj X_b`
-   is `δ_ab / n`. The paper has the same values for the uniform measure on the unit sphere of `ℂ⁵`.
+   is `δ_ab / n`. In the paper's dictionary `X_a` stands for one fermion pair and `X_a conj X_b` for
+   two complementary pairs; no fermion field appears in Section 4. The paper has the same values for the uniform measure on the unit sphere of `ℂ⁵`.
 
 The construction is Craig's. Results 2 and 3 are statements about this finite model and are not
 claims of that paper.
@@ -175,7 +177,7 @@ theorem trace_dressedProj_mul_pinch {V : N → Matrix F F ℂ} (hV : ∀ x, (V x
     · simp [hfst]
   · simp
 
-/-- **Reading the direction fixes the node energy.** For every state `ρ`, the state after a read of
+/-- **Reading the direction fixes the node energy.** For unitary `V x` and every state `ρ`, the state after a read of
 the direction has node energy `δ (1 - 1/N)`. -/
 theorem nodeEnergy_read {V : N → Matrix F F ℂ} (hV : ∀ x, (V x)ᴴ * V x = 1) (δ : ℝ)
     (ρ : DensityMatrix (N × F)) :
@@ -197,8 +199,9 @@ theorem nodeEnergy_vacuum_lt_read [Nonempty N] {V : N → Matrix F F ℂ}
     rw [div_lt_one (by linarith)]; linarith
   exact mul_pos hδ (by linarith)
 
-/-- **An incomplete read.** Mixing the paired vacuum with its read state at weight `η` gives node
-energy `η δ (1 - 1/N)`. -/
+/-- **An incomplete read.** The combination `(1 - η) ρ₀ + η ρ₁` of the paired vacuum `ρ₀` and its read
+state `ρ₁` has node energy `η δ (1 - 1/N)`. The identity holds for every real `η`; for `0 ≤ η ≤ 1` the
+combination is a state and models a read of strength `η`. -/
 theorem nodeEnergy_partialRead [Nonempty N] {V : N → Matrix F F ℂ}
     (hV : ∀ x, (V x)ᴴ * V x = 1) {Ω₀ : F → ℂ} (hΩ : star Ω₀ ⬝ᵥ Ω₀ = 1) (δ η : ℝ) :
     nodeEnergy V δ (((1 - η : ℝ) : ℂ) • (vacuumState hV hΩ).mat +
@@ -241,7 +244,7 @@ theorem recordBits_vacuum [Nonempty N] {V : N → Matrix F F ℂ} (hV : ∀ x, (
   rw [hu, shannonEntropyBits_eq_landauer, Landauer.shannonEntropyBits, Landauer.shannonEntropy_uniform, Real.logb]
 
 /-- **Landauer cost of the record.** Resetting a register that holds the direction of the paired
-vacuum costs at least `k_B T ln N`. -/
+vacuum costs at least `k_B T ln N`. The second law is a field of `Landauer.ThermodynamicProcess`. -/
 theorem reset_heat_ge [Nonempty N] {V : N → Matrix F F ℂ} (hV : ∀ x, (V x)ᴴ * V x = 1)
     {Ω₀ : F → ℂ} (hΩ : star Ω₀ ⬝ᵥ Ω₀ = 1) (bath : Landauer.ThermalBath) (blank : N)
     (reset : Landauer.ThermodynamicProcess (Ω := N) bath)
@@ -266,13 +269,13 @@ def avg (n : ℕ) (f : Fin n × Fin 4 → ℂ) : ℂ := (4 * n : ℂ)⁻¹ * ∑
 private lemma sum_I_pow : ∑ s : Fin 4, Complex.I ^ (s : ℕ) = 0 := by
   simp [Fin.sum_univ_four, pow_succ]
 
-/-- **A single pair averages to zero.** -/
+/-- **The average of `X_a` is zero.** -/
 theorem avg_direction (n : ℕ) (a : Fin n) : avg n (fun q => direction n q a) = 0 := by
   simp only [avg, direction]
   rw [Fintype.sum_prod_type]
   simp [Finset.sum_ite_irrel, sum_I_pow]
 
-/-- Two factors of the direction with the same charge average to zero. -/
+/-- The average of `X_a X_b` is zero. -/
 theorem avg_direction_mul (n : ℕ) (a b : Fin n) :
     avg n (fun q => direction n q a * direction n q b) = 0 := by
   have h2 : ∑ s : Fin 4, Complex.I ^ (s : ℕ) * Complex.I ^ (s : ℕ) = 0 := by
@@ -282,7 +285,7 @@ theorem avg_direction_mul (n : ℕ) (a b : Fin n) :
   intro x _
   by_cases ha : x = a <;> by_cases hb : x = b <;> simp [direction, ha, hb, h2]
 
-/-- **Two complementary pairs survive:** the average of `X_a conj X_b` is `δ_ab / n`. -/
+/-- **The average of `X_a conj X_b` is `δ_ab / n`.** It is nonzero exactly when `a = b`. -/
 theorem avg_direction_conj (n : ℕ) (a b : Fin n) :
     avg n (fun q => direction n q a * star (direction n q b)) = if a = b then (n : ℂ)⁻¹ else 0 := by
   have hs : ∀ s : Fin 4, Complex.I ^ (s : ℕ) * star (Complex.I ^ (s : ℕ)) = 1 := by
