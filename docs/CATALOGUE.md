@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,150 files**, **23,433 theorems and lemmas**, **502,892 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,153 files**, **23,451 theorems and lemmas**, **503,261 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 28 files, 339 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 910 files, 18,913 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 913 files, 18,931 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 11 files, 195 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
@@ -67,7 +67,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (28 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (910 files, 18,913 theorems/lemmas, 400,280 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (913 files, 18,931 theorems/lemmas, 400,649 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -152,7 +152,9 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Folding/Anchor.lean`](../lean/mathlib/Unification/CellBio/Folding/Anchor.lean) (5 theorems) — A pattern that keeps going, and its anchor — Premise 32 (docs/ONTOLOGY.md): a pattern can go round in a reversible substrate without being erased, but it needs a constant intake of energy to keep resetting its...
 - [`CellBio/Folding/Basin.lean`](../lean/mathlib/Unification/CellBio/Folding/Basin.lean) (13 theorems) — When folded occupancy predicts its own evolution — A finite state can encode many coordinates, including the environment. Fix a subset of states called folded.
 - [`CellBio/Folding/Best.lean`](../lean/mathlib/Unification/CellBio/Folding/Best.lean) (7 theorems) — Why a fold made at the phase change is the best one — Premise 27 (docs/ONTOLOGY.md): held at a phase change, a system finds the optimal configuration and is then collapsed onto it.
+- [`CellBio/Folding/Budget.lean`](../lean/mathlib/Unification/CellBio/Folding/Budget.lean) (3 theorems) — A protein can pay to write its fold about once — A pattern of folds that is written costs heat: `k_B T log` of the number of patterns it was picked from (`LastingFold.clearing_heat`).
 - [`CellBio/Folding/Chosen.lean`](../lean/mathlib/Unification/CellBio/Folding/Chosen.lean) (5 theorems) — What picks the value of an open fold — `ManyFolds.decided_or_open`: given the folds in a list `l`, a further fold is decided or completely open. That is relative to `l`.
+- [`CellBio/Folding/Contest.lean`](../lean/mathlib/Unification/CellBio/Folding/Contest.lean) (8 theorems) — A contest inside one whole — Two parts of one whole `W` are in a contest: two fighters, or a folding protein and the water around it. Each has folds the other would like to read.
 - [`CellBio/Folding/CoordinatedCoverage.lean`](../lean/mathlib/Unification/CellBio/Folding/CoordinatedCoverage.lean) (10 theorems) — Exactly uniform proper marginals constrain how a population can protect two sites. Each bit chooses one of two sites. Failure means a constant assignment.
 - [`CellBio/Folding/DelayCoverage.lean`](../lean/mathlib/Unification/CellBio/Folding/DelayCoverage.lean) (3 theorems) — What a delay trace can resolve — A trace of length T supplies at most T minus the span of a delay window complete windows, with subtraction truncated at zero.
 - [`CellBio/Folding/DisorderedExchange.lean`](../lean/mathlib/Unification/CellBio/Folding/DisorderedExchange.lean) (76 theorems) — Exchange, renewal and visible records — Separate results, each with its own hypotheses: exchange of tagged partners, retries, filament lengths, feedback records, motor coverage and measurement error.
@@ -164,6 +166,7 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Folding/ManyFolds.lean`](../lean/mathlib/Unification/CellBio/Folding/ManyFolds.lean) (7 theorems) — Many folds in one whole — One whole `W`, which may have infinitely many modes, and many folds of it, `f i : W →+ K`. Making some of them leaves the whole in the states that agree with what was made.
 - [`CellBio/Folding/OneMove.lean`](../lean/mathlib/Unification/CellBio/Folding/OneMove.lean) (6 theorems) — The best fold is one move away — One whole `W`, and folds `f i` of it, infinitely many if you like, each with a wanted value `c i`. The folds are of the whole.
 - [`CellBio/Folding/RenewingIdentity.lean`](../lean/mathlib/Unification/CellBio/Folding/RenewingIdentity.lean) (4 theorems) — Functional identity with continuing turnover — A role has an occupant at each hidden state. A change of occupant ends a tenure even if the previous occupant returns later. The deadline counts transitions.
+- [`CellBio/Folding/Rivals.lean`](../lean/mathlib/Unification/CellBio/Folding/Rivals.lean) (7 theorems) — Could a fold be a search in time after all? — Premise 39 (docs/ONTOLOGY.md) says a fold is made upstream of time. Here are the ways it could be otherwise, and what the thermodynamics does to each.
 - [`CellBio/Folding/WholeFold.lean`](../lean/mathlib/Unification/CellBio/Folding/WholeFold.lean) (12 theorems) — One thing, folded: what its three-dimensional part shows — There is one thing, the whole `W`. A part of it is three-dimensional and a part of it is higher-dimensional.
 - [`CellBio/Fungi/Assortment.lean`](../lean/mathlib/Unification/CellBio/Fungi/Assortment.lean) (15 theorems) — Who pairs with whom, and what counts as one individual — Pooling across patches and communication groups, one output law acting on a source group or on a sampled nuclear pair, and complementary tip activity.
 - [`CellBio/Fungi/Exchange.lean`](../lean/mathlib/Unification/CellBio/Fungi/Exchange.lean) (14 theorems) — Transport, delayed recruitment and pooled exchange — Counterflow and cargo in a hypha, a recruitment threshold for delayed offspring, and what a pooled clock-protein measurement can resolve.
