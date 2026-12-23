@@ -127,6 +127,8 @@ Stated by the author on 22 December 2026, with what he told Codex on 20 and 21 D
 
 42. **A folding protein is a kind of intelligence.** "Like a folding protein is a kind of an intelligence. It's a high-dimensional system resisting decoherence." And on contests: "high-dimensional geometry of competitive game theory is something that we're not exploring enough. And I think where that first turns up is in some of these like proto-life protein folding type things." Whether two opponents are in contact through the substrate, or each fights a model of the other in their own head, "really is irrelevant, although I suspect [...] sometimes it's the one where the two people are literally in contact." In practice: treat a protein and its surroundings, or two fighters, as two parts of one whole, each trying to read the other. Put no clock in it (premises 31 and 39). (Author, 23 December 2026.)
 
+43. **The same exponent is a cost on one side and geometry on the other.** "9 on 4 is a statement about how many steps something takes, how much energy it takes, how much time it takes. But [upstream] of space-time, 9 on 4 is an exponent that describes geometry… Irreversible 9/4 = time/energy. Reversible 9/4 = geometry. And so in turbulence, where the 9/4 stuff is happening reversibly, you get a Kolmogorov exponent of 9 on 4 that describes the geometry of turbulence." In practice: upstream of registration an exponent is the shape of the cut — how many directions and how finely each is cut — and only downstream of it is the same number steps, energy or modes. Before calling an exponent a cost, say which side it is read on. (Author, 23 December 2026.)
+
 ## Stock picture against this ontology
 
 A language model arrives with the textbook picture as its default and falls back to it under pressure. Each row is a place where that default differs from the programme. If a draft answer, brief or docstring matches the left column, it has slipped: rewrite it from the right column. Rows are added whenever the author has to correct a slip.
@@ -192,15 +194,16 @@ A language model arrives with the textbook picture as its default and falls back
 | 4, 35 | `CellBio/Folding/WholeFold`, `CellBio/Folding/LastingFold`, `CellBio/Folding/Lost`; [WHOLE_FOLD.md](WHOLE_FOLD.md) |
 | 29 | `Metatime` (`InjectiveWhole.HasIntrinsicForwardArrow`: a step that loses nothing has its own arrow when some state has no predecessor; on finitely many states such a step is onto, so the arrow needs infinite substrate; `growingHistoryWhole`, a program that keeps taking fresh bits from an infinite tail into its history, has the arrow; `non_surjective_injective_whole_arrow_and_export`). Not formalised: the competition among programs for substrate. |
 | 30 | `CancellationMeet` (`coincidence_iff_dim`: a record that cannot cancel, packed into d space directions and one count of steps, keeps the whole's pace exactly when d = w/(m − w), which is 3 for w = 9/4 and m = 3; `recordTimeExp`: the record takes n^(3/(d+1)) steps, so n^(3/2) in one dimension, n steps over an n² area in two, n^(3/4) in three). The two inputs are hypotheses there: the whole's 9/4 and the n³ lower bound for arithmetic that cannot cancel. The 3 also rests on reading the steps as one crossing of the record's width at one place per step in each direction (`MeshBridge.SaturatesPacking`, `NineFourthsTime.lightCone_iff_dim`): that light-cone reading is spacetime's form, put in, and the count does not supply it. A record that steps at another rate gives another number: for turbulence, stepping at the rate of the smallest eddies gives 9/2. |
-| 31 | `CellBio/Folding/Contest` (`no_order`, `turn_hides`, `one_face`). What each side wants, and what a probe costs, are not formalised. |
+| 31 | `CellBio/Folding/Contest` (`no_order`, `turn_hides`, `one_face`); what a probe costs: `CellBio/Folding/Read` (`read_price`). What each side wants is not formalised. |
 | 32 | `CellBio/Folding/Anchor` (`anchored`, `anchor_heat`); [WHOLE_FOLD.md](WHOLE_FOLD.md) |
 | 33 | Not formalised. |
 | 36, 37 | In the workshop (`Hangs/Hysteresis`, `Hangs/CoupledOscillators`). |
 | 38 | `CellBio/Folding/ManyFolds` (`reachable_iff`), `CellBio/Folding/OneMove` (`reopen`): for any whole. The prime whole is in the workshop (`Hangs/Hysteresis`). |
 | 39 | `CellBio/Folding/OneMove` (`one_move`), `CellBio/Folding/Budget` (`one_record`), `CellBio/Folding/Rivals` (`no_clock`, `count_le`, `no_length`); [WHOLE_FOLD.md](WHOLE_FOLD.md) |
-| 40 | `CellBio/Folding/Chosen` (`needs_all`: a fold settled by many modes is still chance to whoever has all but one). The count of patterns held is in the workshop (`Hangs/Hysteresis`). |
-| 41 | In the workshop (`Hangs/Hysteresis`). The clocked reading of the same count is `CancellationMeet`. |
+| 40 | `CellBio/Folding/Load` (`load`, `read_share`), `CellBio/Folding/Read` (`read_le_order`), `CellBio/Folding/Chosen` (`needs_all`: a fold settled by many modes is still chance to whoever has all but one). The count of patterns held is in the workshop (`Hangs/Hysteresis`). |
+| 41 | `CellBio/Folding/Load` (`load`, `recorded_search`, `rounds`). Also in the workshop (`Hangs/Hysteresis`). The clocked reading of the same count is `CancellationMeet`. |
 | 42 | `CellBio/Folding/Contest` (`known_or_chance`, `after_a_turn`, `one_face`); [WHOLE_FOLD.md](WHOLE_FOLD.md) |
+| 43 | `CellBio/Folding/Load` (`load`: `n` modes cost `n k_B T log q` to make ready). A turbulent flow has about `Re ^ (9/4)` degrees of freedom, `Re ^ (3/4)` in each of three directions (Kolmogorov 1941). Upstream that number is the shape of the cut. Making that many modes ready costs energy in proportion to the same number, so the exponent is the same on both sides. No clock is in either. |
 
 ### Formalised in the workshop
 
