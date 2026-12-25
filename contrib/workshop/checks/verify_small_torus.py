@@ -23,6 +23,46 @@ def operators(n, q):
     return u, v
 
 
+def geometry(f, variables):
+    """Check base locus, tangent ranks, and the normal kernel inverse."""
+    x, y = variables[:4], variables[4:]
+    jac = f.jacobian(variables)
+    masks = list(product((0, 1), repeat=4))[1:]
+    zeros = [i+j for i, j in product(masks, repeat=2)
+             if f.subs(dict(zip(variables, i+j))) == s.zeros(8, 1)]
+    assert zeros == [(1,)*8]
+
+    a, A, b, B, c, C, d, D = variables
+    chart = f.subs({a: 1, c: 1})
+    coords = (A, b, B, C, d, D)
+    basis = s.groebner(list(chart), *coords, order="lex")
+    assert [p.as_expr() for p in basis.polys] == [
+        A-D, b-D**2*d, B-D**2*d**2, C-D*d, d**3-1, D**3-1]
+    minor = chart.jacobian(coords).extract([2, 3, 5, 0, 6, 7], range(6)).det()
+    remainder = basis.reduce(minor)[1]
+    assert basis.reduce(remainder**3)[1] in (729, -729)
+
+    point = tuple(range(1, 9))
+    sub = dict(zip(variables, point))
+    j = jac.subs(sub)
+    assert j[1:, 1:].det() == -21063
+    z = s.Matrix([3009, 1889, 2257, 1405, 2395, 3363, 3435, 2783])
+    assert j.T*z == s.zeros(8, 1)
+    m = s.Matrix([f.dot(z)]).jacobian(x).T.jacobian(y)
+    assert m[:3, :3].det() == -45171222016
+    assert m.det() == 0
+    left, = m.T.nullspace()
+    right, = m.nullspace()
+    image = f.subs(dict(zip(variables, list(left)+list(right))))
+    expected = f.subs(sub)
+    pivot = next(i for i, entry in enumerate(image) if entry)
+    scalar = expected[pivot]/image[pivot]
+    assert image*scalar == expected
+    assert list(left/left[0]) == list(point[:4])
+    assert list(right*scalar*left[0]) == list(point[4:])
+    print("225 support pairs, nine simple base points, normal rank 3, inverse passed")
+
+
 def check():
     u, v = operators(2, -s.S.One)
     a, b, c = s.symbols("a b c")
@@ -43,6 +83,7 @@ def check():
         assert sum(abs(x) for x in coeff) == 1
         assert clean(comm(s.I*modes[i], s.I*modes[j])
                      - (q-q**2)*coeff[k]*modes[k]) == s.zeros(3)
+    geometry(f, variables)
     jac = f.jacobian(variables)
     assert jac.subs(dict(zip(variables, (1, 1, 2, 2, 3, 3, 4, 4))))[1:, 1:].det() == -489
     assert (jac*s.Matrix([a, A, b, B, -c, -C, -d, -D])).applyfunc(s.expand) == s.zeros(8, 1)
