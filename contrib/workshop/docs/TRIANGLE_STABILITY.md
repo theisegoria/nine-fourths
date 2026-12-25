@@ -111,3 +111,74 @@ orthogonality, constant edges already give leakage one at zero error.
 
 The geometry of the three edge arrays is assumed throughout. No tensor
 rank or physical scaling law follows from the stability estimates alone.
+
+## Optimal test budget, including adaptive choices
+
+Suppose n ≥ 2. A tester can query at most m matched means and must
+accept whenever all its queried means have real part at least 1 − ε.
+It may choose the next triple deterministically from the previous complex
+answers. For each tester take the worst possible **maximum matched
+deficit** over accepted phase arrays. The minimum of this quantity over
+testers is exactly
+
+| Query budget | Best worst deficit |
+| --- | --- |
+| m < n³ − (n−1)³ | 2 |
+| n³ − (n−1)³ ≤ m < n³ | 1 − cos(min(7α, π)) |
+| m ≥ n³ | ε |
+
+Here a query returns the population mean. The same table holds for a
+pass rule |1 − E D| ≤ ε. The constructions below even allow the tester
+to know **every off-wire mean is zero**.
+
+The upper bounds follow from unit modulus, the anchored tests and
+testing all triples, respectively. For the first lower bound follow the
+all-ones transcript. By the [sign lower bound](https://github.com/theisegoria/nine-fourths/blob/488fa6fb3b2fe4656e022c6a0cb2be83d48c5d3a/contrib/workshop/lean/mathlib/Unification/TrianglePhases.lean#L243-L306),
+fewer than n³ − (n−1)³ matched tests admit constant edge signs giving +1
+on every query and −1 somewhere else. Indeed the signs on the anchored
+faces can be prescribed independently. Two different prescriptions
+must agree on the smaller set of queries after extension. Taking their
+quotient gives the required signs. The tester follows the same path.
+
+For the middle row, follow the constant transcript cos θ with
+θ = min(α, π/7). Choose any omitted triple (I,J,K). In the first equality
+example above **replace** the three indicators by
+
+    x = [i = I],    y = [j = J],    z = [k = K].
+
+Only the omitted triple has exponent 7. Every other triple has exponent
+±1 and hence exactly the announced mean. This constructs a single fixed
+law realizing the entire transcript, so adaptivity cannot help. For the last
+row a common phase exp(i σ α) on all A edges, with B and C constant one,
+gives deficit ε everywhere.
+
+Finally multiply every edge by a vertex quotient as in the second example,
+now using fresh independent fair signs for all vertices in the three
+separate lists. They cancel identically on matched products. Every unmatched
+product contains a sign appearing once, independent of the initial law,
+so its expectation vanishes. Thus the obstruction persists even when
+all off-wire entries already equal the target. It concerns worst-case
+certification under the specified pass rule. Randomizing the choice of queries gives a different guarantee.
+
+## Randomized detection with exact means
+
+Let L = 1 − cos(min(7α, π)), assume 0 < ε < 2, and fix a threshold
+ε ≤ h < L. Promise that some matched deficit is strictly greater than h.
+With 0 ≤ m ≤ n³ queries, the largest guaranteed probability of detecting
+a failed test is exactly **m/n³**. The law is fixed before the random
+choices. The tester rejects when a queried mean fails the pass rule.
+
+Sampling m distinct triples uniformly detects any particular violating
+triple with probability m/n³. Conversely choose the exceptional triple
+uniformly in the middle-row construction. For any fixed random seed,
+the path with constant answers contains at most m distinct queries.
+Until the exceptional triple is queried the answers follow that path.
+Hence the probability of hitting the exception, averaged over its
+location and the tester's seed, is at most m/n³. Some fixed location
+therefore has detection probability at most m/n³. The same argument
+works for the complex-distance pass rule because the exceptional mean
+is real. The restriction h < L matters. At h ≥ L, the anchored frame
+already detects every promised violation with certainty.
+
+This concerns randomized selection of exact means. No assertion about
+estimating an individual expectation from finitely many samples is needed.

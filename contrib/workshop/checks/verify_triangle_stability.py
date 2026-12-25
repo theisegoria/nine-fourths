@@ -102,6 +102,63 @@ def check_extremizer(m, beta):
     return (1-c7)/(1-re)
 
 
+def check_budget(n):
+    """Evaluate targeted hidden triples directly, then find binary row ranks."""
+    triples = list(product(range(n), repeat=3))
+    bits = {}
+    for i, j, k in triples:
+        bits[i, j, k] = ((1 << (i*n+j)) | (1 << (n*n+j*n+k))
+                         | (1 << (2*n*n+k*n+i)))
+
+    def rank(rows):
+        basis = {}
+        for row in rows:
+            while row:
+                pivot = row.bit_length()
+                if pivot not in basis:
+                    basis[pivot] = row
+                    break
+                row ^= basis[pivot]
+        return len(basis)
+
+    threshold = n**3 - (n-1)**3
+    assert rank(bits.values()) == threshold
+    assert rank(row for p, row in bits.items() if 0 in p) == threshold
+    if n == 2:
+        passing = [mask for mask in range(256)
+                   if rank(row for i, row in enumerate(bits.values())
+                           if mask & (1 << i)) == threshold]
+        assert min(mask.bit_count() for mask in passing) == 7
+        assert len(passing) == 9
+        # Uniform subsets detect each of the eight singleton violations
+        # equally often, at every budget, including 0 and 8.
+        for m in range(9):
+            subsets = [mask for mask in range(256) if mask.bit_count() == m]
+            for location in range(8):
+                hits = sum(bool(mask & (1 << location)) for mask in subsets)
+                assert 8*hits == m*len(subsets)
+
+    q = (Q(399, 401), Q(40, 401))
+    assert power(q, 7)[0] < q[0]
+    for target in triples:
+        a, b, c = {}, {}, {}
+        for i, j in product(range(n), repeat=2):
+            x, y, z = i == target[0], j == target[1], j == target[2]
+            a[i, j] = power(q, 1-2*x-2*y+4*x*y)
+            b[i, j] = power(q, -2*z+4*(i == target[1])*z)
+            c[i, j] = power(q, 4*(i == target[2])*(j == target[0]))
+        for i, j, k in triples:
+            value = times(a[i, j], b[j, k], c[k, i])
+            assert value[0] == (power(q, 7)[0] if (i, j, k) == target else q[0])
+
+    # An independent vertex sign survives exactly on unmatched entries.
+    for i, s, j, t, k, r in product(range(n), repeat=6):
+        mask = ((1 << i) ^ (1 << r) ^ (1 << (n+s)) ^ (1 << (n+j))
+                ^ (1 << (2*n+t)) ^ (1 << (2*n+k)))
+        assert (mask == 0) == (i == r and s == j and t == k)
+    return len(triples)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -114,3 +171,4 @@ if __name__ == "__main__":
     assert ratios == sorted(ratios)
     assert Q(489999, 10000) < ratios[-1] < 49
     print("15 exact laws, 16 atoms each, all eight reconstructed joint products")
+    print("Hidden targets", sum(check_budget(n) for n in range(2, 7)))
