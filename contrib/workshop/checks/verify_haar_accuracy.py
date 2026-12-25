@@ -1,4 +1,4 @@
-"""Check the unnormalized one-node deletion using exact Fourier polynomials.
+"""Check both weight conventions after a one-node deletion using exact Fourier polynomials.
 
 Run next to verify_haar_samples.py using Python 3.10+.
 """
@@ -24,7 +24,11 @@ def test(n):
         actual = deleted_sum(d, frequency)
         target = d * int((i, j, k) == (r, s, t))
         assert actual - target == -1
-    print(f"n={n} nodes={d-1} entries={d*d} signed error=-1/{d}")
+        if d > 1:
+            # After renormalizing, every wire entry is exact. Off wire
+            # the value is -1/(d-1). Compare numerators over d-1.
+            assert actual == (d - 1 if target else -1)
+    print(f"n={n} nodes={d-1} entries={d*d} original-weight error=-1/{d}")
 
 
 if __name__ == "__main__":
