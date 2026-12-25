@@ -23,6 +23,168 @@ def operators(n, q):
     return u, v
 
 
+# Each word is a monomial in output coordinates 0 through 7.
+# Apply the coefficient once to each distinct member of its orbit.
+SEEDS = """
+00000005577 1
+00000014557 -2
+00000025566 1
+00000045777 1
+00000114455 1
+00000114567 4
+00000125666 -2
+00000125777 2
+00000144577 -3
+00000145556 -1
+00000234466 1
+00000234557 2
+00000244477 1
+00000244556 -2
+00000245667 1
+00000255577 -2
+00000445557 1
+00000455677 -2
+00001114456 -2
+00001115577 1
+00001124577 -6
+00001125556 2
+00001126666 1
+00001126777 -2
+00001144457 3
+00001144677 3
+00001155557 1
+00001224477 1
+00001224556 2
+00001225667 2
+00001234455 -2
+00001234567 -8
+00001244447 -2
+00001244566 3
+00001245557 -1
+00001246667 -1
+00001247777 1
+00001255677 6
+00001444555 -1
+00001445567 1
+00002225577 2
+00002235666 2
+00002235777 -2
+00002244466 1
+00002244557 -2
+00002245677 1
+00002255566 -2
+00002344446 -2
+00002345556 5
+00002444567 -1
+00002446677 -2
+00002455666 -3
+00004445577 1
+00004456777 -2
+00011124457 6
+00011125566 -4
+00011144467 -3
+00011224447 -2
+00011224566 -6
+00011225557 4
+00011226667 -2
+00011234456 8
+00011235577 -5
+00011244555 1
+00011244666 -1
+00011244777 -1
+00011245567 1
+00011256677 -5
+00011445667 -2
+00012224466 1
+00012224557 -2
+00012225677 -2
+00012234446 2
+00012234577 12
+00012235556 -6
+00012236777 4
+00012244567 1
+00012246677 -2
+00012255666 4
+00012255777 -5
+00012344457 -3
+00012344677 -12
+00012444667 5
+00012445577 4
+00012555667 5
+00022245666 1
+00022255567 2
+00022334455 1
+00022334567 4
+00022344566 -6
+00022355677 -9
+00022455667 1
+00023445567 4
+00112234457 -12
+00112235566 12
+00112244667 6
+00112445677 6
+"""
+
+
+def equation():
+    """Sparse degree-11 equation, indexed by sorted words of variable indices."""
+    labels = [(1, 0), (2, 0), (0, 1), (0, 2), (1, 1), (2, 2), (1, 2), (2, 1)]
+    perms = [tuple(labels.index((j, i)) for i, j in labels),
+             tuple(labels.index(((i+j) % 3, (i-j) % 3)) for i, j in labels)]
+    terms = {}
+    for row in SEEDS.splitlines():
+        if not row:
+            continue
+        word, coeff = row.split()
+        todo = [tuple(map(int, word))]
+        assert len(word) == 11 and todo[0] not in terms
+        while todo:
+            m = todo.pop()
+            if m in terms:
+                continue
+            terms[m] = int(coeff)
+            todo.extend(tuple(sorted(p[i] for i in m)) for p in perms)
+    return terms
+
+
+def evaluate(target):
+    """Return the equation and its gradient, with no divisions at zero."""
+    from math import prod
+    value = 0
+    gradient = [0]*8
+    for word, k in equation().items():
+        coords = [target[i] for i in word]
+        value += k*prod(coords)
+        for j, i in enumerate(word):
+            gradient[i] += k*prod(coords[:j]+coords[j+1:])
+    return value, gradient
+
+
+def certify(f, variables):
+    """Substitute exactly in Z[a,A,b,B,c,C,d,D] via base-16 exponents."""
+    from collections import defaultdict
+    # Each exponent is at most 11, so packed exponent addition has no carries.
+    images = []
+    for form in f:
+        images.append([(sum(e*16**j for j, e in enumerate(p)), int(c))
+                       for p, c in s.Poly(form, *variables, domain=s.ZZ).terms()])
+    terms = equation()
+    assert terms and all(terms.values())
+    total = defaultdict(int)
+    for word, coeff in terms.items():
+        current = {0: coeff}
+        for i in word:
+            nxt = defaultdict(int)
+            for a, x in current.items():
+                for b, y in images[i]:
+                    nxt[a+b] += x*y
+            current = nxt
+        for a, x in current.items():
+            total[a] += x
+    assert not any(total.values())
+    print("Exact substitution:", len(terms), "monomials,", len(total), "output coefficients zero")
+
+
 def geometry(f, variables):
     """Check base locus, tangent ranks, and the normal kernel inverse."""
     x, y = variables[:4], variables[4:]
@@ -48,6 +210,12 @@ def geometry(f, variables):
     assert j[1:, 1:].det() == -21063
     z = s.Matrix([3009, 1889, 2257, 1405, 2395, 3363, 3435, 2783])
     assert j.T*z == s.zeros(8, 1)
+    certify(f, variables)
+    value, gradient = evaluate(list(map(int, f.subs(sub))))
+    assert value == 0 and s.Matrix(gradient) == -1038086756*z
+    assert evaluate([1, 1, 2, 2, 3, 3, 4, 4])[0] == 768320
+    assert evaluate([1, 1]+[0]*6) == (0, [0]*8)
+    assert max(sum(i < 2 for i in word) for word in equation()) == 7
     m = s.Matrix([f.dot(z)]).jacobian(x).T.jacobian(y)
     assert m[:3, :3].det() == -45171222016
     assert m.det() == 0
