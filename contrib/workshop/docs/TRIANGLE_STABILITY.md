@@ -20,8 +20,8 @@ Put α = arccos(1 − ε). No independence is required.
   for a particular off-wire entry has modulus at most η in [0,1], the
   actual entry has modulus at most **cos(max(0, arccos η − 7α))**.
   In particular, orthogonal joint products give **sin(min(7α, π/2))**.
-  This last bound is attained at every ε for n ≥ 3, even with all joint
-  products orthogonal.
+  The bound for each η is attained at every ε for n ≥ 2. At η = 0
+  the example has all joint products orthogonal.
 
 These are population means under a common law. They require no specific
 flow or time window. The deficit measures the real part. A phase of
@@ -73,8 +73,8 @@ Write x, y, z for the indicators that i, j, k differ from o.
 Let σ be a fair sign and q = exp(i σ θ). Take
 
     a(i,j) = q^(1 − 2x − 2y + 4xy),
-    b(j,k) = q^(4yz),
-    c(k,i) = q^(−2z + 4zx).
+    b(j,k) = q^(−2z + 4yz),
+    c(k,i) = q^(4zx).
 
 The exponent of abc is 1, −1, 1, 7 as the number of nonanchor labels
 runs from zero to three. Thus all tested means are cos θ. Taking
@@ -82,17 +82,29 @@ runs from zero to three. Thus all tested means are cos θ. Taking
 ratio tends to 49. This example also works if the hypothesis is strengthened
 to |1 − E D| ≤ ε.
 
-For the second example take distinct nonanchor labels 1 and 2. Use
-θ = min(α, π/14). Multiply a,b,c by U(i)/V(j), V(j)/W(k), W(k)/U(i).
-Take U(2) = 1, U(1) = −iσ (here i is the imaginary unit), and all
-remaining U, V and W independent fair signs independent of σ.
-The products U(i)V(j)W(k) are orthonormal by independence across
-families and pairwise orthogonality within each. Since c(o,i) = b(j,o)
-= c(k,o) = 1, reconstruction recovers U,V,W up to the same pointwise
-factor 1/W(o). This cancels in joint ratios.
+For the second example take labels 0 (anchor) and 1. Put β = arccos η
+and θ = min(α, β/7). Take another independent fair sign τ. Multiply
+a,b,c by U(i)/V(j), V(j)/W(k), W(k)/U(i), respectively, where
 
-Use edges (1,1), (1,1), (1,2). Their product is −iσ q⁷ with expectation
-sin(7θ). This attains the orthogonal bound, including its plateau at 1.
+    U(0) = τ exp(−i σ β),    U(1) = 1,
+    V(0) = 1,                V(1) = τ.
+
+Take all remaining U, V and W to be independent fair signs independent
+of σ and τ. The matched products are unchanged. Since c(0,i) = b(j,0)
+= c(k,0) = 1, reconstruction gives U,V,W up to the common pointwise
+factor 1/W(0). This cancels in joint ratios.
+
+Among the four U(i)V(j) products on these two labels, the values are
+τ exp(−i σ β), exp(−i σ β), 1 and τ. For distinct pairs, the mean
+of their ratio is zero or cos β. A differing extra label or a differing W
+index gives zero by an independent sign. With equal extra labels the
+common factors cancel, and distinct remaining single labels are
+orthogonal. Thus every off-diagonal joint correlation has magnitude
+at most η, including exact orthogonality when η = 0.
+
+Use edges (0,0), (1,1), (1,1). Their residual exponents are 1, 2 and 4.
+The joint ratio is exp(−i σ β), so the observed product has mean
+cos(β − 7θ). This attains the stated bound, including the plateau at 1.
 Hence a uniform linear bound in ε for off-wire leakage is impossible
 even with exact orthogonality of the reconstructed products. Without
 orthogonality, constant edges already give leakage one at zero error.

@@ -49,35 +49,54 @@ def power(q, k):
     return result
 
 
-def check_extremizer(m):
-    # Rational unit point with angle 2 atan(1/m), below pi/14 for m >= 10.
-    re, im = Q(m*m-1, m*m+1), Q(2*m, m*m+1)
-    assert re**2 + im**2 == 1
-    gram = [[[0, 0] for _ in range(27)] for _ in range(27)]
-    leakage = 0
-    for signs in product((-1, 1), repeat=8):
-        sigma = signs[0]
-        q = (re, sigma*im)
-        for x, y, z in product(range(2), repeat=3):
-            a = power(q, 1-2*x-2*y+4*x*y)
-            b = power(q, 4*y*z)
-            c = power(q, -2*z+4*z*x)
-            assert mul(mul(a, b), c) == power(q, (1, -1, 1, 7)[x+y+z])
+def conjugate(z):
+    return z[0], -z[1]
 
-        # Represent the vertex phases by exponents modulo 4.
-        u = [1-signs[1], -sigma, 0]
-        v = [1-s for s in signs[2:5]]
-        w = [1-s for s in signs[5:]]
-        joint = [i+j+k for i, j, k in product(u, v, w)]
-        for i, p in enumerate(joint):
-            for j, r in enumerate(joint):
-                h = (p-r) % 4
-                gram[i][j][h % 2] += 1 if h < 2 else -1
-        leakage += mul((0, -sigma), power(q, 7))[0]
-    for i, j in product(range(27), repeat=2):
-        assert gram[i][j] == [256 * (i == j), 0]
+
+def times(a, b, c):
+    return mul(mul(a, b), c)
+
+
+def check_extremizer(m, beta):
+    # beta is the rational unit point (cos beta, sin beta).
+    re, im = Q(m*m-1, m*m+1), Q(2*m, m*m+1)
+    assert re**2 + im**2 == beta[0]**2 + beta[1]**2 == 1
     c7, s7 = power((re, im), 7)
-    assert leakage == 256*s7
+    assert c7 >= beta[0]  # 7 theta <= beta for the chosen points
+    one = (1, 0)
+    gram = {}
+    leakage = []
+    for sigma, tau, w0, w1 in product((-1, 1), repeat=4):
+        q = (re, sigma*im)
+        u = [(tau*beta[0], -tau*sigma*beta[1]), one]
+        v = [one, (tau, 0)]
+        w = [(w0, 0), (w1, 0)]
+        a, b, c = {}, {}, {}
+        for i, j in product(range(2), repeat=2):
+            a[i, j] = times(power(q, 1-2*i-2*j+4*i*j), u[i], conjugate(v[j]))
+            b[i, j] = times(power(q, -2*j+4*i*j), v[i], conjugate(w[j]))
+            c[i, j] = times(power(q, 4*i*j), w[i], conjugate(u[j]))
+        for i, j, k in product(range(2), repeat=3):
+            observed = times(a[i, j], b[j, k], c[k, i])
+            assert observed == power(q, (1, -1, 1, 7)[i+j+k])
+        # Reconstruct using only the observed edges, including at the anchor.
+        r = [conjugate(c[0, i]) for i in range(2)]
+        s = [b[j, 0] for j in range(2)]
+        t = [mul(c[k, 0], r[0]) for k in range(2)]
+        for recovered, original in zip((r, s, t), (u, v, w)):
+            assert recovered == [mul(z, conjugate(w[0])) for z in original]
+        joint = [times(*p) for p in product(r, s, t)]
+        for i, j in product(range(8), repeat=2):
+            gram.setdefault((i, j), []).append(mul(joint[i], conjugate(joint[j])))
+        leakage.append(times(a[0, 0], b[1, 1], c[1, 1]))
+    for (i, j), values in gram.items():
+        x, y = map(sum, zip(*values))
+        assert y == 0
+        if i == j:
+            assert x == 16
+        else:
+            assert abs(x) <= 16*beta[0]
+    assert tuple(map(sum, zip(*leakage))) == (16*(c7*beta[0]+s7*beta[1]), 0)
     assert c7 == 64*re**7 - 112*re**5 + 56*re**3 - 7*re
     assert (1-c7) <= 49*(1-re)
     return (1-c7)/(1-re)
@@ -87,7 +106,11 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     print("Entry identities", sum(check_identities(n) for n in range(1, 6)))
-    ratios = [check_extremizer(m) for m in (10, 20, 100, 1000, 10000)]
+    ratios = []
+    for m in (10, 20, 100, 1000, 10000):
+        ratios.append(check_extremizer(m, (0, 1)))
+        check_extremizer(m, (Q(3, 5), Q(4, 5)) if m >= 20 else (Q(17, 145), Q(144, 145)))
+        check_extremizer(m, power((Q(m*m-1, m*m+1), Q(2*m, m*m+1)), 7))
     assert ratios == sorted(ratios)
     assert Q(489999, 10000) < ratios[-1] < 49
-    print("Five exact phase laws, 256 atoms each, 27 orthogonal products")
+    print("15 exact laws, 16 atoms each, all eight reconstructed joint products")
