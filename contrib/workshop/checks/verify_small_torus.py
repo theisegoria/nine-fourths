@@ -231,6 +231,42 @@ def geometry(f, variables):
     print("225 support pairs, nine simple base points, normal rank 3, inverse passed")
 
 
+def missed_target(f, variables):
+    """A smooth limit of real outputs missed even over C."""
+    i = s.I
+    target = s.Matrix([1+i, 1-i, -1, -1, 1, 1, -1+2*i, -1-2*i])
+    direction = s.Matrix([-6-2*i, -6+2*i, -4*i, 4*i,
+                          6-3*i, 6+3*i, -i, i])/6
+    assert all(direction[k ^ 1] == direction[k].conjugate() for k in range(8))
+    base = s.ones(8, 1)
+    t = s.Symbol("t", real=True)
+
+    def at(point):
+        return f.subs(dict(zip(variables, point)))
+
+    assert at(base) == s.zeros(8, 1)
+    assert clean(at(base+t*direction) - t*target - t**2*at(direction)) == s.zeros(8, 1)
+    # Use exact Gaussian integers even for the large intermediate sums.
+    value, gradient = evaluate([s.ZZ_I.from_sympy(z) for z in target])
+    assert value == s.ZZ_I.zero
+    assert gradient == [s.ZZ_I(-3456)]*4 + [s.ZZ_I(-6912)]*4
+    normal = [1]*4 + [2]*4
+    m = s.Matrix([f.dot(normal)]).jacobian(variables[:4]).T.jacobian(variables[4:])
+    assert m[:3, :3].det() == -9
+    assert m*s.ones(4, 1) == m.T*s.ones(4, 1) == s.zeros(4, 1)
+    jac = f.jacobian(variables).subs(dict.fromkeys(variables, 1))
+    assert jac.rank() == 6
+    assert jac.T*s.diag(s.ones(4, 1), s.ones(4, 1)) == s.zeros(8, 2)
+
+    # Independent elimination, without the implicit equation.
+    for k in range(4):
+        free = variables[:k] + variables[k+1:]
+        equations = list(f.subs(variables[k], 1) - target)
+        gb = s.groebner(equations, *free, domain=s.QQ_I, order="grevlex")
+        assert list(gb) == [1]
+    print("Smooth real limit, rank-three obstruction and four unit ideals passed")
+
+
 def check():
     u, v = operators(2, -s.S.One)
     a, b, c = s.symbols("a b c")
@@ -252,6 +288,7 @@ def check():
         assert clean(comm(s.I*modes[i], s.I*modes[j])
                      - (q-q**2)*coeff[k]*modes[k]) == s.zeros(3)
     geometry(f, variables)
+    missed_target(f, variables)
     jac = f.jacobian(variables)
     assert jac.subs(dict(zip(variables, (1, 1, 2, 2, 3, 3, 4, 4))))[1:, 1:].det() == -489
     assert (jac*s.Matrix([a, A, b, B, -c, -C, -d, -D])).applyfunc(s.expand) == s.zeros(8, 1)

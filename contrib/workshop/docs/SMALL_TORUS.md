@@ -6,7 +6,9 @@ at N = 2 and 3 are **2 and 7**, respectively, over both the reals and
 the complex numbers. This supplies upper bounds for the first two
 [finite certificates](https://github.com/theisegoria/nine-fourths/blob/83dcbe6d42dd3b5b1c79ddced65077a25ac87def/contrib/workshop/docs/FIELD_JACOBIAN.md).
 The size-three complex image closure is an irreducible hypersurface
-despite the image spanning the whole space.
+despite the image spanning the whole space. Both the real and complex
+images omit smooth limit points. The last section locates the missing
+points and gives an explicit example.
 
 ## Two eigenvalues
 
@@ -226,3 +228,75 @@ variables. Over the complex numbers the target is missed exactly when
 all four ideals contain 1, by the Nullstellensatz. This last test
 checks actual attainability, including exceptional targets. Complex
 solutions alone do not decide real attainability.
+
+## Smooth targets can be missed
+
+Let e = (1,1,1,1) and let L be the six-dimensional space where the
+first four coordinates sum to zero and the last four sum to zero.
+For each character χ of (Z/3)², let Dχ multiply each coordinate with
+label p by χ(p). Use the same convention on inputs and outputs.
+
+**Closure formula.** Over C the hypersurface above is the union of the
+actual image with the nine spaces Dχ L. On the real form the Euclidean
+closure of the real image is the union of that image with the real
+parts (fixed loci) of these spaces. The unions need not be disjoint.
+In particular a complex point on the hypersurface outside all nine
+spaces always has a complex preimage. The real statement concerns
+limits of real outputs, without assuming that every real zero is such
+a limit.
+
+Indeed F commutes with Dχ by addition of labels. These actions preserve
+the real form since χ(−p) is the conjugate of χ(p). The nine translates
+of (e,e) give all projective base points. They are distinct since a
+character constant on the axial labels must be trivial. The derivative
+at (e,e) has image L by the two coordinate sums and rank six. Thus
+the nine translated spaces are exactly the derivative images there.
+
+For a base pair b and any direction h, bilinearity gives
+
+    F(b + t h) / t = dF_b(h) + t F(h).
+
+Division by t can be absorbed into the first shell. Hence every
+derivative value is a limit. For fixed real-form values choose h fixed
+by averaging it with its real-structure conjugate, and take real t.
+
+Conversely take a convergent sequence of nonzero outputs with nonzero
+limit. Pass to a subsequence on which both projective input directions
+converge by compactness. If the limiting pair is not a base point,
+continuity gives the limiting output direction, and one rescaling
+recovers the target. Otherwise use smooth local representatives in
+projective charts around that base pair. In the real case work throughout
+in real bases of the fixed spaces. The chart derivative is injective
+since only the two radial directions were killed. In local coordinates
+u centred at the pair the output is J u + O(‖u‖²), with ‖J u‖ bounded
+below by a positive multiple of ‖u‖. Passing to a convergent subsequence
+of u/‖u‖ shows the limiting direction belongs to the derivative image.
+Zero is attained. Over C this Euclidean closure equals the hypersurface
+since the image contains a nonempty Zariski open subset of it, dense
+also in the complex topology.
+
+**Explicit missed point.** In normalized coordinates take
+
+    T = (1+i, 1−i, −1, −1, 1, 1, −1+2i, −1−2i).
+
+This lies in L. An explicit real-form direction at (e,e) is
+
+    h = (−6−2i, −6+2i, −4i, 4i, 6−3i, 6+3i, −i, i) / 6.
+
+The derivative gives T. The displayed limit identity therefore supplies
+actual real outputs tending to T. Yet the equation has gradient
+−3456 (1,1,1,1,2,2,2,2) there. For this normal after removing −3456,
+M has leading three-row, three-column determinant −9 and both kernels
+spanned by e. Differentiating the polynomial identity at any proposed
+preimage forces both shells onto these lines. Their product under F
+is zero, contradicting T ≠ 0. Independently, the script computes the
+unit ideal in all four charts over Q(i).
+
+In fact a nonempty Zariski open subset of L is missed. The gradient
+is normal to L throughout L since the equation vanishes there. Thus
+it is constant within each block of four coordinates at any given
+point, and M kills e on both sides. The same minor stays nonzero on
+an open set containing T, so the argument applies there and transports
+by the nine characters. This proves generic failure on each exceptional
+space even at smooth points. It does not decide every intersection or
+singular fibre.
