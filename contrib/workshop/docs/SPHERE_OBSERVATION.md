@@ -10,8 +10,7 @@ initial angular momentum measurement is needed.
 | N | Sufficient order r | Evidence |
 |---|---:|---|
 | 4 | 4 | exact rational rank |
-| 5–8 | 3 | exact rational rank |
-| every N ≥ 5 | 7 | uniform argument below |
+| every N ≥ 5 | 3 | uniform argument and an exact N = 6 check |
 
 These are upper bounds. Generic means outside a proper algebraic
 subset of states. The reconstruction also works after complexification.
@@ -35,7 +34,96 @@ determine every input component. The stacked minors are polynomials
 in W, so one complex full-rank example suffices for generic rank on
 the real form, which is Zariski dense.
 
-## Why seven derivatives suffice for all N ≥ 5
+## Three derivatives for every N ≥ 5
+
+We show the stack of J(W₁) and J(W₂) has full column rank
+generically. The third derivative supplies the second right hand
+side. N = 6 is checked directly below. Work over the complex numbers
+for all other N ≥ 5. Use the [spin decomposition](SPHERE_INVERSION.md#all-sizes-one-harmonic-or-two-evaluations)
+and write Z,E,F for S₃,S₊,S₋. Put
+
+    A = E²,    B = ZF+FZ,    C = [F,[F,E³]].
+
+These have (degree, weight) (2,2), (2,−1), (3,1) by the ladder rule.
+On them T = J(Z) has respective eigenvalues p = 2/3, q = −1/3,
+s = 5/12. Choose X in their span with TX = A+B+δC.
+At W = Z+tX the first two derivatives divided by t tend to TX
+and T²X as t tends to zero, since Z is steady. Taking invertible
+linear combinations of these two limits reduces the problem to
+injectivity of the stack
+
+    J(A)+δαJ(C),    J(B)+δβJ(C),
+
+where α = (s−q)/(p−q) and β = (p−s)/(p−q) are both nonzero.
+It suffices to get full rank for some δ, then take t small and
+nonzero.
+
+### Common commutant
+
+In the rational ladder basis E raises by one with coefficient one
+and B lowers level j with coefficient bⱼ = j(N−j)(2j−N).
+The bottom vector e₀ is cyclic for A,B since BA e₀ = b₂ e₁
+and A advances by two. A commuting matrix is therefore determined
+by its value on e₀, which must lie in ker B. For odd N this is
+just the bottom line. For even N = 2h there is also eₕ, but the
+image must be an eigenvector of B²A with eigenvalue b₁b₂.
+The eigenvalue difference at h is
+
+    bₕ₊₁ bₕ₊₂ − b₁ b₂ = −24h(h−1)(h−2)(h−3),
+
+nonzero for h ≥ 4. This proves the common commutant is scalar.
+
+Consequently the unperturbed stack has kernel exactly the degree-two
+space. Indeed J(A)D = [A,(1/6−L⁻¹)D] and likewise for B, and the
+matrix in the second slot is traceless.
+
+### Lifting the five kernel directions
+
+Suppose a degree-two D has first-order image in the range of the
+unperturbed stack. Since J(C)D = −[C,D]/12, there exists a single
+matrix R such that
+
+    [A,R] = α[C,D],    [B,R] = β[C,D]
+
+after absorbing a common nonzero scalar. Thus for k = 1,2,3,
+
+    tr((A+uB)ᵏ [C,D]) = 0
+
+as a polynomial in u. Indeed multiplying by α+uβ gives the trace
+against [A+uB,R], which vanishes by cyclicity.
+
+Use the ordered basis A, ZE+EZ, 3Z²−(N²−1)I/4, B, F².
+Write Pⱼ = N ∏_{i=1}^j (N²−i²), and put
+
+    a = P₄(N²−36)/77,    b = 4P₄/105,    c = −6P₃/35,
+
+where P₄(N²−36) denotes a product. The three trace rows are
+
+    (0,     0,    uc,    0,       0)
+    (0,     u²b,  0,     0,      −2ub)
+    (u³a,   0,    0,    −u²a,     0).
+
+All three constants are nonzero in the stated range excluding six,
+so coefficient comparison gives D = 0. Hence the perturbation maps
+the old kernel injectively modulo the old range. Choosing a basis
+complementary to the kernel and dividing the five kernel columns
+by δ gives independent columns in the limit. This proves the claim.
+
+**Exact polynomial certificate.** Only weight-zero words contribute
+to the trace, so the number of B factors, and hence the power of u,
+is forced by 2k−3·(#B)+1+weight(D) = 0. The checker tests the
+coefficients at u = 1 and N = 2 through 14. This proves the identities
+because every trace has degree at most 12 in N. In fact each word
+has length at most 2k+5 in spin generators, counting the scalar
+Casimir term as length two. A closed ladder path has equally many
+raises and lowers. Each lower gives a quadratic factor j(N−j)
+at a shifted level, each Z a linear factor and each raise a unit.
+The same product automatically vanishes for paths leaving the
+ladder since a closed path then lowers from 0 or N. Summing over
+initial levels 0 through N−1 increases total degree by at most one
+by the power sum formula. The checker also tests u = 2 separately.
+
+## Independent seven-derivative argument for N ≥ 5
 
 Use the [spin decomposition](SPHERE_INVERSION.md#all-sizes-one-harmonic-or-two-evaluations).
 Let Z = S₃, E = S₊, F = S₋ and C = (N²−1)/4. In degree ℓ the

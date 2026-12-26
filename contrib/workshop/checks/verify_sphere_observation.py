@@ -11,13 +11,42 @@ def rank(m):
     return DomainMatrix.from_Matrix(m).to_field().rank()
 
 
-def check(n):
+def ladder(n):
     # Similarity over C, with raising entries scaled to one.
     up, down = zeros(n), zeros(n)
     z = diag(*(j-Rational(n-1, 2) for j in range(n)))
     for j in range(n-1):
         up[j+1, j], down[j, j+1] = 1, (j+1)*(n-1-j)
     assert bracket(up, down) == 2*z
+
+    return up, down, z
+
+
+def traces():
+    # Degree at most twelve. Thirteen evaluations certify each identity.
+    for n in range(2, 15):
+        e, f, z = ladder(n)
+        a, b = e**2, z*f+f*z
+        c = bracket(f, bracket(f, e**3))
+        basis = [a, z*e+e*z, 3*z*z-Rational(n*n-1, 4)*eye(n), b, f**2]
+        p3 = n*(n*n-1)*(n*n-4)*(n*n-9)
+        p4 = p3*(n*n-16)
+        u, v, w = Rational(p4*(n*n-36), 77), Rational(4*p4, 105), Rational(-6*p3, 35)
+        expected = [u, v, w, -u, -2*v]
+        for k, h, value in zip((3, 2, 1, 3, 2), basis, expected):
+            assert ((a+b)**k*bracket(c, h)).trace() == value
+        for t in (1, 2):
+            rows = [Matrix([((a+t*b)**k*bracket(c, h)).trace() for h in basis]).T
+                    for k in (1, 2, 3)]
+            assert Matrix.vstack(*rows) == Matrix([
+                [0, 0, t*w, 0, 0],
+                [0, t*t*v, 0, 0, -2*t*v],
+                [t**3*u, 0, 0, -t*t*u, 0]])
+    print("Trace polynomial certificates passed")
+
+
+def check(n):
+    up, down, z = ladder(n)
 
     def lap(x):
         return (bracket(z, bracket(z, x)) +
@@ -103,5 +132,6 @@ def check(n):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
+    traces()
     for size in range(3, 9):
         check(size)
