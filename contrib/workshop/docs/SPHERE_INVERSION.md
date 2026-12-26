@@ -357,6 +357,70 @@ on matrix units, checks the right-inverse identity on the entire
 21-dimensional complement and verifies two strictly decreasing nonzero
 residuals for a mixed degree-two and degree-three target.
 
+## One evaluation for a mixed-degree subspace at every size
+
+In the magnetic basis, **every real skew-symmetric matrix orthogonal
+to the spin generators** occurs as Q(W) with W purely imaginary
+symmetric. This gives a linear target space of real dimension
+N(N−1)/2 − 1, allowing arbitrary mixtures of degrees. Conjugating
+both sides by the spin representation gives the same result in
+any rotated frame. No assertion about coverage by the union of
+these frames is needed.
+
+Use the preceding Hermitian vorticity coordinates. Write Z = S₃.
+Within H let K consist of imaginary skew-symmetric Hermitian matrices,
+E of real symmetric matrices with zero diagonal, and D of real
+diagonal matrices. The physical targets above are iT for T in K.
+The spaces K and E both have dimension N(N−1)/2 − 1, since only
+S₂ imposes an orthogonality condition on the first and only S₁ on
+the second. D has dimension N−2 by trace and Z orthogonality.
+
+**Linear inverse.** L preserves transpose and offsets. Its inverse
+on H preserves K, E and D as well. The map
+
+    M = J₃ (I/2 − L⁻¹) : E → K
+
+is invertible. Indeed J₃ maps E into K and its absolute magnetic gaps
+are at least one off the diagonal. The other factor has eigenvalues
+at least 1/3. Thus ‖M⁻¹‖ ≤ 3, with equality for N ≥ 3 on the
+degree-two first band (take S₁Z + ZS₁ in E). Explicitly divide entry
+(j,k) of the target by i(j−k) off the diagonal and invert I/2 − L⁻¹
+on the result. J₃ kills D.
+
+**Prescribed spin and free diagonal.** Let s > 0 and ‖T‖ ≤ s²/24.
+For every d in D with ‖d‖ ≤ s/8 there is a unique h in E+D with
+diagonal d and ‖h‖ ≤ s/4 satisfying
+
+    q(sZ + h) = T.
+
+Indeed q(h) lies in K because the commutator of real symmetric
+matrices is real skew-symmetric and angular momentum is conserved.
+The equation is s M(h−d) + q(h) = T. On the ball of radius s/4
+iterate
+
+    h ↦ d + M⁻¹(T − q(h))/s.
+
+The Lipschitz constant is at most 1/2 by the earlier bilinear estimate.
+The image lies in the ball since the two summands are orthogonal:
+their norms are at most s/8 and 3(s²/24 + s²/48)/s = 3s/16,
+and √13/16 < 1/4. This proves existence and uniqueness in the
+specified ball. In particular the spin projection of W stays equal
+to i s Z across an (N−2)-parameter family with distinct diagonals.
+At d = 0 the solution satisfies ‖h‖ ≤ 6‖T‖/s by summing the
+geometric error bound from the zero start.
+
+The derivative in E alone is an isomorphism to K at each such
+solution: composing with (sM)⁻¹ gives identity plus an operator
+of norm at most 1/2. Thus at fixed spin the local symmetric fibre
+is an analytic graph over D, by the implicit function theorem.
+This rank statement concerns the symmetric restriction. The earlier
+transpose rank bound still applies to the full derivative.
+
+The size-five test checks the linear inverse on a basis of K, equality
+in the norm bound, and three strict decreases in the full residual
+at each of two diagonal choices for the same mixed target. The finite
+iterates have nonzero residual. Exact existence follows from contraction.
+
 ## Reproduction
 
 Run `python3 checks/verify_sphere_inversion.py` at the Workshop root.

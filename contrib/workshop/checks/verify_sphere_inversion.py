@@ -200,6 +200,47 @@ def two_spins(n):
     print("Size five: exact two-spin right inverse and mixed residual decrease passed")
 
 
+    # Transpose-skew outputs from a single real symmetric correction.
+    def potential(h):
+        return (inverse*cols(h)).reshape(n, n).expand()
+
+    lift_matrix = (eye(n*n)/2-inverse).inv()
+
+    def symmetric_lift(t):
+        # Invert i[Z, .] off the diagonal, then I/2 - L^{-1} on H.
+        pre = Matrix(n, n, lambda j, k: 0 if j == k else t[j, k]/(I*(j-k)))
+        h = (lift_matrix*cols(pre)).reshape(n, n).expand()
+        assert h == h.T == h.conjugate() and h.diagonal() == zeros(1, n)
+        assert proj*cols(h) == cols(h)
+        assert br(z, h/2-potential(h)) == t
+        assert norm2(h) <= 9*norm2(t)
+        return h
+
+    skew = [(I*(u-u.T)) for u in units]
+    basis = (proj*Matrix.hstack(*map(cols, skew))).columnspace()
+    assert len(basis) == n*(n-1)//2-1
+    for col in basis:
+        symmetric_lift(col.reshape(n, n))
+    extreme = x*z+z*x
+    assert lap(extreme) == 6*extreme
+    assert norm2(symmetric_lift(br(z, extreme))) == 9*norm2(extreme)
+    t = I*(up**2-(up.T)**2+up**3-(up.T)**3)/10000
+    assert norm2(t) < Rational(1, 24**2)
+    # Both zero and nonzero diagonal corrections at fixed spin.
+    fixed = (3*z*z-6*eye(n))/10000
+    for diagonal in (zeros(n), fixed):
+        assert proj*cols(diagonal) == cols(diagonal)
+        assert norm2(diagonal) < Rational(1, 8**2)
+        h = diagonal
+        prev = norm2(t)
+        for _ in range(3):
+            h = diagonal + symmetric_lift(t-br(potential(h), h))
+            error = br(z/2+potential(h), z+h)-t
+            assert 0 < norm2(error) < prev
+            prev = norm2(error)
+    print("Size five: skew slice, sharp norm and two fixed-spin runs passed")
+
+
 def spin_four():
     from sympy import sqrt, symbols, factor, solve
     z = diag(-3, -1, 1, 3)/2
