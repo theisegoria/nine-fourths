@@ -56,6 +56,26 @@ def direct(x):
     return comm(x, stencil(x)).expand()
 
 
+def unrestricted(u, w, shell, rows):
+    """Certify the full-target approximation path in the original stencil."""
+    from sympy import symbols
+    t = symbols("t", positive=True)  # reciprocal of s
+    z0 = Matrix([0, -1, -1, 1, -1, 1, 0])/4
+    z1 = Matrix([-1, 0, -2, 1, 0, 0, 0])/4
+    z2 = Matrix([-2, 4, 0, 0, 4, 0, -1])/16
+    coeff = z0/t+t*z1+t**3*z2
+    even = sum((a*m for a, m in zip(coeff, shell+[I*J])), zeros(4))
+    extra = U*V**2-(U*V**2).H
+    stream = t*u+w/t+t**3*extra+even
+    out = direct(stream)
+    change = 4*comm(u, extra).expand()
+    assert change != zeros(4)
+    assert ((out+J*out*J-direct(P)-J*direct(P)*J)/2-t**4*change).expand() == zeros(4)
+    odd = coords(((out-J*out*J)/2).expand())[rows, :]
+    for entry in odd-eye(8)[:, 1]:
+        assert (entry-entry.coeff(t, 4)*t**4-entry.coeff(t, 6)*t**6).expand() == 0
+
+
 def odd_slice(index, system, v, u, w, shell):
     """Check the full odd slice and a real path to a missed target."""
     from sympy import symbols
@@ -77,6 +97,7 @@ def odd_slice(index, system, v, u, w, shell):
     assert minor.expand() == [2048*v**2, 1024*v**4][index]
     assert left[:, 1] == Matrix([0, -1, 2*index, 2*index])
     if index == 0:
+        unrestricted(u, w, shell, rows)
         s = symbols("s", positive=True)
         coeff = Matrix([2, 4*(3*v-2), 8*v, 2*(2*v**2+2*v-1),
                         4*(v+2), 0, -1])/(16*v**2)
@@ -107,6 +128,21 @@ def ray():
     residual = coords(comm(x, y).expand()-even)
     equations = Matrix([c*h-d*g-1, a*h-c*f, a*g-d*f, a*f-d*g,
                         b*e-d*g, b*h-c*e-1, b*g-d*e+1])
+    # Each linear expression is a combination of the seven residuals.
+    multipliers = Matrix([
+        [a*b*g+a*b*h-a*d*e-b*c*f, -b*c*h+b+c*d*e, b*c*g-c**2*e,
+         -a*b*g-a*b*h+a*c*e+a*d*e, 0, a*a*f-a*c*g, a*a*f-a*c*g+a],
+        [-a*a*g+b*b*g, -a*b*e+a*c*g, -a*b*e+a*d*h-a,
+         -b*b*g-b*b*h+c*c*g+d*d*h-d, a*a*g+a*a*h-c*c*g-d*d*h+d,
+         a*b*f-b*c*g+d, a*b*f-b*d*h+b-c],
+        [-a*e*g+b*f*g, -b*g*g+c*e*g, b*g*h-d*e*g-e, 0,
+         -b*f*g-b*f*h+c*e*f+d*e*f, b*e*f-c*f*g, b*e*f-c*f*g+f],
+        [-d*e*e+d*f*f, -b*e*f+d*f*h, -b*e*f+c*f*g-f,
+         b*e*g+b*e*h-c*g*g-d*h*h+g,
+         -b*e*g-b*e*h+c*e*e-c*f*f+c*g*g+d*e*e-d*f*f+d*h*h-g,
+         b*e*e-d*e*h-g, b*e*e-c*e*g+e+h],
+    ])
+    assert (multipliers*equations).expand() == Matrix([a, b-c-d, f, e+g+h])
     # Compare equation spans including constants, without solving numerically.
     terms = [p*q for p in variables[:4] for q in variables[4:]]+[1]
 
@@ -127,6 +163,8 @@ def ray():
     ]
     for index, (values, rows, expected) in enumerate(cases):
         sub = dict(zip(variables, values))
+        jac = equations.jacobian([a, b, d, e, f, g, h])
+        assert jac.subs(sub).det() == (1, -1)[index]
         assert residual.subs(sub) == zeros(15, 1)
         u, w = x.subs(sub), y.subs(sub)
         cols = [coords(comm(m, -2*u+2*v*w).expand()) for m in shell]
@@ -139,6 +177,7 @@ def ray():
             assert (u+w+(P-J*P*J)/2).expand() == zeros(4)
             assert system.subs(v, 1).rank() == 6
     assert direct(I*P) == -target
+    print("Both normalized Jacobians and unrestricted fourth-order path passed")
     print("Odd slice: both rank certificates and symbolic limit path passed")
     print("Explicit ray: even equations, both augmented minors and surviving line passed")
 

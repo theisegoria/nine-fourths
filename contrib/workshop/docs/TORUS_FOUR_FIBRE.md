@@ -199,8 +199,8 @@ the even part of T gives, by entry comparison,
     ch−dg = 1,    ah = cf,    ag = df,
     af = be = dg,    bh−ce = 1,    bg−de = −1.
 
-The first equation makes the two equations in a,f nonsingular.
-Thus a = f = 0, be = dg = 0 and ch = 1. Normalize c to one by
+The polynomial identities in the unrestricted approximation proof below
+give a = f = 0, be = dg = 0 and ch = 1. Normalize c to one by
 reciprocal rescaling of X,Y. If d = 0 then bg = −1, e = 0 and
 b = 1. If g = 0 then de = 1, b = 0 and e = −1. The complete list
 of normalized tuples in alphabetical order is therefore
@@ -319,3 +319,78 @@ The checker verifies this path by direct substitution in the cyclic
 stencil. Its stream norm is O(√v), matching the lower bound.
 Applying L changes the norm by factors between two and eight.
 This rate concerns approximation with the even output held fixed.
+
+## Allowing errors in the whole target changes the exponent
+
+Let T* have the even part of T and odd coordinates o* from the missed
+limit above. For **either real or complex streams**, the least input
+norm giving output error at most ε from T* is Θ(ε^(−1/4)) as ε tends
+to zero. Equivalently the best error with norm at most R is Θ(R⁻⁴)
+as R tends to infinity. This holds for stream or vorticity and any
+fixed norms. We give both bounds since the preceding slice estimate
+alone does not control changes of the even output.
+
+### Controlling possible cancellations
+
+Suppose the lower bound fails. Take streams of norm m with output
+error at most ε tending to zero and ε m⁴ tending to zero. Necessarily
+m tends to infinity by compactness on bounded sets and nonattainment.
+Use the seven residuals from the even entry comparison, in order
+
+    ch−dg−1, ah−cf, ag−df, af−dg, be−dg, bh−ce−1, bg−de+1.
+
+Each is O(ε) by the checked linear comparison of equations. The
+explicit matrix of polynomial multipliers in the checker gives
+the column (a, b−c−d, f, e+g+h) from this residual column by exact
+multiplication. Its entries have degree at most three. Thus each
+of the four expressions is O(ε m³), even before normalization.
+
+In particular af tends to zero, so dg and be tend to zero and ch
+tends to one. Replacing b by c+d and e by −g−h in be makes an
+error O(ε m⁴) tending to zero. Therefore cg+dh tends to −1 while
+(cg)(dh) tends to zero. Both products are bounded by the quadratic
+formula. Normalize c to one by reciprocal scaling of the shells.
+Now h = ch in terms of the original coordinates, g is the original
+cg, and the new d is the original dh divided by ch. These are bounded.
+The four linear expressions after scaling still tend to zero since
+both original |c| and 1/|c| are O(m). All normalized coordinates
+are therefore bounded.
+
+Every accumulation point solves the exact normalized system and is
+I or II. In the order (a,b,d,e,f,g,h) the Jacobian determinants of
+the seven residuals with c fixed at one are 1 and −1 at I and II.
+By the inverse function theorem the normalized tuple is within O(ε)
+of one of the two, since the residuals are unchanged by scaling.
+
+### Lower bound
+
+Write m for the stream norm and r for the original value of c.
+The two odd shells are r and 1/r times their normalized values,
+each normalized norm bounded below, so |r|+1/|r| = O(m).
+Replace the normalized pair by its exact limiting branch, keeping
+r and the even input unchanged. The odd output changes by O(ε m²)
+since it is bilinear in odd and even inputs. Its new value thus
+lies within O(ε m²) of o*, as m is bounded below.
+
+On branch II this distance is bounded below by a positive constant
+by the determinant obstruction. On branch I apply the second row
+of p + v q with v = 1/r². Its value at o* is −1, and its norm is
+O(1+|v|) = O(m²). Therefore 1 ≤ O(ε m⁴) on I, and the same bound
+follows on II. This contradicts ε m⁴ tending to zero. The estimates use absolute values and also apply
+to complex coordinates.
+
+### A matching real path
+
+Use branch I, write E(z) for the even stream in the seven coordinates
+of A(v), and set W = pair(1,UV²). For positive s take
+
+    X₀/s + s Y₀ + W/s³ + E(s z₀ + z₁/s + z₂/s³),
+
+    4 z₀ = (0,−1,−1,1,−1,1,0),
+    4 z₁ = (−1,0,−2,1,0,0,0),
+   16 z₂ = (−2,4,0,0,4,0,−1).
+
+The even error is 4[X₀,W]/s⁴, nonzero. The cyclic stencil check
+expands the full output as T* plus terms of orders s⁻⁴ and s⁻⁶.
+Thus a stream of norm O(s) achieves error O(s⁻⁴). The change in
+the even output is essential for this improvement.
