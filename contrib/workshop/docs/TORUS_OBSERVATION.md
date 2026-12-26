@@ -1163,6 +1163,78 @@ the trace pairing with U^(−mj), divide by N and then divide by
 recovered central coefficients give the absolute list by inverse
 clock transformation since the base blocks have trace zero.
 
+## Minimum number of velocity evaluations
+
+Count the baseline Q(W) and each evaluation Q(W+t) at a known
+skew-Hermitian traceless offset once. In the adaptive column the
+offset can depend on previous exact answers. The goal is unique
+recovery for every state. The table concerns N ≥ 2.
+
+| Torus operator and size | Fixed | Adaptive |
+|---|---:|---:|
+| Either at 2 or 3 | 3 | 3 |
+| Double commutator at 4 | 3 | 3 |
+| Centred at ≥ 4 or double commutator at ≥ 5 | 2 | 2 |
+
+**Fixed queries.** One evaluation always confuses opposite states.
+Two fixed evaluations work exactly when J(t) is invertible for
+their offset difference t. Indeed subtraction and removal of Q(t)
+give J(t)W. Conversely any nonzero real kernel vector v gives
+identical answers on ±v. The [sparse determinant construction](TORUS_DOMINANCE.md)
+supplies such invertible real probes in the last row, using the
+vorticity offset iLX from its Hermitian X. The
+[two-shell scaling](FIELD_JACOBIAN.md) rules them out at 2 and 3.
+At 2 the two probes above still work. The first leaves the two
+axial modes, and the second sees both since UV commutes with
+neither and has twice the axial weight.
+
+For the double commutator at four, even on baseline answer zero
+any chosen second offset t fails. Apply the [affine line construction](TORUS_FOUR_FIBRE.md)
+at t. It gives v ≠ 0 with Q(t+sv) constant for all real s.
+The quadratic coefficient gives Q(v) = 0. Thus zero and v are
+indistinguishable under this strategy. This proves the middle row.
+
+**Choosing the probe after the first answer at 2 and 3.**
+Use stream coordinates P and divide the output by the first shell
+weight, so the map is F(A+B) = [A,B] for axial A and mixed B.
+Write R(G,c) = i(cG + conjugate(c)G*). Set
+
+    A = R(U,1+2i) + R(V,3+5i),
+    B = R(UV,7+11i) + R(UV⁻¹,13+17i).
+
+Use one of the two stream offsets T = A+B or T = UAU*+B,
+applying the actual vorticity change LT. For either choice write
+T = C+B and K = C−B. The checker certifies over exact fields
+that DF(T) and DF(K) have rank N²−2 and that the two candidate
+F(T) values are linearly independent. The columns for C±B are
+[H,±B] on axial variations H and [C,H] on mixed ones. Thus the
+respective kernels are precisely the lines spanned by K and T,
+by scaling. In particular F(K) = −F(T) ≠ 0.
+
+For nonzero normalized baseline Y choose T with F(T) outside
+its span. Suppose two
+distinct streams give the same answers. Subtracting the responses
+forces their difference into the K line. Write them as M±sK with
+s real nonzero. Equality of baseline values implies DF(K)M = 0
+by symmetry of polarization. Thus M = rT and both streams have
+baseline (r²−s²)F(T). This contradicts the choice when Y ≠ 0.
+
+To reconstruct, solve DF(T)P = F(P+T)−Y−F(T) for an affine
+line P₀+sK. The quadratic coefficient in its baseline equation
+is −F(T). The linear coefficient DF(K)P₀ cannot be collinear
+with F(T). Otherwise DF(K)P₀ = a F(K) would imply that
+P₀−aK/2 lies in the T line, forcing Y into the excluded span.
+Project away F(T) and solve the remaining linear equation for s.
+Verify both field values.
+
+**Zero is different.** For every nonzero stream offset C+B
+chosen after a zero answer, the distinct streams 2C and 2B
+both have zero baseline and both give 3[C,B] after translation.
+For a zero offset all axial states are indistinguishable. Hence
+three evaluations are necessary in the worst case. This same
+argument applies on the sphere at N = 3 because the only degrees
+are one and two with weights two and six.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -1235,3 +1307,6 @@ for both symbols, checks the exceptional kernel and solves from
 direct velocity differences including a central component at four.
 At four it also recovers the central clock coefficient directly
 in the shift eigenbasis with an unknown shift-two background.
+The adaptive test at N = 2,3 checks the ranks for both shell
+signs, independence of the two probe velocities, and collisions
+at zero and nonzero baseline by direct commutators.

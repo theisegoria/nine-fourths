@@ -36,6 +36,45 @@ def reconstruction():
     print("Exact reconstruction, inconsistent pair and uniform bound passed")
 
 
+def adaptive_shells():
+    from sympy import conjugate, expand, sqrt
+
+    def skew(g, c):
+        return (I*(c*g+conjugate(c)*g.H)).expand()
+
+    def flat(x):
+        return x.expand().reshape(n*n, 1)
+
+    def comm(x, y):
+        return (x*y-y*x).expand()
+
+    for n, q in [(2, -1), (3, (-1+I*sqrt(3))/2)]:
+        u = diag(*(expand(q**j) for j in range(n)))
+        v = eye(n)[:, list(range(1, n))+[0]]
+        a = skew(u, 1+2*I)+skew(v, 3+5*I)
+        b = skew(u*v, 7+11*I)+skew(u*v.H, 13+17*I)
+        modes = [(j, k) for j in range(n) for k in range(n) if j or k]
+        basis = [(u**j*v**k).expand() for j, k in modes]
+        coords = Matrix.hstack(*(flat(x) for x in basis))
+        velocities = []
+        for first in (a, (u*a*u.H).expand()):
+            velocities.append(flat(comm(first, b)))
+            for sign in (1, -1):
+                response = Matrix.hstack(*[
+                    flat(comm(first, x) if j*k else comm(x, sign*b))
+                    for (j, k), x in zip(modes, basis)])
+                assert response.rank() == n*n-2
+                blind = coords*response.nullspace()[0]
+                assert Matrix.hstack(blind, flat(first-sign*b)).rank() == 1
+            assert comm(3*first, b) == comm(first, 3*b)
+            # At the bad nonzero baseline, swapping the two shell
+            # multipliers preserves both velocities.
+            assert comm(2*first, 3*b) == comm(3*first, 2*b)
+            assert comm(3*first, 4*b) == comm(4*first, 3*b)
+        assert Matrix.hstack(*velocities).rank() == 2
+    print("Two-shell adaptive probes and fixed collisions at N=2,3 passed")
+
+
 def active_recovery():
     from sympy import sqrt
 
@@ -701,6 +740,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     reconstruction()
+    adaptive_shells()
     active_recovery()
     collision()
     hidden_circle()
