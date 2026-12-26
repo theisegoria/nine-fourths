@@ -394,3 +394,99 @@ The even error is 4[X₀,W]/s⁴, nonzero. The cyclic stencil check
 expands the full output as T* plus terms of orders s⁻⁴ and s⁻⁶.
 Thus a stream of norm O(s) achieves error O(s⁻⁴). The change in
 the even output is essential for this improvement.
+
+## A quartic test for generic even outputs
+
+We now let all seven even coordinates vary. This yields a direct
+test without the normal to the full image. Use the coordinates
+
+    (D,U,W,A,B,M,N) = (ch−dg, ah−cf, ag−df, af−dg, be−dg, bh−ce, bg−de).
+
+Here U and N are scalars. The seven expressions are coordinates on
+the output 4[X,Y] by the linear span check above. For a generic
+complex even target there are **eight** odd input pairs (X,Y)
+modulo reciprocal scaling. Some open sets of real even targets have
+none over the reals. We give explicit nonvanishing conditions below.
+Failure of a condition calls for separate analysis.
+
+### Elimination
+
+Assume D,U are nonzero. To exclude c = 0 normalize d to one in
+that case. Then g = −D, ah = U and h is nonzero. With z = 1/h,
+the two equations
+
+    D u² z² + u w z + k − D = 0
+
+for (u,w,k) = (U,W,A) and (M,N,B) would have a common root, by
+substitution. Require their resultant to be nonzero.
+
+Now normalize c to one. Write t = d, s = g−th. Then h = D+tg,
+and W−tU = as, N−tM = bs. Assume MW−NU ≠ 0, ruling out s = 0.
+For either triple put x = (w−tu)/s. This gives a or b respectively,
+with f = ah−U and e = bh−M. The two remaining equations are
+
+    k = D x² − u x + t(x²−1)g.
+
+At t = ±1 we have s = −tD. Require that the two rows
+(k−D x²+u x, t(x²−1)) have nonzero determinant at each sign,
+excluding these cases. Otherwise g = (s+tD)/(1−t²). Clearing
+denominators gives one quadratic in t per triple,
+
+    H(u,w,k) = (D u² − u w s + (k−D)s²)t²
+              + (−2D u w + (u²+w²)s − s³)t
+              + D w² − u w s − k s².
+
+Write these quadratics as F and G, with coefficients F₂,F₁,F₀
+and G₂,G₁,G₀. Their resultant in t factors as
+
+    Res(F,G) = (s²−D²) R(s²),
+
+where R is quartic with leading coefficient −(A−B)² and constant
+−D²(MW−NU)⁴. The checker expands this identity symbolically. The
+removed factor comes from t = ±1 after clearing denominators.
+To exclude other solutions at s = ±D, require that after dividing
+both specialized polynomials by t+s/D their resultant is nonzero
+at each sign.
+
+Require A ≠ B, R squarefree, R(D²) ≠ 0 and R(s²) coprime to
+
+    (F₂G₁−G₂F₁) F(1) F(−1),
+
+where F(±1) substitutes for t. At each of the eight distinct roots
+of R(s²) the quadratics have a common finite root since their leading
+coefficients cannot both vanish. It is unique and equals
+
+    t = (G₂F₀−F₂G₀)/(F₂G₁−G₂F₁).
+
+It avoids ±1. The formulas above therefore recover eight distinct
+normalized solutions and exhaust them. For real data retain exactly
+the real s, equivalently both square roots of each positive root of R.
+
+### An open obstruction to real inversion
+
+All conditions hold at (8,3,17,13,9,2,1), as checked over the rationals.
+There
+
+    R(z) = −16z⁴ − 103z³ − 66947z² − 2359255z − 59105344.
+
+All coefficients remain strictly negative in a real neighbourhood.
+Hence every even target there excludes **all** real streams, whatever
+odd output is requested. At odd output zero each is attained over
+the complex numbers by simply setting the even input to zero. This
+separates the real and complex images already in the even projection.
+The example also proves the stated nonvanishing conditions define
+a nonempty Zariski open set.
+
+### Finishing the full-target test
+
+For each recovered pair use the earlier eight-row A(v), now with
+that normalized pair, and append the desired odd column o. Test
+rank A(v) = rank [A(v) | o] at some v > 0 over the reals or v ≠ 0
+over the complex numbers. This covers rank drops too. For exact
+algebraic data the test is finite. Find the roots of all nonzero
+minor polynomials of both matrices, test each allowed root, then
+test one allowed point outside their union where both ranks are
+constant. Recover the two choices of r from v and solve the linear
+system with right side o/r as above. The checker verifies the
+elimination and examples, without implementing a general algebraic
+root solver for this last step.
