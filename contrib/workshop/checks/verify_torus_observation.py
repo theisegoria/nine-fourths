@@ -415,6 +415,54 @@ def centred_energy():
     print("Centred prime ranks through 31 and opposite six-block collisions passed")
 
 
+def centred_classification():
+    from math import lcm
+    from sympy import Poly, cyclotomic_poly, isprime, symbols
+
+    x = symbols("x")
+    witnesses = 0
+    for d in range(3, 41):
+        n = d//2
+        phi = Poly(cyclotomic_poly(d, x), x)
+        scale = lcm(*range(1, n+1))**2
+        powers = [Poly(x**k, x).rem(phi) for k in range(d)]
+        weights = [sum((scale//min(j, d-j)**2)*powers[i*j % d]
+                       for j in range(1, d)) for i in range(n+1)]
+        # A swap of 1 and 0 yields successive differences in the
+        # symmetric lag basis, counting a self-opposite lag just once.
+        matrix = Matrix([[weights[i].nth(k)-weights[i+1].nth(k)
+                          for i in range(1, n)] for k in range(phi.degree())])
+        if d == 4:
+            assert matrix[0, 0] == 6
+        if d == 9:
+            assert matrix[[0, 1, 4], :].det() == 6475707
+        kernel = matrix.nullspace()
+        assert (not kernel) == (isprime(d) or d in (4, 9))
+        if not kernel:
+            continue
+
+        c = [1, 0]+list(kernel[0])+[0]*(d-n-1)
+        other = [0, 1]+c[2:]
+
+        def correlation(row, k):
+            return sum(row[j]*row[(j+k) % d] for j in range(d))
+
+        delta = [correlation(c, k)-correlation(other, k) for k in range(d)]
+        assert any(delta) and sum(delta) == delta[0] == 0
+
+        # Independent energy evaluation by multiplying the Laurent sums.
+        def energy(row):
+            total = Poly(0, x)
+            for r in range(1, d):
+                pos = sum(v*powers[(r*j) % d] for j, v in enumerate(row))
+                neg = sum(v*powers[(-r*j) % d] for j, v in enumerate(row))
+                total += (scale//min(r, d-r)**2)*pos*neg
+            return total.rem(phi)
+        assert energy(c) == energy(other)
+        witnesses += 1
+    print("Centred classification through 40 passed with", witnesses, "swaps")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -428,3 +476,4 @@ if __name__ == "__main__":
     digit_shifts()
     cycle_energy()
     centred_energy()
+    centred_classification()

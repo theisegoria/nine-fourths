@@ -661,6 +661,70 @@ states with the same nonconstant velocity history and energy for
 the indicated operator. These comparisons use the base trajectory
 of each operator separately.
 
+## Exactly which block counts give centred recovery?
+
+For d ≥ 2, equality of centred energy forces equal cyclic
+autocorrelations for **every pair of permutations of the same
+rational zero-sum list** exactly when
+
+    d is prime, or d = 4 or 9.
+
+For all other d a single adjacent swap can violate the implication.
+The lists may have repeated entries. This concerns the central
+shifts above, with fixed base and N = dm, m ≥ 2. It does not
+assert that the list itself can be recovered from its correlations.
+
+**Realizing all possible differences.** Put n = floor(d/2).
+Differences of autocorrelations are even rational functions on
+the cyclic index set, zero at lag zero and with sum zero over
+all lags. Lag zero is fixed by the multiset, and the sum is the
+square of the list sum. Write eⱼ for a coordinate vector and
+Fⱼ = eⱼ + e₋ⱼ, counting the middle lag twice for even d.
+A basis for this difference space is
+
+    Fⱼ₊₁ − Fⱼ,     1 ≤ j < n.
+
+Indeed the Fⱼ for 1 ≤ j ≤ n have disjoint supports and all have
+sum two. For any rational coefficients tⱼ take the list starting
+with 1,0, followed by t₁,…,tₙ₋₁ and then zeros to length d.
+Swap the first two entries. Each tⱼ changes its distances to
+the unit entry from ±(j+1) to ±j. All other products cancel, so
+the original autocorrelation minus the new one has precisely
+the prescribed coordinates. Subtracting the common mean from
+both lists leaves their difference of autocorrelations unchanged.
+
+**Dimension obstruction.** Let
+
+    Wᵢ = Σᵣ₌₁ᵈ⁻¹ ζ^(ir)/min(r,d−r)².
+
+These weights are real by pairing opposite frequencies. On the
+displayed basis the energy functional is proportional to the
+row of differences Wⱼ₊₁−Wⱼ. For d > 2 these lie in the real
+cyclotomic field of rational dimension φ(d)/2. Indeed the full
+field has degree φ(d) and adjoining ζ to the real subfield is
+quadratic by the equation with roots ζ and its conjugate.
+Thus n−1 > φ(d)/2 gives a nonzero rational kernel vector and
+the swap construction realizes it. The different correlations
+exclude reversal and hence global unitary symmetry equivalence.
+
+For even d ≥ 6, φ(d) ≤ d/2 suffices. For odd composite d other
+than 9, take the smallest prime divisor p. Then d/p ≥ 5 and
+d−φ(d) ≥ d/p by counting multiples of p. This again gives the
+strict inequality. The prime case was proved above.
+
+**Two exceptional composites.** For d = 4, 4(W₁−W₂) = 6.
+For d = 9 reduce 144(Wⱼ−Wⱼ₊₁), j = 1,2,3, using
+ζ⁶+ζ³+1 = 0. Taking coefficients in degrees 0,1,4 gives
+
+    [   0   141  −141 ]
+    [ 243  −135   −27 ]
+    [  81  −108  −135 ].
+
+Its determinant is 6475707. Thus the energy map on rational
+differences is injective in both exceptional cases. Rationality
+matters here because a single real equation on three unrestricted
+real coefficients at d = 9 always has a nontrivial kernel.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -701,3 +765,8 @@ inequivalent states, and verifies the mean and congruence.
 The centred check reduces the weights modulo cyclotomic polynomials
 at odd primes through 31 and d = 6. It verifies the six-block table
 against direct cycle inverses and the seven-block example.
+The classification test forms the rational matrix for d = 3,…,40,
+checks both exceptional minors and constructs 25 adjacent swaps.
+For each it recomputes the two Fourier powers directly from the
+lists modulo the cyclotomic polynomial, omitting the zero frequency
+so that mean subtraction is implicit.
