@@ -1481,6 +1481,73 @@ of H M Δu. Consequently
 
     ‖H M Δu‖∞ ≤ 2 ‖H L⁻¹ ΔF‖∞.
 
-This controls weighted real invariants from exact polynomial
-measurements. It gives no amplitude-independent angular accuracy
-or bound on the error in forming F from noisy eigenvalues.
+### From noisy eigenvalues to phase uncertainty
+
+Fix the same known diagonal, corner and positive multipliers inside
+the certified box. Suppose two candidates each fit one observed
+full spectrum to error η in the **sum** of absolute differences
+after sorting, counting multiplicity. The following is a diameter
+bound. It requires neither a particular fitting algorithm nor
+a guarantee that a fit exists.
+
+**Cancel the interior.** Sorted L¹ distance equals the integral
+of the absolute difference of the two eigenvalue counting functions.
+Indeed at each cut the sorted matching crosses only in one direction.
+Integrate the number of crossing pairs to obtain the total length.
+Thus removing the common interior multiset from the two candidates
+preserves this distance, even at ties. The reduced spectra differ
+by at most 2η. No assignment of noisy readings to interior modes
+is needed. A per-eigenvalue error bound ε gives η = Nε.
+
+Let R be an upper bound on the square root of the trace of the
+square of the 16-vertex Hermitian matrix. This trace is independent
+of the phases since it sums squared entry magnitudes. At each of
+the four evaluation points T telescope the two products of sixteen
+linear factors, pairing sorted roots. Each summand uses fifteen
+factors bounded by |T|+R. Accounting for the half in F gives
+
+    |ΔF(T)| ≤ e(T) = η (|T|+R)¹⁵.
+
+Compute B = 2 ‖H |L⁻¹| e‖∞ and δ = min(2, maxᵢ B/(Hᵢᵢ Mᵢᵢ))
+using just the first three indices in the maximum. Then x,y,z
+each differ by at most δ.
+
+**One common conjugation.** For two unit phase pairs use the smaller
+of the maximum chord distances obtained with and without conjugating
+the second pair. Its square is bounded by
+
+    min(4, δ² + 8δ).
+
+Indeed the squares of corresponding imaginary parts differ by at
+most 2δ, and the signed products of the two imaginary parts differ
+by at most 3δ since each product is xy−z. When signs can be aligned,
+the squared differences of imaginary parts are at most 2δ. Zero
+entries impose no sign restriction. Otherwise the products have
+opposite signs. Write p and q for the absolute products across
+candidates in coordinates one and two respectively. Their product
+is the product of the two absolute within-pair products, whose
+sum is at most 3δ. Thus min(p,q) ≤ √(pq) ≤ 3δ/2. Leave that
+coordinate mismatched. Compared with aligned magnitudes its
+squared difference increases by at most 4 min(p,q) ≤ 6δ.
+Finally add δ² for the real parts. For a chord bound d the
+corresponding circular angular error is at most 2 arcsin(d/2).
+
+From checks/ run the following exact rational example.
+
+    python3 -B -c "from fractions import Fraction as Q; from verify_sphere_history import phase_chord_squared as f; print(f(17,[Q(1,2**71)]*4,Q(1,2**200),'1/2') < Q(1,10**9))"
+
+The result is True. The error budget is very small and the
+estimate can saturate at 4. No amplitude-independent accuracy
+or practical floating-point precision is implied.
+
+**The exponent cannot generally improve.** At these same parameters
+take (a,b) = (1,1). The checker verifies that the full characteristic
+polynomial and its derivative have constant gcd over the rationals.
+Hence each ordered eigenvalue is locally analytic along (exp(it),1)
+by the implicit function theorem. Complex conjugation sends t to −t
+and preserves the spectrum, so every eigenvalue changes by O(t²).
+The quotient chord distance from alignment is 2|sin(t/2)|.
+Thus no local inverse bound with exponent greater than 1/2 in
+spectral L¹ distance can hold at this example. The checker also
+exercises the common-conjugation inequality on 1,296 ordered pairs
+of phase pairs and multiset cancellation on 729 triples.

@@ -1,6 +1,6 @@
 """Exact coefficient tests for indistinguishable spherical histories."""
 from itertools import combinations, product
-from math import factorial, gcd
+from math import factorial, gcd, isqrt
 
 from sympy import I, Matrix, Rational, diag, eye, symbols, zeros
 
@@ -506,7 +506,7 @@ def check_weak(m, group, a, b, lam):
             lo = mid
     assert passes(hi) and (hi == 0 or not passes(hi-1))
     print(f"N={m.rows} certified multiplier ceiling 2^-{hi}")
-    return hi
+    return hi, weights, inverse, d[2:6]
 
 
 def check_blocks(xmat, a, b, scale):
@@ -539,7 +539,7 @@ def check_blocks(xmat, a, b, scale):
     assert qy.as_poly(lam).degree() == 3
     check_recovery(m, a, b, lam, p, q)
     if scale == 1:
-        k = check_weak(m, group, a, b, lam)
+        k, *_ = check_weak(m, group, a, b, lam)
         if 17 <= m.rows <= 22:
             assert k == (59, 64, 69, 73, 78, 83)[m.rows-17]
         return
@@ -579,14 +579,79 @@ def four_matrix(n):
 
 def multiplier_ceiling(n, corner=None):
     """Return k certifying (0, 2^-k] in each mode for a rational corner."""
+    m, a, b = corner_matrix(n, corner)
+    r = n-1
+    return check_weak(m, [0, 2, 4, 6, r-1, r-3, r-5, r-7], a, b, symbols("lam"))[0]
+
+
+def corner_matrix(n, corner):
     m, a, b = four_matrix(n)
     if corner is not None:
         c = Rational(corner)
         if c == 0:
             raise ValueError("The corner must be nonzero")
         m[-1, 0], m[0, -1] = c/factorial(n-1), c*factorial(n-1)
+    return m, a, b
+
+
+def phase_chord_squared(n, multipliers, error, corner=None):
+    """Bound squared phase diameter modulo conjugation for full spectral L1 noise."""
+    h = tuple(map(Rational, multipliers))
+    error = Rational(error)
+    if len(h) != 4 or min(h) <= 0 or error < 0:
+        raise ValueError("Need four positive multipliers and nonnegative error")
+    m, a, b = corner_matrix(n, corner)
     r = n-1
-    return check_weak(m, [0, 2, 4, 6, r-1, r-3, r-5, r-7], a, b, symbols("lam"))
+    group = [0, 2, 4, 6, r-1, r-3, r-5, r-7]
+    k, weights, inverse, points = check_weak(m, group, a, b, symbols("lam"))
+    if max(h) > Rational(1, 2**k):
+        raise ValueError("Outside the certified multiplier box")
+
+    # Tr(X^2) on the two reflected groups and their bridge, phases cancel.
+    block = m.extract(group, group).subs({a: 1, b: 1})
+    for i, j in product(range(8), repeat=2):
+        if i != j and block[i, j] != 0:
+            block[i, j] *= h[i % 4+j % 4]
+    energy = 2*((block*block).trace()+m[0, -1]*m[-1, 0])
+    bound = isqrt(int(energy))+1
+    assert bound**2 >= energy
+    # Two admissible spectra differ by <= 2*error. F uses half the product.
+    residual = Matrix([error*(abs(t)+bound)**15 for t in points])
+    weighted = 2*max(diag(*weights)*inverse*residual)
+    i, j, l, p = h
+    monomials = (i*j**2*l, j*l**2*p, i*j*l*p)
+    delta = min(2, max(weighted/(weights[q]*monomials[q]) for q in range(3)))
+    return min(4, delta**2+8*delta)
+
+
+def check_noise():
+    def distance(u, v):
+        return sum(abs(i-j) for i, j in zip(sorted(u), sorted(v)))
+
+    for u, v, fixed in product(product(range(3), repeat=2), repeat=3):
+        assert distance(u+fixed, v+fixed) == distance(u, v)
+
+    # Squared max chord distance after one common choice of conjugation.
+    phases = (Rational(1), Rational(-1), I, -I, (3+4*I)/5, (3-4*I)/5)
+    for a, b, c, d in product(phases, repeat=4):
+        def real(z):
+            return (z+z.conjugate()).expand()/2
+        delta = max(abs(real(z)) for z in (a-c, b-d, a*b-c*d))
+        chord = min(max(2-2*real(a*u), 2-2*real(b*v))
+                    for u, v in ((c, d), (c.conjugate(), d.conjugate())))
+        assert chord <= delta**2+8*delta
+
+
+    h = Rational(1, 2**71)
+    assert 0 < phase_chord_squared(17, [h]*4, Rational(1, 2**200), '1/2') < Rational(1, 10**9)
+    m, a, b = corner_matrix(17, '1/2')
+    m = m.subs({a: 1, b: 1})
+    for i, j in product(range(17), repeat=2):
+        if i != j and abs(i-j) != 16:
+            m[i, j] *= h
+    char = m.charpoly()
+    assert char.gcd(char.diff()).degree() == 0
+    print("Noise bounds and simple aligned spectrum passed")
 
 
 def check_four(n):
@@ -642,6 +707,7 @@ if __name__ == "__main__":
     check_phase_counts()
     check_elimination()
     check_diagonal_gaps()
+    check_noise()
     assert multiplier_ceiling(17, '1/2') == 71
     check_triples()
     check_one_relation()
