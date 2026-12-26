@@ -92,11 +92,31 @@ def check(n):
     assert bracket(x, z*z) == -b and (b*b).trace() > 0
     spin_action = Matrix.hstack(*(flat(bracket(b, s)) for s in (z, up, down)))
     assert rank(spin_action) == 3
+    # The physical adjoint after ladder similarity exchanges up and down.
+    # On skew-Hermitian inputs and responses use -Tr(AB) for the metric.
+    def gram(vectors):
+        return Matrix([[-(p*q).trace().expand() for q in vectors] for p in vectors])
+
+    spins = [I*(up+down)/2, x/2, I*z]
+    actions = [bracket(I*b, s) for s in spins]
+    assert gram(spins) == eye(3)*Rational(n*(n*n-1), 12)
+    assert gram(actions) == diag(1, 4, 1)*Rational(n*(n*n-1)*(n*n-4), 15)
     h, k = 2*I*z, 2*x+6*I*b
     first, second = jac(h), jac(k)
     assert rank(first) == n*n-n-2
     unresolved = Matrix.hstack(*first.nullspace())
     assert rank(second*unresolved) == n+1
+    diagonal = []
+    for degree in range(2, n):
+        d = up**degree
+        for _ in range(degree):
+            d = bracket(down, d)
+        assert d.is_diagonal() and d != zeros(n)
+        assert lap(d) == degree*(degree+1)*d
+        diagonal.append(I*d)
+    restricted = spins+diagonal
+    response = [(field(k+t)-field(k)-field(t)).expand() for t in restricted]
+    assert (gram(response)-4*gram(restricted)).is_positive_definite
     active = first.col_join(second)
     data = Matrix.vstack(*(flat(field(w+t)-field(w)-field(t)) for t in (h, k)))
     assert (active*flat(w)-data).expand() == zeros(2*(n*n-1), 1)

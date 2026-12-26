@@ -87,11 +87,86 @@ t±v do too. More generally any two fixed offsets reduce to this
 case by translating the unknown. At N = 2 the field vanishes
 identically, so no number of such evaluations suffices.
 
+### Continuous adaptation cannot save a query
+
+Even if the second offset t depends continuously on the first
+answer Y = Q(W), two evaluations cannot recover every state.
+Fix any positive radius R in the real traceless skew-Hermitian
+space of dimension n = N²−1. On the sphere of radius R the map
+
+    W ↦ Q(W + t(Q(W)))
+
+is continuous into the spin complement of dimension n−3. By the
+[Borsuk–Ulam theorem](https://encyclopediaofmath.org/wiki/Borsuk-Ulam_theorem)
+(pad with zero coordinates to dimension n−1), some antipodal
+pair has the same second answer. Its first answers already agree.
+Every deterministic decoder therefore incurs error at least R
+on one member in Frobenius norm, even with exact answers and known
+radius. Returning zero attains that worst-case bound. Continuity
+on the attainable first answers at that radius suffices. This
+argument leaves arbitrary discontinuous choices open. At N = 3
+the [zero-answer construction](TORUS_OBSERVATION.md#minimum-number-of-velocity-evaluations)
+also rules out unrestricted two-query recovery over all states.
+
+### Error bound for the fixed pair
+
+Use physical Frobenius norms and exact offsets αh, βk with nonzero
+real α, β. Suppose each of the three velocities has additive error
+of norm at most ε. Subtract the known self-interactions and divide
+the differences by their respective steps. Write A = J(h), C = J(k)
+and r = N−1. A two-stage least-squares decoder has state error at most
+
+    3 ε/|α| + (3+r²)/4 · (2ε/|β| + (4r+8r²)·3ε/|α|).
+
+First recover the component perpendicular to ker A by least squares.
+There A acts by i times the magnetic weight times (1−2/λ) on each
+degree with eigenvalue λ ≥ 6 and nonzero weight. Hence the error is
+at most 3ε/|α|. Subtract C applied to this estimate from the second
+response and solve by least squares on ker A. We show below that
+the inverse on its range there has norm ≤ (3+r²)/4. Also ‖C‖ ≤ 4r + 8r² by the commutator
+bound, since ‖L⁻¹‖ = 1/2, ‖X‖op ≤ r and ‖B‖op ≤ r². Indeed
+C(W) = [X+iB,W] + [L⁻¹W,2X+6iB]. The triangle inequality now
+gives the displayed bound without independence of observation errors.
+
+**Restricted gain.** For vorticity S+D in ker A, with spin S
+and diagonal D of degrees ≥ 2, put
+
+    R = C(S+D) = −2i[B,S] + [X,(1−2L⁻¹)D] + i[B,(1−6L⁻¹)D].
+
+Project onto the symmetric matrices of degrees ≥ 3 together with
+the B line. This keeps exactly the middle term by the injectivity
+argument above. On a weight-zero vector of degree ℓ, commutation
+with X has gain √(2ℓ(ℓ+1)) by the two orthogonal ladder images.
+Thus ‖D‖ ≤ ‖R‖/2 since (1−2/λ)√(2λ) ≥ 2 at λ ≥ 6.
+
+On the spin basis i(E+F)/2, X/2, iZ the Gram matrix is
+N(N²−1)I/12. After commutation with iB it becomes
+
+    N(N²−1)(N²−4) diag(1,4,1)/15.
+
+Both Gram formulas
+are polynomials of degree at most five in N. In a trace of a word
+of length ≤ 4 in the rational ladder basis, a closed path uses
+equally many raising and lowering steps. Each lowering contributes
+a quadratic factor and each Z a linear one. Summation over starting
+indices adds at most one degree, with boundary-crossing paths zero
+because the returning or outgoing lowering factor vanishes there.
+The checker verifies seven sizes, more than sufficient.
+
+Consequently ‖2[B,S]‖ ≥ 4‖S‖ for N ≥ 3. Project R onto the spin
+response space to remove the middle term, which is orthogonal by
+degree and trace pairing with B. The last term has norm at most
+2r²‖D‖ since 1−6L⁻¹ is contractive on these degrees. Thus
+4‖S‖ ≤ (1+r²)‖R‖. Adding the two bounds proves the estimate.
+
 Run `python3 -B checks/verify_sphere_observation.py`. In rational
 ladder coordinates the checker restricts the second response to
 the first kernel and verifies full combined rank at N = 3,…,9.
 It checks the right sides by direct field differences and solves
-explicitly at sizes three and four. These are exact finite checks
+explicitly at sizes three and four. It also checks both Gram
+formulas and positive definiteness of the restricted response
+Gram matrix minus four times the input Gram matrix at 3–9.
+This stronger finite check is not used for the uniform estimate. These are exact finite checks
 of the written proof.
 
 ## Linear reconstruction
