@@ -277,8 +277,8 @@ degrees and unrestricted query count is of order
 
 Here N ≥ 8, states are unrestricted and errors may be adversarial.
 The elementary upper bound uses N²+3 evaluations including the
-baseline. The unitary and Gaussian constructions below reduce
-this to eight and five respectively for all sufficiently large N.
+baseline. The constructions below reduce this to eight, five
+and finally four for all sufficiently large N.
 The lower bound allows even adaptive repetition. This does not
 determine the optimum with only three evaluations.
 
@@ -475,6 +475,81 @@ of the full system and separately checks the commutator on degrees
 through ceil(N^(1/3)) for illustration. The latter cutoff is smaller
 than in the proof because the asymptotic cutoff exceeds the entire
 spectrum at these test sizes.
+
+### Four evaluations by mixing the probes
+
+Keep the baseline. For each normalized spin axis aⱼ draw an
+independent Gaussian tⱼ as above, rejecting norms above one.
+Use the three offsets M(aⱼ+tⱼ)/2. All meet the budget. With
+probability tending to one this fixed design attains the same
+N^(7/6) error order simultaneously for every physical input.
+The constants below serve to prove the rate.
+
+Write A for the stack of the three J(aⱼ) and R for the stack
+of the three J(tⱼ), before averaging. Let Π project onto the
+orthogonal complement of the range of A in the triple output
+space. We first quantify what survives this projection.
+
+**Projection identity.** The sum of the three diagonal blocks
+of I−Π equals the projection onto degrees ≥ 2. Indeed A vanishes
+on spin. On degree ℓ ≥ 2 its components are the infinitesimal
+rotations times the same nonzero scalar. Dividing those rotations
+by √(ℓ(ℓ+1)) gives a stacked isometry by the Casimir identity.
+Each rotation is skew-adjoint, so summing the products of each
+normalized component with its adjoint in the opposite order also
+gives identity. The degree summands are orthogonal.
+
+**Projected Gaussian bound.** Put K = ceil(256 N^(1/3)), taking
+N sufficiently large. For all physical P of degrees through K,
+with high probability,
+
+    ‖Π ([tⱼ,P])ⱼ‖ ≥ ‖P‖/(2√N).
+
+To see this, first take unit P and use unscaled independent Gⱼ.
+The sum of weights in the projected Gaussian squared norm is at
+least 4N. Before projection it is 6N. Each output block has the
+same covariance Σ of trace 2N and cross covariances vanish.
+The trace lost is therefore Tr(Σ Σⱼ (I−Π)ⱼⱼ) ≤ 2N by the identity
+above. All weights remain bounded by B = 4K(K+2)/N since the
+unprojected linear map is block diagonal and projection contracts.
+With s = 1/(8B) the same exponential estimate at threshold 2N
+has exponent at most 2Ns − (s−s²B)4N = −3N/(16B).
+The preceding 1/256-net argument still works. The scaled gain
+on the net is at least 1/√(2N), and the loss is at most
+16√3/(256√N) by the three operator bounds. This proves the
+claim. As before the probability estimate precedes rejection.
+
+**Controlling cancellation.** Fix any unit W and set P = L⁻¹W.
+Use the simultaneous design bounds from above. There are two cases.
+
+* If ‖P‖ ≤ N^(−2/3)/100, less than half the squared mass of W
+  can be below degree N^(1/3), by the low-degree estimate in the
+  five-evaluation proof. Thus ‖AW‖ ≥ N^(−7/6)/√2. Meanwhile
+  ‖RW‖ ≤ 16√3 ‖P‖/√N + 2√3 N^(−5/4), leaving a positive
+  constant times N^(−7/6) by the reverse triangle inequality.
+* Otherwise the part of P above K has norm at most 1/K².
+  Applying Π removes AW exactly. The projected estimate and
+  the operator bounds give
+
+      ‖Π RW‖ ≥ (1/200 − (1/2+16√3)/256²) N^(−7/6)
+                 − 2√3 N^(−5/4).
+
+  The two tail costs are the lost low norm and the direct
+  commutator of the high tail. The final term comes from
+  commutation of W with the three inverse probe Laplacians.
+
+Hence (A+R)/2 has least gain at least N^(−7/6)/1000 for all
+sufficiently large N on these events. Subtract the self-interaction
+of each **combined** offset, including its cross term. As the
+stacked noise after differencing and dividing by M is bounded by
+2√3 ε/M, least squares gives error ≤ 2000√3 N^(7/6) ε/M.
+This proves a four-evaluation upper bound. It leaves open whether
+three evaluations attain the same rate.
+
+The `--unitary` test also verifies the projection identity by SVD,
+checks the projected low commutator at the smaller illustrative
+cutoff and reconstructs directly from the three mixed offsets
+and baseline at N = 5,8,12. These are numerical checks.
 
 ### Reproducing the exact checks
 

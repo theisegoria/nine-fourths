@@ -52,7 +52,7 @@ def traces():
 
 
 def unitary_probes():
-    """Numerical checks of the eight- and five-query designs in the physical basis."""
+    """Numerical checks of the eight-, five- and four-query designs in the physical basis."""
     import numpy as np
 
     rng = np.random.default_rng(202)
@@ -115,6 +115,27 @@ def unitary_probes():
         assert low_gain > 0.05
         gain = solve(probes[:3]+[t])
         print(f"N={n} Gaussian low gain {low_gain:.4f}, scaled gain {gain:.4f}")
+
+        # Project the random responses off the range of all three axes.
+        draws = [t]
+        for _ in range(2):
+            raw = random.normal(size=(n, n))+1j*random.normal(size=(n, n))
+            part = (raw-raw.conj().T)/(4*n)
+            draws.append(part-np.trace(part)*ident/n)
+        assert max(map(np.linalg.norm, draws)) <= 1
+        axis = np.vstack([(ad(stream(a))-ad(a)@inv)@tr for a in probes[:3]])
+        u, s, _ = np.linalg.svd(axis, full_matrices=False)
+        assert sum(s > 1e-10) == n*n-4
+        q = u[:, :n*n-4]
+        blocks = q.reshape(3, n*n, -1)
+        partial = sum(block@block.conj().T for block in blocks)
+        assert np.linalg.norm(partial-tr[:, 3:]@tr[:, 3:].conj().T) < 1e-9
+        stack = np.vstack([ad(a)@low for a in draws])
+        residual = stack-q@(q.conj().T@stack)
+        projected = np.linalg.svd(residual, compute_uv=False)[-1]*np.sqrt(n)
+        assert projected > 0.05
+        mixed = [(a+b)/2 for a, b in zip(probes[:3], draws)]
+        print(f"N={n} projected gain {projected:.4f}, mixed scaled gain {solve(mixed):.4f}")
 
 
 def oscillating_diagonal():
