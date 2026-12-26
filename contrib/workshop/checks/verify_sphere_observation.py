@@ -267,6 +267,23 @@ def check(n):
     ell = max(2, (n+1)//2)
     v = up**ell-down**ell
     assert lap(v) == ell*(ell+1)*v and field(v) == zeros(n)
+    # Reflection splitting in degree two. Orthogonal columns let us
+    # bound the squared operator norm by the sum of squared gains.
+    even = [I*(up**2+down**2), up**2-down**2, I*(z*z-eye(n)*(z*z).trace()/n)]
+    odd = [I*b, z*x+x*z]
+    metric = gram(even+odd)
+    assert metric.is_diagonal() and all(d > 0 for d in metric.diagonal())
+    for probes, scale in ((even, ell), (odd, ell**2)):
+        total = 0
+        for probe in probes:
+            assert lap(probe) == 6*probe
+            response = (field(probe+v)-field(probe)).expand()
+            assert response == ((Rational(1, 6)-Rational(1, ell*(ell+1)))*
+                                bracket(probe, v)).expand()
+            total += gram([response])[0, 0]/gram([probe])[0, 0]
+        assert 0 <= total*n**3 <= 1000*scale*gram([v])[0, 0]
+        assert (total == 0) == (ell == 2)
+    print(f"N={n} quadrupole reflection bounds passed")
     # Check the telescoping identity against a dense stream.
     for generator in (up, down):
         delta = bracket(generator, stream(w))

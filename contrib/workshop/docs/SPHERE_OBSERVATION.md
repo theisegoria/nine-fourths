@@ -762,6 +762,84 @@ The checker verifies the squared product estimate by integer
 arithmetic through N = 128 and both telescoping identities
 directly on dense streams at sizes 3–9.
 
+### When intermediate strength has the wrong symmetry
+
+Fix D ≥ 2 and c > 0 independently of N. In the same adaptive
+experiment suppose each zero-path offset consists of degrees
+1 through D and an arbitrary tail in degrees ≥ c N^(2/9).
+Take N large enough that these bands are disjoint. Choose a
+common plane containing the spin components and call its normal
+the z axis. Split the low degrees by reflection z ↦ −z in the
+spherical harmonic symbols, as defined below. Let ρ be the
+maximum Frobenius norm of the odd low parts divided by M.
+
+For 2 ≤ ℓ ≤ N/2 with ℓ³ ≤ N², the worst error is at least
+
+    (ε/M) / [C_D (√ℓ + ρℓ)/N^(3/2)
+             + (10/c) ℓ^(5/4)/N^(3/2+2/9) + 8ℓ^(−7/4)/√N].
+
+Thus even with order-M quadrupoles the error is Ω(N^(23/18) ε/M)
+if both low parts share this reflection symmetry, or even if
+ρ = O(N^(−2/9)). Use ℓ = ceil(N^(4/9)). For example one may use
+orthogonal spin axes and add fixed fractions of the budget in
+i(E²+F²) and E²−F² respectively, normalizing each summand.
+These probes have γ bounded away from zero.
+
+Conversely an O(N^(7/6) ε/M) guarantee under the band assumption
+requires ρ = Ω(N^(−1/21)) for **every** such plane. Indeed take
+ℓ = ceil(A N^(8/21)) as above. The even and first tail terms
+are o(N^(−7/6)), the last term can be made sufficiently small,
+and ℓ/N^(3/2) has order N^(−47/42). This gives a necessary
+orientation condition only. No conclusion follows here for
+arbitrary probes filling the gap between the bands.
+
+**Symbol convention and normalization.** Set (X₁,X₂,X₃) equal to
+the three Hermitian spin generators divided by N/2, so X₃ = 2Z/N.
+For a real homogeneous harmonic polynomial p of degree d ≤ D
+use i times its completely symmetrized evaluation at X. Rotation
+conjugation intertwines this evaluation with rotation of symbols
+by multilinearity. Hence the double-commutator Casimir acts by
+d(d+1), since the angular Laplacian on homogeneous harmonics has
+that eigenvalue with positive sign. Positive degrees are traceless.
+Reflection here labels symbols and requires no unitary implementing
+an improper rotation.
+
+Choose a fixed real orthonormal harmonic basis for uniform sphere
+probability, diagonalizing reflection. Its matrix Gram divided by N
+tends to the identity. Indeed normalized traces of (a·X)^k are
+midpoint sums for the kth moment of the uniform law on
+[−|a|,|a|] by rotating to Z. This is precisely the corresponding
+sphere moment. Comparing polynomial coefficients gives all
+symmetrized moments (fixed degree, hence finite interpolation).
+Products can be reordered at operator cost O_D(1/N) since
+‖Xⱼ‖op ≤ 1 and [X₁,X₂] = (2i/N)X₃ cyclically. This proves Gram
+convergence also for products of two basis evaluations. In
+particular for large N the evaluations span each degree by its
+dimension 2d+1. The coefficient sums in absolute value are
+O_D(M/√N) overall and O_D(ρM/√N) on the odd part, applying the
+Gram bound separately. These bounds persist under L⁻¹ by the
+degree eigenvalues.
+
+**Commutators.** For the same unit hard state v the ladder action
+gives ‖[X₁,v]‖, ‖[X₂,v]‖ ≤ 2√ℓ/N and ‖[X₃,v]‖ = 2ℓ/N.
+The product rule gives O_D(ℓ/N) for any fixed basis evaluation.
+In even symbols move X₃ factors together, replacing pairs by
+
+    X₃² = (1−N^(−2))I − X₁² − X₂².
+
+The reordering error contributes only O_D(1/N) to the commutator
+in Frobenius norm because ‖v‖ = 1. The remaining products give
+O_D(√ℓ/N). Apply these estimates to both low terms in J using
+L⁻¹v = v/(ℓ(ℓ+1)). For the tail apply the preceding telescoping
+estimate and the operator bound unchanged. The same ±δv argument
+proves the claim.
+
+For degree two the even space has basis i(E²+F²), E²−F² and
+i(Z²−tr(Z²)I/N). The checker verifies the response on the entire
+span for its chosen ℓ at N = 3–9 via a trace bound on the squared
+singular values. It checks the complementary odd pair separately.
+These finite tests do not determine C_D.
+
 ### Reproducing the exact checks
 
 Run `python3 -B checks/verify_sphere_observation.py`. In rational
