@@ -613,8 +613,9 @@ using the cyclic stencil.
 **Scope.** The solver covers every nonzero rational even output
 with finitely many complex odd-shell pairs modulo reciprocal scaling.
 This includes empty fibres. Zero even output is covered separately below.
-Other positive-dimensional normalized fibres and floating-point
-entries raise ValueError.
+Other positive-dimensional normalized fibres raise ValueError by
+default. An optional fallback is described below. Floating-point
+entries always raise ValueError.
 An exception leaves reachability undecided. The result decides
 existence and does not list the input lines.
 
@@ -742,3 +743,51 @@ simple spectrum.
 The checker verifies the trace and spectral identities symbolically
 and solves sample even systems by exact linear algebra, checking each
 result with the cyclic stencil.
+
+## Optional exact fallback for nonzero families
+
+For rational targets with a positive-dimensional normalized even fibre,
+use `decide_torus(even, odd, families=True)`. The ordinary finite
+and zero-even cases keep their existing paths. For a reproducible
+fallback test install `z3-solver==4.13.4.0` alongside SymPy 1.14.0 in
+a disposable environment, then run from the root
+
+```sh
+python3 -B checks/verify_torus_four_fibre.py --families
+```
+
+For example, the even tuple (0,1,0,0,0,0,0) admits c = 1, f = −1
+and arbitrary b with all remaining coordinates zero. The checker
+decides this family with odd coordinates (0,1,2,3,4,5,6,7), and
+also tests a target generated directly from a real stream.
+
+The fallback works in the original fifteen real coordinates. It keeps
+the seven even equations and forms the eight odd equations by summing
+the eight derivative blocks weighted by a through h, then multiplying
+by the seven even input coordinates. There is no scale variable.
+The pure odd and pure even inputs produce no odd output, so this
+bilinear cross term is the entire odd output.
+
+For efficiency, split reducible polynomials in a reduced Gröbner
+basis of the even equations. Each child adjoins one distinct factor,
+and the union preserves exactly the parent solution set over either
+field. Repeated powers can be removed. Each proper factor has smaller
+leading monomial than its parent and that monomial divides the parent's.
+It cannot be in the current leading ideal by minimality of a reduced
+basis. Thus every split strictly enlarges the ideal. Noetherianity
+and finite branching give termination of this preprocessing.
+
+Z3 checks each resulting real polynomial system in QF_NRA with exact
+rational coefficients. A real solution answers both questions. For
+a real-infeasible branch, a Gröbner basis over ℚ tests whether the
+full ideal contains 1. By the Nullstellensatz a proper ideal has
+a complex solution. The checker cross-checks the earlier missed limit
+against this separate route.
+
+**Resource limits.** The default `timeout_ms=10000` applies per Z3
+call. Set it to zero for no Z3 timeout. An unresolved branch raises
+TimeoutError unless another branch supplies a real solution. Missing
+Z3 raises RuntimeError. Gröbner computations have no internal time
+limit and can be expensive. Use a process limit for a hard budget.
+A timeout is inconclusive. This is an existence test, without a
+certificate of the solver internals or a uniform runtime bound.

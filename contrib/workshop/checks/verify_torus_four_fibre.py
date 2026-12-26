@@ -321,6 +321,10 @@ def quartic():
     print("Quartic elimination and open real obstruction passed")
 
 
+class InfiniteFibre(ValueError):
+    """The finite elimination needs a different solver."""
+
+
 def finite_points(polys, variables):
     """Parametrize a finite rational system, ignoring multiplicities."""
     from itertools import count
@@ -334,7 +338,7 @@ def finite_points(polys, variables):
     if list(gb) == [1]:
         return None
     if not gb.is_zero_dimensional:
-        raise ValueError("Positive-dimensional normalized fibre")
+        raise InfiniteFibre("Positive-dimensional normalized fibre")
 
     # Fast path when the first coordinate choice already separates.
     def separate(equations, form):
@@ -434,7 +438,93 @@ def scale_counts(poly, field, factor, intervals):
     return [p.degree()]+[variations(left, i)-variations(right, i) for i in intervals]
 
 
-def decide_torus(even, odd):
+def split_system(equations, variables):
+    from sympy import factor_list, groebner, QQ
+    gb = groebner(equations, *variables, order="grevlex", domain=QQ)
+    if list(gb) == [1]:
+        return
+    for p in gb:
+        factors = factor_list(p)[1]
+        if len(factors) > 1 or factors[0][1] > 1:
+            for factor, _ in factors:
+                yield from split_system(list(gb)+[factor], variables)
+            return
+    yield list(gb)
+
+
+def family_decision(even, odd, timeout_ms=10000):
+    """Exact feasibility on the original stream coordinates, without scaling."""
+    from sympy import symbols
+    variables = symbols("a b c d e f g h z0:7")
+    a, b, c, d, e, f, g, h = variables[:8]
+    components = [c*h-d*g, a*h-c*f, a*g-d*f, a*f-d*g,
+                  b*e-d*g, b*h-c*e, b*g-d*e]
+    linear = sum((x*m for x, m in zip(variables, odd_blocks())), zeros(8, 7))
+    components.extend(linear*Matrix(variables[8:]))
+    equations = [p-y for p, y in zip(components, (*even, *odd))]
+    pending = None
+    complex_ok = False
+    for part in split_system(equations[:7], variables[:8]):
+        try:
+            real, exists = solve_part(part+equations[7:], variables, timeout_ms)
+        except TimeoutError as exc:
+            pending = exc
+            continue
+        if real:
+            return True, True
+        complex_ok |= exists
+    if pending is not None:
+        raise pending
+    return False, complex_ok
+
+
+def solve_part(equations, variables, timeout_ms):
+    from sympy import Poly, QQ, groebner
+    try:
+        import z3
+    except ImportError as exc:
+        raise RuntimeError("This fibre requires z3-solver (tested with 4.13.4.0)") from exc
+
+    solver = z3.SolverFor("QF_NRA")
+    solver.set(timeout=timeout_ms)
+    unknowns = [z3.Real(str(x)) for x in variables]
+    for equation in equations:
+        value = z3.RealVal(0)
+        for powers, coefficient in Poly(equation, *variables, domain=QQ).terms():
+            term = z3.RealVal(str(coefficient))
+            for var, power in zip(unknowns, powers):
+                if power:
+                    term *= var if power == 1 else var**power
+            value += term
+        solver.add(value == 0)
+    verdict = solver.check()
+    if verdict == z3.sat:
+        return True, True
+    if verdict != z3.unsat:
+        raise TimeoutError("Real feasibility undecided: "+solver.reason_unknown())
+    gb = groebner(equations, *variables, order="grevlex", domain=QQ)
+    return False, list(gb) != [1]
+
+
+def family_checks():
+    from sympy import Rational, symbols
+    x = symbols("x")
+    assert solve_part([x**2+Rational(1, 2)], [x], 10000) == (False, True)
+    assert solve_part([x, x-1], [x], 10000) == (False, False)
+    # Compare with the independently proved missed limit on the finite slice.
+    assert family_decision([1, 0, 0, 0, 0, 1, -1],
+                           [0, 1, 0, 0, 0, 0, 0, 0]) == (False, False)
+    even = [0, 1, 0, 0, 0, 0, 0]
+    assert decide_torus(even, range(8), families=True) == (True, True)
+    # Independent real stream with c=1 and f=-1.
+    seed = V-I*U*V**2
+    target = direct(seed-seed.H+I*(U**2+2*J))
+    odd = list(coords(((target-J*target*J)/2).expand())[[0, 1, 3, 4, 5, 7, 8, 11], 0])
+    assert any(odd) and decide_torus(even, odd, families=True) == (True, True)
+    print("Positive-dimensional fallback and independent finite tests passed")
+
+
+def decide_torus(even, odd, *, families=False, timeout_ms=10000):
     """Return (real, complex) attainability for rational coordinates on finite charts."""
     from sympy import sympify
     if len(even) != 7 or len(odd) != 8 or any(
@@ -442,7 +532,13 @@ def decide_torus(even, odd):
         raise ValueError("Expected seven and eight exact rational coordinates")
     if not any(even):
         return True, True  # One weight-two stream plus an even correction.
-    return _decide_charts(normalized_branches(even), odd)
+    try:
+        charts = list(normalized_branches(even))
+    except InfiniteFibre:
+        if not families:
+            raise
+        return family_decision(even, odd, timeout_ms)
+    return _decide_charts(charts, odd)
 
 
 def _decide_charts(charts, odd):
@@ -633,9 +729,15 @@ def main():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable certificate checks")
+    from argparse import ArgumentParser
+    parser = ArgumentParser()
+    parser.add_argument("--families", action="store_true", help="also test Z3 fallback")
+    args = parser.parse_args()
     main()
     ray()
     quartic()
     all_branches()
     finite_charts()
     purely_odd()
+    if args.families:
+        family_checks()
