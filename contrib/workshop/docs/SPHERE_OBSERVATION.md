@@ -10,7 +10,7 @@ initial angular momentum measurement is needed.
 | N | Sufficient order r | Evidence |
 |---|---:|---|
 | 4 | 2 | spin recovery and one linear parameter |
-| 5–9 | 2 | exact rank-nine certificates |
+| 5–32 | 2 | linear conservation certificates |
 | every N ≥ 5 | 3 | uniform argument and an exact N = 6 check |
 
 Order two is minimal wherever shown. Order three is an upper bound.
@@ -36,7 +36,7 @@ determine every input component. The stacked minors are polynomials
 in W, so one complex full-rank example suffices for generic rank on
 the real form, which is Zariski dense.
 
-## Two derivatives are enough and necessary at sizes 4 through 9
+## Two derivatives are enough and necessary at sizes 4 through 32
 
 Write Y = W′, A = W″. Every candidate X must satisfy
 
@@ -75,7 +75,52 @@ nonzero at the witness, hence generically nonzero. Solve for t
 using any nonzero slope entry and check the remaining entries.
 This excludes all competing states, even outside the generic set.
 
-### Sizes five through nine
+### Linear recovery using conservation at sizes 5 through 32
+
+Let R = L⁻¹ and pair matrices by ⟨X,Z⟩ = tr(XZ). For real
+skew-Hermitian matrices this is the negative Hilbert–Schmidt
+pairing. The inverse Laplacian is self-adjoint for this pairing.
+Cyclicity gives ⟨X,Q(X)⟩ = ⟨RX,Q(X)⟩ = 0, the enstrophy
+and energy conservation identities up to normalization. Differentiate
+the first identity along the motion. Thus any candidate satisfies
+the following system, **linear in the unknown X**.
+
+    J(Y) X = A,
+    ⟨Y,X⟩ = 0,
+    ⟨RY,X⟩ = 0,
+    ⟨A,X⟩ = −⟨Y,Y⟩.
+
+Differentiating the second identity gives the optional check
+⟨RA,X⟩ = −⟨RY,Y⟩. No initial energy, enstrophy or spin data
+are required. When the displayed system has full column rank,
+solve and verify Q(X) = Y, rejecting inconsistent data. The
+three scalar rows are the minimum number that could complete
+J(Y), because its image misses the three spin directions.
+
+Run `python3 -B checks/verify_sphere_conservation.py` with NumPy.
+For each N from 5 through 32 the checker certifies rank N²−1
+at the same rational ladder witness formula given below. It works
+modulo the prime 1009 and explicitly checks L on every inverse
+basis column. The only denominators before inversion are powers
+of two. Invertibility modulo 1009 makes the inverse entries valid
+reductions too. All matrix products use signed 64-bit integers
+with reduction between operations. The largest dense product
+length is at most 1024 with reduced factors at most 1008 in
+absolute value, and the seed cube is below 2000³. The checker
+also verifies the right hand sides against the original state.
+A nonzero maximal minor after reduction is nonzero over the
+rationals. As the rows depend polynomially on W, this proves
+generic uniqueness among all states at each listed size.
+
+At size four this particular system cannot be injective.
+For spin-free Y the degree-three output of J(Y) has rank at most
+three as above, and degree two has dimension five. Thus even
+adding all four scalar rows gives rank at most twelve. This
+explains the separate size-four construction. For N > 32 the
+linear test remains sufficient whenever it passes. The argument
+does not assume it generically passes there.
+
+### Independent quadratic check at sizes five through nine
 
 At each witness J(Y) has nullity three, the minimum permitted by
 the spin constraints. Solve the acceleration equation, writing
