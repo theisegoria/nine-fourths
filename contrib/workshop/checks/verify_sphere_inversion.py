@@ -121,6 +121,67 @@ def cartesian():
             assert comm(p, w).expand() == I*o*c*o.T
 
 
+def spin_four():
+    from sympy import sqrt, symbols, factor, solve
+    z = diag(-3, -1, 1, 3)/2
+    up = zeros(4)
+    for j in range(3):
+        up[j+1, j] = sqrt((j+1)*(3-j))
+    x, y = (up+up.T)/2, (up-up.T)/(2*I)
+    spins = [x, y, z]
+
+    def lap(p):
+        return sum((comm(a, comm(a, p)) for a in spins), zeros(4)).expand()
+
+    def br(p, q):
+        return (I*comm(p, q)).expand()
+
+    def flat(p):
+        return p.reshape(16, 1)
+
+    quad = 4*z**2-5*eye(4)
+    cub = 20*z**3-41*z
+    assert lap(quad) == 6*quad and lap(cub) == 12*cub
+    even = [quad, br(x, quad), br(y, quad), x*x-y*y, x*y+y*x]
+    assert Matrix.hstack(*map(flat, even)).rank() == 5
+    assert all(lap(p) == 6*p for p in even)
+    slope = symbols("slope", real=True)
+    d = 4*z-6*slope*cub
+    assert factor((quad*d**2).trace()+256*(9*slope+1)*(36*slope-1)) == 0
+    assert br(x, cub)[0, 1] != 0 and br(y, cub)[0, 1] != 0
+    for root, expected in [(Rational(1, 36), [-5, -5, 5, 5]),
+                           (-Rational(1, 9), [-10, 10, -10, 10])]:
+        assert d.subs(slope, root) == diag(*expected)
+
+    # Prescribe a mixed target with a regular cubic zero at the z axis.
+    # Construct B by solving in the even subspace and check the original Q.
+    for c0 in [br(x, cub)/48, br(y, cub)/48]:
+        assert lap(c0) == 12*c0 and c0[0, 1] != 0
+        u, v = quad, 10*br(z, c0)
+        poly = (u*(d-6*c0)**2).trace().expand()
+        # Doubling C0 at fixed spin amplitude loses both real roots.
+        assert solve((u*(d-12*c0)**2).trace().expand(), slope) == []
+        roots = solve(poly, slope)
+        assert len(roots) == 2 and all(r.is_real for r in roots)
+        for r in roots:
+            c = c0 + r*cub
+            operator = 4*z-6*c
+            kernel = (operator**2).expand()
+            kernel -= kernel.trace()*eye(4)/4
+            assert kernel != zeros(4) and lap(kernel) == 6*kernel
+            assert (kernel*u).trace().expand() == 0
+            mat = Matrix.hstack(*(flat(br(operator, p)) for p in even))
+            assert mat.rank() == 4
+            sol, params = mat.gauss_jordan_solve(flat(u))
+            sol = sol.subs(dict.fromkeys(params, 0))
+            b = sum((s*p for s, p in zip(sol, even)), zeros(4)).expand()
+            stream = I*(z+b+c)
+            w = lap(stream)
+            assert w.H == -w and w.trace() == 0
+            assert comm(stream, w).expand() == I*(u+v)
+    print("Size four: both kernel branches and four exact mixed inverses passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable certificate checks")
@@ -130,5 +191,6 @@ if __name__ == "__main__":
         if size >= 3:
             check(size, planar=True)
     check(3, planar=True, t=Rational(1, 2))
+    spin_four()
     cartesian()
     print("Cartesian inverse checks passed")
