@@ -1,5 +1,6 @@
 """Exact coefficient tests for indistinguishable spherical histories."""
-from itertools import product
+from itertools import combinations, product
+from math import gcd
 
 from sympy import I, Matrix, Rational, diag, eye, symbols, zeros
 
@@ -198,6 +199,64 @@ def reduced_rank(modes):
     return count+len(remaining)
 
 
+def check_triples():
+    """Compare the three-mode criterion with the original conjugation equations."""
+    total = 0
+    for a, b, c in combinations(range(12), 3):
+        g = gcd(b-a, c-b)
+        p, q = (b-a)//g, (c-b)//g
+        modes = tuple(2*j+1 for j in (a, b, c))
+        active = b >= g*(p+q-1)
+        assert phase_rank(modes) == (2 if active else 3)
+        if active:
+            left = [g*((i*p) % (p+q)) for i in range(p+q)]
+            right = [b-j for j in left[1:]+left[:1]]
+            assert min(right) >= 0 and len(set(right)) == p+q
+            assert sorted(i+j for i, j in zip(left, right)) == [a]*q+[c]*p
+        total += 1
+    print(total, "three-mode rank comparisons passed")
+
+
+def check_reference():
+    """Independent characteristic polynomials for arbitrary nonreal phases."""
+    n, width = 17, 8
+    e, f, z = ladder(n)
+
+    def lap(x):
+        return bracket(z, bracket(z, x))+bracket(e, bracket(f, x))-bracket(z, x)
+
+    p = diagonal_stream(n, width, lap)
+    base = lap(p)+e**(n-1)+f**(n-1)
+    lower, upper = e**(n-1), f**(n-1)
+    bands = {}
+    for k in range(1, width):
+        lower, upper = bracket(f, lower), bracket(upper, e)
+        if k % 2:
+            bands[k] = lower, upper
+
+    def data(modes, phases):
+        x = base.copy()
+        for k, t in zip(modes, phases):
+            u, v = bands[k]
+            x += t*u+v/t
+        x = x.expand()
+        return x.charpoly().all_coeffs(), (x**6).trace().expand()
+
+    # Reduced sums 1, 2, 3 have invariant alpha*gamma/beta^2.
+    alpha, beta, gamma = (3+4*I)/5, (5+12*I)/13, I
+    ref = alpha, beta, gamma
+    other = alpha, beta, -gamma
+    same = alpha*I, beta, -I*gamma
+    conjugate = tuple(t.conjugate() for t in ref)
+    modes = (3, 5, 7)
+    baseline = data(modes, ref)
+    assert baseline == data(modes, same) == data(modes, conjugate)
+    assert all(u != v for u, v in zip(baseline, data(modes, other)))
+    # Reduced sums 0, 1, 3 are below the threshold.
+    assert data((1, 3, 7), ref) == data((1, 3, 7), other)
+    print("Nonreal reference phase comparisons passed")
+
+
 def check_phase_counts():
     best = 0
     for width in range(2, 17, 2):
@@ -214,6 +273,8 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     check_phase_counts()
+    check_triples()
+    check_reference()
     for m in range(2, 6):
         check_moments(4*m-2, (2*m-3, 2*m-1, 4*m-3), 2*m)
     for h in range(3, 8):

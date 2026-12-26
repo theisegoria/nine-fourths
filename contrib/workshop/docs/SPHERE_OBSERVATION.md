@@ -959,3 +959,69 @@ for m = 2,…,5 at N = 13,21,29,37 in the second family. In each case it verifie
 lower moments are constant and the first change is a positive
 rational multiple of q + 1/q − 2. It also compares the single
 cutoff trace at q = 1 and −1 with both diagonal signs present.
+
+### Arbitrary reference phases for three hidden modes
+
+Keep the same moving corner, diagonal and positive amplitudes.
+Choose three odd modes with reduced edge sums A < B < C, meaning
+the mode indices are 2A+1, 2B+1, 2C+1. Write their unit phases
+as α, β, γ. Define
+
+    g = gcd(B−A, C−B),    p = (B−A)/g,    q = (C−B)/g,
+    d = p+q,              χ = α^q γ^p / β^d.
+
+There is no alignment assumption on either state.
+
+* If B < g(d−1), every phase choice gives the same spectrum.
+* Otherwise two choices have equal spectra exactly when their
+  values of Re χ agree. For different real parts, the **first**
+  distinguishing power trace has order 2d.
+
+In the second case each spectral fibre consists of one diagonal
+conjugacy class within the phase family when χ is real and two
+otherwise. Here diagonal conjugations fix the corner. The two
+classes are exchanged by complex conjugation of X = −iW(0).
+This classification keeps the mode support and magnitudes fixed.
+
+**Cycle lengths.** For a simple cycle in either parity group,
+let n be the triple of forward counts minus backward counts for
+the three labels. Then Σ nᵢ = 0 and A n₁ + B n₂ + C n₃ = 0
+by summing the vertex indices on each traversal direction.
+Coprimality gives n = t(q,−d,p) for an integer t. Its phase is
+χ^t. Thus a cycle with t nonzero needs at least d left vertices.
+All left indices in a cycle are congruent modulo g because a
+two-edge step changes the index by a difference of labels.
+They are at most B because each uses two distinct edge sums,
+at least one at most B. Consequently B ≥ g(d−1) is necessary.
+
+**Attainment.** At or above the threshold take left indices
+xᵢ = g(ip mod d) for i = 0,…,d−1 in cyclic order. These are
+distinct since p and d are coprime. Go from xᵢ to right index
+B−xᵢ₊₁ and then to xᵢ₊₁. The right indices are distinct and
+nonnegative, and all indices are at most B. The return label
+is B. Forward labels are A on the q steps of size gp and C
+on the p steps of size −gq. This gives a simple cycle of length
+2d with product χ.
+
+**Comparison.** Below the threshold all cycle products are one.
+In general equal χ gives a diagonal conjugation by the path
+argument applied to the ratios of phases. The exhibited cycle
+makes equality of χ necessary for that conjugation above threshold.
+Replacing all phases by their conjugates conjugates the Hermitian
+matrix X entrywise and preserves its real spectrum. Two unit numbers
+with equal real part coincide or are conjugates, proving sufficiency.
+
+Every shorter closed walk decomposes into cycles with t = 0,
+backtracks and diagonal steps, so contributes independently of
+phases. At length 2d any phase-dependent walk must itself be a
+simple cycle with t = ±1. Pairing orientations after the same sign
+adjustment as before gives tr(X^(2d)) = K + L Re χ with L strictly
+positive by the exhibited cycle and positive amplitudes. This proves
+necessity and the first distinguishing order.
+
+The history checker compares the threshold with exact diagonal
+phase ranks for all 220 triples with C ≤ 11. At N = 17 it compares
+characteristic polynomials and sixth moments for nonreal reference
+phases at reduced sums (1,2,3), including equal, conjugate and
+different-real-part invariants, and checks phase independence at
+(0,1,3) on a pair of examples.
