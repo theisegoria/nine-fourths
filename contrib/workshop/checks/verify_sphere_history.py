@@ -354,6 +354,69 @@ def check_elimination():
     assert 0 <= reduced.as_poly(y).degree() < 4
 
 
+def check_diagonal_gaps():
+    """Cramer numerators for the alternating width-eight stream, all r >= 16."""
+    t = symbols("t")
+    r = 16+t
+
+    def edge(j):
+        return (j+1)*(r-j)
+
+    block = diag(*(r*(r+1)-edge(j-1)-edge(j) for j in range(8)))
+    for j in range(7):
+        block[j, j+1] = block[j+1, j] = -edge(j)
+
+    def numerator(j):
+        m = block.copy()
+        m[:, j] = Matrix([1]*8)
+        return m.det(method="domain-ge")
+
+    for j in (2, 3):
+        gap = (numerator(j+2)-numerator(j)).as_poly(t)
+        assert gap.degree() == 13 and min(gap.all_coeffs()) > 0
+    print("Both diagonal gaps passed for r >= 16")
+
+
+def check_exceptional(xmat, a, b, scale):
+    """Force A=C by scaling mode seven. Test both blocks and the bridge."""
+    r = xmat.rows-1
+    m = xmat.copy()
+    for j in range(8):
+        m[r-7+j, j] *= scale
+        m[j, r-7+j] *= scale
+    group = [0, 2, 4, 6, r-1, r-3, r-5, r-7]
+    lam = symbols("lam")
+
+    def polynomial(indices):
+        return m.extract(indices, indices).charpoly(lam).as_expr().expand()
+
+    def block(indices, terms):
+        p = polynomial(indices)
+        reflected = polynomial([r-j for j in indices])
+        assert (reflected-(-1)**len(indices)*p.subs(lam, -lam)).expand() == 0
+        parts = [p.coeff(a, i).coeff(b, j) for i, j in terms]
+        rest = p
+        for (i, j), part in zip(terms, parts):
+            mon = a**i*b**j
+            rest -= part*(mon+1/mon)
+        assert not rest.expand().has(a, b)
+        return p, parts
+
+    p, (px, _, pz, pw) = block(group, [(1, 0), (0, 1), (1, 1), (1, 2)])
+    q, (qy,) = block(group[1:], [(0, 1)])
+    assert qy.as_poly(lam).degree() == 3
+    assert px.coeff(lam, 4) == pz.coeff(lam, 4) != 0
+    assert (pz-px-pw).as_poly(lam).degree() == 3
+
+    # Independent full determinant at an imaginary argument and nonreal phases.
+    sub = {a: (3+4*I)/5, b: (5+12*I)/13, lam: I}
+    expected = p*p.subs(lam, -lam)+m[r, 0]*m[0, r]*q*q.subs(lam, -lam)
+    for j in range(8, r-7):
+        expected *= lam-m[j, j]
+    actual = (I*eye(r+1)-m.subs(sub)).det(method="domain-ge")
+    assert (expected.subs(sub)-actual).expand() == 0
+
+
 def check_four(n):
     """Two invariant phases, with exact Laurent coefficients and elimination."""
     e, f, z = ladder(n)
@@ -382,6 +445,7 @@ def check_four(n):
     (A, B, C, zero), (D, E, F, G) = rows
     assert zero == 0 and A < 0 and B < 0 and C < 0 and G < 0
     assert len({A, B, C}) == 3
+    check_exceptional(xmat, a, b, A/C)
     K = (D-G)*B-A*E
     assert abs(A*F-C*(D-G)) > abs(2*A*G)
     assert (A*A+B*B)*G+B*K != 0
@@ -417,6 +481,7 @@ if __name__ == "__main__":
         raise SystemExit("Enable assertions")
     check_phase_counts()
     check_elimination()
+    check_diagonal_gaps()
     check_triples()
     check_one_relation()
     check_moments(18, (1, 3, 11, 17), 6)

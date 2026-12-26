@@ -1199,10 +1199,9 @@ sizes. The two substitutions are independent regression checks.
 ### Four modes at every size N ≥ 17
 
 For width eight and each N ≥ 17 the eight-class bound holds
-for **generic positive amplitudes and every reference phase**.
-It suffices that A, B, C above be pairwise distinct. This alternative
-test allows a vanishing denominator and a drop in quartic degree.
-It uses the same fixed diagonal and positive moving corner as before.
+for **all fixed positive amplitudes and every reference phase**.
+Use the same alternating-target diagonal and nonzero moving corner
+as before. No distinctness or denominator test is needed.
 
 **Why the coefficient forms persist.** Use the reduced graph with
 edge sums 0,1,2,3 and normalized phases a,1,1,b. In the determinant
@@ -1219,7 +1218,7 @@ w₁,w₃,w₅,w₇ they are negative constants times, respectively,
 
     w₁ w₃² w₅,     w₃ w₅² w₇,     w₁ w₃ w₅ w₇.
 
-Their equality loci are proper algebraic sets at each size.
+In particular rescaling just mode seven can force A = C.
 
 A six-cycle uses all three available indices on both sides. Its
 alternating matchings are disjoint permutations of 0,1,2 avoiding
@@ -1231,34 +1230,78 @@ to c₆ involve at most one four-cycle and no additional phase.
 This proves both Laurent forms without an assumption on size
 beyond the disjoint blocks and the prescribed gap.
 
-**Why elimination cannot vanish identically.** Write w = s−By.
-Substituting Ax = w−Cz into the cosine identity gives
+**An additional spectral equation.** Work in orthonormal coordinates.
+Take the group with left indices 0,2,4,6 and right indices r−1,
+r−3,r−5,r−7. Denote its characteristic polynomial by P(T) and
+the one after deleting vertex 0 by Q(T). The other group is its
+negative transpose under reflection. Indeed the diagonal is odd,
+and reflection followed by transpose interchanges j and k−j in
+the binomial expansion of each mode. The magnitudes agree since
+the ladder weights are symmetric and the signs are opposite for
+odd k. Thus the reflected polynomials are P(−T) and −Q(−T).
+After removing the fixed interior diagonal factors, the full
+polynomial is
 
-    P(y,z) = (w−Cz)² + A²(y²+z²−1) − 2A(w−Cz)yz = 0.
+    P(T)P(−T) + c² Q(T)Q(−T).
 
-As a quadratic in z its discriminant is
+The plus sign comes from the bridge transposition and the odd
+degree of Q. At T = iτ for real nonzero τ this gives a fixed
+value of |P|² + c²|Q|² for a given spectrum.
 
-    4A²(1−y²)(A²+C²+2ACy−(s−By)²).
+The cycle list above applies to every coefficient of P since
+two disjoint long cycles would require at least four available
+rows. Hence P is affine in x,y,z,2yz−x with real polynomial
+coefficients Pₓ,Pᵧ,P_z,P_w. Q is affine in y alone. Its only
+rectangle uses reduced rows 1,2 and columns 0,1, so its y
+coefficient has degree three with nonzero leading term. Choose
+τ so this coefficient does not vanish.
 
-A rational root over the real rational function field in y would
-make this a square. The last factor must then vanish at both 1
-and −1 because otherwise a simple zero survives. Comparing the
-linear and constant coefficients with B²(1−y²) gives sB = −AC
-and A²+C²−s² = B². Hence (B²−A²)(B²−C²) = 0, impossible for
-distinct negative coefficients. This works for every s.
+For d ≠ 0 substitute z = u/d and x = v/(Ad) from above and
+multiply the spectral equation by d². This gives a polynomial
+of degree at most four in y. In fact d is linear with nonzero
+slope, dP has degree at most two, and dQ has degree exactly two.
+Thus the fourth-degree coefficient is strictly positive by the
+sum of squares and c ≠ 0. A common zero of d and u uses at least
+two roots counting multiplicity since dP and dQ then both vanish.
 
-Since d is nonconstant, the polynomial d² P(y,u/d) is therefore
-nonzero and has degree at most four. If d vanishes at a candidate
-y, then u must also vanish there. This uses at least two roots
-counting multiplicity since every term contains two factors from
-d,u. At that y solve P directly. Its leading coefficient in z
-is A²+C²+2ACy ≥ (A−C)² > 0 for |y| ≤ 1, leaving at most two
-values. Thus in all cases at most four triples (x,y,z) survive
-and at most eight phase classes. Each attained spectrum has
-dimension two within this family. The proof does not decide
-all coincident-coefficient cases.
+**At a common zero.** Substitute Ax = s−By−Cz in the cosine
+identity and multiply by A². The leading coefficient in z is
+A²+C²+2ACy, strictly positive except at A = C and y = −1.
+In that case x varies with slope −1 in z and 2yz−x also has
+slope −1. We show that R = P_z−Pₓ−P_w is a nonzero polynomial.
+Choosing τ above to avoid its finitely many zeros as well makes
+the spectral equation quadratic in z with leading coefficient
+|R(iτ)|² > 0.
 
-The checker verifies the discriminant symbolically, tests a common
-zero and a degree drop on synthetic elimination equations, and checks
-the new sign and distinctness hypotheses on the original six exact
-matrix examples. The synthetic tests exercise the algebra only.
+To see this, the degree-four coefficients of Pₓ and P_z are
+A and C by the reflected product. P_w has degree at most two.
+Each rectangle contributes its leading weight times the negative
+sum of the unused diagonal entries to degree three. Relative to
+the x rectangle, each z rectangle replaces left 2 by left 4 or
+right r−3 by right r−5. Both replacements strictly decrease the
+diagonal entry, as shown below. Since the weights are negative
+and their totals agree, the degree-three coefficients differ.
+
+Write Uⱼ = (−1)^(j+1) times entry j of the diagonal stream for
+0 ≤ j < 8. Then the group diagonal at the vertex labelled by j
+(left j for even j, right r−j for odd j) is −λ(Uⱼ−1). The
+positive definite block from the diagonal construction after
+sign conjugation and multiplication by λ has diagonal
+λ−dⱼ₋₁−dⱼ and adjacent entries −dⱼ, with dⱼ = (j+1)(r−j).
+It sends U to the constant vector λ. For an exact sign certificate
+replace column j by ones and call the determinant Mⱼ. With
+r = 16+t both M₄−M₂ and M₅−M₃ have degree 13 and all fourteen
+coefficients strictly positive (see check_diagonal_gaps in the
+history checker). Cramer's rule gives U₄ > U₂ and U₅ > U₃.
+
+Thus a common zero allows at most two triples, and every other
+root at most one. There are at most four triples and hence eight
+classes, giving dimension exactly two for every attained spectrum
+within this family. Sharpness of eight is open here.
+
+The checker also rescales mode seven by A/C at N = 17,…,22,
+checks both reflected polynomial identities and the exceptional
+degree tests symbolically in the phases, and compares the bridge
+formula at T = i with a direct full determinant at nonreal phases.
+These matrix checks are regressions. Only the two fixed polynomial
+sign computations enter the general proof.
