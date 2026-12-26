@@ -321,30 +321,70 @@ def quartic():
     print("Quartic elimination and open real obstruction passed")
 
 
-def normalized_branches(even):
-    """Return a separating polynomial and coordinates on the c=1 chart."""
-    from sympy import QQ, Poly, groebner, symbols
-    a, b, c, d, e, f, g, h, s = symbols("a b c d e f g h s")
-    equations = [c*h-d*g, a*h-c*f, a*g-d*f, a*f-d*g,
-                 b*e-d*g, b*h-c*e, b*g-d*e]
-    polys = [p-y for p, y in zip(equations, even)]
-    variables = (a, b, d, e, f, g, h)
-    if list(groebner([p.subs(c, 0) for p in polys], *variables,
-                     domain=QQ, order="grevlex")) != [1]:
-        raise ValueError("Cannot exclude c=0")
-    gb = groebner([p.subs(c, 1) for p in polys]+[s-g+d*h],
-                  *variables, s, domain=QQ, order="grevlex")
+def finite_points(polys, variables):
+    """Parametrize a finite rational system, ignoring multiplicities."""
+    from itertools import count
+    from sympy import QQ, Poly, Symbol, groebner
+    s = Symbol("s")
+
+    def basis_for(equations):
+        return groebner(equations, *variables, domain=QQ, order="grevlex")
+
+    gb = basis_for(polys)
     if list(gb) == [1]:
-        return Poly(1, s, domain=QQ), []
+        return None
     if not gb.is_zero_dimensional:
         raise ValueError("Positive-dimensional normalized fibre")
-    lex = gb.fglm("lex")
-    if len(lex) != 8 or any((x-p).free_symbols-{s}
-                            for x, p in zip(variables, lex)):
-        raise ValueError("s does not separate the normalized fibre")
-    coordinates = [Poly(x-p, s, domain=QQ) for x, p in zip(variables, lex)]
-    coordinates.insert(2, Poly(1, s, domain=QQ))
-    return Poly(lex[-1], s, domain=QQ).sqf_part(), coordinates
+
+    # Fast path when the first coordinate choice already separates.
+    def separate(equations, form):
+        lex = groebner(list(equations)+[s-form], *variables, s,
+                       domain=QQ, order="grevlex").fglm("lex")
+        if len(lex) == len(variables)+1 and all(
+                not (x-p).free_symbols-{s} for x, p in zip(variables, lex)):
+            return (Poly(lex[-1], s, domain=QQ).sqf_part(),
+                    [Poly(x-p, s, domain=QQ) for x, p in zip(variables, lex)])
+
+    first = separate(gb, sum(2**j*x for j, x in enumerate(variables)))
+    if first:
+        return first
+
+    # Remove nilpotents. A squarefree univariate equation for each
+    # coordinate makes the quotient a quotient of a product of fields.
+    reduced = []
+    for x in variables:
+        order = [y for y in variables if y != x]+[x]
+        lex = groebner(list(gb), *order, domain=QQ, order="grevlex").fglm("lex")
+        reduced.append(Poly(lex[-1], x, domain=QQ).sqf_part().as_expr())
+    radical = basis_for(list(gb)+reduced)
+
+    # Two distinct points coincide under only finitely many such forms.
+    for seed in count(2):
+        points = separate(radical, sum(seed**j*x for j, x in enumerate(variables)))
+        if points:
+            return points
+
+
+def normalized_branches(even):
+    """Cover each reciprocal scaling orbit exactly once."""
+    from sympy import Poly, QQ, symbols
+    a, b, c, d, e, f, g, h = symbols("a b c d e f g h")
+    equations = [c*h-d*g, a*h-c*f, a*g-d*f, a*f-d*g,
+                 b*e-d*g, b*h-c*e, b*g-d*e]
+    if not any(even):
+        raise ValueError("Zero even output has a positive-dimensional fibre")
+    fixed = {}
+    for pivot in (c, a, b, d):
+        fixed[pivot] = 1
+        variables = [x for x in (a, b, c, d, e, f, g, h) if x not in fixed]
+        points = finite_points([p.subs(fixed)-y for p, y in zip(equations, even)],
+                               variables)
+        if points is not None:
+            poly, coords = points
+            values = dict(zip(variables, coords))
+            values.update({x: Poly(y, poly.gen, domain=QQ) for x, y in fixed.items()})
+            yield poly, [values[x] for x in (a, b, c, d, e, f, g, h)]
+        fixed[pivot] = 0
 
 
 def odd_blocks():
@@ -395,17 +435,24 @@ def scale_counts(poly, field, factor, intervals):
 
 
 def decide_torus(even, odd):
-    """Return (real, complex) attainability for rational coordinates on this chart."""
-    from sympy import QQ, Symbol, sympify
-    from sympy.polys.matrices import DomainMatrix
-    from sympy.polys.matrices.normalforms import invariant_factors
+    """Return (real, complex) attainability for rational coordinates on finite charts."""
+    from sympy import sympify
     if len(even) != 7 or len(odd) != 8 or any(
             sympify(x).is_Rational is not True for x in (*even, *odd)):
         raise ValueError("Expected seven and eight exact rational coordinates")
-    polynomial, coordinates = normalized_branches(even)
+    return _decide_charts(normalized_branches(even), odd)
+
+
+def _decide_charts(charts, odd):
+    from sympy import QQ, Symbol
+    from sympy.polys.matrices import DomainMatrix
+    from sympy.polys.matrices.normalforms import invariant_factors
     blocks = list(odd_blocks())
     real = complex_ok = False
-    for factor, _ in polynomial.factor_list()[1]:
+    branches = ((factor, coordinates)
+                for poly, coordinates in charts
+                for factor, _ in poly.factor_list()[1])
+    for factor, coordinates in branches:
         intervals = [i for i, _ in factor.intervals()]
         field = QQ if factor.degree() == 1 else QQ.alg_field_from_poly(factor)
         ring = field[Symbol("v")]
@@ -443,6 +490,29 @@ def decide_torus(even, odd):
         complex_ok |= hits[0]
         real |= any(hits[1:])
     return real, complex_ok
+
+
+def finite_charts():
+    from sympy import symbols
+    x, y = symbols("x y")
+    # Two multiple points collide under x+2y. The next form separates them.
+    p, values = finite_points([(y*y-1)**2, (x+2*y)**2], [x, y])
+    assert p.degree() == 2 and p.is_sqf
+    assert (values[0]+2*values[1]).rem(p).is_zero
+    assert (values[1]**2-1).rem(p).is_zero
+    even = (-28, 16, -10, -16, -13, 24, 1)
+    charts = list(normalized_branches(even))
+    assert [p.degree() for p, _ in charts] == [7, 1]
+    assert charts[1][1][2].is_zero
+    seed = (2+3*I)*U+4*I*V+(5+6*I)*U*V**2+(7+8*I)*U**2*V
+    out = direct(seed-seed.H+I*(U**2+2*J))
+    odd = list(coords(((out-J*out*J)/2).expand())[[0, 1, 3, 4, 5, 7, 8, 11], 0])
+    assert odd == [80, 96, 208, -28, -144, 16, -28, 96]
+    assert _decide_charts(charts[:1], odd) == (False, False)
+    assert _decide_charts(charts[1:], odd) == (True, True)
+    assert decide_torus(even, odd) == (True, True)
+    assert decide_torus((1, 0, 0, 0, 0, 1, -1), [0, 1, 0, 0, 0, 0, 0, 0]) == (False, False)
+    print("Finite chart tests passed")
 
 
 def all_branches():
@@ -526,3 +596,4 @@ if __name__ == "__main__":
     ray()
     quartic()
     all_branches()
+    finite_charts()

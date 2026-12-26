@@ -610,14 +610,43 @@ X + Y + i(U² + 2J) with shell tuple (1,2,1,3,5,6,7,8) and U here
 the clock matrix. The checker computes its odd output independently
 using the cyclic stencil.
 
-**Scope.** The solver checks the chart instead of assuming genericity.
-It excludes c = 0 by a unit ideal test, normalizes c = 1 and computes
-a lexicographic Gröbner basis with s = g−dh last. It requires a finite
-fibre and equations expressing the seven remaining coordinates as
-polynomials in s. A unit ideal on the normalized chart gives no
-solutions. Unsupported charts and inexact inputs raise ValueError.
-In particular, an exception is not evidence of nonattainment.
-The computation decides existence and does not list the input lines.
+**Scope.** The solver covers every nonzero rational even output
+with finitely many complex odd-shell pairs modulo reciprocal scaling.
+This includes empty fibres. Positive-dimensional normalized fibres
+and zero even output raise ValueError, as do floating-point entries.
+An exception leaves reachability undecided. The result decides
+existence and does not list the input lines.
+
+**Four disjoint charts.** For a nonzero even output X cannot vanish
+since the output is 4[X,Y]. Normalize the first nonzero coordinate
+in the order c,a,b,d to one, fixing all earlier ones to zero.
+Rescale Y reciprocally. Each orbit occurs exactly once. The odd
+test is unchanged since the scale r still ranges over all nonzero
+values in the chosen field.
+
+**Removing multiplicities and separating points.** For each nonempty
+finite chart first try a lexicographic Gröbner basis with a linear
+form s last. If the basis expresses every coordinate as a polynomial
+in s, the squarefree part of the final univariate equation lists
+all distinct points. Otherwise use elimination with each coordinate
+last in turn, adjoining the squarefree part of its univariate equation.
+This preserves the points and removes nilpotents. Over the algebraic
+closure the separate squarefree equations define a finite product of
+fields by the Chinese remainder theorem, and further quotienting
+only discards factors.
+
+For the resulting reduced system try s = Σ kʲ xⱼ for consecutive
+integers k starting at two, with j starting at zero. Each pair of
+distinct points collides for only finitely many k. For a separating
+choice, interpolation gives every coordinate as a polynomial in s
+with rational coefficients by Galois invariance. The reduced lex basis
+therefore has the required form, so the search terminates.
+
+**Regression example.** The even tuple (−28,16,−10,−16,−13,24,1)
+has seven normalized points with c = 1 and one with c = 0, a = 1.
+For odd output (80,96,208,−28,−144,16,−28,96) only the latter
+chart succeeds. The checker also generates this output directly
+from the shell tuple (2,3,0,4,5,6,7,8) plus i(U²+2J).
 
 **Algebraic branches.** Factor the squarefree eliminant over ℚ.
 For each irreducible factor work once in the field obtained by adjoining
