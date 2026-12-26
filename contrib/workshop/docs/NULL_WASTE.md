@@ -3,7 +3,8 @@
 This is a written consequence of the public Dimensional Unification
 [Horizons assumptions](https://github.com/todd866/dimensional-unification/blob/1fef1424a502c1cf667b154dde56a313e6859d15/DimensionalUnification/Gravity.lean#L148-L168).
 Run `python3 -B checks/verify_null_waste.py` from the Workshop root for
-independent exact arithmetic checks. No new Lean declaration is claimed.
+independent exact arithmetic checks. The companion Lean file checks
+the exact sufficiency direction and its converse.
 
 **Result.** In dimension d ≥ 3, d linearly independent null vectors at
 each point suffice to certify the field equation. Fewer do not suffice
@@ -11,6 +12,39 @@ in general. What makes this possible is the second law on **all** rays,
 including the ones not tested. Workshop's [finite fan](../lean/mathlib/Unification/LedgerFromRecords.lean#L371-L384)
 and [ledger theorem](../lean/mathlib/Unification/LedgerFromRecords.lean#L473-L485)
 handle a signed quadratic discrepancy without this extra assumption.
+
+## Kernel check
+
+[NullWaste.lean](../checks/NullWaste.lean) imports the pinned Gravity
+file directly. From that Dimensional Unification checkout with Workshop
+in a sibling directory named workshop, run
+
+```sh
+lake build
+python3 -B scripts/audit.py
+lake env lean -R ../workshop/checks -o .lake/build/lib/lean/NullWaste.olean ../workshop/checks/NullWaste.lean
+lake env leanchecker -v DimensionalUnification.Gravity
+lake env leanchecker -v NullWaste
+```
+
+`NullWaste.proportional` works for symmetric forms G and A with a
+common null basis, A nonnegative on the G cone and one basis vector
+pairing nontrivially under G with each of the others. For basis
+vectors u,v,w put a = G(u,v) ≠ 0, b = G(u,w), c = G(v,w). Then
+
+    k(t) = −tc u + (a+tb)(v+tw)
+
+lies on the G cone. The derivative of A(k(t),k(t)) at its minimum
+t = 0 is 2a(a A(v,w) − c A(u,v)). Vanishing propagates a single
+ratio across the basis. For the core metric two independent null
+vectors cannot be orthogonal, since their span would then contain
+a nonzero null vector with zero time coordinate.
+
+`NullWaste.einstein_iff_basis` discharges this pairing condition and
+applies the core equivalence for d ≥ 3 and a possibly different
+null basis at each point. Both declarations use only propext,
+Classical.choice and Quot.sound. The lower bound on the number of
+tests, stability estimates and examples below are written arguments.
 
 ## Pointwise proof
 
