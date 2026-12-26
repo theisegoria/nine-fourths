@@ -356,6 +356,52 @@ printing rounded coordinate errors and bounds. Zero noise gives
 the exact state. Zero measurements and boxes reaching the zero
 pair give no certificate at the tested examples.
 
+### Can a physical state fit the measurements?
+
+In the same script call `physical_box(y, acc, dy, da)` with the
+preceding conventions. It returns a status and, only on success,
+a physical witness. The box includes its boundary. These sufficient
+tests can leave the question open.
+
+* **feasible**. From the enclosure centre X form
+  U = (X − G⁻¹ X* G)/2, where * means conjugate transpose.
+  This traceless matrix is skew-adjoint for G. Check Q(U) and
+  J(Q(U))U directly against both measurement limits, including
+  the acceleration entries discarded during reconstruction.
+  Projection alone gives no guarantee. A witness proves existence
+  without asserting uniqueness.
+* **excluded by reality**. A physical diagonal is imaginary, so
+  the absolute real part of each centre diagonal must be at most r
+  (at most (N−1)r for the omitted entry). Also for i ≠ j,
+
+      |Gᵢ Xᵢⱼ + Gⱼ conjugate(Xⱼᵢ)|₁ ≤ (Gᵢ + Gⱼ) r.
+
+  This follows by subtracting the same expression for a compatible
+  physical state, where it vanishes. A strict violation rules out
+  every physical state in the box.
+* **excluded by velocity**. For every retained velocity coordinate i
+  a compatible state X + H with ‖H‖ ≤ r would require
+
+      |Q(X)ᵢ − uᵢ|₁ ≤ δ + r Σⱼ |J(X)ᵢⱼ|₁ + (r²/2) Σⱼₖ |J(Hⱼ)ᵢₖ|₁.
+
+  Expand Q(X + H) = Q(X) + J(X)H + J(H)H/2 in the coordinate
+  basis Hⱼ and apply the triangle inequality. A strict violation
+  rules out even complexified states.
+* **unknown**. The enclosure was unavailable or none of these
+  tests resolved the question. For instance the zero pair has a
+  physical solution but the measured system is singular.
+
+The size-five tests start with a physical state W and data (Y,A).
+A perturbation of the omitted acceleration entries (0,1) and (1,0)
+preserves tr(AW) and leaves W as the centre. The test recovers W
+as a witness with its acceleration error exactly on the boundary.
+For (Y,2A), both measurements remain skew-adjoint and spin-free
+but the velocity inequality fails. For (−Y,−iA), iW is an exact
+complex solution by homogeneity, yet the reality inequality fails.
+Both exclusions allow positive errors of 10⁻¹² on each measurement
+in the stated coordinate norm. These examples are exact finite
+checks of the general inequalities.
+
 ### Independent quadratic check at sizes five through nine
 
 At each witness J(Y) has nullity three, the minimum permitted by

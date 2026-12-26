@@ -42,10 +42,10 @@ def operators(n):
 
     def jac(y, v):
         return Matrix.hstack(*(flat(bracket(v, h)+bracket(p, y))
-                               for h, p in zip(basis, pre)))[keep, :]
+                               for h, p in zip(basis, pre)))
 
     # Row sums of absolute coefficients over both input slots.
-    sensitivity = zeros(len(keep), 1)
+    sensitivity = zeros(dim, 1)
     for h, p in zip(basis, pre):
         sensitivity += jac(h, p).applyfunc(abs)*Matrix.ones(dim, 1)
     return inv, gram, keep, jac, sensitivity
@@ -61,9 +61,10 @@ def certify(y, acc, dy, da):
     if any(not all(t.is_Rational for t in z.as_real_imag()) for m in (y, acc) for z in m):
         raise ValueError("use Gaussian rational data")
     inv, gram, keep, jac, sensitivity = operators(n)
+    y, acc = y.expand(), acc.expand()
     u, a = flat(y), flat(acc)
     v = inv*u
-    system = Matrix.vstack(jac(y, unpack(v, n)), u.T*gram, v.T*gram, a.T*gram)
+    system = Matrix.vstack(jac(y, unpack(v, n))[keep, :], u.T*gram, v.T*gram, a.T*gram)
     rhs = Matrix.vstack(a[keep, :], Matrix([0, 0, -(u.T*gram*u)[0]]))
     try:
         inverse = system.inv(method="DM")
@@ -71,7 +72,7 @@ def certify(y, acc, dy, da):
         return None
     g = sum(gram.applyfunc(abs))
     h = sum((inv.T*gram).applyfunc(abs))
-    delta = (dy*sensitivity).col_join(Matrix([dy*g, dy*h, da*g]))
+    delta = (dy*sensitivity[keep, :]).col_join(Matrix([dy*g, dy*h, da*g]))
     magnitude = inverse.applyfunc(size)
     growth = max(magnitude*delta)
     if growth >= 1:
@@ -81,6 +82,49 @@ def certify(y, acc, dy, da):
     error = Matrix([da]*len(keep)+[0, 0, change])
     radius = (max(magnitude*error)+growth*max(map(size, estimate)))/(1-growth)
     return unpack(estimate, n), radius
+
+
+def physical_box(y, acc, dy, da):
+    """Return (status, physical witness or None) for a closed observation box."""
+    enclosure = certify(y, acc, dy, da)
+    if enclosure is None:
+        return "unknown", None
+    x, r = enclosure
+    n = y.rows
+    inv, _, _, jac, sensitivity = operators(n)
+    metric = eye(n)
+    for k in range(1, n):
+        metric[k, k] = metric[k-1, k-1]*k*(n-k)
+
+    def stream(h):
+        return unpack(inv*flat(h), n)
+
+    # Project to the physical form and verify the full forward equations.
+    witness = ((x-metric.inv()*x.H*metric)/2).expand()
+    p = stream(witness).expand()
+    velocity = bracket(p, witness).expand()
+    if norm(velocity-y) <= dy:
+        acceleration = bracket(stream(velocity).expand(), witness)+bracket(p, velocity)
+        if norm(acceleration-acc) <= da:
+            return "feasible", witness
+
+    # A physical matrix has imaginary diagonal and weighted conjugate pairs.
+    for i in range(n):
+        if abs(x[i, i].as_real_imag()[0]) > (n-1 if i == n-1 else 1)*r:
+            return "excluded by reality", None
+        for j in range(i):
+            defect = metric[i, i]*x[i, j]+metric[j, j]*x[j, i].conjugate()
+            if size(defect) > (metric[i, i]+metric[j, j])*r:
+                return "excluded by reality", None
+
+    # Q(x+h) = Q(x)+J(x)h+Q(h). Test all velocity coordinates.
+    rx = stream(x).expand()
+    rows = jac(x, rx).applyfunc(size)*Matrix.ones(n*n-1, 1)
+    limits = r*rows+r**2*sensitivity/2
+    residual = flat(bracket(rx, x)-y)
+    if any(size(z) > dy+bound for z, bound in zip(residual, limits)):
+        return "excluded by velocity", None
+    return "unknown", None
 
 
 def check(n):
@@ -110,6 +154,16 @@ def check(n):
     assert certify(zeros(n), zeros(n), 0, 0) is None
     assert certify(y, acc, norm(y), norm(acc)) is None
     eps = Rational(1, 10**12)
+    if n == 5:
+        # Perturb an omitted acceleration entry without changing tr(AW).
+        noise = zeros(n)
+        noise[0, 1] = eps
+        noise[1, 0] = (-eps*w[1, 0]/w[0, 1]).expand()
+        assert physical_box(y, acc+noise, 0, norm(noise)) == ("feasible", w)
+        assert physical_box(y, 2*acc, eps, eps) == ("excluded by velocity", None)
+        assert physical_box(-y, -I*acc, eps, eps) == ("excluded by reality", None)
+        assert physical_box(zeros(n), zeros(n), 0, 0) == ("unknown", None)
+        print("Physical witness, two exclusions and inconclusive case passed", flush=True)
     # Include the last reconstructed diagonal and a complex off-diagonal.
     dy = unpack(Matrix([eps]*(n*n-1)), n)
     da = unpack(Matrix([2*I*eps]*(n*n-1)), n)
