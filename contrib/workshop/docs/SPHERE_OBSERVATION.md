@@ -840,6 +840,81 @@ span for its chosen ℓ at N = 3–9 via a trace bound on the squared
 singular values. It checks the complementary odd pair separately.
 These finite tests do not determine C_D.
 
+### Removing the degree gap for reflection-even probes
+
+For the baseline and two adaptive offsets, suppose both zero-path
+offsets are even under one common plane reflection. **All degrees
+are allowed.** Then worst-case error is Ω(N^(6/5) ε/M).
+More generally put β = maxⱼ ‖L^(−1/2)tⱼ,odd‖/M for the odd
+projections in any one plane. For ℓ = ceil(N^(2/5)) the error is
+
+    Ω(ε / (M [N^(−6/5) + β N^(−1)])).
+
+In particular attaining O(N^(7/6) ε/M) requires β = Ω(N^(−1/6))
+in every plane. This extends the range of degrees at the price
+of a weaker symmetric exponent than the preceding separated case.
+
+**Reflection on bands.** Work in the orthonormal ladder basis,
+numbered from zero. With R the order-reversing permutation put
+τ(H) = R Hᵀ R. This linear isometry reverses products, fixes E,F
+and negates Z, hence agrees with symbol reflection on symmetrized
+products. This description works through degree N−1 since E^d
+is a nonzero highest vector and rotations span each degree.
+Double commutators show τ commutes with L.
+
+Let H be an even stream and B = [E,H]. Then τ(B) = −B and
+
+    ‖B‖ + ‖[Z,B]‖ + ‖[E,B]‖ ≤ C ‖LH‖.
+
+Indeed E acts by commutator on degree d with norm at most
+√(d(d+1)) by the ladder formula and Z has norm d there.
+Write bₘ(j) = B_{j+m,j} on each valid diagonal and
+u = j + (m−N+1)/2. Oddness says bₘ reverses sign under u ↦ −u.
+
+For |m| ≤ √ℓ and |u| ≤ N/8 the forward differences satisfy
+
+    Σ |bₘ(j+1)−bₘ(j)|² ≤ C ‖LH‖²/N²,
+
+summing over these m,j for sufficiently large N. In fact with
+aⱼ = √((j+1)(N−1−j)), the entry of [E,B] at (j+m+1,j) is
+a_{j+m} bₘ(j) − aⱼ bₘ(j+1). In this strip all indices are
+interior, aⱼ ≥ cN and |a_{j+m}−aⱼ| ≤ C|m| by differentiation.
+Use the preceding norm bound, since [Z,B] weights each band by m.
+
+**Localization.** For each r+s = ℓ−1 we claim
+
+    ‖(2E/N)^r B (2E/N)^s‖ ≤ C ‖LH‖/√ℓ.
+
+Bands |m| > √ℓ already satisfy this by [Z,B] and contraction.
+For the rest, each surviving entry moves to (j+m+r,j−s) with
+no collisions. Each of its ℓ−1 ladder factors in absolute value
+is √(1−4q²/N²) with |q−u| ≤ 2ℓ by the step formula.
+Thus the squared multiplier is ≤ C exp(−cℓ u²/N²), using
+q² ≥ u²/2−4ℓ² and ℓ³ ≤ N². Outside the strip this is O(1/ℓ).
+Inside, subtract the reflected entry and telescope across 2|u|
+steps. Cauchy–Schwarz bounds |bₘ(j)|² by |u|/2 times the sum
+of squared differences on that band in the strip, also when
+the center lies between indices. The sum of
+|u| exp(−cℓ u²/N²) on either integer or half-integer grids is
+O(N²/ℓ) by grouping into shells of width N/√ℓ. Combining with
+the difference estimate proves localization, including truncated
+bands since lost entries contribute zero.
+
+**Conclusion.** Telescope [E^ℓ,H] as before, using localization
+on each of the ℓ summands. Dividing by ‖E^ℓ‖ gives a bound
+C ℓ^(3/4) N^(−3/2) ‖LH‖ by the earlier product estimate.
+Adjoints give the F version for physical H. Apply this to each
+even inverse offset and use the previous unrestricted telescoping
+bound on its odd counterpart. For the other half of J use
+2M ‖v‖op / (ℓ(ℓ+1)) as before. The three orders after dividing
+by M are N^(−6/5), β N^(−1) and N^(−6/5) respectively.
+The same zero-answer-path argument finishes the proof.
+
+The exact checker tests reflection, the difference identity and
+the shifted entries on dense examples at N = 3–9 in rational
+ladder coordinates (raising steps one). These are algebra checks,
+not estimates of the asymptotic constants.
+
 ### Reproducing the exact checks
 
 Run `python3 -B checks/verify_sphere_observation.py`. In rational

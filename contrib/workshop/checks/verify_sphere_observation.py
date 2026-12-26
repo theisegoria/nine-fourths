@@ -284,6 +284,26 @@ def check(n):
         assert 0 <= total*n**3 <= 1000*scale*gram([v])[0, 0]
         assert (total == 0) == (ell == 2)
     print(f"N={n} quadrupole reflection bounds passed")
+    # Reversal-transpose fixes both ladders also in this similarity.
+    def reflect(a):
+        return a.T[::-1, ::-1]
+
+    assert reflect(up) == up and reflect(down) == down and reflect(z) == -z
+    assert reflect(stream(w)) == stream(reflect(w))
+    delta_even = bracket(up, stream(w+reflect(w)))
+    assert delta_even != zeros(n) and reflect(delta_even) == -delta_even
+    diff = bracket(up, delta_even)
+    for i in range(n-1):
+        for j in range(n-1):
+            assert diff[i+1, j] == delta_even[i, j]-delta_even[i+1, j+1]
+    for r in range(ell):
+        s = ell-1-r
+        shifted = zeros(n)
+        for i in range(n-r):
+            for j in range(s, n):
+                shifted[i+r, j-s] = delta_even[i, j]
+        assert shifted == up**r*delta_even*up**s
+    print(f"N={n} reflection localization identities passed")
     # Check the telescoping identity against a dense stream.
     for generator in (up, down):
         delta = bracket(generator, stream(w))
