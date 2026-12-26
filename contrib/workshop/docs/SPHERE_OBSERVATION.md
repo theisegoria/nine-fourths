@@ -1195,3 +1195,70 @@ It also computes characteristic polynomials directly at (1,1)
 and ((3+4i)/5,(5+12i)/13) and verifies the quartic at the true y.
 The symbolic coefficient tests cover every unit phase at those
 sizes. The two substitutions are independent regression checks.
+
+### Four modes at every size N ≥ 17
+
+For width eight and each N ≥ 17 the eight-class bound holds
+for **generic positive amplitudes and every reference phase**.
+It suffices that A, B, C above be pairwise distinct. This alternative
+test allows a vanishing denominator and a drop in quartic degree.
+It uses the same fixed diagonal and positive moving corner as before.
+
+**Why the coefficient forms persist.** Use the reduced graph with
+edge sums 0,1,2,3 and normalized phases a,1,1,b. In the determinant
+expansion, diagonal factors and transpositions are phase independent.
+The corner bridge cannot enter a longer permutation cycle. In either
+parity group only indices 0,1,2 can occur on a cycle. Four-cycles
+are rectangles with row and column gaps u,v ≥ 1 and minimum sum
+j satisfying j+u+v ≤ 3. Gaps (1,1) give a at j = 0 and b at j = 1
+up to inversion. Gaps (1,2) or (2,1) give ab. All occur. Each
+oriented four-cycle contributes negatively to c₄ after the edge
+sign adjustment, by the sign of the permutation. Thus A, B, C
+are strictly negative. As functions of the positive mode amplitudes
+w₁,w₃,w₅,w₇ they are negative constants times, respectively,
+
+    w₁ w₃² w₅,     w₃ w₅² w₇,     w₁ w₃ w₅ w₇.
+
+Their equality loci are proper algebraic sets at each size.
+
+A six-cycle uses all three available indices on both sides. Its
+alternating matchings are disjoint permutations of 0,1,2 avoiding
+the forbidden pair (2,2). The only unordered pairs in one-line
+notation are (021,210) and (120,201). The first yields ab² up
+to inversion, the second has product one. A six-cycle also has
+negative permutation sign, hence G < 0. All other contributions
+to c₆ involve at most one four-cycle and no additional phase.
+This proves both Laurent forms without an assumption on size
+beyond the disjoint blocks and the prescribed gap.
+
+**Why elimination cannot vanish identically.** Write w = s−By.
+Substituting Ax = w−Cz into the cosine identity gives
+
+    P(y,z) = (w−Cz)² + A²(y²+z²−1) − 2A(w−Cz)yz = 0.
+
+As a quadratic in z its discriminant is
+
+    4A²(1−y²)(A²+C²+2ACy−(s−By)²).
+
+A rational root over the real rational function field in y would
+make this a square. The last factor must then vanish at both 1
+and −1 because otherwise a simple zero survives. Comparing the
+linear and constant coefficients with B²(1−y²) gives sB = −AC
+and A²+C²−s² = B². Hence (B²−A²)(B²−C²) = 0, impossible for
+distinct negative coefficients. This works for every s.
+
+Since d is nonconstant, the polynomial d² P(y,u/d) is therefore
+nonzero and has degree at most four. If d vanishes at a candidate
+y, then u must also vanish there. This uses at least two roots
+counting multiplicity since every term contains two factors from
+d,u. At that y solve P directly. Its leading coefficient in z
+is A²+C²+2ACy ≥ (A−C)² > 0 for |y| ≤ 1, leaving at most two
+values. Thus in all cases at most four triples (x,y,z) survive
+and at most eight phase classes. Each attained spectrum has
+dimension two within this family. The proof does not decide
+all coincident-coefficient cases.
+
+The checker verifies the discriminant symbolically, tests a common
+zero and a degree drop on synthetic elimination equations, and checks
+the new sign and distinctness hypotheses on the original six exact
+matrix examples. The synthetic tests exercise the algebra only.

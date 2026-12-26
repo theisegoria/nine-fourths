@@ -333,6 +333,27 @@ def check_reference():
     print("Nonreal reference phase comparisons passed")
 
 
+def check_elimination():
+    """Check the discriminant identity and two synthetic degeneracies."""
+    A, B, C, s, y, z = symbols("A B C s y z")
+    w = s-B*y
+    x = w-C*z
+    conic = (x**2+A**2*(y**2+z**2-1)-2*A*x*y*z).as_poly(z)
+    disc = 4*A**2*(1-y**2)*(A**2+C**2+2*A*C*y-w**2)
+    assert (conic.discriminant()-disc).expand() == 0
+    assert (conic.LC()-A**2-C**2-2*A*C*y).expand() == 0
+
+    # A,B,C = -1,-2,-3. First take d=2y and u=0.
+    fixed = conic.as_expr().subs({A: -1, B: -2, C: -3, s: 0})
+    assert fixed.subs(y, 0).expand() == 10*z**2-1
+    cleared = ((2*y)**2*fixed.subs(z, 0)).expand()
+    assert cleared == 20*y**4-4*y**2
+    # Now d=2y+1 and u=-5y/2. The degree-four term cancels.
+    den = 2*y+1
+    reduced = (den**2*fixed.subs(z, -5*y/(2*den))).cancel()
+    assert 0 <= reduced.as_poly(y).degree() < 4
+
+
 def check_four(n):
     """Two invariant phases, with exact Laurent coefficients and elimination."""
     e, f, z = ladder(n)
@@ -359,7 +380,8 @@ def check_four(n):
         assert (poly-sum(c*(t+1/t) for c, t in zip(row, terms))).expand().is_Rational
         rows.append(row)
     (A, B, C, zero), (D, E, F, G) = rows
-    assert zero == 0 and A*G != 0
+    assert zero == 0 and A < 0 and B < 0 and C < 0 and G < 0
+    assert len({A, B, C}) == 3
     K = (D-G)*B-A*E
     assert abs(A*F-C*(D-G)) > abs(2*A*G)
     assert (A*A+B*B)*G+B*K != 0
@@ -394,6 +416,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     check_phase_counts()
+    check_elimination()
     check_triples()
     check_one_relation()
     check_moments(18, (1, 3, 11, 17), 6)
