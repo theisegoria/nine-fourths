@@ -1,0 +1,107 @@
+"""Exact rank checks for SPHERE_OBSERVATION.md. Requires SymPy."""
+from sympy import Matrix, Rational, diag, eye, zeros
+from sympy.polys.matrices import DomainMatrix
+
+
+def bracket(a, b):
+    return a*b-b*a
+
+
+def rank(m):
+    return DomainMatrix.from_Matrix(m).to_field().rank()
+
+
+def check(n):
+    # Similarity over C, with raising entries scaled to one.
+    up, down = zeros(n), zeros(n)
+    z = diag(*(j-Rational(n-1, 2) for j in range(n)))
+    for j in range(n-1):
+        up[j+1, j], down[j, j+1] = 1, (j+1)*(n-1-j)
+    assert bracket(up, down) == 2*z
+
+    def lap(x):
+        return (bracket(z, bracket(z, x)) +
+                (bracket(up, bracket(down, x))+bracket(down, bracket(up, x)))/2)
+
+    def flat(x):
+        return x.reshape(n*n, 1)[:-1, :]
+
+    def unpack(v):
+        return Matrix(list(v)+[-sum(v[j*n+j] for j in range(n-1))]).reshape(n, n)
+
+    basis = [unpack(v) for v in eye(n*n-1).columnspace()]
+    matrix = Matrix.hstack(*(flat(lap(h)) for h in basis))
+    inv = matrix.inv()
+
+    def stream(w):
+        return unpack(inv*flat(w))
+
+    def jac(w):
+        p = stream(w)
+        return Matrix.hstack(*(flat(bracket(stream(h), w)+bracket(p, h)) for h in basis))
+
+    def field(w):
+        return bracket(stream(w), w)
+
+    def observations(w):
+        y = field(w)
+        a = unpack(jac(w)*flat(y))
+        j = unpack(jac(w)*flat(a))+2*field(y)
+        stacked = jac(y).col_join(jac(a))
+        rhs = flat(a).col_join(flat(j-2*field(y)))
+        assert stacked*flat(w) == rhs
+        return stacked, rhs
+
+    w = Matrix(n, n, lambda j, k: ((17*j+31*k+7*j*k+11)**3 % 101)-50)
+    w[-1, -1] -= w.trace()
+    stacked, rhs = observations(w)
+    y = field(w)
+    if n == 3:
+        assert rank(jac(y)) == 3
+        print("N=3 spin rank 3")
+        return
+    if n == 4:
+        # Degree-three output of J(y) sees spin alone.
+        spin = Matrix([[(g*h).trace() for h in basis] for g in (up, down, z)])
+        keep = (matrix-2*eye(15))*(matrix-6*eye(15))
+        assert rank(keep*jac(y)) == rank((keep*jac(y)).col_join(spin)) == 3
+        assert rank(jac(w).col_join(jac(y)).col_join(spin)) == 15
+        a = unpack(jac(w)*flat(y))
+        j = unpack(jac(w)*flat(a))+2*field(y)
+        assert rank(stacked.col_join(jac(j))) == 15
+        print("N=4 spin, local and fourth-order ranks 3, 15 and 15")
+        return
+    assert rank(stacked) == n*n-1
+    print("N =", n, "stack rank", n*n-1)
+    quad = up**2, down**2, z*up+up*z, z*down+down*z
+    assert (2*bracket(*quad[:2])+bracket(*quad[2:]) == (2*n*n-8)*z)
+    assert bracket(up**3, quad[2]) == -6*up**4
+    weights = []
+    for degree in (2, 3):
+        h = up**degree
+        for m in range(degree, -degree-1, -1):
+            assert lap(h) == degree*(degree+1)*h and bracket(z, h) == m*h
+            if m and (degree == 2 or abs(m) == 3):
+                weights.append(jac(h))
+            h = bracket(down, h)
+    assert rank(Matrix.vstack(*weights)) == n*n-1
+    # Recursively generate derivatives from W'=Q(W), then check
+    # the reconstruction equations by independent polarization.
+    from math import comb
+    ws = [w, y]
+    for k in range(1, 7):
+        known = zeros(n)
+        for i in range(1, k):
+            u, v = ws[i], ws[k-i]
+            known += comb(k, i)*(field(u+v)-field(u)-field(v))/2
+        nxt = sum((comb(k, i)*bracket(stream(ws[i]), ws[k-i])
+                   for i in range(k+1)), zeros(n))
+        assert jac(ws[k])*flat(w) == flat(nxt-known)
+        ws.append(nxt)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Enable assertions")
+    for size in range(3, 9):
+        check(size)
