@@ -57,6 +57,51 @@ def check_arc(n):
         assert set(counts) == {(r+2*g) % (2*n) for r in counts}
 
 
+def log_interval(x):
+    # Bound 2 atanh((x-1)/(x+1)) by a partial sum and geometric tail.
+    if x < 1:
+        lo, hi = log_interval(1/Q(x))
+        return -hi, -lo
+    z = (Q(x)-1)/(x+1)
+    terms = 256
+    lo = 2*sum(z**j/j for j in range(1, 2*terms, 2))
+    return lo, lo+2*z**(2*terms+1)/((2*terms+1)*(1-z*z))
+
+
+def check_foreign_cut():
+    from math import prod
+    totals = {prod(p**i for p, i in zip((2, 3, 5), bits))
+              for bits in product(range(2), repeat=3)}
+    ratios = sorted({Q(a, b) for a, b in product(totals, repeat=2)})
+    assert len(totals) == 8 and len(ratios) == 27
+    # log(y/x) >= 2(y-x)/(y+x) for y >= x > 0.
+    spacing = min(2*(y-x)/(y+x) for x, y in zip(ratios, ratios[1:]))
+    assert spacing == Q(2, 19)
+    a, b = log_interval(7)
+    c, d = log_interval(11)
+    low, high = 63732*a-51719*d, 63732*b-51719*c
+    length = 8192
+    assert 0 < low <= high < Q(1, 2*length)
+    indices = {}
+    for ratio in ratios:
+        if ratio == 1:
+            continue
+        lo, hi = log_interval(ratio)
+        k = round((lo+hi)/(low+high))
+        left, right = sorted((k*low, k*high))
+        assert max(hi-left, right-lo) <= Q(1, 4*length)
+        indices[ratio] = k
+    assert len(set(indices.values())) == 26
+    assert all(indices[1/x] == -k for x, k in indices.items())
+    m = len(indices)
+    scale = length*spacing
+    defect = Q(1, 8)+2*(m-1)/(scale-Q(1, 4))
+    assert defect < 1
+    bound = 2*m/(scale*(1-defect))
+    assert bound < Q(1, 10)
+    print("Cut {7,11}: signed gaps, deviation bound", m, bound)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -69,3 +114,4 @@ if __name__ == "__main__":
     for size in [*range(2, 65), 125, 216]:
         check_arc(size)
     print("65 exact arc certificates, including n^3 for n = 2 through 6")
+    check_foreign_cut()

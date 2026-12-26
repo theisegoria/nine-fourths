@@ -108,3 +108,84 @@ The result concerns designed finite-window integrals. It gives no
 uniform clock across sizes, robustness to measurement error, or
 dynamical explanation of the paired observations. In particular it
 does not require a stochastic mixing hypothesis on the prime flow.
+
+## How close to uniform can an exact clock be?
+
+Assume T > 0 and distinct totals as above. On any fixed cut containing
+two primes, restrict the Bump to real trigonometric polynomials in the
+cut phases. Measure deviation from 1 on the **whole cut torus**.
+For the real vector F above put
+
+    R(T) = max_{a ≠ 0} |∫ aᵀF| / ∫ |aᵀF|,
+
+with integrals on [0,T]. The denominator is positive by independence
+of the exponentials, so the maximum exists on the unit sphere.
+For 0 < r < 1 an exact polynomial clock with deviation at most r
+exists **if and only if R(T) < r**. Uniform weight works exactly
+when R(T) = 0. Thus an imposed maximum to minimum ratio K > 1
+corresponds by rescaling to r = (K−1)/(K+1).
+
+Indeed writing w = 1+h gives the lower bound by integrating against
+each aᵀF. If R(T) = r > 0, equality forces h along the orbit to equal
+one of ±r according to the sign of a maximizing polynomial almost
+everywhere. That polynomial must change sign since R(T) < 1.
+It is analytic with isolated zeros, so no continuous h can do this.
+
+For sufficiency let Lh be the vector ∫ hF along the observed orbit.
+Take the image under L of all real cut polynomials with sup norm
+strictly below r. This is convex and symmetric. In every direction a
+its support function equals r ∫ |aᵀF|. To approach that value use
+aᵀF / (|aᵀF|+η) on the interval, extend to the torus with the
+same norm bound by the embedding and Tietze argument above, then
+approximate uniformly by real trigonometric polynomials using
+Stone–Weierstrass. Scale by r and let η decrease to zero. For each
+η the strict slack allows the approximation. These positive support
+values imply the image spans the whole moment space. An interior
+point follows by taking the convex hull of a basis and its negatives.
+The image is open by scaling each member slightly up within the norm
+budget and using convexity with that neighborhood of zero. If −L1
+were outside, hyperplane separation would contradict R(T) < r.
+Thus a finite polynomial correction suffices exactly. In particular
+the earlier strictly positive continuous constructions can always be
+replaced by finite polynomials after rescaling.
+
+## An explicit construction on two possibly unrelated primes
+
+Let S = G ∪ (−G), m = |S| and let σ be the least spacing in S ∪ {0}.
+For each s in S choose a cut character with angular frequency νₛ
+satisfying |νₛ−s| ≤ 1/(4T), taking opposite characters for opposite
+signs. These exist on any two distinct primes p,q. Indeed the
+irrationality of log p/log q and the pigeonhole principle give a
+nonzero integer combination with magnitude below 1/(2T). Take
+nearest multiples of it. The [character law](https://github.com/todd866/workshop/blob/dd89ff7b1537c5123b92a3b954649188736da953/lean/mathlib/Unification/PrimeDuality.lean#L63-L88)
+then realizes exp(iνₛt) on the orbit. No bound on the integer
+exponents is implicit in the number of terms.
+
+Write J(x) = T⁻¹∫ exp(ixt) dt on [0,T]. Solve the m by m system
+
+    M_{g,s} = J(νₛ−g),    b_g = J(−g),    Mc = −b.
+
+Put D = 1/8 + 2(m−1)/(Tσ−1/4). If Tσ > 1/4 and D < 1, then
+
+    ‖c‖₁ ≤ 2m / (Tσ (1−D)).
+
+Indeed |J(x)−1| ≤ T|x|/2 by integration, and |J(x)| ≤ 2/(T|x|)
+for x ≠ 0. Hence the maximum column sum of |M−I| is at most D.
+The geometric inverse series proves the bound. Conjugating and
+reversing both indices leaves the system unchanged, so uniqueness
+gives c_{−s} = conjugate(cₛ). Add the corresponding character sum
+to 1. The weight is real everywhere and has deviation at most ‖c‖₁.
+Whenever the bound is below one it is a Bump and the system enforces
+every required zero moment. This uses at most |G| conjugate pairs.
+It also proves R(T) = O(1/T) for each fixed spectrum.
+
+For example take binary labels with frequencies 0 or log 2, 0 or
+log 3, 0 or log 5 in the three lists. At T = 8192 the cut {7,11}
+alone suffices for exact recovery with deviation below 1/10.
+The checker certifies all 26 signed approximations by rational log
+enclosures using multiples of 63732 log 7 − 51719 log 11. It bounds
+σ below by 2/19 and verifies the column estimate. This certifies a
+real linear-system construction without rounding its coefficients.
+If a real implemented weight differs uniformly from this exact one
+by η < 9/10, its normalized off-wire magnitudes are at most
+η/(9/10−η) by bounding the numerator error and remaining mass.
