@@ -108,8 +108,7 @@ Run `python3 -B checks/verify_torus_dominance.py` with SymPy.
 For sizes through 60 it uses the same least coprime t and checks
 the cleared two-path numerator directly, except at centred 4,6
 and double 6,9,12,18. For those cases it instead eliminates the
-**entire** differential at coefficients
-1 + ((17a+31b+7ab+11)³ mod 101) − 50 on nonconstant modes.
+**entire** differential at the sparse Hermitian point below.
 The script prints the prime, root and rank. It uses unnormalized
 weights throughout, restoring s(1) in the homogeneous identity.
 A primitive Nth root modulo a prime not dividing N gives a reduction
@@ -123,3 +122,72 @@ on the whole real form. The inverse function theorem gives real
 interior and complex dominance. Equal dimensions give generic fibre
 dimension zero over the complex numbers. The proof gives neither a
 global inversion algorithm nor a count of real roots.
+
+## Regular points with at most eight modes
+
+For each size and symbol covered above we can take a regular Hermitian
+X supported on four labels and their negatives. Use the ordered list
+
+    (1,0), (2,0), (0,t), (1,−t),
+
+where t is the least integer ≥ 2 coprime to N, except take t = 1
+at N = 4,6. Take X = Z₀ + Z₀* with Z₀ a complex linear combination
+of those four modes. The vorticity iLX has the same support.
+
+Indeed the earlier proof works with D restricted to the complex
+span of U and U². For each nonzero band its determinant polynomial
+is nonzero there by testing U or U², as in the diagonal note.
+The two-path determinant test uses U itself. Thus the full Jacobian
+determinant is nonzero somewhere in the four-mode complex span
+whenever the two-path proof applies. Adding adjoints preserves
+nonvanishing somewhere. The Hermitian real form spans this enlarged
+space over the complex numbers, so its determinant polynomial in
+the eight real parameters is nonzero. This concerns the full
+differential at a sparse point. The variations need not be sparse.
+
+For the six remaining cases the script certifies the Hermitian
+point directly using coefficients
+
+    1+2i, 3+5i, 7+11i, 13+17i.
+
+It also checks these same coefficients for every covered case
+through N = 12. The reduction sends a primitive lcm(N,4)th root
+to the corresponding power of a primitive generator modulo p,
+so the reductions of i and q are compatible. In particular the
+coefficient of E(−a,−b) contributed by the adjoint of z E(a,b)
+is conjugate(z) q^(−ab). Contributions add at self-opposite labels.
+
+For arbitrary N one can search the integer grid 0 through N²−1
+in each of the eight parameters, testing the full determinant in
+the cyclotomic field. This terminates by polynomial interpolation
+since its total degree is N²−1. A modular full rank certifies success
+early. A modular failure alone cannot reject a point. We do not
+assert the four displayed coefficients work for all N.
+
+## A certified neighborhood with two inverse branches
+
+Use the original unnormalized weights and Hilbert–Schmidt norms.
+Given any such regular point X, let J = Df(X), choose a ≥ ‖J⁻¹‖,
+β = 2‖L‖, ρ = 1/(4aβ) and η = ρ/(2a). For a traceless
+skew-Hermitian perturbation e of norm at most η and sign σ = ±1,
+start at h = 0 and iterate on traceless Hermitian matrices
+
+    h ↦ σ J⁻¹(e − f(h)).
+
+The commutator bound gives ‖f(h)‖ ≤ β‖h‖² and a Lipschitz bound
+2βρ on the closed ρ-ball. Thus the update has norm at most 3ρ/4
+there and contraction factor at most 1/2. Its unique fixed point
+in that ball satisfies f(σX+h) = f(X)+e by quadratic expansion.
+The two balls are disjoint since 1 ≤ a‖J‖ ≤ 2aβ‖X‖. The stream
+error at any iterate is at most twice the next step length.
+These local branches give no upper bound on other preimages.
+
+At centred N = 4 the checker independently uses matrix entries.
+The centred circulant has first row (3/2,−1,1/2,−1).
+With B the matrix of vectorized Hermitian basis columns and
+C their derivative images, it verifies R C = B exactly for
+R = B(C* C)⁻¹ C* and ‖R‖_F < 1. Hence a = 1 works, β = 16,
+ρ = 1/64 and η = 1/128. For e with entries i/256 at (0,1)
+and (1,0) and zero elsewhere, three exact iterates on the positive
+branch stay in the ball and strictly decrease the residual.
+Convergence follows from the bound above.
