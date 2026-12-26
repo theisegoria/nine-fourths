@@ -1364,8 +1364,9 @@ Fix the same width-eight diagonal and any fixed c ≠ 0. There is
 an ε > 0 such that **every** choice of four mode multipliers in
 (0,ε) gives phase recovery up to simultaneous conjugation for
 every reference phase. No lower bound on their ratios is needed.
-The threshold may depend on N and c. This argument supplies no
-numerical threshold or uniform conditioning as a mode vanishes.
+The threshold may depend on N and c. The next section computes
+a sufficient threshold for rational c. Conditioning can deteriorate
+as a mode vanishes.
 
 Label the group diagonal values by Dⱼ = −λ(Uⱼ−1) as above.
 All are negative since the sign-conjugated principal block has
@@ -1431,3 +1432,55 @@ As a regression check, check_weak introduces independent formal scales
 in the actual block matrices and extracts the leading Laurent
 columns at orders four and six for N = 17,…,22. It checks the monomial
 factors before testing the limiting determinant.
+
+### A computable multiplier box and a stability estimate
+
+From the Workshop root run
+
+    cd checks
+    python3 -B -c "from verify_sphere_history import multiplier_ceiling as f; f(17, '1/2'); f(23)"
+
+The arguments are N ≥ 17 and an optional nonzero rational corner
+c (default r!). The returned k certifies the entire box
+**0 < wⱼ ≤ 2^(−k)** independently for all four mode multipliers
+in the Bₖ convention above. At N = 17 and c = 1/2 the result is
+k = 71. For c = r! the exponents for N = 17 through 23 are
+59, 64, 69, 73, 78, 83, 88. These are conservative sufficient
+bounds. The checker also verifies failure of this particular
+inequality at twice each listed ceiling.
+
+Let F be **half** the four reduced polynomial measurements above,
+u = (x,y,z,w), M the diagonal of the four mode monomials, and
+J = F′(u) M⁻¹ with limiting matrix L. The half cancels the two
+orientations of each cycle. Let H be diagonal with entries the
+maximum absolute value of each corresponding column of L.
+
+Build an entrywise bound E(ρ) on |J−L| for mode multipliers
+at most ρ. For each product-rule summand take the Laurent
+coefficient of the differentiated factor, cancel its mode
+monomial exactly, and multiply by the opposite undifferentiated
+factor. Include both signs of the evaluation point and weight
+the Q products by c². In each factor replace scale coefficients
+by absolute values and each scale by ρ. Bound the undifferentiated
+phase terms by twice their Laurent majorants since |uᵢ| ≤ 1.
+Multiply these majorants and remove their constant product
+before summing. This bounds every nonconstant contribution by
+the triangle inequality. The resulting polynomials have nonnegative
+coefficients and zero constant term.
+
+Search for the least integer k ≥ 0 such that at ρ = 2^(−k),
+
+    ‖ H |L⁻¹| E(ρ) H⁻¹ ‖∞ ≤ 1/2
+
+using entrywise absolute values and the maximum row sum norm.
+The search terminates by the zero constant terms and invertibility
+proved above. With fixed multipliers in the box, integrate along
+the segment between two u values. The normalized difference
+H L⁻¹ ΔF differs from H M Δu by at most half the infinity norm
+of H M Δu. Consequently
+
+    ‖H M Δu‖∞ ≤ 2 ‖H L⁻¹ ΔF‖∞.
+
+This controls weighted real invariants from exact polynomial
+measurements. It gives no amplitude-independent angular accuracy
+or bound on the error in forming F from noisy eigenvalues.

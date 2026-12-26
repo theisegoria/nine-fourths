@@ -1,6 +1,6 @@
 """Exact coefficient tests for indistinguishable spherical histories."""
 from itertools import combinations, product
-from math import gcd
+from math import factorial, gcd
 
 from sympy import I, Matrix, Rational, diag, eye, symbols, zeros
 
@@ -430,7 +430,7 @@ def check_recovery(m, a, b, lam, p, q):
 
 
 def check_weak(m, group, a, b, lam):
-    """Compare the four limiting columns with scaled block determinants."""
+    """Certify a dyadic multiplier box with weighted inverse error at most 1/2."""
     scales = symbols("h1 h3 h5 h7")
     block = m.extract(group, group)
     for i, j in product(range(8), repeat=2):
@@ -441,21 +441,72 @@ def check_weak(m, group, a, b, lam):
     d = [block[i, i] for i in (0, 4, 1, 5, 2, 6, 3, 7)]
     assert d[6] < d[5] < d[7] < d[4] < d[3] < d[2] < d[1] < d[0] < 0
     bridge = m[0, -1]*m[-1, 0]
-    rows = []
+    modes = ((1, 0, (1, 2, 1, 0)), (0, 1, (0, 1, 2, 1)),
+             (1, 1, (1, 1, 1, 1)), (1, 2, (1, 0, 3, 2)))
+    radius = symbols("radius")
+
+    def bounds(poly, point):
+        # Each pair gives the signed value at zero and a coefficient
+        # majorant including the absolute constant, grouped by total degree.
+        def majorant(expr, powers=(0, 0, 0, 0)):
+            terms = expr.as_poly(*scales)
+            total = 0
+            for mon, coeff in terms.terms():
+                if coeff:
+                    assert all(k >= v for k, v in zip(mon, powers))
+                    total += abs(coeff)*radius**(sum(mon)-sum(powers))
+            return terms.coeff_monomial(powers), total
+
+        value = poly.subs(lam, point).expand()
+        rest = value
+        columns = []
+        for i, j, powers in modes:
+            term = value.coeff(a, i).coeff(b, j)
+            mon = a**i*b**j
+            rest -= term*(mon+1/mon)
+            columns.append(majorant(term, powers))
+        rest = rest.expand()
+        assert not rest.has(a, b)
+        base, bound = majorant(rest)
+        for (_, total), (_, _, powers) in zip(columns, modes):
+            bound += 2*total*radius**sum(powers)
+        return base, bound, columns
+
+    rows, errors = [], []
     for point in d[2:6]:
-        row = []
-        for i, j, powers in ((1, 0, (1, 2, 1, 0)), (0, 1, (0, 1, 2, 1)),
-                             (1, 1, (1, 1, 1, 1)), (1, 2, (1, 0, 3, 2))):
-            def column(poly):
-                term = poly.coeff(a, i).coeff(b, j).as_poly(*scales)
-                assert all(all(k >= v for k, v in zip(mon, powers))
-                           for mon, coeff in term.terms() if coeff)
-                base = poly.subs(dict.fromkeys(scales, 0))
-                return (term.coeff_monomial(powers).subs(lam, point) *
-                        base.subs(lam, -point))
-            row.append(column(p)+bridge*column(q))
-        rows.append(row)
-    assert Matrix(rows).det() != 0
+        row, error = zeros(1, 4), zeros(1, 4)
+        for poly, weight in ((p, 1), (q, bridge)):
+            plus, minus = bounds(poly, point), bounds(poly, -point)
+            for (_, _, columns), (base, bound, _) in ((plus, minus), (minus, plus)):
+                for k, (lead, total) in enumerate(columns):
+                    row[k] += weight*base*lead
+                    error[k] += weight*(bound*total-abs(base*lead))
+        rows.append(list(row))
+        errors.append(list(error))
+
+    # Work with half the bridge measurements to absorb Laurent pairing.
+    limit = Matrix(rows)
+    inverse = limit.inv().applyfunc(abs)
+    weights = Matrix([max(limit.col(i).applyfunc(abs)) for i in range(4)])
+    sums = diag(*weights)*inverse*Matrix(errors)*weights.applyfunc(lambda w: 1/w)
+    polys = [h.as_poly(radius) for h in sums]
+    assert all(h.TC() == 0 and min(h.all_coeffs()) >= 0 for h in polys)
+
+    def passes(k):
+        return all(2*h.eval(Rational(1, 2**k)) <= 1 for h in polys)
+
+    lo, hi = -1, 1
+    while not passes(hi):
+        hi *= 2
+    while hi-lo > 1:
+        mid = (lo+hi)//2
+        if passes(mid):
+            hi = mid
+        else:
+            lo = mid
+    assert passes(hi) and (hi == 0 or not passes(hi-1))
+    print(f"N={m.rows} certified multiplier ceiling 2^-{hi}")
+    return hi
 
 
 def check_blocks(xmat, a, b, scale):
@@ -488,7 +539,9 @@ def check_blocks(xmat, a, b, scale):
     assert qy.as_poly(lam).degree() == 3
     check_recovery(m, a, b, lam, p, q)
     if scale == 1:
-        check_weak(m, group, a, b, lam)
+        k = check_weak(m, group, a, b, lam)
+        if 17 <= m.rows <= 22:
+            assert k == (59, 64, 69, 73, 78, 83)[m.rows-17]
         return
     assert px.coeff(lam, 4) == pz.coeff(lam, 4) != 0
     assert (pz-px-pw).as_poly(lam).degree() == 3
@@ -502,8 +555,10 @@ def check_blocks(xmat, a, b, scale):
     assert (expected.subs(sub)-actual).expand() == 0
 
 
-def check_four(n):
-    """Two invariant phases, with exact Laurent coefficients and elimination."""
+def four_matrix(n):
+    """Rational ladder matrix with symbolic invariant phases and corner c=r!."""
+    if n < 17:
+        raise ValueError("Width eight requires N >= 17")
     e, f, z = ladder(n)
     r = n-1
 
@@ -519,6 +574,24 @@ def check_four(n):
         if k % 2:
             phase = {1: a, 3: 1, 5: 1, 7: b}[k]
             xmat += phase*u+v/phase
+    return xmat, a, b
+
+
+def multiplier_ceiling(n, corner=None):
+    """Return k certifying (0, 2^-k] in each mode for a rational corner."""
+    m, a, b = four_matrix(n)
+    if corner is not None:
+        c = Rational(corner)
+        if c == 0:
+            raise ValueError("The corner must be nonzero")
+        m[-1, 0], m[0, -1] = c/factorial(n-1), c*factorial(n-1)
+    r = n-1
+    return check_weak(m, [0, 2, 4, 6, r-1, r-3, r-5, r-7], a, b, symbols("lam"))
+
+
+def check_four(n):
+    """Two invariant phases, with exact Laurent coefficients and elimination."""
+    xmat, a, b = four_matrix(n)
     coeffs = xmat.charpoly().all_coeffs()
     terms = (a, b, a*b, a*b**2)
     rows = []
@@ -569,6 +642,7 @@ if __name__ == "__main__":
     check_phase_counts()
     check_elimination()
     check_diagonal_gaps()
+    assert multiplier_ceiling(17, '1/2') == 71
     check_triples()
     check_one_relation()
     check_moments(18, (1, 3, 11, 17), 6)
