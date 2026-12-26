@@ -155,6 +155,77 @@ Without nonnegativity this fails. The signed form x²−y²
 vanishes on the four vertices (±1,±1,±1)/√3 of positive sign product,
 yet takes both signs on the sphere.
 
+## Redundancy and missing directions
+
+Suppose a finite set S of normalized rays survives, with common
+positive tolerance ε. Write kᵢ = (1,uᵢ). The exact worst normalized
+waste divided by ε is
+
+    F(S) = max (|a| + ‖b‖)²  over  |a + bᵀuᵢ| ≤ 1 for i in S.
+
+Use infinity if the rows fail to span. Indeed, for any target k(u)
+project L/√ε onto the unit direction of Lk(u) when nonzero. This
+gives a feasible covector (a,b) attaining the square root of the
+target ratio there. Conversely the singleton construction with
+ℓ = √ε (a,b) attains the displayed quantity by maximizing over u.
+A missing span allows arbitrary rescaling of a nonzero annihilator.
+For spanning rows the feasible polytope is bounded by the constraints
+on any basis. Its vertices suffice by convexity. Each vertex has d
+independent active rows, since otherwise a small displacement in
+both directions along a common kernel preserves feasibility.
+
+### Eight cube rays in d = 4
+
+Use uᵢ = (±1,±1,±1)/√3 with all signs. The table counts loss
+patterns by their sharp factor F. Here P = 7 + 2√6 and Q = 19 + 6√2.
+
+| Lost | 3 | 4 | 9 | P | 25 | Q | Unbounded |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 0 | 12 | 4 | 12 | 0 | 0 | 0 |
+| 3 | 0 | 8 | 0 | 48 | 0 | 0 | 0 |
+| 4 | 0 | 2 | 0 | 24 | 8 | 24 | 12 |
+| ≥5 | 0 | 0 | 0 | 0 | 0 | 0 | 93 |
+
+Run `python3 -B checks/verify_ray_losses.py` for the finite certificate.
+It solves every independent four-row signed system over the rationals
+in coordinates (a,b/√3), rejects vertices violating surviving tests
+and orders the remaining amplitudes by exact squaring.
+
+Two checks by hand help interpret the table. With no losses the
+constraint is |a| + ‖b‖₁/√3 ≤ 1, so a single spatial axis attains
+the maximum √3 in amplitude. Losing one vertex leaves an intact
+tetrahedron, giving factor at most four. If the lost sign vector
+is s, take a = 1/2 and b = √3 s/2. This is feasible and attains
+amplitude two in the lost direction. Losing a whole face leaves
+the opposite face in an affine plane and destroys every finite bound.
+
+### Achieving the maximum possible number of tolerated losses
+
+For every d ≥ 3 take any N ≥ d distinct positive rational parameters t.
+Set z = (t,t²,…,t^(d−2)), h = ‖z‖² and use spatial directions
+
+    u(t) = (2z, 1−h)/(1+h).
+
+These have norm one. **Every d surviving rows span**, so any N−d
+losses still allow a finite bound, and one more loss cannot be
+tolerated by any N-ray design. To see this, clear denominators and
+combine the time and last columns. The resulting columns evaluate
+1,t,…,t^(d−2),h. A dependence with zero coefficient of h is
+excluded by polynomial degree. Otherwise h agrees with a polynomial
+of degree at most d−2 at d positive points. Repeated Rolle gives
+a zero of the (d−1)st derivative of h between them. This derivative
+is strictly positive there since h = Σ_{j=1,…,d−2} t^(2j).
+
+For d = 4 the cleared determinant in the original column order is
+−8 (Σ tᵢ) ∏_{i<j}(tⱼ−tᵢ), by subtracting the first column from
+the last and reducing t⁴ modulo ∏(t−tᵢ). The script checks all 495
+quadruples drawn from 1 through 12. The general proof guarantees
+finiteness only. Clustering the parameters can give arbitrarily
+large factors, as a covector vanishing at the limiting ray can be
+rescaled by the reciprocal of its largest absolute sample value.
+
 ## What small waste does not control
 
 Even arbitrarily small normalized waste on every ray need not give
