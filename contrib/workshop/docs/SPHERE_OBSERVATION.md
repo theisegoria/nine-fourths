@@ -19,7 +19,9 @@ Generic means outside a proper algebraic
 subset of states. The reconstruction also works after complexification.
 At N = 3 velocity and acceleration generically recover spin alone,
 and even a complete velocity history cannot recover the whole state.
-At N = 2 the field vanishes.
+At N = 2 the field vanishes. At every N ≥ 3 there are also
+[nonsteady exceptions](#indistinguishable-nonsteady-histories)
+with identical velocity for all time.
 
 ## Linear reconstruction
 
@@ -592,3 +594,75 @@ with A changes no derivative. For nonzero real spin such a direction
 is the zonal line about its axis, and at zero spin every state is
 steady. In particular generic spin recovery does not imply generic
 state recovery at this size.
+
+## Indistinguishable nonsteady histories
+
+For every N ≥ 3 there are moving physical solutions with the same
+entire velocity history and the same angular momenta. For N ≥ 6
+one history has **at least 2^⌊(N−2)/4⌋ distinct initial states even
+with energy and the entire spectrum fixed**. Thus every trace power,
+including enstrophy, agrees as well. This concerns exceptional data.
+It does not contradict generic recovery or assert identical histories
+of the states themselves.
+
+**A rotating corner.** Use the orthonormal magnetic basis in
+increasing order. Put r = N−1, λ = rN, R = L⁻¹ and let D be a
+traceless real diagonal. For nonzero real c set
+
+    U = i c |r⟩⟨0|,     V = −U*,
+    W(t) = iD + exp(iωt) U + exp(−iωt) V,
+    ω = (RD)ᵣ − (RD)₀ − (Dᵣ − D₀)/λ.
+
+Subscripts on diagonals denote entries. The two corner units have
+weights ±r and thus degree r, so R acts on both by 1/λ. Their
+combined self-interaction vanishes. The diagonal terms commute,
+and the cross terms in [RW,W] are precisely the derivatives of the
+two exponentials times their coefficients. Thus W solves the
+equation. With c fixed and ω nonzero fixed, every such D gives
+the same nonconstant W′. Only the diagonal contributes to spin,
+through tr(ZD) with Z = S₃, since r ≥ 2.
+
+**Dimensions within the diagonal family.** Put dⱼ = (j+1)(r−j)
+and Fⱼ = Σₖ₌₀ʲ Dₖ. By the [diagonal ladder formula](SPHERE_INVERSION.md#a-path-of-vectors),
+
+    (RD)ⱼ₊₁ − (RD)ⱼ = −Fⱼ/dⱼ,
+    ω = −Σⱼ₌₀ʳ⁻¹ Fⱼ/dⱼ − (Dᵣ − D₀)/λ.
+
+As a linear functional on diagonals, ω has successive coefficient
+differences 1/dⱼ with 1/λ subtracted at each end. The end values
+are 1/N. The spin functional has constant differences one.
+Thus fixing ω leaves dimension N−2. Fixing compatible spin as well
+leaves that same dimension for N = 3,4, but dimension N−3 thereafter
+because 1/(2(N−2)) differs from 1/N. Differences ignore precisely
+the trace functional. These dimensions describe the displayed
+family only.
+
+**Keeping the invariants.** Start with the diagonal B having
+endpoints −1,+1 and zeros elsewhere. Its frequency is
+Σ 1/dⱼ − 2/λ > 0 by the two end terms alone. For each
+k = 0,…,⌊(N−2)/4⌋−1 insert the pair (aₖ,−aₖ) at positions
+2k+1,2k+2 and copy it by reflection j ↦ r−j. Take aₖ = ±(k+1)
+independently. The pairs are disjoint and avoid the endpoints.
+The addition C is even under reflection, so it contributes neither
+spin nor frequency (R preserves reflection on diagonals).
+The isolated corner block stays unchanged and the remaining diagonal
+multiset is independent of the choices. This proves isospectrality.
+
+For energy use −tr(W RW) up to normalization. The corner contribution
+is fixed and orthogonal to diagonals. The B,C cross term vanishes by
+reflection. Summation by parts using the preceding differences gives
+
+    tr(C RC) = Σⱼ₌₀ʳ⁻¹ (Σₖ₌₀ʲ Cₖ)² / dⱼ.
+
+Each adjacent pair has zero sum, so its only nonzero prefix occurs
+at its first position. The sign choices therefore disappear upon
+squaring. This proves the count. Arbitrary permutations between
+pairs need not preserve this weighted sum.
+
+**Reproduction.** Run `python3 -B checks/verify_sphere_history.py`
+with SymPy. It uses the rational ladder similarity, taking c = r!
+so the two coefficients become i times the r-th powers of the
+raising and lowering matrices. At sizes 3–18 it computes the two
+functional ranks, checks the differential equation coefficient by
+coefficient and compares spin, energy and characteristic polynomial
+over all sign choices. The proof for all sizes uses no sampling.
