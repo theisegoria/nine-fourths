@@ -583,4 +583,58 @@ Repeated factors within one diagonal entry count once per root.
 
 The checker uses SymPy 1.14.0 for the Smith and root counts. The
 generic quadratic proof also applies to algebraic branches. The
-rational routine does not enumerate those branches automatically.
+next section extends the calculation to all branches on a checked chart.
+
+## Running the full decision on rational targets
+
+With SymPy 1.14.0, from the Workshop root run
+
+```sh
+cd checks
+python3 -B - <<'PY'
+from verify_torus_four_fibre import decide_torus
+even = [-13, 2, -11, -15, -11, 11, -1]
+odd = [80, 96, 180, -48, -96, -12, -8, 48]
+print(decide_torus(even, odd))                        # (True, True)
+print(decide_torus([-z for z in even], [-z for z in odd]))  # (False, True)
+print(decide_torus(even, range(8)))                   # (False, False)
+PY
+```
+
+The pair reports real then complex attainability. Supply seven exact
+rationals in (D,U,W,A,B,M,N) order as defined in the quartic test,
+then the eight odd output coordinates in the order used for the
+slice. These are output coordinates, with the factor four already
+accounted for in the even convention. In the example the stream is
+X + Y + i(U² + 2J) with shell tuple (1,2,1,3,5,6,7,8) and U here
+the clock matrix. The checker computes its odd output independently
+using the cyclic stencil.
+
+**Scope.** The solver checks the chart instead of assuming genericity.
+It excludes c = 0 by a unit ideal test, normalizes c = 1 and computes
+a lexicographic Gröbner basis with s = g−dh last. It requires a finite
+fibre and equations expressing the seven remaining coordinates as
+polynomials in s. A unit ideal on the normalized chart gives no
+solutions. Unsupported charts and inexact inputs raise ValueError.
+In particular, an exception is not evidence of nonattainment.
+The computation decides existence and does not list the input lines.
+
+**Algebraic branches.** Factor the squarefree eliminant over ℚ.
+For each irreducible factor work once in the field obtained by adjoining
+a root, evaluating all seven coordinate polynomials there. Each embedding
+gives one normalized pair. Build the odd pencil by linear combination of
+eight derivative matrices in the real coordinate basis. This avoids
+applying complex conjugation to the algebraic parameters.
+
+The Smith rank test above works unchanged over the resulting number
+field. For the complex decision the degrees of squarefree factors
+after removing zero are invariant under embedding. For the real
+decision count positive roots separately at each real embedding with
+Sturm's theorem. For signs, represent each nonzero field element by
+a rational polynomial of degree less than the defining irreducible
+factor. It cannot vanish at the isolated root. Refine the isolating
+interval until the representative has no root there, then read its
+sign at an endpoint. A real scale and a real branch must occur at the
+**same** embedding. The standard checker includes two conjugate roots
+of s²−2 with different positive-root counts, as well as the examples
+above and the rational obstruction with a degree-eight eliminant.

@@ -321,6 +321,158 @@ def quartic():
     print("Quartic elimination and open real obstruction passed")
 
 
+def normalized_branches(even):
+    """Return a separating polynomial and coordinates on the c=1 chart."""
+    from sympy import QQ, Poly, groebner, symbols
+    a, b, c, d, e, f, g, h, s = symbols("a b c d e f g h s")
+    equations = [c*h-d*g, a*h-c*f, a*g-d*f, a*f-d*g,
+                 b*e-d*g, b*h-c*e, b*g-d*e]
+    polys = [p-y for p, y in zip(equations, even)]
+    variables = (a, b, d, e, f, g, h)
+    if list(groebner([p.subs(c, 0) for p in polys], *variables,
+                     domain=QQ, order="grevlex")) != [1]:
+        raise ValueError("Cannot exclude c=0")
+    gb = groebner([p.subs(c, 1) for p in polys]+[s-g+d*h],
+                  *variables, s, domain=QQ, order="grevlex")
+    if list(gb) == [1]:
+        return Poly(1, s, domain=QQ), []
+    if not gb.is_zero_dimensional:
+        raise ValueError("Positive-dimensional normalized fibre")
+    lex = gb.fglm("lex")
+    if len(lex) != 8 or any((x-p).free_symbols-{s}
+                            for x, p in zip(variables, lex)):
+        raise ValueError("s does not separate the normalized fibre")
+    coordinates = [Poly(x-p, s, domain=QQ) for x, p in zip(variables, lex)]
+    coordinates.insert(2, Poly(1, s, domain=QQ))
+    return Poly(lex[-1], s, domain=QQ).sqf_part(), coordinates
+
+
+def odd_blocks():
+    """Coefficient matrices of the odd pencil in a,b,c,d,e,f,g,h order."""
+    projected = [((m+J*m*J)/2-trace(J*m)*J/4).expand() for m in basis()]
+    shell = [projected[j] for j in (0, 3, 4, 6, 7, 8)]+[I*J]
+    for mode in (U, V, U*V**2, U**2*V):
+        for z in (mode-mode.H, I*(mode+mode.H)):
+            cols = [coords(derivative(m, z)) for m in shell]
+            yield Matrix.hstack(*cols)[[0, 1, 3, 4, 5, 7, 8, 11], :]
+
+
+def scale_counts(poly, field, factor, intervals):
+    """Distinct nonzero complex roots and positive roots at each real embedding."""
+    from sympy import Poly, QQ
+    p = poly.sqf_part()
+    if not p.get((0,), field.zero):
+        p = p.exquo(p.ring.gens[0])
+    chain = [p]
+    if p.degree():
+        chain.append(p.diff(0))
+        while True:
+            rem = chain[-2].rem(chain[-1])
+            if not rem:
+                break
+            chain.append(-rem)
+
+    def variations(values, interval):
+        signs = []
+        for val in values:
+            if not val:
+                continue
+            if field == QQ:
+                signs.append(val > 0)
+                continue
+            # The nonzero representative has degree below the minimal
+            # polynomial, hence cannot vanish at the isolated root.
+            rep = Poly.from_list(val.to_list(), factor.gen, domain=QQ)
+            lo, hi = interval
+            while rep.count_roots(lo, hi):
+                lo, hi = factor.refine_root(lo, hi, steps=8)
+            signs.append(rep.eval(lo) > 0)
+        return sum(a != b for a, b in zip(signs, signs[1:]))
+
+    left = [q.get((0,), field.zero) for q in chain]
+    right = [q.LC for q in chain]
+    return [p.degree()]+[variations(left, i)-variations(right, i) for i in intervals]
+
+
+def decide_torus(even, odd):
+    """Return (real, complex) attainability for rational coordinates on this chart."""
+    from sympy import QQ, Symbol, sympify
+    from sympy.polys.matrices import DomainMatrix
+    from sympy.polys.matrices.normalforms import invariant_factors
+    if len(even) != 7 or len(odd) != 8 or any(
+            sympify(x).is_Rational is not True for x in (*even, *odd)):
+        raise ValueError("Expected seven and eight exact rational coordinates")
+    polynomial, coordinates = normalized_branches(even)
+    blocks = list(odd_blocks())
+    real = complex_ok = False
+    for factor, _ in polynomial.factor_list()[1]:
+        intervals = [i for i, _ in factor.intervals()]
+        field = QQ if factor.degree() == 1 else QQ.alg_field_from_poly(factor)
+        ring = field[Symbol("v")]
+        v = ring.gens[0]
+        values = []
+        for coord in coordinates:
+            rem = coord.rem(factor)
+            values.append(field.convert(rem.eval(0)) if field == QQ else
+                          field.new(rem.rep.to_list()))
+        columns = []
+        for j in range(7):
+            col = []
+            for i in range(8):
+                entry = ring.zero
+                for k, block in enumerate(blocks):
+                    scalar = values[k]*field.convert(block[i, j])
+                    entry += (ring.one if k < 4 else v)*scalar
+                col.append(entry)
+            columns.append(col)
+
+        def profile(cols):
+            matrix = DomainMatrix([list(row) for row in zip(*cols)], (8, len(cols)), ring)
+            rank = 0
+            drops = [0]*(1+len(intervals))
+            for p in invariant_factors(matrix):
+                if p:
+                    rank += 1
+                    counts = scale_counts(p, field, factor, intervals)
+                    drops = [a+b for a, b in zip(drops, counts)]
+            return rank, drops
+
+        rank, base = profile(columns)
+        aug, total = profile(columns+[[ring.convert(y) for y in odd]])
+        hits = [rank == aug or b > a for a, b in zip(base, total)]
+        complex_ok |= hits[0]
+        real |= any(hits[1:])
+    return real, complex_ok
+
+
+def all_branches():
+    from sympy import Poly, QQ, symbols
+    s, v = symbols("s v")
+    factor = Poly(s**2-2, s, domain=QQ)
+    field = QQ.alg_field_from_poly(factor)
+    t = field[v].gens[0]
+    intervals = [i for i, _ in factor.intervals()]
+    assert scale_counts(t*(t-field.unit)**2, field, factor, intervals) == [1, 0, 1]
+    assert scale_counts(t**2-field.unit, field, factor, intervals) == [2, 0, 1]
+    assert decide_torus((8, 3, 17, 13, 9, 2, 1), [0]*8) == (False, True)
+    even = (-13, 2, -11, -15, -11, 11, -1)
+    assert decide_torus(even, range(8)) == (False, False)
+    # A target generated directly in the clock basis, including an even input.
+    seed = (1+2*I)*U+(1+3*I)*V+(5+6*I)*U*V**2+(7+8*I)*U**2*V
+    target = direct(seed-seed.H+I*(U**2+2*J))
+    odd = coords(((target-J*target*J)/2).expand())[[0, 1, 3, 4, 5, 7, 8, 11], 0]
+    assert list(odd) == [80, 96, 180, -48, -96, -12, -8, 48]
+    assert decide_torus(even, list(odd)) == (True, True)
+    assert decide_torus([-z for z in even], list(-odd)) == (False, True)
+    for values in ([0]*7, [0.1]*7):
+        try:
+            decide_torus(values, [0]*8)
+        except ValueError:
+            continue
+        raise AssertionError("Unsupported input should not return a decision")
+    print("All-branch tests passed")
+
+
 def main():
     assert J.H == J and J**2 == eye(4)
     assert Matrix.hstack(*(coords(h) for h in basis())) == eye(15)
@@ -373,3 +525,4 @@ if __name__ == "__main__":
     main()
     ray()
     quartic()
+    all_branches()
