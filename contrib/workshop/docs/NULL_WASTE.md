@@ -79,6 +79,44 @@ so some βᵢ(0) ≤ 1/4. Then βᵢ(−uᵢ) = 2βᵢ(0)−1 ≤ −1/2, forcin
 sum of absolute coordinates there to be at least two. The pointwise
 sharpness construction supplies the matching adversary.
 
+## Why no other basis improves the simplex in any dimension
+
+Here is a direct proof of the interpolation bound, including a
+quantitative penalty for asymmetry. No priority claim is intended.
+Write βᵢ(u) = aᵢ + bᵢᵀu for an arbitrary normalized basis and let
+M = max_{‖u‖=1} Σ |βᵢ(u)|. Thus M² is the sharp amplification.
+Define the squared tangential defect
+
+    D = Σ ‖bᵢ − (1−aᵢ)uᵢ‖².
+
+For every r, with α = (2r−d)/d, we have
+
+    M ≥ α + √((1−α²)(m + dD/m)).
+
+To see this, take signs σ uniformly with exactly r plus signs.
+For each such σ, maximizing the signed affine function on the sphere
+gives ‖Σ σᵢ bᵢ‖ ≤ M − Σ σᵢ aᵢ. Square and average. For any
+zero-sum family zᵢ,
+
+    E ‖Σ σᵢ zᵢ‖² = (1−α²)d/m Σ ‖zᵢ‖²,
+
+since the off-diagonal sign product has mean ((dα)²−d)/(dm)
+by squaring the sign sum. Apply this to bᵢ and to aᵢ−1/d,
+using Σ βᵢ = 1. The centered scalar sum has mean zero, so
+
+    (M−α)² ≥ (1−α²)d/m (Σ ‖bᵢ‖² − Σ (aᵢ−1/d)²).
+
+Now bᵢᵀuᵢ = 1−aᵢ, making the parenthesis D + m²/d.
+This gives the bound since M ≥ 1.
+
+A maximizing simplex sign count is interior (the antipode of
+a vertex gives 3−4/d > 1). Hence matching the simplex requires
+D = 0. Then for every i ≠ j, interpolation gives
+(1−aᵢ)(1−uᵢᵀuⱼ) = 1. Exchanging i and j forces all aᵢ equal,
+and the Gram matrix is exactly the regular simplex Gram matrix.
+This uniqueness is up to orthogonal transformations and relabeling
+in the fixed normalization. It concerns d tests with equal tolerances.
+
 Without nonnegativity this fails. The signed form x²−y²
 vanishes on the four vertices (±1,±1,±1)/√3 of positive sign product,
 yet takes both signs on the sphere.

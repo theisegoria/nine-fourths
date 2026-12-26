@@ -52,6 +52,35 @@ def simplex():
         assert attained == (isqrt(d)**2 == d)
 
 
+def asymmetric():
+    # Unit vertices e_1,...,e_m,-e_1. Dual affine coordinates
+    # for the two poles are (1 ± x_1 - sum_{j>1} x_j)/2.
+    count = 0
+    for d in range(3, 11):
+        m = d-1
+        axes = [tuple(Q(i == j) for j in range(m)) for i in range(m)]
+        vertices = axes+[tuple(-x for x in axes[0])]
+        a = [Q(1, 2)]+[Q(0)]*(m-1)+[Q(1, 2)]
+        b = [(Q(1, 2),)+(-Q(1, 2),)*(m-1), *axes[1:], (-Q(1, 2),)*m]
+        for i, (c, row) in enumerate(zip(a, b, strict=True)):
+            assert [c+dot(row, u) for u in vertices] == [i == j for j in range(d)]
+        defect = sum((x-(1-c)*y)**2 for c, row, u in zip(a, b, vertices, strict=True)
+                     for x, y in zip(row, u, strict=True))
+        assert defect == Q(m-1, 2) > 0
+        totals = [Q(0)]*(d+1)
+        sizes = [0]*(d+1)
+        for signs in product((-1, 1), repeat=d):
+            r = signs.count(1)
+            norm2 = sum(dot(signs, col)**2 for col in zip(*b))
+            totals[r] += norm2-(dot(signs, a)-Q(sum(signs), d))**2
+            sizes[r] += 1
+            count += 1
+        for r, total in enumerate(totals):
+            alpha = Q(2*r-d, d)
+            assert total/sizes[r] == (1-alpha**2)*(m+d*defect/m)
+    return count
+
+
 def two_points():
     for d, eps, gap in product(range(3, 9), (Q(1, 10), Q(1, 10**9)), (1, 10**6)):
         eta = [-1]+[1]*(d-1)
@@ -72,5 +101,6 @@ if __name__ == "__main__":
         raise SystemExit("Enable assertions")
     print("Tetrahedral sign and direction checks", tetrahedron())
     simplex()
+    print("Asymmetric sign checks", asymmetric())
     two_points()
     print("Simplex dimensions 3–64 and 24 two-point models passed")
