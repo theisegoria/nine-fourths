@@ -778,6 +778,61 @@ from both lists. This is the swap construction scaled by 207872.
 The checker verifies the normalized witness by direct Fourier
 products and the independent cycle prefix formula.
 
+## How many rational directions does centred energy detect?
+
+For d ≥ 3 the exact rational rank on the autocorrelation
+difference space is
+
+    min(n−1, φ(d)/2).
+
+Thus the field dimension bound is sharp for every composite d.
+Here we use the normalized map C ↦ Σᵢ C(i) Wᵢ. Multiplying the
+output by a fixed nonzero scalar does not affect its rational rank.
+
+The prime case follows from the injectivity above. For composite d
+write the output in a rational basis of the real cyclotomic field,
+then extend the resulting matrix to complex scalars. Replacing its
+coordinate rows by all the field embeddings is an invertible row
+operation. Indeed the power basis of ζ + ζ⁻¹ gives a Vandermonde
+matrix on distinct conjugates. The embeddings act on the weights
+before linear extension, leaving the input variables untouched.
+
+Put P(r) = Σᵢ C(i) ζ^(ir). Fourier inversion identifies the
+complexified input space with all even P satisfying P(0) = 0
+and Σᵣ P(r) = 0. The embedding rows, indexed by units u modulo
+sign, are
+
+    Σ_{r ≠ 0} w(r) P(ur),     w(r) = 1/min(r,d−r)².
+
+Suppose a linear combination of rows vanishes on this space.
+Its weights on individual nonzero frequencies must be constant.
+Indeed they are even, and testing differences of uniform masses
+on any two sign pairs gives equality, including a singleton at
+the middle frequency.
+
+Restrict the weights to one representative s of each unit pair.
+The square matrix with entries w(u⁻¹s) has diagonal one and
+off-diagonal row sum bounded by Σⱼ≥₂ 1/j² < 1, by comparison
+with the telescoping sum of 1/(j(j−1)). It is invertible by
+strict diagonal dominance. Its column sums are equal since
+multiplication permutes the unit pairs. Consequently only equal
+row coefficients can produce a constant on those columns.
+
+But the average over rows on a unit column is at least 2/φ(d)
+from the diagonal alone. Let p be the smallest prime divisor
+of d and take s = d/p. Every unit multiple of s has distance
+at least d/p from zero modulo d. Thus the average on this
+column is at most (p/d)² ≤ 1/d, strictly smaller. The common
+coefficient must vanish. This proves independence of all φ(d)/2
+rows on the constrained space.
+
+For example at d = 49 the 23-dimensional space has centred
+rank 21. Appending the cycle row gives rank 22 modulo 1009
+in the integer matrix convention above, hence at least 22
+over the rationals and at most 22 by the proof. Exactly one
+rational direction remains invisible to both forms. This counts
+correlation differences, not states in a fixed spectral fibre.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -818,10 +873,11 @@ inequivalent states, and verifies the mean and congruence.
 The centred check reduces the weights modulo cyclotomic polynomials
 at odd primes through 31 and d = 6. It verifies the six-block table
 against direct cycle inverses and the seven-block example.
-The classification test forms the rational matrix for d = 3,…,40,
-checks both exceptional minors and constructs 25 adjacent swaps.
+The classification test forms the rational matrix for d = 3,…,40 and 49,
+checks the rank formula and both minors, and constructs 26 adjacent swaps.
 For each it recomputes the two Fourier powers directly from the
 lists modulo the cyclotomic polynomial, omitting the zero frequency
 so that mean subtraction is implicit.
-The joint test checks the three minors and 22 simultaneous
-counterexamples through d = 40.
+The joint test checks the three minors and 23 simultaneous
+counterexamples through d = 40 and at 49. At 49 it also checks
+both nullities over the rationals and the joint rank modulo 1009.

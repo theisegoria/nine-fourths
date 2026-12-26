@@ -421,7 +421,7 @@ def centred_classification():
 
     x = symbols("x")
     witnesses = joint_witnesses = 0
-    for d in range(3, 41):
+    for d in (*range(3, 41), 49):
         n = d//2
         phi = Poly(cyclotomic_poly(d, x), x)
         scale = lcm(*range(1, n+1))**2
@@ -437,6 +437,7 @@ def centred_classification():
         if d == 9:
             assert matrix[[0, 1, 4], :].det() == 6475707
         kernel = matrix.nullspace()
+        assert len(kernel) == max(0, n-1-phi.degree()//2)
         assert (not kernel) == (isprime(d) or d in (4, 9))
         joint = matrix.col_join(Matrix([[d-2*j-1 for j in range(1, n)]]))
         minors = {6: ([0, 2], 13), 8: ([0, 1, 4], 150),
@@ -445,6 +446,12 @@ def centred_classification():
             rows, residue = minors[d]
             assert joint[rows, :].det() % 1009 == residue
         joint_kernel = joint.nullspace()
+        if d == 49:
+            assert (len(kernel), len(joint_kernel)) == (2, 1)
+            # A nonzero 22-column minor over a finite field certifies
+            # the lower rank bound independently of rational elimination.
+            from sympy import GF
+            assert joint.to_DM().convert_to(GF(1009)).rank() == 22
         assert (not joint_kernel) == (isprime(d) or d in (4, 6, 8, 9, 25))
         if not kernel:
             continue
@@ -486,9 +493,9 @@ def centred_classification():
         assert any(correlation(c, k) != correlation(other, k) for k in range(d))
         assert cycle(c) == cycle(other) and energy(c) == energy(other)
         joint_witnesses += 1
-    assert joint_witnesses == 22
-    print("Joint recovery through 40 passed with", joint_witnesses, "swaps")
-    print("Centred classification through 40 passed with", witnesses, "swaps")
+    assert joint_witnesses == 23 and witnesses == 26
+    print("Joint recovery through 40 and at 49 passed with", joint_witnesses, "swaps")
+    print("Centred classification through 40 and at 49 passed with", witnesses, "swaps")
 
 
 if __name__ == "__main__":
