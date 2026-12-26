@@ -160,6 +160,37 @@ def evaluate(target):
     return value, gradient
 
 
+def classify(target):
+    """Decide complex attainability on the smooth locus for Q(i) targets.
+
+    For conjugate-paired targets this also decides real attainability.
+    """
+    if len(target) != 8:
+        raise ValueError("Expected eight normalized coordinates")
+    entries = [s.sympify(x, strict=True) for x in target]
+    if any(x.has(s.Float) for x in entries):
+        raise ValueError("Use exact Gaussian rationals")
+    point = [s.QQ_I.from_sympy(x) for x in entries]
+    value, gradient = evaluate(point)
+    if value:
+        return "outside hypersurface"
+    if not any(gradient):
+        return "singular: undecided"
+
+    # For each block, sum by character exponent. A + B*q + C*q² = 0
+    # over Q(i) iff A = B = C, since q is a primitive cube root.
+    for p, r in product(range(3), repeat=2):
+        for start, u, v in [(0, p, r), (4, p+r, p-r)]:
+            sums = [s.QQ_I.zero]*3
+            for k, exponent in enumerate((u, -u, v, -v)):
+                sums[exponent % 3] += point[start+k]
+            if not sums[0] == sums[1] == sums[2]:
+                break
+        else:
+            return "smooth: missed"
+    return "smooth: attained"
+
+
 def certify(f, variables):
     """Substitute exactly in Z[a,A,b,B,c,C,d,D] via base-16 exponents."""
     from collections import defaultdict
@@ -212,6 +243,9 @@ def geometry(f, variables):
     assert j.T*z == s.zeros(8, 1)
     certify(f, variables)
     value, gradient = evaluate(list(map(int, f.subs(sub))))
+    assert classify(list(f.subs(sub))) == "smooth: attained"
+    assert classify([1, 1, 2, 2, 3, 3, 4, 4]) == "outside hypersurface"
+    assert classify([1, 1]+[0]*6) == "singular: undecided"
     assert value == 0 and s.Matrix(gradient) == -1038086756*z
     assert evaluate([1, 1, 2, 2, 3, 3, 4, 4])[0] == 768320
     assert evaluate([1, 1]+[0]*6) == (0, [0]*8)
@@ -258,13 +292,45 @@ def missed_target(f, variables):
     assert jac.rank() == 6
     assert jac.T*s.diag(s.ones(4, 1), s.ones(4, 1)) == s.zeros(8, 2)
 
-    # Independent elimination, without the implicit equation.
-    for k in range(4):
-        free = variables[:k] + variables[k+1:]
-        equations = list(f.subs(variables[k], 1) - target)
-        gb = s.groebner(equations, *free, domain=s.QQ_I, order="grevlex")
-        assert list(gb) == [1]
-    print("Smooth real limit, rank-three obstruction and four unit ideals passed")
+    # Transversality on the blow-up chart a = c = 1.
+    _, A, b, B, _, C, d, D = variables
+    coords = (A, b, B, C, d, D)
+    h = s.Matrix([0, A, b, B, 0, C, d, D])
+    chart = (jac*h).jacobian(coords)
+    assert chart.extract([0, 1, 2, 4, 5, 6], range(6)).det() == 9
+    r, w = [sum(at(h)[k:k+4, :]) for k in (0, 4)]
+    assert r == A*d - B*D + C*b - b*d
+    assert w == A*C - A*D - B*C + B*d + D*b
+    assert s.Matrix([r]).jacobian((A, b, B)).T.jacobian((C, d, D)).det() == 1
+    assert s.gcd(r, w) == 1
+
+    examples = [
+        (1, [3*i, -3*i, -i, i, -2-2*i, -2+2*i, 2+8*i, 2-8*i]),
+        (2, [1+i, 1-i, -1-i, -1+i, -1, -1, 1+4*i, 1-4*i]),
+        (3, list(target)),
+    ]
+    for rank, entries in examples:
+        point = s.Matrix(entries)
+        assert classify(point/3) == "smooth: missed"
+        assert all(point[k ^ 1] == point[k].conjugate() for k in range(8))
+        assert sum(point[:4]) == sum(point[4:]) == 0
+        value, gradient = evaluate([s.ZZ_I.from_sympy(z) for z in point])
+        assert value == s.ZZ_I.zero
+        z = [s.ZZ_I.to_sympy(g) for g in gradient]
+        assert z == [z[0]]*4 + [z[4]]*4
+        matrix = s.Matrix([f.dot(z)]).jacobian(variables[:4]).T.jacobian(variables[4:])
+        assert matrix.rank() == rank
+        solution, = s.linsolve((chart, point), coords)
+        sums = [s.expand(q.subs(dict(zip(coords, solution)))) for q in (r, w)]
+        assert any(sums) and z[0]*sums[0] + z[4]*sums[1] == 0
+
+        # Independent elimination, without the implicit equation.
+        for k in range(4):
+            free = variables[:k] + variables[k+1:]
+            equations = list(f.subs(variables[k], 1) - point)
+            gb = s.groebner(equations, *free, domain=s.QQ_I, order="grevlex")
+            assert list(gb) == [1]
+    print("Smooth real limits, chart quadrics, normal ranks 1-3 and 12 unit ideals passed")
 
 
 def check():

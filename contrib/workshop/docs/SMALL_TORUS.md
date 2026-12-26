@@ -7,8 +7,8 @@ the complex numbers. This supplies upper bounds for the first two
 [finite certificates](https://github.com/theisegoria/nine-fourths/blob/83dcbe6d42dd3b5b1c79ddced65077a25ac87def/contrib/workshop/docs/FIELD_JACOBIAN.md).
 The size-three complex image closure is an irreducible hypersurface
 despite the image spanning the whole space. Both the real and complex
-images omit smooth limit points. The last section locates the missing
-points and gives an explicit example.
+images omit smooth limit points. The last section decides attainability at
+every smooth point.
 
 ## Two eigenvalues
 
@@ -292,11 +292,96 @@ preimage forces both shells onto these lines. Their product under F
 is zero, contradicting T ≠ 0. Independently, the script computes the
 unit ideal in all four charts over Q(i).
 
-In fact a nonempty Zariski open subset of L is missed. The gradient
-is normal to L throughout L since the equation vanishes there. Thus
-it is constant within each block of four coordinates at any given
-point, and M kills e on both sides. The same minor stays nonzero on
-an open set containing T, so the argument applies there and transports
-by the nine characters. This proves generic failure on each exceptional
-space even at smooth points. It does not decide every intersection or
-singular fibre.
+## Exact test on the smooth locus
+
+**Theorem.** At any zero of the degree-11 equation with nonzero
+gradient, the target is attained over C exactly when it lies outside
+all nine spaces Dχ L. For a real-form target satisfying the same
+hypotheses, this also decides real attainability. To test membership
+in Dχ L, multiply each coordinate by the inverse character at its
+label and check whether both four-coordinate sums vanish. No rank
+condition on M is needed.
+
+For exact Gaussian rational inputs the checker implements this test.
+From the Workshop root the following returns `smooth: missed`.
+
+```sh
+PYTHONPATH=checks python3 -B -c 'from sympy import I
+from verify_small_torus import classify
+print(classify([1+I,1-I,-1,-1,1,1,-1+2*I,-1-2*I]))'
+```
+
+The test groups each block by character exponent modulo three. The
+three sums must agree because a primitive cube root has minimal
+polynomial X² + X + 1 over Q(i). Either sign convention enumerates
+the same nine characters. In fact a nontrivial character and its
+inverse give identical membership tests over Q(i), so a point there
+on either space lies on both.
+
+**Local calculation.** By character symmetry consider L. Work in the
+chart a = c = 1 centred at (e,e). Write h = (0,A,b,B,0,C,d,D) for
+the displacement, J for the derivative on this chart, and H for the
+implicit polynomial. The target in affine coordinates is Jh + F(h).
+The linear map J identifies the six chart coordinates with L. The
+minor in output rows 1,2,3,5,6,7 in that order is 9. The two block
+sums of F(h) are respectively
+
+    R = Ad − BD + Cb − bd,
+    S = AC − AD − BC + Bd + Db.
+
+These quadrics are coprime over C. For instance R is a bilinear
+form of matrix rank three in (A,b,B) and (C,d,D), hence irreducible
+(a factorization would be a product of linear forms in separate
+blocks), and S is not proportional to R.
+
+Since H vanishes on L, its gradient at Jh has constant blocks
+(U,U,U,U,V,V,V,V), with U,V polynomials in h. Differentiate
+H(Jh + t F(h)) = 0 at t = 0 to obtain U R + V S = 0 identically.
+Coprimality in the polynomial ring gives U = W S and V = −W R
+for some polynomial W. Thus at every smooth target Jh at least one
+of R,S is nonzero. This implication uses the polynomial identity
+before specialization.
+
+**Why another preimage cannot exist.** Blow up the nine simple base
+points of P³ × P³. In each chart at a base point, write the displacement
+as t h with one component of h normalized to 1. Cancelling t gives
+the regular projective map
+
+    (t,h) ↦ [Jh + t F(h)].
+
+Here J is injective, so the exceptional divisor maps isomorphically
+to P(L) or its character translate. The resulting morphism onto the
+projective hypersurface is proper by projectivity and birational by
+the generic inverse above. At a smooth target on P(L), the five
+direction derivatives span the tangent of P(L). The t derivative is
+transverse to P(L) because F(h) has a nonzero block sum. Consequently
+the exceptional point is isolated in its fibre by the inverse function
+theorem between smooth six-dimensional varieties.
+
+Restrict the morphism to the inverse image of the smooth target locus.
+A proper birational morphism to a normal variety has connected fibres
+(Zariski's connectedness theorem, or Stein factorization followed by
+finite birationality over a normal base). Smoothness gives normality
+here. The isolated point is therefore the whole fibre set-theoretically.
+No ordinary preimage is possible. In particular intersections of two
+distinct exceptional spaces are singular on the hypersurface. Outside
+the nine spaces the complex conclusion follows from the closure formula.
+
+**Real descent.** The generic inverse already gives real preimages
+on a nonempty Zariski open set of real-form points. Every smooth
+real-form point is a Euclidean limit of these points. Indeed in real
+coordinates the hypersurface has a real equation up to scalar, by
+conjugation invariance. A real implicit-function chart at a smooth
+point complexifies to a holomorphic chart. A polynomial vanishing on
+a real neighbourhood there vanishes on the complex chart by analytic
+continuation and hence on the irreducible hypersurface. Thus no proper
+algebraic exception can contain such a neighbourhood. The real closure
+formula now supplies real preimages off the nine spaces. On them even
+complex preimages were excluded.
+
+**Checks and boundary.** The script checks the chart calculation and
+three smooth real-form examples on L with normal matrix ranks 1, 2
+and 3. Independent elimination gives the unit ideal in each of the
+twelve charts across these examples. These checks illustrate the proof.
+They do not formalize the geometric theorems it uses. The criterion
+does not classify singular targets.
