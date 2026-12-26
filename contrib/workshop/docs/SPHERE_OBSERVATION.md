@@ -701,6 +701,67 @@ bounds through N = 128. At sizes 3–9 it checks both translated
 velocity identities directly for nonorthogonal axis components
 with a shared highest-degree term.
 
+### How much intermediate-degree strength is necessary?
+
+The same zero-state argument yields a stronger restriction by
+retaining one spin derivative of the inverse probe. Define
+
+    γ = maxⱼ ‖L^(−1/2)bⱼ‖ / M.
+
+For 2 ≤ ℓ ≤ N/2 and ℓ³ ≤ N² the error is at least
+
+    ε / (M [2√ℓ/N^(3/2) + 10ℓ^(5/4)γ/N^(3/2) + 8ℓ^(−7/4)/√N]).
+
+Two consequences for the same deterministic adaptive setting follow.
+
+* The Ω(N^(23/18) ε/M) lower bound already holds if non-spin
+  components start at c N^(2/9), improving the previous cutoff
+  c N^(4/9). Indeed γ ≤ c⁻¹ N^(−2/9) and ℓ = ceil(N^(4/9))
+  balances the three terms up to constants.
+* A uniform O(N^(7/6) ε/M) guarantee requires γ ≥ c₀ N^(−4/21)
+  for some c₀ > 0. To see this, let C be the error constant and
+  take ℓ = ceil(A N^(8/21)) with 8 A^(−7/4) < 1/(3C).
+  The first bracket term is o(N^(−7/6)), so the middle one must
+  be at least N^(−7/6)/(3C) eventually. For the maximizing offset
+  the degrees above (2/c₀) N^(4/21) contribute at most half this
+  required γ bound in weighted norm. Since L^(−1/2) has norm
+  1/√6 on the non-spin space, the offset must spend at least
+  (√6 c₀/2) M N^(−4/21) in Frobenius norm on degrees from two
+  through that cutoff. All statements concern the zero-state path.
+
+**Proof of the estimate.** Write A₀ = N/2. Each ladder step has
+size at most A₀ since its square is A₀²−(j+1−A₀)². Choose the
+ℓ consecutive steps with midpoint nearest A₀ in the j+1 coordinate.
+Their squared product divided by A₀^(2ℓ) is at least
+
+    1 − [ℓ(ℓ²−1)/12 + ℓ/4]/A₀² ≥ 1/2.
+
+Here the midpoint displacement is at most 1/2, the product of
+1−x factors is bounded below by one minus their summed deficits,
+and ℓ(ℓ²+2)/(3N²) ≤ 1/2 by the hypotheses. Combining this one
+entry with the earlier maximum-atom estimate gives
+
+    A₀^ℓ / ‖E^ℓ‖ ≤ √12 ℓ^(1/4)/√N.
+
+For any physical H telescope the commutator
+
+    [E^ℓ,H] = Σ_{r=0}^{ℓ−1} E^r [E,H] E^(ℓ−1−r).
+
+Do the same for F. The sum of the two first-commutator norms
+is at most 2‖L^(1/2)H‖ by the Casimir formula. Dividing by
+√2 ‖E^ℓ‖ to normalize the opposite bands gives
+
+    ‖[v,H]‖ ≤ 10 ℓ^(5/4) N^(−3/2) ‖L^(1/2)H‖.
+
+Apply this to H = L⁻¹bⱼ. For [L⁻¹v,bⱼ] keep the earlier
+operator-norm bound. Adding the unchanged spin term and using
+the same antipodal states proves the result. This still leaves
+open designs with enough strength at intermediate degrees.
+
+The checker verifies the squared product estimate by integer
+arithmetic through N = 128 and both telescoping identities
+directly on dense streams at sizes 3–9.
+
 ### Reproducing the exact checks
 
 Run `python3 -B checks/verify_sphere_observation.py`. In rational

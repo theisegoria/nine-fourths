@@ -167,17 +167,21 @@ def unitary_probes():
 
 def extreme_weight_bounds():
     """Integer certificates for the norm of a normalized ladder power."""
-    from math import comb
+    from math import comb, factorial
 
     for n in range(4, 129):
         for ell in range(2, n):
             weights = [comb(j+ell, ell)*comb(n-1-j, ell) for j in range(n-ell)]
             assert sum(weights) == comb(n+ell, 2*ell+1)
             assert weights[(n-ell-1)//2] == max(weights)
+            if ell**3 <= n**2:
+                # Squared operator product divided by the largest
+                # squared ladder entry. Verify the factor two bound.
+                assert n**(2*ell) <= 2*4**ell*factorial(ell)**2*max(weights)
             if 2*ell <= n:
                 # Largest atom of the beta-binomial law, squared bound.
                 assert (n-ell)**2*max(weights)**2 <= 9*ell*sum(weights)**2
-    print("Ladder powers and beta-binomial bounds through 128 passed")
+    print("Ladder powers, product and beta-binomial bounds through 128 passed")
 
 
 def oscillating_diagonal():
@@ -263,6 +267,11 @@ def check(n):
     ell = max(2, (n+1)//2)
     v = up**ell-down**ell
     assert lap(v) == ell*(ell+1)*v and field(v) == zeros(n)
+    # Check the telescoping identity against a dense stream.
+    for generator in (up, down):
+        delta = bracket(generator, stream(w))
+        assert bracket(generator**ell, stream(w)) == sum(
+            (generator**r*delta*generator**(ell-1-r) for r in range(ell)), zeros(n))
     tail = up**(n-1)-down**(n-1)
     for axis_part in (x, x+I*(up+down)):
         offset = axis_part+tail
