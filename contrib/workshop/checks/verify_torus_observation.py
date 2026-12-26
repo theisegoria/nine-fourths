@@ -415,6 +415,26 @@ def centred_energy():
     print("Centred prime ranks through 31 and opposite six-block collisions passed")
 
 
+def reduction_support():
+    from math import gcd
+    from sympy import isprime, primerange
+
+    for d in range(7, 513):
+        if d in (9, 21) or (d >= 100 and isprime(d)):
+            continue
+        primes = primerange(3, 38 if d < 100 else d//2+1)
+        q = next(p for p in primes if d < 4*p and 2*p < d and d % p)
+        n = d//2
+        reduced = [Rational(q*q, j*j) for j in range(1, n+1)]
+        assert all(v.q % q for v in reduced)
+        assert [j for j, v in enumerate(reduced, 1) if v.p % q] == [q]
+        units = {j for j in range(1, n+1) if gcd(j, d) == 1}
+        assert {min(q*j % d, -q*j % d) for j in units} == units
+        if not isprime(d):
+            assert n-len(units) >= 2
+    print("Prime selection and reduced support through 512 passed")
+
+
 def centred_classification():
     from math import lcm
     from sympy import Poly, cyclotomic_poly, isprime, symbols
@@ -446,6 +466,9 @@ def centred_classification():
             rows, residue = minors[d]
             assert joint[rows, :].det() % 1009 == residue
         joint_kernel = joint.nullspace()
+        assert len(joint_kernel) == max(0, n-2-phi.degree()//2)
+        if d == 21:
+            assert joint[[0, 1, 2, 3, 4, 10, 12], :7].det() % 1009 == 935
         if d == 49:
             assert (len(kernel), len(joint_kernel)) == (2, 1)
             # A nonzero 22-column minor over a finite field certifies
@@ -511,4 +534,5 @@ if __name__ == "__main__":
     digit_shifts()
     cycle_energy()
     centred_energy()
+    reduction_support()
     centred_classification()

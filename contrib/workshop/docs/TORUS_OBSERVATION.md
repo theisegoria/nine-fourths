@@ -833,6 +833,69 @@ over the rationals and at most 22 by the proof. Exactly one
 rational direction remains invisible to both forms. This counts
 correlation differences, not states in a fixed spectral fibre.
 
+## Exact joint rank
+
+For d ≥ 3 the rational rank of the two normalized forms together
+on the same autocorrelation difference space is
+
+    min(n−1, φ(d)/2 + 1).
+
+In particular the cycle measurement removes exactly one dimension
+whenever the centred kernel is nonzero. This statement concerns
+rational linear data. It gives no uniqueness guarantee for the
+underlying states.
+
+The upper bound follows from the centred rank and the one extra
+rational row. Primes, 4 and 9 already have full column rank.
+For 6 use the joint minor above. For 21 take the first seven
+columns and rows 0,1,2,3,4,10,12 in that same convention. The
+determinant is 935 modulo 1009, giving rank seven as required.
+
+**Selecting a prime.** In all remaining cases there is an odd
+prime q coprime to d with d/4 < q < d/2. For 7 ≤ d < 100
+excluding 9 and 21 one can check the list
+
+    3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37.
+
+For d ≥ 100 apply [Nagura's prime interval theorem](https://doi.org/10.2183/pjab1945.28.177)
+at x = d/4 and 6x/5. Each interval (y, 6y/5) for y ≥ 25 contains
+a prime, giving two distinct candidates below 2x. Only d/3
+could divide d among integers strictly between d/4 and d/2.
+
+**Reduction of the rows.** Scale the centred embedding rows above
+by q². Their weights are rational with denominators prime to q.
+The cycle row in Fourier variables, up to an overall normalization,
+has weight
+
+    h(s) = 1 / (2 − ζ^s − ζ^(−s))
+
+at nonzero s by diagonalizing the cycle Laplacian. Work in the
+cyclotomic field and reduce ζ to a primitive dth root z in an
+algebraic closure of the field with q elements. This substitution
+is valid since X^d−1 has simple roots there, so its cyclotomic
+factors have disjoint roots and z satisfies the dth factor.
+All denominators above remain invertible since z^s ≠ 1.
+A nonzero minor after reduction implies the same minor is nonzero
+before reduction. One can use the basis of differences of uniform
+masses on sign pairs, whose only possible denominator is two.
+
+Only r = ±q survives in the scaled centred weight since 2q > d/2.
+Thus each embedding row picks out one unit pair ±uq with weight
+one on each member. They pick out all unit pairs exactly once.
+There are at least two nonunit pairs since n−1 > φ(d)/2 in the
+remaining cases. The cycle weights on any two distinct pairs
+differ even after reduction. Equality would force the corresponding
+powers of z to solve the same quadratic X² − (z^s + z^(−s))X + 1,
+whose roots are precisely z^s and z^(−s).
+
+Test a vanishing row combination first on the difference of two
+nonunit pair masses. This forces the cycle coefficient to vanish.
+Then compare each unit pair to one fixed nonunit pair to force
+every centred coefficient to vanish. This proves the lower bound
+after reduction and hence in characteristic zero. The Fourier and
+embedding changes of basis used to identify the rational rank
+take place in characteristic zero before this minor argument.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -881,3 +944,7 @@ so that mean subtraction is implicit.
 The joint test checks the three minors and 23 simultaneous
 counterexamples through d = 40 and at 49. At 49 it also checks
 both nullities over the rationals and the joint rank modulo 1009.
+The joint test also checks the exact nullity formula at all these
+sizes and the seven-column minor at 21. A separate test covers
+the small prime selection and the support of the reduced weights
+through d = 512 whenever a suitable prime is needed.
