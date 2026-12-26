@@ -629,6 +629,78 @@ eigenvalues, the extreme-weight response, the illustrative low
 projection and direct three-evaluation reconstruction at 5,8,12.
 The reported full gain for this design is scaled by N^(13/10).
 
+### A necessary condition for adaptive three-evaluation designs
+
+Consider deterministic strategies using the baseline and two
+offsets of Frobenius norm at most M. The choices may depend
+arbitrarily on earlier noisy answers. Follow the exact answers
+of the zero state and write the two offsets on that path as
+tⱼ = sⱼ + bⱼ, separating spin from degrees ≥ 2. Define
+
+    η = maxⱼ ‖L⁻¹bⱼ‖ / M
+
+using Frobenius norms. For 2 ≤ ℓ ≤ N/2 the worst-case state
+error under absolute velocity noise ε is at least
+
+    ε / (M [ 2√ℓ/N^(3/2) + 8ℓ^(1/4)(η + 1/ℓ²)/√N ]).
+
+In particular, if the non-spin parts on that path only use
+degrees ≥ c N^(4/9) for some fixed c > 0, the worst-case error
+is Ω(N^(23/18) ε/M). Take ℓ = ceil(N^(4/9)) for sufficiently
+large N and use η ≤ c^(−2) N^(−8/9). This excludes the optimal
+unrestricted exponent 7/6 for this class, independently of
+how the high-degree components are distributed or correlated.
+
+**Ladder estimate.** The unit Frobenius normalization v of
+E^ℓ−F^ℓ satisfies ‖v‖op ≤ 4ℓ^(1/4)/√N. Indeed the squared
+entries of E^ℓ divided by (ℓ!)² are
+
+    wⱼ = binom(j+ℓ,ℓ) binom(N−1−j,ℓ),   0 ≤ j ≤ n = N−1−ℓ.
+
+Their sum is binom(N+ℓ,2ℓ+1) by counting subsets by the median.
+The normalized weights are a mixture of binomial probabilities
+binom(n,j)p^j(1−p)^(n−j) against the density
+
+    (2ℓ+1) binom(2ℓ,ℓ) p^ℓ(1−p)^ℓ,    0 ≤ p ≤ 1,
+
+by the integer beta integral. Its maximum is at most 3√ℓ since
+binom(2ℓ,ℓ)/4^ℓ ≤ 1/√(ℓ+1) by induction. Each binomial probability
+integrates to 1/(n+1), giving max wⱼ / Σwⱼ ≤ 6√ℓ/N. The ladder
+power has one occupied band, so its squared operator norm is
+its largest squared entry. The two opposite bands are Frobenius
+orthogonal. The triangle inequality now gives the stated bound.
+
+**Indistinguishable inputs.** Rotate coordinates so both spin
+parts are in the xy plane. This is possible even if the offsets
+are dependent. Spin rotations preserve L and both norms. In these
+coordinates use v above. It has Q(v) = 0. The two-axis formula
+and Cauchy–Schwarz give
+
+    ‖J(sⱼ)v‖ ≤ M√ℓ/(2‖Z‖) ≤ 2M√ℓ/N^(3/2).
+
+For the remaining part, bound both commutators using ‖v‖op and
+L⁻¹v = v/(ℓ(ℓ+1)). This gives
+
+    ‖J(bⱼ)v‖ ≤ 2M ‖v‖op (η + 1/ℓ²).
+
+Taking δ equal to the displayed error lower bound, both ±δv
+permit the zero state's answers at every step since their
+translated velocities differ from Q(tⱼ) by ±δJ(tⱼ)v. Thus the
+strategy follows exactly the chosen path on both inputs and one
+error is at least δ. No continuity of the decision rule is used.
+
+**Design implication.** A uniform O(N^(7/6) ε/M) guarantee would
+require η = Ω(N^(−7/9)) by the same choice of ℓ. In particular
+a sufficiently large constant C forces some nonzero component in
+degrees 2 through C N^(7/18), since degrees above that cutoff
+contribute at most C^(−2) N^(−7/9) to η. This necessary condition
+alone gives no construction or impossibility for general offsets.
+
+The default checker verifies the integer weight sums and maximum
+bounds through N = 128. At sizes 3–9 it checks both translated
+velocity identities directly for nonorthogonal axis components
+with a shared highest-degree term.
+
 ### Reproducing the exact checks
 
 Run `python3 -B checks/verify_sphere_observation.py`. In rational

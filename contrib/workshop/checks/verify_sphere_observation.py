@@ -165,6 +165,21 @@ def unitary_probes():
         print(f"N={n} two-axis projected gain {projected:.4f}, scaled gain {scaled:.4f}")
 
 
+def extreme_weight_bounds():
+    """Integer certificates for the norm of a normalized ladder power."""
+    from math import comb
+
+    for n in range(4, 129):
+        for ell in range(2, n):
+            weights = [comb(j+ell, ell)*comb(n-1-j, ell) for j in range(n-ell)]
+            assert sum(weights) == comb(n+ell, 2*ell+1)
+            assert weights[(n-ell-1)//2] == max(weights)
+            if 2*ell <= n:
+                # Largest atom of the beta-binomial law, squared bound.
+                assert (n-ell)**2*max(weights)**2 <= 9*ell*sum(weights)**2
+    print("Ladder powers and beta-binomial bounds through 128 passed")
+
+
 def oscillating_diagonal():
     # Numerical cross-check only. Use first differences of the centred
     # stream independently of the factored expression in the proof.
@@ -243,6 +258,20 @@ def check(n):
     assert gram(spins) == eye(3)*Rational(n*(n*n-1), 12)
     assert gram(actions) == diag(1, 4, 1)*Rational(n*(n*n-1)*(n*n-4), 15)
     h, k = 2*I*z, 2*x+6*I*b
+    # Check the hard state against offsets with nonorthogonal spin
+    # parts and a shared high-degree contribution.
+    ell = max(2, (n+1)//2)
+    v = up**ell-down**ell
+    assert lap(v) == ell*(ell+1)*v and field(v) == zeros(n)
+    tail = up**(n-1)-down**(n-1)
+    for axis_part in (x, x+I*(up+down)):
+        offset = axis_part+tail
+        response = (field(offset+v)-field(offset)).expand()
+        assert response == (field(offset)-field(offset-v)).expand()
+        coeff = Rational(1, 2)-Rational(1, ell*(ell+1))
+        assert response == (coeff*bracket(axis_part, v) +
+                            (Rational(1, n*(n-1))-Rational(1, ell*(ell+1)))*
+                            bracket(tail, v)).expand()
     first, second = jac(h), jac(k)
     assert rank(first) == n*n-n-2
     unresolved = Matrix.hstack(*first.nullspace())
@@ -375,6 +404,7 @@ if __name__ == "__main__":
     import sys
     if '--unitary' in sys.argv:
         unitary_probes()
+    extreme_weight_bounds()
     traces()
     oscillating_diagonal()
     for size in range(3, 10):
