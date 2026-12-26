@@ -860,11 +860,73 @@ Every such difference is nonnegative and at least one is strictly
 positive. This contradicts condition 2. Finally 3 implies 1 by
 unitary conjugation and 1 implies 2 by the trace formula.
 
-**Exact examples.** The history checker sets the last phase to a
-Laurent variable q, the others to one, and uses the same diagonal
-construction with c = r!. At N = 13 with modes (1,3,5) the first
-changing moment has degree four. At N = 21 with (3,5,9) it has
-degree six, so checking the fourth moment alone can miss an
-obstruction. In each example it verifies every smaller moment is
-constant and the first difference from alignment is a positive
-rational multiple of q + 1/q − 2.
+### One even trace suffices, but its order must grow
+
+Under exactly the aligned-reference assumptions above, condition 2
+may be replaced by equality of **one unshifted moment**, tr(X^p)
+for p = 2 floor(b/2), b ≥ 2. In fact every even p at least this
+large works. No fixed bound on the orders of ordinary power traces
+works uniformly in b.
+
+**Upper bound.** Every odd-mode edge joins opposite index parities
+in the left and right indexing. Without the corner there are two
+separate groups, left even with right odd and left odd with right
+even. Each contains b vertices. The corner is the sole edge between
+the groups and belongs to no simple cycle. Hence any simple cycle
+has even length at most 2 floor(b/2).
+
+To control signed diagonal entries, write X = D + A with D diagonal
+and A off-diagonal after the sign adjustment above. Group the trace
+expansion by the number s of off-diagonal steps. For s > 0 mark
+one of those steps and use cyclicity to place it first. There are
+s marks per word and p possible positions for the mark, so this
+part of the trace equals
+
+    (p/s) Σ tr(A D^j₁ A D^j₂ ⋯ A D^jₛ),
+
+summed over all nonnegative j with sum p−s. For a fixed closed
+off-diagonal walk of length s the diagonal factor after summing
+is the complete homogeneous polynomial of degree p−s in the s
+visited diagonal values, with repetitions. Only even s contribute
+by bipartiteness. For real x₁,…,xₛ and even h this polynomial is
+
+    E[(Σ xᵢ Tᵢ)^h] / h! ≥ 0,
+
+where the Tᵢ are independent mean-one exponential variables. Expand
+by the multinomial formula and use E[Tᵢ^j] = j!. At h = 0 the
+factor is one. Thus reversing walks gives a nonnegative aligned
+trace deficit term by term after grouping. The s = 0 term is fixed.
+
+If any simple cycle has nontrivial phase, pad it to length p with
+immediate edge reversals. This keeps the phase and gives a strict
+deficit in the s = p group. Equality therefore forces all cycles
+to be balanced, proving the one-moment criterion.
+
+**Lower bound.** For m ≥ 2 take b = 4m−2, N ≥ 2b+1 and three modes
+
+    a = 2m−3,    a+2 = 2m−1,    a+2m = 4m−3.
+
+Vary only the last phase q. Around a simple cycle of length 2l
+the sum of the l forward mode indices equals the sum of the l
+backward ones, since each index is the sum of its two vertex
+labels. Subtract a and divide by two, leaving labels 0,1,m.
+Any imbalance in the number of m labels then requires l ≥ m.
+Thus all traces of orders below 2m agree, including odd orders,
+by decomposing walks into cycles, backtracks and diagonal steps.
+
+A length-2m cycle starts at left 0. From each left 2j for
+j = 0,…,m−2 use mode a to right a−2j and return by mode a+2
+to left 2j+2. From left 2m−2 take the last mode to right 2m−1
+and return by mode a+2 to left 0. All vertices before closing
+are distinct. The phase is q, so for q ≠ 1 the aligned trace
+deficit is strict at order 2m. The **first** distinguishing order
+is therefore (b+2)/2 in these examples. The upper and lower
+bounds establish linear growth in width, without an optimal
+constant claim. This comparison concerns ordinary power traces
+and does not preclude other spectral statistics.
+
+The history checker computes the first changed trace symbolically
+for m = 2,…,5 at N = 13,21,29,37. In each case it verifies all
+lower moments are constant and the change at order 2m is a positive
+rational multiple of q + 1/q − 2. It also compares the single
+cutoff trace at q = 1 and −1 with both diagonal signs present.

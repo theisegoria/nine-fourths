@@ -160,7 +160,12 @@ def check_moments(width, modes, first):
             coeff = moment.coeff(phase, 1)
             assert coeff > 0
             assert (moment-moment.subs(phase, 1)-coeff*(phase+1/phase-2)).expand() == 0
-    print(modes, "first phase-sensitive moment", first)
+    # Direct unshifted comparison at the common even cutoff for this width.
+    aligned = x.subs(phase, 1)
+    assert min(aligned.diagonal()) < 0 < max(aligned.diagonal())
+    cutoff = 2*(width//2)
+    assert (aligned**cutoff).trace() > (x.subs(phase, -1)**cutoff).trace()
+    print(modes, "first phase-sensitive moment", first, "cutoff", cutoff)
 
 
 def phase_rank(modes):
@@ -207,7 +212,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     check_phase_counts()
-    check_moments(6, (1, 3, 5), 4)
-    check_moments(10, (3, 5, 9), 6)
+    for m in range(2, 6):
+        check_moments(4*m-2, (2*m-3, 2*m-1, 4*m-3), 2*m)
     for size in (*range(3, 19), 33, 65):
         check(size)
