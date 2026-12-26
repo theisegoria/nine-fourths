@@ -23,9 +23,15 @@ def ladder(n):
 
 
 def traces():
-    # Degree at most twelve. Thirteen evaluations certify each identity.
-    for n in range(2, 15):
+    # Degree at most fourteen. Fifteen evaluations certify each identity.
+    for n in range(2, 17):
         e, f, z = ladder(n)
+        # Clear denominators in the squared projection onto [B,Z].
+        # The resulting polynomial has degree at most fourteen.
+        b = z*(e+f)+(e+f)*z
+        d = 20*z**3-(3*n*n-7)*z
+        g, h = bracket(b, z), bracket(b, d)/2
+        assert 35*(g*h).trace()**2 == -48*(n*n-9)*(g*g).trace()*(d*d).trace()
         a, b = e**2, z*f+f*z
         c = bracket(f, bracket(f, e**3))
         basis = [a, z*e+e*z, 3*z*z-Rational(n*n-1, 4)*eye(n), b, f**2]
@@ -116,7 +122,11 @@ def check(n):
         diagonal.append(I*d)
     restricted = spins+diagonal
     response = [(field(k+t)-field(k)-field(t)).expand() for t in restricted]
-    assert (gram(response)-4*gram(restricted)).is_positive_definite
+    gap = 3*gram(response)-16*gram(restricted)
+    assert gap[:, 3] == zeros(n+1, 1)
+    keep = [i for i in range(n+1) if i != 3]
+    assert gap[keep, keep].is_positive_definite
+    print(f"N={n} sharp squared gain 16/3 on first kernel passed")
     active = first.col_join(second)
     data = Matrix.vstack(*(flat(field(w+t)-field(w)-field(t)) for t in (h, k)))
     assert (active*flat(w)-data).expand() == zeros(2*(n*n-1), 1)

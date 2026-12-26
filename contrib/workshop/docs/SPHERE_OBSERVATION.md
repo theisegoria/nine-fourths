@@ -116,14 +116,15 @@ of norm at most ε. Subtract the known self-interactions and divide
 the differences by their respective steps. Write A = J(h), C = J(k)
 and r = N−1. A two-stage least-squares decoder has state error at most
 
-    3 ε/|α| + (3+r²)/4 · (2ε/|β| + (4r+8r²)·3ε/|α|).
+    3 ε/|α| + (√3/4) · (2ε/|β| + (4r+8r²)·3ε/|α|).
 
 First recover the component perpendicular to ker A by least squares.
 There A acts by i times the magnetic weight times (1−2/λ) on each
 degree with eigenvalue λ ≥ 6 and nonzero weight. Hence the error is
 at most 3ε/|α|. Subtract C applied to this estimate from the second
 response and solve by least squares on ker A. We show below that
-the inverse on its range there has norm ≤ (3+r²)/4. Also ‖C‖ ≤ 4r + 8r² by the commutator
+the inverse on its range there has norm exactly √3/4 for every
+N ≥ 3. Also ‖C‖ ≤ 4r + 8r² by the commutator
 bound, since ‖L⁻¹‖ = 1/2, ‖X‖op ≤ r and ‖B‖op ≤ r². Indeed
 C(W) = [X+iB,W] + [L⁻¹W,2X+6iB]. The triangle inequality now
 gives the displayed bound without independence of observation errors.
@@ -137,7 +138,9 @@ Project onto the symmetric matrices of degrees ≥ 3 together with
 the B line. This keeps exactly the middle term by the injectivity
 argument above. On a weight-zero vector of degree ℓ, commutation
 with X has gain √(2ℓ(ℓ+1)) by the two orthogonal ladder images.
-Thus ‖D‖ ≤ ‖R‖/2 since (1−2/λ)√(2λ) ≥ 2 at λ ≥ 6.
+Thus the squared gain on the degree-two diagonal is g = 16/3,
+with no other response from that input. On all higher diagonals
+the middle term alone has squared gain at least 50/3 (λ ≥ 12).
 
 On the spin basis i(E+F)/2, X/2, iZ the Gram matrix is
 N(N²−1)I/12. After commutation with iB it becomes
@@ -153,20 +156,57 @@ indices adds at most one degree, with boundary-crossing paths zero
 because the returning or outgoing lowering factor vanishes there.
 The checker verifies seven sizes, more than sufficient.
 
-Consequently ‖2[B,S]‖ ≥ 4‖S‖ for N ≥ 3. Project R onto the spin
-response space to remove the middle term, which is orthogonal by
-degree and trace pairing with B. The last term has norm at most
-2r²‖D‖ since 1−6L⁻¹ is contractive on these degrees. Thus
-4‖S‖ ≤ (1+r²)‖R‖. Adding the two bounds proves the estimate.
+**The only possible cancellation.** The spin response has squared
+gain at least a = 16(N²−4)/5. Only its iZ component can overlap
+the last term in R, which has weights ±1. The other two spin
+generators give only weights 0 and ±2. Moreover the projection
+of the last term onto [B,Z] only uses the degree-three part D₃.
+Indeed moving the commutator by trace cyclicity pairs the diagonal
+input with [B,[B,Z]], a polynomial of degree at most three in
+spin generators by the commutation relations. Products of up to
+three generators have spin degree at most three by tensor addition.
+The multiplier kills degree two and the input excludes spin.
+
+For N ≥ 4 the squared norm of this projection is b‖D₃‖² with
+
+    b = 48(N²−9)/35.
+
+For an exact certificate take T = 20Z³−(3N²−7)Z, G = [B,Z],
+H = [B,T]/2. The odd diagonal T is orthogonal to Z by summing
+second and fourth powers. It is nonzero at N ≥ 4 and lies in
+degree three since the degree-two diagonal is even. The factor
+1/2 is 1−6/12. The identity
+
+    35 Tr(GH)² = −48(N²−9) Tr(G²) Tr(T²)
+
+gives the formula by orthogonal projection. Both sides have
+degree at most fourteen in N by the same ladder argument, counting
+explicit powers of N as well. G has word degree at most two and
+H at most four since commutation with a spin generator preserves
+word degree. The checker evaluates the cleared identity at all
+fifteen integers from two through sixteen.
+
+Let s be the norm of the iZ component and d = ‖D₃‖. Discarding
+the remaining orthogonal part of the last term, the excess over
+g times squared input norm in this coupled pair is at least
+
+    (√a s − √b d)² + (50/3−g)d² − g s².
+
+This is positive definite. The first diagonal entry is a−g > 0
+and the determinant is (a−g)·34/3 − gb > 0 since b < a/2 and
+a ≥ 16. At N = 3 there is no degree three and no cancellation.
+All other directions have strictly greater squared gain than g
+except the degree-two diagonal. This proves sharpness for the
+restricted solve. The combined noise bound need not be sharp.
 
 Run `python3 -B checks/verify_sphere_observation.py`. In rational
 ladder coordinates the checker restricts the second response to
 the first kernel and verifies full combined rank at N = 3,…,9.
 It checks the right sides by direct field differences and solves
-explicitly at sizes three and four. It also checks both Gram
-formulas and positive definiteness of the restricted response
-Gram matrix minus four times the input Gram matrix at 3–9.
-This stronger finite check is not used for the uniform estimate. These are exact finite checks
+explicitly at sizes three and four. The checker also verifies
+both Gram formulas and the exact one-dimensional nullspace of
+three times the response Gram matrix minus sixteen times the
+input Gram matrix on the first kernel at sizes 3–9. These are exact finite checks
 of the written proof.
 
 ## Linear reconstruction
@@ -655,7 +695,7 @@ by δ gives independent columns in the limit. This proves the claim.
 **Exact polynomial certificate.** Only weight-zero words contribute
 to the trace, so the number of B factors, and hence the power of u,
 is forced by 2k−3·(#B)+1+weight(D) = 0. The checker tests the
-coefficients at u = 1 and N = 2 through 14. This proves the identities
+coefficients at u = 1 and N = 2 through 16. This proves the identities
 because every trace has degree at most 12 in N. In fact each word
 has length at most 2k+5 in spin generators, counting the scalar
 Casimir term as length two. A closed ladder path has equally many
