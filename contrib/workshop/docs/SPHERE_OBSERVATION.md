@@ -276,7 +276,9 @@ degrees and unrestricted query count is of order
     N^(7/6) ε/M.
 
 Here N ≥ 8, states are unrestricted and errors may be adversarial.
-The upper bound uses N²+3 evaluations including the baseline.
+The elementary upper bound uses N²+3 evaluations including the
+baseline. The unitary construction below reduces this to eight
+for all sufficiently large N.
 The lower bound allows even adaptive repetition. This does not
 determine the optimum with only three evaluations.
 
@@ -337,6 +339,76 @@ Indeed entrywise diagonal differences of W₀ are bounded by five
 times the index distance, and the magnetic multiplier |m|/λ is
 at most 1/2. Hence ±εW₀/(7M) both allow the identical answer
 Q(t) at every step. This gives the claimed lower order.
+
+### Eight evaluations suffice asymptotically
+
+The same N^(7/6) noise rate holds using the baseline, three
+unit spin axes as above and four more probes. This is an
+existence result with a randomized design for sufficiently
+large N. The offsets are fixed before observing the state.
+
+Choose two independent Haar unitaries U₁,U₂. For each U take
+
+    (U−U†)/2,     i(U+U†)/2,
+
+remove the scalar part and divide by √N. These skew-Hermitian
+probes t have Frobenius norm at most one. Multiply all seven
+probes by M and solve the baseline-subtracted linear system with
+equal weights, after subtracting Q(Mt) and dividing by M.
+
+**Two design checks.** With probability tending to one both of
+the following hold, without needing independence between them.
+
+1. The average of conjugations by U₁,U₂ and their adjoints
+   has largest eigenvalue at most 0.9 on traceless matrices.
+   This follows from [Hastings, Random Unitaries Give Quantum
+   Expanders, p. 2 following (3)](https://arxiv.org/pdf/0706.0556#page=2)
+   with D = 4, since √3/2 < 0.9.
+2. Each of the four probes satisfies
+   ‖L⁻¹t‖op ≤ N^(−5/4). To see this, let Πℓ project to degree ℓ.
+   Haar second moments give E‖ΠℓU‖² = (2ℓ+1)/N by entrywise
+   orthogonality. The adjoint preserves degree, so
+   E‖Πℓt‖ ≤ √(2ℓ+1)/N. For any degree-ℓ matrix H,
+
+       ‖H‖op ≤ √((2ℓ+1)/N) ‖H‖.
+
+   Indeed for an orthonormal basis of that degree the sum of
+   basis adjoint-products is (2ℓ+1)I/N by rotation invariance.
+   Apply Cauchy–Schwarz on each unit vector. Consequently
+   E‖L⁻¹t‖op ≤ N^(−3/2) Σ_{ℓ=1}^{N−1} (2ℓ+1)/(ℓ(ℓ+1)).
+   Markov's inequality and a union bound give the claim.
+
+**Uniform gain.** For a unit physical input W put P = L⁻¹W.
+For each U the squared norms of the two commutators [t,P]
+sum to ‖[U,P]‖²/N by orthogonality of the Hermitian and
+skew-Hermitian parts in the real Frobenius metric. Thus the first
+check gives total squared norm at least 0.4‖P‖²/N by expanding
+both unitary commutators. In J(t)W the other term [L⁻¹t,W]
+has stacked norm at most 4N^(−5/4) by the second check.
+
+If at least half the squared input norm lies in degrees
+ℓ ≥ N^(1/3), the three axis probes alone have combined gain
+at least N^(−7/6)/√2 by the preceding axis formula. Otherwise
+‖P‖ ≥ N^(−2/3)/(2√2), so the four other probes have gain at least
+
+    N^(−7/6)/√20 − 4N^(−5/4).
+
+This exceeds N^(−7/6)/10 for sufficiently large N. The stacked
+error after subtraction is at most 2√7 ε/M. Hence the worst-case
+state error is at most 20√7 N^(7/6) ε/M for these designs.
+The probability concerns the design alone, uniformly over all
+inputs and adversarial errors. The asymptotic threshold from
+these estimates is very conservative. At a given finite size one
+can instead test the least singular value of the actual system.
+
+With NumPy installed, run
+`OPENBLAS_NUM_THREADS=1 python3 -B checks/verify_sphere_observation.py --unitary`.
+This also tests seeded designs numerically at N = 5,8,12,
+computing the channel gap and the stacked singular values directly
+and solving from quadratic observations. These finite checks
+do not assert the two sufficient asymptotic conditions at small N.
+
+### Reproducing the exact checks
 
 Run `python3 -B checks/verify_sphere_observation.py`. In rational
 ladder coordinates the checker restricts the second response to

@@ -1,4 +1,4 @@
-"""Exact rank checks for SPHERE_OBSERVATION.md. Requires SymPy."""
+"""Exact rank checks for SPHERE_OBSERVATION.md. Requires SymPy. Pass --unitary for an additional NumPy test."""
 from sympy import Matrix, Rational, diag, eye, zeros
 from sympy.polys.matrices import DomainMatrix
 
@@ -49,6 +49,54 @@ def traces():
                 [0, t*t*v, 0, 0, -2*t*v],
                 [t**3*u, 0, 0, -t*t*u, 0]])
     print("Trace polynomial certificates passed")
+
+
+def unitary_probes():
+    """Numerical checks of the eight-query design in the physical basis."""
+    import numpy as np
+
+    rng = np.random.default_rng(202)
+    for n in (5, 8, 12):
+        ident = np.eye(n)
+        z = np.diag(np.arange(n)-(n-1)/2)
+        e = np.diag(np.sqrt(np.arange(1, n)*np.arange(n-1, 0, -1)), -1)
+        axes = [(e+e.T)/2, (e-e.T)/(2j), z]
+
+        def ad(a):
+            return np.kron(a, ident)-np.kron(ident, a.T)
+
+        lap = sum(ad(a)@ad(a) for a in axes)
+        values, vecs = np.linalg.eigh(lap)
+        tr = vecs[:, 1:]
+        inv = (tr/values[1:])@tr.conj().T
+        probes = [1j*a/np.linalg.norm(a) for a in axes]
+        channel = np.zeros_like(lap)
+        for _ in range(2):
+            q, r = np.linalg.qr(rng.normal(size=(n, n))+1j*rng.normal(size=(n, n)))
+            u = q*(r.diagonal()/abs(r.diagonal()))
+            op = np.kron(u, u.conj())
+            channel += (op+op.conj().T)/4
+            for part in ((u-u.conj().T)/2, 1j*(u+u.conj().T)/2):
+                t = (part-ident*np.trace(part)/n)/np.sqrt(n)
+                assert np.linalg.norm(t) <= 1+1e-12
+                probes.append(t)
+        gap = 1-np.linalg.eigvalsh(tr.conj().T@channel@tr)[-1]
+        assert gap > 0.05
+
+        def stream(t):
+            return (inv@t.ravel()).reshape(n, n)
+
+        def field(t):
+            return stream(t)@t-t@stream(t)
+
+        system = np.vstack([(ad(stream(t))-ad(t)@inv)@tr for t in probes])
+        w = 1j*z+e-e.T+1j*(z@z-ident*np.trace(z@z)/n)
+        rhs = np.concatenate([(field(w+t)-field(w)-field(t)).ravel() for t in probes])
+        x, _, rank, singular = np.linalg.lstsq(system, rhs, rcond=None)
+        assert rank == n*n-1 and np.linalg.norm(tr@x-w.ravel()) < 1e-9
+        gain = singular[-1]*n**(7/6)
+        assert gain > 0.05
+        print(f"N={n} numerical unitary gap {gap:.4f}, scaled gain {gain:.4f}")
 
 
 def oscillating_diagonal():
@@ -258,6 +306,9 @@ def check(n):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
+    import sys
+    if '--unitary' in sys.argv:
+        unitary_probes()
     traces()
     oscillating_diagonal()
     for size in range(3, 10):
