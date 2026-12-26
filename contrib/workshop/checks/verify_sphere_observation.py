@@ -52,7 +52,7 @@ def traces():
 
 
 def unitary_probes():
-    """Numerical checks of the eight-, five- and four-query designs in the physical basis."""
+    """Numerical checks of the randomized designs in the physical basis."""
     import numpy as np
 
     rng = np.random.default_rng(202)
@@ -136,6 +136,33 @@ def unitary_probes():
         assert projected > 0.05
         mixed = [(a+b)/2 for a, b in zip(probes[:3], draws)]
         print(f"N={n} projected gain {projected:.4f}, mixed scaled gain {solve(mixed):.4f}")
+
+        # Remove the z axis. Check the partial trace of the range
+        # projector against every ladder eigenvalue, including spin.
+        u, s, _ = np.linalg.svd(axis[:2*n*n], full_matrices=False)
+        assert sum(s > 1e-10) == n*n-4
+        q = u[:, :n*n-4]
+        blocks = q.reshape(2, n*n, -1)
+        partial = sum(block@block.conj().T for block in blocks)
+        expected = [0.0]*4
+        for ell in range(2, n):
+            lam = ell*(ell+1)
+            for m in range(-ell, ell+1):
+                expected.append(sum((lam-m*r)/(2*(lam-r*r))
+                                    for r in (m-1, m+1) if abs(r) <= ell))
+        assert np.allclose(np.linalg.eigvalsh(partial), sorted(expected))
+        assert max(expected) == 1.5
+        stack = stack[:2*n*n]
+        residual = stack-q@(q.conj().T@stack)
+        projected = np.linalg.svd(residual, compute_uv=False)[-1]*np.sqrt(n)
+        assert projected > 0.01
+        ell = int(np.ceil(n**0.4))
+        high = np.linalg.matrix_power(e, ell)
+        witness = (high-high.T)/np.linalg.norm(high-high.T)
+        axial = np.linalg.norm(axis[:2*n*n]@tr.conj().T@witness.ravel())
+        assert np.isclose(axial, np.sqrt(ell)*(0.5-1/(ell*(ell+1)))/np.linalg.norm(z))
+        scaled = solve(mixed[:2])*n**(13/10-7/6)
+        print(f"N={n} two-axis projected gain {projected:.4f}, scaled gain {scaled:.4f}")
 
 
 def oscillating_diagonal():

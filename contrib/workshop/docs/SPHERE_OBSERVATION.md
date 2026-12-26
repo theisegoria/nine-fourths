@@ -551,6 +551,84 @@ checks the projected low commutator at the smaller illustrative
 cutoff and reconstructs directly from the three mixed offsets
 and baseline at N = 5,8,12. These are numerical checks.
 
+### What happens if we drop the third mixed probe?
+
+Use just the x and y offsets of the four-evaluation design, plus
+the baseline. With probability tending to one the worst-case
+error for these three observations is of order
+
+    N^(13/10) ε/M.
+
+This improves the fixed-budget exponent 3/2 of the low-degree
+construction. It also shows why simply deleting one axis loses
+the 7/6 rate. The lower bound here is for this particular design.
+
+**Two-axis projection.** Use A,R,Π as above with two components.
+On degree ℓ ≥ 2 put λ = ℓ(ℓ+1). The squared axis gain at weight m
+is now
+
+    (λ−m²)(1/2−1/λ)² / ‖Z‖².
+
+Indeed subtract the z contribution from the Casimir sum. The
+sum of diagonal blocks of I−Π now has eigenvalue
+
+    Σ_{r=m±1, |r|≤ℓ} (λ−mr)/(2(λ−r²))
+
+at that weight. To see this, normalize each input weight column
+of the stacked rotations by √(λ−r²). These normalized columns
+are orthonormal. A unitary change of the two output coordinates
+replaces x,y rotations by raising and lowering divided by √2,
+up to phases. This preserves the block sum and gives the formula
+by squaring the ladder coefficients. On spin the block sum is zero.
+
+Every displayed eigenvalue is at most 3/2. Take m ≥ 0 by symmetry.
+Each summand is (1 + r(r−m)/(λ−r²))/2. For m ≥ 1 the lower
+neighbor contributes at most 1/2 and the upper at most one since
+λ−r² ≥ ℓ. At zero the sum is λ/(λ−1) ≤ 6/5.
+
+**Projected estimate.** Now take K = ceil(256 N^(2/5)). In the
+previous projected Gaussian argument the unscaled sum of weights
+is at least N, since the loss is at most (3/2)·2N out of 4N.
+The same B = 4K(K+2)/N and s = 1/(8B) give failure probability
+at most exp(−3N/(64B)) for squared norm below N/2 at a fixed
+unit low-degree input. The negative exponent has order N^(6/5)
+against net log size O(N^(4/5)). After scaling by 1/(2N) and
+subtracting the net loss, the constant is at least
+1/√8 − 16√2/256 > 1/4. Thus uniformly through degree K,
+
+    ‖Π ([tⱼ,P])ⱼ‖ ≥ ‖P‖/(4√N).
+
+Use also ‖L⁻¹tⱼ‖op ≤ N^(−7/5) with high probability by the same
+O(N^(−3/2) log N) expectation and Markov bound.
+
+**Recovery.** For unit W write P = L⁻¹W. If ‖P‖ ≤ N^(−4/5)/100,
+the part of W below degree N^(2/5) has norm at most 2/100.
+Since λ−m² ≥ ℓ the two axes then give gain at least
+N^(−13/10)/√2. As before the random terms cost at most
+16√2 ‖P‖/√N + 2√2 N^(−7/5). Otherwise project off A. Splitting
+at K exactly as above gives
+
+    ‖Π RW‖ ≥ (1/400 − (1/4+16√2)/256²) N^(−13/10)
+                 − 2√2 N^(−7/5).
+
+In both cases (A+R)/2 has least gain at least N^(−13/10)/2000
+for sufficiently large N, proving the least-squares upper bound.
+
+**Matching hard input.** Take ℓ = ceil(N^(2/5)) and normalize
+E^ℓ−F^ℓ to a unit physical v. This consists of the highest and
+lowest weights of degree ℓ. Thus Q(v) = 0 and λ−m² = ℓ. The
+axis formula gives ‖Av‖ = O(N^(−13/10)). Since L⁻¹v = v/λ,
+the same random-term bound gives ‖Rv‖ = O(N^(−13/10)).
+Consequently for a sufficiently small absolute c > 0 the two
+states ±c N^(13/10) ε v/M admit identical noisy answers Q(t)
+at every actual offset t including zero. This proves the lower
+bound for any decoder using these observations.
+
+The same numerical command checks all two-axis block-sum
+eigenvalues, the extreme-weight response, the illustrative low
+projection and direct three-evaluation reconstruction at 5,8,12.
+The reported full gain for this design is scaled by N^(13/10).
+
 ### Reproducing the exact checks
 
 Run `python3 -B checks/verify_sphere_observation.py`. In rational
