@@ -252,6 +252,44 @@ def hidden_factors():
     print("Trace walks through 16, exact d=5,7 determinants and four CRT splits passed")
 
 
+def central_blocks():
+    # X = V^d + V^-d + D, D has the same diagonal list on each block.
+    # Choose D with one spike in each block, consecutive in the clock basis.
+    for d, m in ((2, 2), (3, 3), (4, 2), (5, 5), (8, 2), (9, 3)):
+        n = d*m
+        v = eye(n)[:, list(range(1, n))+[0]]
+        x = diag(*[m*int(j < d)-1 for j in range(n)])+v**d+(v.T)**d
+        indices = [list(range(j, n, d)) for j in range(d)]
+        assert all(x.extract(g, g) == x.extract(indices[0], indices[0]) for g in indices)
+        # The two DFT sums must be nonzero at frequency one.
+        from sympy import Poly, cyclotomic_poly, symbols
+        q = symbols("q")
+        phi = Poly(cyclotomic_poly(n, q), q)
+        assert not Poly(sum(q**i for i in range(d)), q).rem(phi).is_zero
+        assert not Poly(1-q**d, q).rem(phi).is_zero
+        # Cyclically shift the distinguished block.
+        states = []
+        for j in range(d):
+            h = diag(*[d*int(i % d == j)-1 for i in range(n)])
+            assert h*x == x*h and h.trace() == 0
+            states.append(x+h)
+        assert all(z.charpoly() == states[0].charpoly() for z in states)
+        # The diagonal spike interval has one reflection and no
+        # nontrivial translations. Its reflection reverses block labels.
+        fixed = [(s, k) for s in (1, -1) for k in range(n)
+                 if {(s*j+k) % n for j in range(d)} == set(range(d))]
+        assert fixed == [(1, 0), (-1, d-1)]
+        assert len({min(j, d-1-j) for j in range(d)}) == (d+1)//2
+        if d >= 3:
+            # Distinct cyclic shifts of a non-reflection-symmetric pattern.
+            pattern = tuple(2*i-d+1 for i in range(d))
+            rotations = {pattern[j:]+pattern[:j] for j in range(d)}
+            assert len(rotations) == d and pattern[::-1] not in rotations
+            assert len({tuple(sum(p[i]*p[(i+k) % d] for i in range(d))
+                              for k in range(d)) for p in rotations}) == 1
+    print("Central block spectra and orbit counts passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -261,3 +299,4 @@ if __name__ == "__main__":
     symmetry_count()
     hidden_three()
     hidden_factors()
+    central_blocks()
