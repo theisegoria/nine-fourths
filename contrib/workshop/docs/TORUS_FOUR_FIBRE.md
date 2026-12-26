@@ -612,8 +612,9 @@ using the cyclic stencil.
 
 **Scope.** The solver covers every nonzero rational even output
 with finitely many complex odd-shell pairs modulo reciprocal scaling.
-This includes empty fibres. Positive-dimensional normalized fibres
-and zero even output raise ValueError, as do floating-point entries.
+This includes empty fibres. Zero even output is covered separately below.
+Other positive-dimensional normalized fibres and floating-point
+entries raise ValueError.
 An exception leaves reachability undecided. The result decides
 existence and does not list the input lines.
 
@@ -667,3 +668,77 @@ sign at an endpoint. A real scale and a real branch must occur at the
 **same** embedding. The standard checker includes two conjugate roots
 of s²−2 with different positive-root counts, as well as the examples
 above and the rational obstruction with a degree-eight eliminant.
+
+## Every real purely odd target is attained
+
+For the size-four double commutator, every skew-Hermitian odd target
+O has a real stream with **Y = 0**. Thus no search of the zero-even
+fibre is needed. The same real target is of course also attainable
+in the complexification. We do not address arbitrary complex targets
+in this argument.
+
+### Range for a fixed weight-two stream
+
+Take P = X + Z + t iJ. Its output is [X,2Z+6t iJ] since Z commutes
+with J. The second argument ranges over all traceless even matrices
+in the real form. With inner product −tr(AB), the orthogonal
+complement of this range in the odd space consists exactly of
+odd matrices commuting with X, by trace cyclicity and parity.
+
+For X with distinct eigenvalues its complex centralizer consists
+of polynomials of degree at most three in X, by interpolation.
+Odd parity keeps just X and X³. Their real span is the skew-Hermitian
+part. It therefore suffices to choose a simple-spectrum X orthogonal
+to O in both powers, then solve the even linear system.
+
+In the pair coordinates used above let X have coefficients (a,b,c,d)
+and O have coefficients (A,B,C,D,E,F,G,H) in the two odd shells.
+The eight real basis directions are orthogonal of squared norm eight.
+The first orthogonality condition is
+
+    L = Aa+Bb+Cc+Dd = 0.
+
+On this hyperplane the cubic condition reduces to
+
+    K = Aab² + Bba² + Ccd² + Ddc² + Eacd + Fbcd + Gabc + Habd = 0.
+
+Indeed −tr(X³O)/32 equals K − (a²+b²+c²+d²)L by direct expansion.
+
+### Avoiding repeated eigenvalues
+
+Parity and skew-Hermiticity give eigenvalues ±iσ₁, ±iσ₂ with σⱼ
+nonnegative. Directly,
+
+    det X = 16(a²b²+c²d²),
+    tr(X⁴) − tr(X²)²/4 = (σ₁²−σ₂²)²
+      = 16((a²−b²)² + (c²−d²)² + 2(a²+b²)(c²+d²)).
+
+Hence the forbidden set is the union of the four planes obtained
+by setting one of a,b and one of c,d to zero, and the four lines
+a = ±b with c = d = 0 or c = ±d with a = b = 0.
+
+If ker L contains none of those planes, all forbidden intersections
+are at most lines inside a space of dimension at least three.
+Choose a two-plane in ker L avoiding those lines except at zero
+(a generic plane works). On its unit circle K has a zero by continuity
+and oddness. Equivalently one can solve a real homogeneous binary
+cubic there. If L is identically zero simply take (1,2,0,0).
+
+Otherwise the support of L is contained in one coordinate from each
+pair. Permute within the pairs and interchange the pairs as needed,
+renaming the four squarefree cubic coefficients accordingly. These
+permutations preserve the forbidden set and the form of K. For just
+one nonzero coefficient, say A, take (0,0,1,2). For two nonzero
+coefficients write L = Aa + Cc. Set a = 1 and c = −A/C.
+Dividing K by a gives
+
+    A(b²−d²) + c(E+bF)d + Gbc + Hbd = 0.
+
+Choose a positive b large enough that A b² + Gbc has the sign of A.
+The polynomial in d then changes sign between zero and large positive
+d. Both pairs are nonzero and ab is nonzero, so any such root gives
+simple spectrum.
+
+The checker verifies the trace and spectral identities symbolically
+and solves sample even systems by exact linear algebra, checking each
+result with the cyclic stencil.

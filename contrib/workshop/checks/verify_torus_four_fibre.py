@@ -440,6 +440,8 @@ def decide_torus(even, odd):
     if len(even) != 7 or len(odd) != 8 or any(
             sympify(x).is_Rational is not True for x in (*even, *odd)):
         raise ValueError("Expected seven and eight exact rational coordinates")
+    if not any(even):
+        return True, True  # One weight-two stream plus an even correction.
     return _decide_charts(normalized_branches(even), odd)
 
 
@@ -534,13 +536,52 @@ def all_branches():
     assert list(odd) == [80, 96, 180, -48, -96, -12, -8, 48]
     assert decide_torus(even, list(odd)) == (True, True)
     assert decide_torus([-z for z in even], list(-odd)) == (False, True)
-    for values in ([0]*7, [0.1]*7):
+    for values in ([0, 0, 0, 1, 0, 0, 0], [0.1]*7):
         try:
             decide_torus(values, [0]*8)
         except ValueError:
             continue
         raise AssertionError("Unsupported input should not return a decision")
     print("All-branch tests passed")
+
+
+def purely_odd():
+    """Verify the simple-spectrum construction for zero even output."""
+    from sympy import symbols
+    modes = [m for z in (U, V, U*V**2, U**2*V)
+             for m in (z-z.H, I*(z+z.H))]
+    assert Matrix(8, 8, lambda i, j: -trace(modes[i]*modes[j])) == 8*eye(8)
+    a, b, c, d = symbols("a b c d", real=True)
+    x = sum((t*m for t, m in zip((a, b, c, d), modes)), zeros(4))
+    assert (x.det()-16*(a*a*b*b+c*c*d*d)).expand() == 0
+    gap = (a*a-b*b)**2+(c*c-d*d)**2+2*(a*a+b*b)*(c*c+d*d)
+    assert (trace(x**4)-trace(x*x)**2/4-16*gap).expand() == 0
+    cubic = Matrix([a*b*b, b*a*a, c*d*d, d*c*c, a*c*d, b*c*d, a*b*c, a*b*d])
+    linear = Matrix([a, b, c, d, 0, 0, 0, 0])
+    actual = Matrix([-trace(x**3*m)/32 for m in modes])
+    assert (actual-cubic+(a*a+b*b+c*c+d*d)*linear).expand() == zeros(8, 1)
+
+    even = [((m+J*m*J)/2).expand() for m in basis()]
+    even = [even[i] for i in Matrix.hstack(*(coords(m) for m in even)).rref()[1]]
+    assert len(even) == 7
+    cases = [
+        ((1, 2, 0, 0), (0, 0, 0, 0, 1, 2, 3, 4)),
+        ((0, 0, 1, 2), (3, 0, 0, 0, -1, 2, 3, 4)),
+        ((1, 3, -1, 2), (1, 0, 1, 0, 1, 0, 1, 0)),
+        ((1, -1, 1, -1), (1, 1, 1, 1, 0, 0, 0, 0)),
+    ]
+    for values, weights in cases:
+        u = x.subs(dict(zip((a, b, c, d), values)))
+        target = sum((t*m for t, m in zip(weights, modes)), zeros(4))
+        system = Matrix.hstack(*(coords(derivative(u, z)) for z in even))
+        assert system.rank() == 6
+        solution, params = system.gauss_jordan_solve(coords(target))
+        solution = solution.subs(dict.fromkeys(params, 0))
+        stream = u+sum((t*m for t, m in zip(solution, even)), zeros(4))
+        assert direct(stream) == target
+    assert decide_torus([0]*7, range(8)) == (True, True)
+    assert decide_torus([0]*7, [0]*8) == (True, True)
+    print("Purely odd: spectral identities and four exact real inverses passed")
 
 
 def main():
@@ -597,3 +638,4 @@ if __name__ == "__main__":
     quartic()
     all_branches()
     finite_charts()
+    purely_odd()
