@@ -325,6 +325,48 @@ def digit_shifts():
     print("Nine exhaustive digit-shift families passed")
 
 
+def cycle_energy():
+    from collections import Counter
+    from itertools import permutations
+    from math import factorial
+
+    def score(c):
+        total = first = second = 0
+        for v in c:
+            total += v
+            first += total
+            second += total*total
+        assert total == 0
+        return len(c)*second-first*first
+
+    for d in range(3, 11):
+        ramp = tuple(2*i-d+1 for i in range(d))
+        counts = Counter()
+        # Pin the minimum to remove rotations, then account for reversal.
+        for tail in permutations(ramp[1:]):
+            if tail[0] < tail[-1]:
+                counts[score((ramp[0],)+tail)] += d
+        assert sum(counts.values()) == factorial(d)//2
+        mean = Rational(d*d*(d+1)*(d*d-1), 36)
+        assert sum(k*v for k, v in counts.items()) == mean*sum(counts.values())
+        assert len({k % 4 for k in counts}) == 1
+        assert max(counts.values())*(mean+2) >= sum(counts.values())
+        assert max(counts.values()) == (3, 4, 10, 42, 140, 496, 3780, 11970)[d-3]
+        if d == 10:
+            assert counts[2161] == 11970
+
+        # Direct inverse on the constant-orthogonal subspace.
+        shift = eye(d)[:, list(range(1, d))+[0]]
+        inv = (2*eye(d)-shift-shift.T+Matrix.ones(d)/d).inv()
+        for c in (ramp, ramp[::2]+ramp[1::2]):
+            assert d*(Matrix(c).T*inv*Matrix(c))[0] == score(c)
+
+    d = 16
+    denom = d*d*(d+1)*(d*d-1)+72
+    assert (36*factorial(d)+denom-1)//denom == 678679689
+    print("Cycle inverse, score means and exhaustive multiplicities through d=10 passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -336,3 +378,4 @@ if __name__ == "__main__":
     hidden_factors()
     central_blocks()
     digit_shifts()
+    cycle_energy()

@@ -494,6 +494,62 @@ each reversed binary digit is again a translate. Reversal then
 pairs the lists without fixed points since each list has distinct
 entries. This proves the count.
 
+## A factorial bound for the double commutator
+
+For the double commutator at N = dm, d ≥ 3 and m ≥ 2, some
+nonconstant velocity history with fixed energy and spectrum
+admits at least
+
+    ceil(36 d! / (d²(d+1)(d²−1) + 72))
+
+states inequivalent under global unitary symmetries. For example
+N = 32 with d = 16 gives at least **678,679,689**. This counts
+a single energy level by averaging, without locating that level.
+For fixed m the logarithm of the bound is d log d − d + O(log d).
+The estimate uses the sine symbol specifically.
+
+**Energy as a cycle calculation.** Use every permutation c of
+the ramp in the discrete construction above. On these block
+scalars the double commutator acts by the cycle Laplacian
+
+    (Kx)ⱼ = 2xⱼ − xⱼ₋₁ − xⱼ₊₁,
+
+since the clock commutes with the diagonal and the two shift
+conjugations translate it. The added energy is (m/2)cᵀK⁺c,
+where K⁺ inverts K on zero-sum lists. Write Sⱼ = c₀+⋯+cⱼ.
+Then the integer
+
+    B = d Σⱼ Sⱼ² − (Σⱼ Sⱼ)²
+
+equals d cᵀK⁺c. Indeed for Kx = c the differences xⱼ−xⱼ₊₁
+equal Sⱼ up to a common constant fixed by their zero sum.
+Their squared norm is the energy form xᵀKx. Thus equal B
+suffices, even with different cyclic autocorrelations.
+All scores are congruent modulo four since each Sⱼ has fixed
+parity and an integer square modulo four depends only on parity.
+
+**Mean and counting.** For a uniform permutation each entry has
+variance v = (d²−1)/3. Two distinct entries have covariance
+−v/(d−1) by the zero total. Hence the expected square of a sum
+of h entries is h(d−h)v/(d−1). Using B = Σᵢ<ⱼ (Sⱼ−Sᵢ)² gives
+
+    μ = E[B] = v/(d−1) Σₕ₌₁ᵈ⁻¹ h(d−h)²
+      = d²(d+1)(d²−1)/36.
+
+Reversal acts freely and preserves B, leaving M = d!/2 classes.
+Only reversal and identity are possible on these lists by the
+spike argument. If the largest score class contains C of the
+M representatives, the jth smallest score (zero-based, with
+repetition) is at least 4 floor(j/C). Writing M = qC+r with
+0 ≤ r < C, summing gives
+
+    Mμ ≥ 2Cq(q−1)+4qr ≥ 2M(M/C−1),
+
+where the last slack is 2r(1−r/C). Hence C ≥ 2M/(μ+2),
+as claimed. At d = 10 the checker directly finds 11,970
+inequivalent states at B = 2161. The count does not imply
+a lower bound on the cost of finding a single preimage.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -526,3 +582,8 @@ The digit test exhausts nine ordered factorizations, comparing
 every list with the ramp at every lag and counting reversal classes.
 An arbitrary permutation of four distinct entries can already
 change the lag-one correlation.
+For d = 3,…,10 the checker also compares prefix scores with
+direct rational cycle inverses on two permutations per size
+and enumerates all ramp permutations up to rotation and reversal.
+It restores the d rotations per dihedral class when counting
+inequivalent states, and verifies the mean and congruence.
