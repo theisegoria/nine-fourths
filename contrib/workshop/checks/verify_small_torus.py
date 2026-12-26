@@ -261,7 +261,14 @@ def approximation_checks(f, variables, q):
         return all(s.expand(point[k].conjugate()-point[k ^ 1]) == 0 for k in range(8))
 
     smooth = [1+s.I, 1-s.I, -1, -1, 1, 1, -1+2*s.I, -1-2*s.I]
+    third = [-s.I, s.I, 3*s.I, -3*s.I, 4*s.I, -4*s.I, -8*s.I, 8*s.I]
+    for k in range(4):
+        equations = list(f.subs(variables[k], 1)-s.Matrix(third))
+        free = variables[:k] + variables[k+1:]
+        assert list(s.groebner(equations, *free, order="grevlex", domain=s.QQ_I)) == [1]
+
     cases = [
+        (third, {(0, 0)}, 3, (0, -48)),
         (smooth, {(0, 0)}, 1, (s.Rational(8, 3), -s.Rational(4, 3))),
         ([1, 1, 2, 2]+[0]*4, {(0, 1), (0, 2)}, 2, (s.Rational(2, 3), 0)),
         ([1, 1, s.S.Half, s.S.Half]+[0]*4, {(1, 0), (2, 0)}, 2, (s.S.One/12, 0)),
@@ -275,19 +282,23 @@ def approximation_checks(f, variables, q):
             if sums(point) != (0, 0):
                 continue
             found.add((a, b))
-            h = clean(inv*point)
-            k = clean(-inv*at(h))
-            cross = clean(at(h+k)-at(h)-at(k))
-            ell = clean(-inv*cross)
-            assert all(paired(z) and sums(z) == (0, 0) for z in (h, k, ell))
-            path = one + t*h + t**2*k + t**3*ell
+            terms = [s.zeros(8, 1), clean(inv*point)]
+            for n in range(2, order+2):
+                # Coefficient of t^n by ordered shell convolution.
+                coeff_n = s.zeros(8, 1)
+                for j in range(1, n):
+                    coeff_n += at(terms[j][:4, :].col_join(terms[n-j][4:, :]))
+                terms.append(clean(-inv*coeff_n))
+                assert sums(coeff_n) == (coeff if n == order+1 else (0, 0))
+            assert all(paired(z) and sums(z) == (0, 0) for z in terms)
+            path = one + sum((t**j*z for j, z in enumerate(terms)), s.zeros(8, 1))
             residual = clean(at(path)-t*point)
             for j in range(1, order+1):
                 assert residual.applyfunc(lambda z: z.coeff(t, j)) == s.zeros(8, 1)
             lead = residual.applyfunc(lambda z: z.coeff(t, order+1))
             assert proj*lead == s.zeros(8, 1) and sums(lead) == coeff
         assert found == expected
-    print("All 27 character tests and five bounded-input expansions passed")
+    print("36 character tests, six expansions and four extra unit ideals passed")
 
 
 def axial_status(r):

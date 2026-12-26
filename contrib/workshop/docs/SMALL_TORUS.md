@@ -572,3 +572,88 @@ and t² N B for m = 2, with remainder O(|t|ᵐ⁺¹). The norm of this
 projection bounds the error below. Every allowed base direction in
 each row gives the same nonzero leading norm. Using |t| ≥ 8/R²
 therefore proves the matching lower bound on every such subsequence.
+
+## Finite rule for every missed limit target at size three
+
+Fix either the complex problem or the real form. Assume T belongs
+to the closure of the corresponding image but is **not attained**
+in that problem. Keep the norm and notation of the preceding section.
+For each character change taking T to Z in L, compute the following
+vectors. In a vector d write x(d), y(d) for its two blocks.
+
+    d₁ = GZ
+    bₙ = sum over j = 1,…,n−1 of F(x(dⱼ), y(dₙ₋ⱼ))
+    dₙ = −G bₙ       (n ≥ 2).
+
+Stop at the first n with N bₙ nonzero. Record m = n−1 and
+c = ‖N bₙ‖. This always stops by **n = 20** under the stated
+hypotheses. Select the largest m across the eligible characters and
+then the smallest c at that order. The sharp equivalent is
+
+    E_T(R) ∼ c (8/R²)ᵐ.
+
+This is a bound on the number of coefficient steps per character.
+It neither asserts that all orders occur nor replaces the initial
+test of nonattainment. With algebraic data these steps use exact field
+operations and comparisons of squared norms.
+
+**Analytic branch.** In the mean-one chart solve the six equations
+
+    Jd + Π F(d) = t Z,     d in L.
+
+Here F(d) abbreviates F(x(d),y(d)). The analytic implicit function
+theorem gives a unique small solution d(t) through zero, since J on
+L is invertible. Its Taylor coefficients are exactly the recurrence.
+For real-form data the solution preserves the real structure at real t
+by uniqueness. The normal residual N F(d(t)) cannot vanish identically:
+otherwise every small positive t gives an exact preimage after undoing
+the character and scaling by 1/√t. This also excludes identical
+vanishing on the complexified branch in the real problem.
+
+**Finite bound.** Work over C, including for the complexification of
+the real calculation. On P³ × P³ the condition Π F ∈ span(Z) is five
+independent linear conditions on the projected output, each pulling
+back to a form of bidegree (1,1). At (e,e) their differentials have
+rank five. In the mean-one chart their common zero set is exactly
+the smooth curve above with local coordinate t, since Z ≠ 0.
+Choose one linear functional of N F detecting the first nonzero
+coefficient on this curve. Its vanishing is a sixth (1,1) equation.
+The point is isolated in this intersection, of local multiplicity n:
+in the curve coordinate the last equation is tⁿ times a unit.
+
+For clarity, the local bound does not require the entire intersection
+to be finite. Perturb all six hyperplanes in the Segre embedding to
+general ones. Locally the first five equations still solve for five
+coordinates analytically in terms of t and the perturbation parameters.
+On a small circle about zero the sixth restricted equation stays close
+to the original nonvanishing boundary values. Rouché's theorem gives
+n roots inside counted with multiplicity. The general global intersection
+has length 20 by the Segre degree calculation above, so n ≤ 20.
+
+**Sharpness.** For the upper bound take the selected branch d(t)
+and the same feasible positive t as before. Its full residual after
+rescaling is N F(d(t))/t. For the lower bound pass along minimizers
+to a limiting base pair, as before. In its chart the actual displacement
+d satisfies
+
+    Jd + Π F(d) = t Z + t Π ε.
+
+The local analytic inverse has bounded derivative, so
+‖d−d(t)‖ = O(|t| ‖ε‖). Both displacements are O(|t|). Bilinearity
+therefore gives N ε = N F(d(t))/t + O(|t| ‖ε‖).
+Thus (1 + O(|t|)) ‖ε‖ bounds the branch residual norm from above.
+The constraint |t| ≥ 8/R² gives the asserted lower bound: smaller
+orders decay more slowly and at the selected order no branch has
+a smaller constant. This handles ties and arbitrary tangential errors.
+
+**A third rate.** For T = (−i,i,3i,−3i,4i,−4i,−8i,8i), only the
+identity character gives block sums zero. All four complex input
+charts have unit ideal. The recurrence gives σ(b₂) = σ(b₃) = (0,0)
+and σ(b₄) = (0,−48), hence c = 24. For both problems
+
+    E_T(R) ∼ 12288 R⁻⁶.
+
+The default script checks these eliminations, the character tests,
+and the leading coefficients both by convolution and by direct
+substitution of truncated paths. The general stopping bound and
+minimization argument are written proofs.
