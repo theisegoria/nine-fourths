@@ -292,6 +292,70 @@ earlier zeros, so the sum is RY. The checks recover W and −W from
 (Y,A) and (Y,−A) respectively at sizes 4–6. They also require
 rejection of the singular zero pair and of (Y,2A) at these witnesses.
 
+### A global error certificate for bounded observation noise
+
+Run `python3 -B checks/sphere_error_bound.py` with SymPy.
+For N ≥ 5, `certify(y, acc, dy, da)` accepts traceless Gaussian
+rational measurements and nonnegative rational absolute error limits
+on velocity and acceleration. It returns an estimate and a radius
+containing **every** compatible state, or None if inconclusive.
+The test requires neither an a priori state bound nor a local choice
+of inverse. It cannot establish that the noise box contains valid
+data. The estimate itself need not be physical.
+
+Use the rational ladder coordinates above. Drop the last diagonal
+entry and set |z|₁ = |Re z| + |Im z|. Use the maximum of |·|₁ over
+retained entries for both errors and radius. This scalar size is
+submultiplicative. To convert radius r to a Frobenius bound in the
+orthonormal basis, multiply by
+
+    sqrt(Σ over i,j of Gᵢ/Gⱼ − 1 + (N−1)²).
+
+Indeed the physical matrix is G^(1/2) X G^(−1/2) and the omitted
+diagonal error has size at most (N−1)r. Conversely an orthonormal
+Frobenius input bound ε implies a coordinate limit
+ε sqrt(2 max Gᵢ / min Gᵢ). Round input limits upward.
+
+**Proof.** Use the three scalar rows of the conservation system.
+Omit the acceleration entries (0,0), (0,1), (1,0) with zero-based
+indices to obtain a square measured system M x = b. For exact data
+these entries are redundant by pairing with Z and the two ladder
+operators. With noise we simply discard those equations.
+
+Let u,a be the measured coordinate columns, R the matrix of L⁻¹,
+T the symmetric Gram matrix of tr(XZ) in the traceless basis,
+and δ,η the two input limits. Write s(B) for the sum of all scalar
+sizes of B. Construct nonnegative columns d,e bounding the row sums
+of the matrix perturbation and the coordinate sizes of the right
+hand side perturbation, respectively.
+
+* For a retained acceleration row i use dᵢ = δ Σⱼₖ |J(Hⱼ)ᵢₖ|₁
+  with coordinate basis Hⱼ, and eᵢ = η. This uses linearity in Y.
+* For the last three rows take d entries δ s(T), δ s(RᵀT), η s(T).
+  The corresponding e entries are 0, 0, 2δ s(Tu) + δ² s(T)
+  by expanding the change in −uᵀTu.
+
+For invertible M put B = |M⁻¹|₁ entrywise, x = M⁻¹ b and
+q = max(Bd). For any compatible true state w, subtract the measured
+equation from the true equation and multiply by M⁻¹. Then
+
+    ‖w−x‖ ≤ max(Be) + q ‖w‖.
+
+Thus if q < 1 the reported radius is
+(max(Be) + q ‖x‖)/(1−q). Singular M or q ≥ 1 gives no certificate.
+The proof works at any size where the test passes. It gives no
+uniform robustness near steady states. Indeed W and −W scaled by t
+have identical velocities and acceleration separation O(t³) despite
+state separation of order t, precluding a uniform inverse Lipschitz
+constant even on generic states approaching zero.
+
+**Checks.** At N = 5,6 the script generates physical states and
+tests velocity noise alone, acceleration noise alone and both
+together. It verifies both norms by exact inequalities before
+printing rounded coordinate errors and bounds. Zero noise gives
+the exact state. Zero measurements and boxes reaching the zero
+pair give no certificate at the tested examples.
+
 ### Independent quadratic check at sizes five through nine
 
 At each witness J(Y) has nullity three, the minimum permitted by
