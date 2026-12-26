@@ -550,6 +550,56 @@ as claimed. At d = 10 the checker directly finds 11,970
 inequivalent states at B = 2161. The count does not imply
 a lower bound on the cost of finding a single preimage.
 
+## An explicit double-commutator level at N = 32
+
+With d = 16 and m = 2 the ramp construction gives exactly
+**5,584,272,800** inequivalent states at B = 16384 within that
+family. This is a computer-assisted lower bound for the full
+problem. The added energy is mB/(2d) = 1024. The base diagonal
+has sixteen +1 entries followed by sixteen −1 entries, so half
+the sum of squared deviations of its 32 prefix sums from their
+mean 8 is 344. The shift term 2V¹⁶ has weight 4 and contributes
+16. Thus the common energy in the unnormalized trace convention
+is **1384**.
+
+Run the optional integer certificate from the Workshop root
+in a fresh temporary directory for the executable.
+
+    out=$(mktemp -d)
+    c++ -O3 -std=c++17 checks/torus_cycle_count.cpp -o "$out/count"
+    "$out/count"
+    rm "$out/count"
+    rmdir "$out"
+
+The columns give d, B and the count after reversal. The last
+line should read `16 16384 5584272800`.
+
+**Counting algorithm.** Enumerate all possible pairs (a,b) of
+prefix sum and prefix square sum, so db = B+a². Since the last
+prefix is zero, Cauchy gives a² ≤ (d−1)b and hence a² ≤ (d−1)B.
+Exactly d/2 prefixes are odd for these even lengths, giving
+b ≡ d/2 modulo four.
+
+Choose the set of entries in the first half, requiring the minimum
+to occur there. Rotation by half the length bijects these lists
+with the omitted ones at the same score. Store the frequencies
+of moment pairs for all first-half orders, including the midpoint
+prefix. Enumerate the second half backwards, omitting its last
+partial sum to avoid duplicating the midpoint. These partial sums
+are negatives of the missing prefixes, apart from the final zero.
+Thus for a backwards pair (u,v) look up (a+u,b−v) in the first
+table. Double the total for the half rotation, then divide by two
+for the free reversal action. No other rotations are quotiented.
+
+At these sizes each prefix is bounded by the sum of all positive
+entries, at most 64. Each half contributes at most 512 in absolute
+first moment. The table uses at most 1025 × 16385 integer slots,
+with frequencies at most 8! and total count at most 16! in signed
+64-bit arithmetic. For even d through 10 the checker independently
+enumerates lists with the minimum pinned first and sums squared
+interval sums, restoring rotations. This includes the earlier
+B = 2161 example.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
