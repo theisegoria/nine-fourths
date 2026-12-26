@@ -121,6 +121,85 @@ def cartesian():
             assert comm(p, w).expand() == I*o*c*o.T
 
 
+def two_spins(n):
+    """Exact real ladder checks using the unnormalized Hilbert-Schmidt norm."""
+    from sympy import sqrt
+    z = diag(*(j-Rational(n-1, 2) for j in range(n)))
+    up = zeros(n)
+    for j in range(n-1):
+        up[j+1, j] = sqrt((j+1)*(n-1-j))
+    x, y = (up+up.T)/2, (up-up.T)/(2*I)
+
+    def br(a, b):
+        return (I*comm(a, b)).expand()
+
+    def lap(a):
+        return sum((comm(j, comm(j, a)) for j in (x, y, z)), zeros(n)).expand()
+
+    def norm2(a):
+        return (a.H*a).trace().expand()
+
+    def linear(pair, potentials):
+        return sum((br(j, h/2-p) for j, h, p in zip((x, y), pair, potentials)),
+                   zeros(n)).expand()
+
+    def field(pair, potentials):
+        return sum((br(j/2+p, j+h) for j, h, p in zip((x, y), pair, potentials)),
+                   zeros(n)).expand()
+
+    # Highest magnetic weights attain the worst bound at degree two.
+    for ell in range(2, n):
+        lam = ell*(ell+1)
+        beta = Rational(1, 2)-Rational(1, lam)
+        target = up**ell+(up.T)**ell
+        assert lap(target) == lam*target
+        h = -br(z, target)/(ell**2*beta)
+        assert lap(h) == lam*h
+        assert br(z/2+h/lam, z+h) == target
+        pair = [-br(j, target)/(ell*beta) for j in (x, y)]
+        pots = [p/lam for p in pair]
+        assert linear(pair, pots) == field(pair, pots) == target
+        assert sum(map(norm2, pair)) == norm2(target)/(ell*beta**2)
+        if ell == 2:
+            assert sum(map(norm2, pair)) == 9*norm2(target)/2
+
+    if n != 5:
+        return
+
+    # Construct a right inverse independently by dense exact linear algebra.
+    cols = lambda a: a.reshape(n*n, 1)
+    units = [eye(n*n)[:, k].reshape(n, n) for k in range(n*n)]
+    lapmat = Matrix.hstack(*(cols(lap(u)) for u in units))
+    proj = eye(n*n)-cols(eye(n))*cols(eye(n)).H/n
+    for j in (x, y, z):
+        proj -= cols(j)*cols(j).H/norm2(j)
+    assert proj.rank() == n*n-4
+    low = eye(n*n)-proj
+    inverse = (lapmat+low).inv()*proj
+    operators = [Matrix.hstack(*(cols(br(j, u)) for u in units)) for j in (x, y)]
+    mat = Matrix.hstack(*(a*(proj/2-inverse) for a in operators))
+    gram = (mat*mat.H).applyfunc(lambda a: a.expand())
+    right = mat.H*(gram+low).inv()*proj
+    assert (mat*right-proj).expand() == zeros(n*n)
+    assert gram.rank() == n*n-4
+
+    target = (up**2+(up.T)**2+up**3+(up.T)**3)/10000
+
+    def lift(t):
+        vec = (right*cols(t)).expand()
+        pair = [vec[k:k+n*n, :].reshape(n, n) for k in (0, n*n)]
+        pots = [(inverse*cols(h)).reshape(n, n).expand() for h in pair]
+        assert all(h == h.H and lap(p) == h for h, p in zip(pair, pots))
+        assert linear(pair, pots) == t
+        return pair, pots
+
+    assert norm2(target) < Rational(1, 144)
+    first = field(*lift(target))-target
+    second = field(*lift(target-first))-target
+    assert 0 < norm2(second) < norm2(first) < norm2(target)
+    print("Size five: exact two-spin right inverse and mixed residual decrease passed")
+
+
 def spin_four():
     from sympy import sqrt, symbols, factor, solve
     z = diag(-3, -1, 1, 3)/2
@@ -188,6 +267,7 @@ if __name__ == "__main__":
     print("N family t low high-at-zero full")
     for size in range(2, 9):
         check(size)
+        two_spins(size)
         if size >= 3:
             check(size, planar=True)
     check(3, planar=True, t=Rational(1, 2))

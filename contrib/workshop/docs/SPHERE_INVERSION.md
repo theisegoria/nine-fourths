@@ -273,6 +273,90 @@ and checks the original commutator in the ladder basis. It also checks
 a scale at which the scalar equation has no real root. The argument
 does not assert that arbitrary scales work or decide sizes above four.
 
+## All sizes: one harmonic or two evaluations
+
+For every size, a reduced real target in any one harmonic degree is
+attained by a single evaluation. For an arbitrary reduced real target
+**two evaluations suffice in sum**, with prescribed perpendicular spin
+directions. Their spin amplitudes can be fixed uniformly on a target
+ball. The second statement leaves open whether one evaluation always
+suffices above size four.
+
+Use Hermitian **vorticity** coordinates: write W = iX and Q(W) = i q(X),
+so q(X) = {L⁻¹X,X} with the bracket above. Let H denote the traceless
+spin complement, and take unnormalized Hilbert–Schmidt norms throughout,
+using the square sum on pairs. In particular a spin matrix is not
+normalized to unit matrix norm. The standard Clebsch–Gordan decomposition
+for spin (N−1)/2 times its dual gives one copy of each degree ℓ from
+0 to N−1. On H the degrees start at 2, with L eigenvalues λ = ℓ(ℓ+1).
+For a unit axis n put Z = n·S and Jₙ = {Z,·}. On degree ℓ the
+skew-adjoint Jₙ has complex weights im for integers −ℓ ≤ m ≤ ℓ,
+each once. These conventions agree with the ladder formula above.
+
+### One degree
+
+Given a target T in degree ℓ ≥ 2, choose a unit zonal vector in that
+degree for the vertical axis. Rotate it to axis n and pair with T.
+This real continuous function on the sphere is well defined because
+the stabilizer fixes the zonal line pointwise. It has mean zero since
+the averaged vector is rotation invariant in a nontrivial irreducible.
+Choose a zero. Then T is orthogonal to ker Jₙ within the degree.
+For any s > 0 solve
+
+    s β Jₙ h = T,       β = 1/2 − 1/λ,
+
+taking h orthogonal to the kernel. This gives ‖h‖ ≤ ‖T‖/(sβ) and
+q(sZ+h) = T exactly: the self-bracket of h vanishes since L⁻¹h = h/λ.
+The same remains true after adding a zonal vector of this degree to h.
+
+### A bounded two-evaluation construction
+
+Let S₁,S₂,S₃ be spins about an orthonormal frame. For T in H and
+s > 0 with s² ≥ 12‖T‖, there exist h₁,h₂ in H such that
+
+    q(sS₁+h₁) + q(sS₂+h₂) = T,
+    ‖(h₁,h₂)‖ ≤ 3√2 ‖T‖/s.
+
+In particular, spin directions and amplitudes are set before solving
+for the corrections. For N = 2 the assertion is trivial. For N ≥ 3
+let A = I/2 − L⁻¹ on H and write Jⱼ for the three spin actions.
+The left side is s D h + B(h), where
+
+    D h = J₁ A h₁ + J₂ A h₂,       B(h) = q(h₁) + q(h₂).
+
+Both terms lie in H by spin invariance and the angular momentum
+constraints. On degree ℓ and magnetic weight m about axis three,
+
+    D D* = A² (L + J₃²) = β²(λ − m²) I.
+
+Indeed A commutes with the actions, and L = −Σ Jⱼ². The least
+eigenvalue is 2/9, attained for ℓ = 2, |m| = 2, since β increases
+and λ − m² ≥ ℓ. Thus R = D* (D D*)⁻¹ is a right inverse with
+sharp operator norm a = 3/√2. The formula also specifies its action
+using only harmonic multipliers and spin actions.
+
+By ‖L⁻¹‖ ≤ 1/6 on H and the elementary product bound for the
+Hilbert–Schmidt norm, ‖B(h)‖ ≤ ‖h‖²/3. Expanding differences and
+using Cauchy–Schwarz across the pair gives
+
+    ‖B(h) − B(k)‖ ≤ (‖h‖ + ‖k‖) ‖h−k‖ / 3.
+
+Iterate h ↦ R(T−B(h))/s from zero. On the closed ball of radius
+ρ = 2a‖T‖/s the Lipschitz bound is 2aρ/(3s) = 6‖T‖/s² ≤ 1/2.
+The first iterate has norm at most ρ/2, hence the ball maps to itself.
+Contraction gives the claimed exact solution. After j iterations
+the distance to this fixed point is at most 2^(−j)ρ. This is an
+iteration estimate, with no assertion of finite exact termination,
+uniqueness outside the chosen right-inverse construction, or a cost
+bound for the harmonic transforms. The two inputs generally differ.
+Adding the two outputs does not implement a single field evaluation.
+
+The checker tests both constructions on highest weights through size
+eight. At size five it independently builds the full linear operator
+on matrix units, checks the right-inverse identity on the entire
+21-dimensional complement and verifies two strictly decreasing nonzero
+residuals for a mixed degree-two and degree-three target.
+
 ## Reproduction
 
 Run `python3 checks/verify_sphere_inversion.py` at the Workshop root.
