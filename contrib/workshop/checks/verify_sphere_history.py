@@ -371,10 +371,12 @@ def check_diagonal_gaps():
         m[:, j] = Matrix([1]*8)
         return m.det(method="domain-ge")
 
-    for j in (2, 3):
-        gap = (numerator(j+2)-numerator(j)).as_poly(t)
-        assert gap.degree() == 13 and min(gap.all_coeffs()) > 0
-    print("Both diagonal gaps passed for r >= 16")
+    values = [numerator(j) for j in range(8)]
+    order = (0, 1, 2, 3, 4, 7, 5, 6)
+    for i, j in zip(order, order[1:]):
+        gap = (values[j]-values[i]).as_poly(t)
+        assert gap.degree() in (12, 13) and min(gap.all_coeffs()) > 0
+    print("Seven ordered diagonal gaps passed for r >= 16")
 
 
 def check_recovery(m, a, b, lam, p, q):
@@ -427,6 +429,35 @@ def check_recovery(m, a, b, lam, p, q):
     assert [h.subs(real) for h in coeffs] == direct[4::2]
 
 
+def check_weak(m, group, a, b, lam):
+    """Compare the four limiting columns with scaled block determinants."""
+    scales = symbols("h1 h3 h5 h7")
+    block = m.extract(group, group)
+    for i, j in product(range(8), repeat=2):
+        if i != j and block[i, j] != 0:
+            block[i, j] *= scales[i % 4+j % 4]
+    p = block.charpoly(lam).as_expr().expand()
+    q = block[1:, 1:].charpoly(lam).as_expr().expand()
+    d = [block[i, i] for i in (0, 4, 1, 5, 2, 6, 3, 7)]
+    assert d[6] < d[5] < d[7] < d[4] < d[3] < d[2] < d[1] < d[0] < 0
+    bridge = m[0, -1]*m[-1, 0]
+    rows = []
+    for point in d[2:6]:
+        row = []
+        for i, j, powers in ((1, 0, (1, 2, 1, 0)), (0, 1, (0, 1, 2, 1)),
+                             (1, 1, (1, 1, 1, 1)), (1, 2, (1, 0, 3, 2))):
+            def column(poly):
+                term = poly.coeff(a, i).coeff(b, j).as_poly(*scales)
+                assert all(all(k >= v for k, v in zip(mon, powers))
+                           for mon, coeff in term.terms() if coeff)
+                base = poly.subs(dict.fromkeys(scales, 0))
+                return (term.coeff_monomial(powers).subs(lam, point) *
+                        base.subs(lam, -point))
+            row.append(column(p)+bridge*column(q))
+        rows.append(row)
+    assert Matrix(rows).det() != 0
+
+
 def check_blocks(xmat, a, b, scale):
     """Check unit amplitudes or force A=C by scaling mode seven."""
     r = xmat.rows-1
@@ -457,6 +488,7 @@ def check_blocks(xmat, a, b, scale):
     assert qy.as_poly(lam).degree() == 3
     check_recovery(m, a, b, lam, p, q)
     if scale == 1:
+        check_weak(m, group, a, b, lam)
         return
     assert px.coeff(lam, 4) == pz.coeff(lam, 4) != 0
     assert (pz-px-pw).as_poly(lam).degree() == 3

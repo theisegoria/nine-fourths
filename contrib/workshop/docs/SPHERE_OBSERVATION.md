@@ -1357,3 +1357,77 @@ above, and both choices realize the same spectrum by the bridge
 formula. Thus the two-class bound is attained whenever either
 invariant is nonreal. This test does not settle the maximum over
 all sizes and amplitudes.
+
+### Uniform phase recovery for small modes at every N ≥ 17
+
+Fix the same width-eight diagonal and any fixed c ≠ 0. There is
+an ε > 0 such that **every** choice of four mode multipliers in
+(0,ε) gives phase recovery up to simultaneous conjugation for
+every reference phase. No lower bound on their ratios is needed.
+The threshold may depend on N and c. This argument supplies no
+numerical threshold or uniform conditioning as a mode vanishes.
+
+Label the group diagonal values by Dⱼ = −λ(Uⱼ−1) as above.
+All are negative since the sign-conjugated principal block has
+positive definite matrix with nonpositive off-diagonal entries.
+Indeed the solution U to the positive right hand side minimizes
+the corresponding quadratic energy, so replacing it by |U| rules
+out negative entries. The row equations then give Uⱼ > 1 since
+the diagonal coefficients are strictly below λ. Moreover
+
+    D₀ > D₁ > D₂ > D₃ > D₄ > D₇ > D₅ > D₆.
+
+The checker verifies all seven ordered Cramer numerator
+differences by positive coefficients in r−16 as above.
+
+**Four measurements.** Evaluate the reduced bridge polynomial
+at D₂,…,D₅. Treat x,y,z,w as independent in [−1,1]. Divide each
+column of the measurement Jacobian by its positive mode monomial.
+For x,y,z use the three monomials listed above, and for w use
+w₁ w₅³ w₇² (the six-cycle with matchings 021 and 210).
+These divisions are exact polynomial cancellations. Each
+phase-dependent term in a block uses the indicated cycle, with
+any extra transpositions supplying additional mode factors.
+Thus the normalized Jacobian extends continuously to zero
+multipliers, uniformly on the cube.
+
+At zero write P₀(T) = ∏ⱼ(T−Dⱼ) and Q₀(T) = P₀(T)/(T−D₀).
+At each evaluation point T both vanish. In the product rule
+only derivatives on the unreflected side survive. Divide each
+row by P₀(−T)(T−D₆)(T−D₇), which is nonzero by
+the strict ordering and negativity. Up to nonzero column factors
+the resulting columns are evaluations of
+
+    x    (T−D₄)(T−D₅)
+    z    α(T−D₃)(T−D₄) + β(T−D₂)(T−D₅)
+    w    1
+    y    (T−D₅)(T−D₀ + c²/(−T−D₀)) + γ(T−D₁)(T−D₄).
+
+Indeed each cycle leaves the diagonal factors on its unused
+vertices. Both z rectangles have the same sign so α,β > 0.
+Of the two y rectangles (relative weight γ > 0), only the one
+leaving vertices 0 and 5 unused among 0,…,5 survives deletion of 0. Its weight
+is unchanged and Q₀(−T)/P₀(−T) gives the displayed fraction.
+
+The first three span all quadratics of degree at most two.
+The ratio of linear to leading coefficient for z differs from
+that for x since both D₃+D₄ and D₂+D₅ exceed D₄+D₅.
+The last column has a genuine pole at −D₀ because c ≠ 0 and
+D₅ < 0. Agreement with a quadratic at four distinct points
+would give a polynomial of degree at most three with four roots
+after clearing the denominator, contradicting that pole.
+Thus the limiting matrix is invertible.
+
+**Global step.** For two cube points integrate the normalized
+Jacobian along the segment joining them. This average stays
+arbitrarily close to the same invertible matrix for sufficiently
+small multipliers by uniform convergence, so is invertible too.
+Multiplying it by the diagonal matrix of mode monomials and then
+the difference of cube points gives the measurement difference.
+Hence equal spectra force all four coordinates equal. The earlier
+conjugation argument finishes the proof.
+
+As a regression check, check_weak introduces independent formal scales
+in the actual block matrices and extracts the leading Laurent
+columns at orders four and six for N = 17,…,22. It checks the monomial
+factors before testing the limiting determinant.
