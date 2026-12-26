@@ -415,6 +415,43 @@ def centred_energy():
     print("Centred prime ranks through 31 and opposite six-block collisions passed")
 
 
+def higher_correlations():
+    from itertools import permutations, product
+    from math import prod
+
+    def statistic(x, *lags):
+        return sum(v*prod(x[(j+k) % len(x)] for k in lags)
+                   for j, v in enumerate(x))
+
+    def pairs(x):
+        return tuple(statistic(x, k) for k in range(len(x)))
+
+    def anchored(x):
+        j = x.index(1)
+        return x[j:]+x[:j]
+
+    for b in range(2, 33):
+        first = tuple(2**j for j in range(2*b))
+        second = tuple(v for j in reversed(range(b)) for v in first[2*j:2*j+2])
+        c, z = (x+tuple(-v for v in x) for x in (first, second))
+        assert sorted(c) == sorted(z) and pairs(c) == pairs(z)
+        assert anchored(z) not in (c, anchored(c[::-1]))
+        if b == 2:
+            assert [statistic(x, 0, 0, 1) for x in (c, z)] == [68, 1988]
+
+    c = (1, 2, 4, 8, -1, -2, -4, -8)
+    target = pairs(c)
+    classes = {(1,)+p for p in permutations(c[1:]) if pairs((1,)+p) == target}
+    assert len(classes) == 4
+    fourth = set()
+    for x in classes:
+        assert anchored(x[::-1]) in classes and anchored(x[::-1]) != x
+        assert all(statistic(x, *t) == 0 for t in product(range(8), repeat=2))
+        fourth.add(tuple(statistic(x, *t) for t in product(range(8), repeat=3)))
+    assert len(fourth) == 4
+    print("Four fourth-order classes at eight blocks and 31 pair reversals passed")
+
+
 def reduction_support():
     from math import gcd
     from sympy import isprime, primerange
@@ -584,5 +621,6 @@ if __name__ == "__main__":
     digit_shifts()
     cycle_energy()
     centred_energy()
+    higher_correlations()
     reduction_support()
     centred_classification()

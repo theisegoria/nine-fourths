@@ -947,6 +947,74 @@ b = 3 and rows 0,1,2,3,4,10,12,13,14 of this augmented matrix.
 The determinant modulo 1009 is 868. These cover the two cases
 with b positive omitted by the prime selection.
 
+## When third and fourth correlations distinguish block lists
+
+The preceding decoder stops at autocorrelation. To ask what extra
+information can fix the cyclic ordering, consider exact additional
+measurements on a real list c,
+
+    Tₗ(t₁,…,tₗ₋₁) = Σⱼ cⱼ cⱼ₊ₜ₁ ⋯ cⱼ₊ₜₗ₋₁
+
+with indices modulo d. All are invariant under rotation, so they
+can never separate the d rotated ramp states above. These are
+proposed block statistics, with no assumption of access from the
+velocity data alone.
+
+**A sharp fourth-order threshold on a class of lists.** Let d be
+a power of two at least eight. Among nonzero rational lists with
+cⱼ₊₍d/2₎ = −cⱼ, the pair T₂,T₄ determines the list up to rotation.
+Even knowing the multiset and T₂,T₃ can leave two lists unrelated
+by rotation or reflection at every such size. In fact all odd
+orders vanish by pairing opposite positions. The sign condition
+can itself be detected by T₂ since twice T₂(0) plus twice T₂(d/2)
+is the sum of squared opposite-entry sums.
+
+**Proof of recovery.** Write X(r) = Σⱼ cⱼ ζ^(jr). Even frequencies
+vanish and every odd frequency is present. Indeed at an odd
+frequency X is twice the polynomial of the first half evaluated at
+a primitive dth root. A nonzero rational polynomial of degree below
+d/2 cannot vanish there since the cyclotomic polynomial is x^(d/2)+1.
+
+Fourier transformation in all lags of Tₗ gives the product of the
+X values at those frequencies and at the negative of their sum,
+by changing each shifted summation index independently. Equal T₂
+therefore gives equal magnitudes. Write u(r) for the second transform
+divided by the first at odd r. Reality gives u(−r) = u(r)⁻¹.
+Equal T₄ at Fourier indices (1,1,r) gives
+
+    u(r+2) = u(1)² u(r).
+
+Starting at one this yields u(r) = u(1)^r on positive odd indices,
+and going around the cycle gives u(1)^d = 1. This is precisely a
+rotation by Fourier inversion. Only that slice of the transformed
+fourth correlation was needed. The ratio argument also works at
+any even size with precisely the odd frequencies present.
+
+**Counterexamples through order three.** Write d = 4b with b ≥ 2.
+Use the positive half 1,2,4,8,…,2^(2b−1) followed by its negative.
+For the second list reverse the order of the b consecutive pairs
+in the positive half, retaining order within pairs, then append
+the new negative half. The first polynomial factors as
+
+    (1−x^(2b))(1+2x) B(x²),     B(y) = Σ_{j=0}^{b−1} 4^j y^j.
+
+The second replaces B(y) by y^(b−1) B(1/y), preserving magnitudes
+on the unit circle and thus T₂. The positive run has a unique start.
+Aligning it rules out rotation since the pair orders differ, and
+reflection would reverse order within pairs. In particular at d = 8
+the lists starting with (1,2,4,8) and (4,8,1,2) give T₄(0,0,1)
+equal to 68 and 1988 respectively.
+
+In the identical-block construction at N = dm with m ≥ 2, all
+rotations of these two lists give at least 2d inequivalent states
+for each symbol with common spectrum, energy, nonconstant velocity
+history and block statistics through order three. Indeed only
+identity and reversal can act on the lists there. Neither list has
+a reflection symmetry since its entries are distinct. At d = 8
+the checker exhausts the multiset and finds exactly four rotation
+classes with this T₂, paired by reflection. Including rotations
+gives 16 classes modulo reversal in this fixed list family.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -1005,3 +1073,6 @@ and the inverse of the cycle Laplacian on zero-sum vectors. It
 reconstructs all lag differences with the integer system, checks
 them against direct correlation sums and verifies that deleting
 the final moment leaves a one-dimensional kernel.
+The higher-order check enumerates 7! orderings anchored at one,
+compares all fourth correlations on the four surviving classes
+and tests the factored construction for b = 2,…,32.
