@@ -203,8 +203,7 @@ def relations(modes):
     return constraints
 
 
-def first_cycle(modes, weights):
-    """Shortest closed walk with nonzero signed weight, using BFS from each left vertex."""
+def weighted_graph(modes, weights):
     width = max(modes)+1
     graph = [[] for _ in range(2*width)]
     for k, weight in zip(modes, weights):
@@ -212,6 +211,13 @@ def first_cycle(modes, weights):
             right = width+k-j
             graph[j].append((right, weight))
             graph[right].append((j, -weight))
+    return graph
+
+
+def first_cycle(modes, weights):
+    """Shortest closed walk with nonzero signed weight, using BFS from each left vertex."""
+    graph = weighted_graph(modes, weights)
+    width = len(graph)//2
     best = 2*width+1
     for root in range(width):
         depth, total, queue = {root: 0}, {root: 0}, [root]
@@ -226,6 +232,22 @@ def first_cycle(modes, weights):
     return best
 
 
+def first_harmonics(modes, vector):
+    """Return first detecting order and absolute harmonics by exact walk propagation."""
+    graph = weighted_graph(modes, vector)
+    width = len(graph)//2
+    scale = sum(v*v for v in vector)
+    walks = {(j, j, 0) for j in range(width)}
+    for degree in range(1, 2*width+1):
+        walks = {(root, y, total+weight) for root, x, total in walks
+                 for y, weight in graph[x]}
+        values = {abs(total) for root, x, total in walks if root == x and total}
+        if values:
+            assert all(w % scale == 0 for w in values)
+            return degree, {w//scale for w in values}
+    raise AssertionError("expected a nonzero cycle")
+
+
 def check_one_relation():
     count = 0
     for length in range(3, 7):
@@ -237,12 +259,20 @@ def check_one_relation():
             degree = first_cycle(modes, vector)
             assert gcd(*vector) == 1
             assert sum(map(abs, vector)) <= degree < 2*sum(map(abs, vector))
+            assert first_harmonics(modes, vector) == (degree, {1})
             count += 1
     print(count, "single-relation supports passed the length test")
     modes = (3, 11, 17, 33)
     assert relations(modes) == [(-2, 2, 1, -1)]
     assert phase_rank(modes) == 3
     assert first_cycle(modes, relations(modes)[0]) == 8
+    modes = (3, 11, 33, 49)
+    vector, = relations(modes)
+    assert vector == (-2, 2, 1, -1)
+    assert phase_rank(modes) == 3
+    assert first_cycle(modes, vector) == 12 == 2*sum(map(abs, vector))
+    assert first_harmonics(modes, vector) == (12, {1})
+    print(modes, "length test fails, first harmonic alone detected at order 12")
 
 
 def check_triples():

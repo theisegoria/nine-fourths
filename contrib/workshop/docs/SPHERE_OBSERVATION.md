@@ -1084,3 +1084,53 @@ among subsets of three through six odd modes at most 33. This
 enumeration is finite evidence. For (1,3,11,17) the checker also
 computes the symbolic trace change directly at N = 37, finding
 the first change at degree six when varying the last phase.
+
+### Finite spectral ambiguity without the length test
+
+Keep the single collision, fixed diagonal, fixed positive amplitudes
+and arbitrary reference phases. Drop L < 2H. Write J for the set of
+positive |j| attained by cycles of length L with n = jv ≠ 0 and
+put D = max J. Then **each spectrum has at most 2D diagonal
+conjugacy classes** in this phase family, with D ≤ floor(L/H).
+In particular the continuous dimension is always exactly |S|−1
+for a spectrum attained in the family. The finite count concerns
+classes, not individual states.
+
+Indeed put x = Re χ. Every trace is a polynomial in x by pairing
+reverse walks, since Re(χ^j) = T_|j|(x) for the Chebyshev polynomial
+of the first kind. The same integer multiple property holds on
+closed walks by decomposition. At the first phase-dependent order,
+
+    tr(X^L) = K + Σ_{j in J} cⱼ Tⱼ(x),    cⱼ > 0.
+
+Only simple cycles can contribute nonconstant terms at this length.
+The sign adjustment used above gives positive coefficients for
+each represented harmonic. Since T_D has nonzero leading coefficient
+and lower indices have smaller degree, this polynomial has degree
+exactly D. The measured moment therefore leaves at most D roots in
+[−1,1]. Compare the remaining traces through N for those roots
+to decide equality of spectra by Newton's identities (if L > N,
+the lower moments would already determine it). Each surviving root
+gives at most two values of χ and hence at most two classes. Every
+unit χ is realized by choosing phases, and each level is a translate
+of the kernel of the primitive character v, a torus of dimension
+|S|−1 by an integer change of basis. This proves the dimension
+claim without any cycle-length assumption.
+
+**Stronger test and counterexample.** If J = {1} the first
+moment depending on phases already separates distinct real parts.
+For (3,11,33,49) the reduction gives v = (−2,2,1,−1), H = 6.
+Here L = 12, so the strict length test fails, yet J = {1}.
+Thus the earlier sufficient inequality is neither automatic nor
+necessary. This example requires width at least 50 and N ≥ 2b+1.
+
+The checker verifies this example and compares two algorithms on
+the previous 865 supports. In addition to the shortest-cycle search
+it propagates all reachable triples (left start, current vertex,
+signed weight) by one edge per step. At the first return with
+nonzero weight it collects **all** such absolute weights at that
+length and divides by Σ vₖ² to obtain J. No multiplicities are
+needed for this set. At that first length each nonzero return
+must be simple, since splitting a repeated vertex would give a
+shorter nonzero return. These are exact graph checks, not a claim
+that J = {1} for every support.
