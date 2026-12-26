@@ -84,6 +84,23 @@ def main():
     assert field(P+h) == field(P) == field(P-h)
     print("Nonzero fibre direction:", list(coords(h)))
 
+    # Normal to the differential image, in the real coordinate dual.
+    z = Matrix([3, 4, 3, 0, 2, 4, 0, 0, 2, 0, 2, -4, -2, 0, 2])
+    assert jac.T*z == zeros(15, 1)
+    polar = Matrix.vstack(*(z.T*matrix(v) for v in basis()))
+    assert polar == polar.T
+    kernel = Matrix.hstack(coords(P), coords(h))
+    assert kernel.rank() == 2 and polar*kernel == zeros(15, 2)
+    minor = polar[:13, :13].det(method="bareiss")
+    assert minor == -59373627899904
+    assert polar.rank() == 13
+    # Independently verify every coefficient of the binary restriction.
+    from sympy import symbols
+    a, b = symbols("a b", real=True)
+    assert direct(P) != zeros(4)
+    assert (direct(a*P+b*h)-a**2*direct(P)).expand() == zeros(4)
+    print("Normal polar minor:", minor, "  Rank: 13, binary restriction passed")
+
 
 if __name__ == "__main__":
     if not __debug__:

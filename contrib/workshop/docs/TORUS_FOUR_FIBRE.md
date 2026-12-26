@@ -68,8 +68,96 @@ Run from the root with Python 3 and SymPy using
 The nonzero minor and determinant identity give generic rank 14.
 By the characteristic-zero Jacobian criterion the complex image closure
 has dimension 14, so the map is not dominant. The real image has measure
-zero by Sard's theorem. The argument does not characterize which individual
-targets are attainable or describe entire fibres. It uses the eigenvalue
+zero by Sard's theorem. The argument uses the eigenvalue
 coincidence specific to this operator at this size. The centred Fourier
 symbol already separates $(1,1)$ and $(0,2)$, so that argument does not
 apply to it.
+
+## The entire generic fibre consists of two parallel lines
+
+Work in the 15 real coordinates above and extend the coordinate
+polynomials to complex inputs. Let Y be the complex image closure.
+It is an irreducible hypersurface, since the source is irreducible
+and the dimension is 14. It is a cone by homogeneity. For a nonzero
+smooth y in Y take a nonzero covector z normal to Y at y, for instance
+the gradient of a reduced defining equation. Write
+
+    B_z(u,v) = z(DF_u(v)),    K_z = ker B_z.
+
+The form is symmetric by quadratic polarization. **Every** preimage
+u of y lies in K_z, even if DF_u has deficient rank. Indeed differentiating
+the defining equation composed with F gives z DF_u = 0.
+
+On a nonempty Zariski open subset of Y the following hold:
+
+1. B_z has rank 13.
+2. On its two-dimensional kernel, F has the form F(v) = y ℓ(v)²
+   for some nonzero complex linear functional ℓ.
+
+Thus the complete complex stream fibre is the disjoint union of the
+parallel affine lines ℓ = 1 and ℓ = −1 in K_z. Apply L to recover the
+vorticity fibre. The normal and kernel are needed only up to scaling
+of the normal. No implicit equation of Y is computed here.
+
+### Why these are generic statements
+
+For a variable stream u use the polynomial direction h(u) given
+above by the traceless part of iR². The identities
+
+    DF_u(h(u)) = 0,    F(h(u)) = 0
+
+hold over the complexification by polynomial continuation from the
+real form. In particular F(u+t h(u)) = F(u) identically. Where DF_u
+has rank 14 its left kernel is a unique projective covector z(u).
+For smooth output it equals the target normal. Differentiating the
+first identity with respect to u in direction v and applying z(u)
+gives B_z(v,h(u)) = 0. Also u is in K_z by symmetry. These vectors
+are independent whenever F(u) and h(u) are nonzero.
+
+For the displayed stream P the checker finds a left null covector
+
+    (3,4,3,0,2,4,0,0,2,0,2,−4,−2,0,2).
+
+The leading order-13 minor of B_z is −59373627899904. Both F(P)
+and h(P) are nonzero. These are open conditions: on the rank-14
+chart one can use a nonzero row of the adjugate for z(u).
+Hence generically on the source K_z is exactly span(u,h(u)), and
+
+    F(a u + b h(u)) = a² F(u).
+
+The image of this dense open source set contains a dense open subset
+of Y by constructibility. Intersect it with the smooth locus. This
+proves both claims and the whole-fibre description, since every other
+preimage must be in the same normal kernel. The minor certificate
+does not require or establish smoothness of F(P).
+
+### Testing real attainability
+
+In fact one may use **any** nonzero smooth y in Y with rank B_z = 13
+and F nonzero on K_z. To see this extension, work locally where a
+fixed order-13 minor is nonzero. Rank cannot exceed 13 on the smooth
+locus because the larger minors vanish generically, using a polynomial
+gradient for z. Solve by the chosen minor for a regular local basis
+of K_z. On a chart with yⱼ nonzero, the identities
+
+    yⱼ F(v) = Fⱼ(v) y,    det(binary quadratic form Fⱼ on K_z) = 0
+
+extend from the dense open set by clearing denominators and comparing
+coefficients in that basis. The nonzero form Fⱼ/yⱼ therefore has
+rank one and is a square over the complex numbers.
+
+For real y choose a real normal and real kernel basis. Pick any real
+v in K_z with F(v) nonzero. Set c = Fⱼ(v)/yⱼ. Then:
+
+* If c > 0, take ±v/√c and add arbitrary real multiples of the
+  radical of the binary form. These are all real solutions.
+* If c < 0 there is no real solution. A real rank-one quadratic
+  form takes only one nonzero sign.
+
+The same normal kernel works at −y since Y is a cone. Exactly one
+of y and −y is attained over the reals on this locus. Both signs
+occur because real streams are Zariski dense in the complex source.
+Thus the real obstruction persists on a relatively open smooth
+patch of the real hypersurface. The test assumes membership and
+smoothness in Y and access to its normal. It does not decide singular
+targets or the remaining exceptional locus.
