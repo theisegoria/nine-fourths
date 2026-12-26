@@ -191,6 +191,71 @@ def classify(target):
     return "smooth: attained"
 
 
+def fibre_status(target):
+    """Return (complex, real-form) existence for paired Q(i) targets.
+
+    Requires z3-solver for nonempty charts. A solver failure raises
+    instead of turning an unknown into a negative answer.
+    """
+    t = [s.sympify(x, strict=True) for x in target]
+    if len(t) != 8 or any(t[k ^ 1] != t[k].conjugate() for k in range(8)):
+        raise ValueError("Expected four conjugate pairs")
+    if any(x.has(s.Float) for x in t):
+        raise ValueError("Use exact Gaussian rationals")
+    parts = [r for z in t[::2] for r in z.as_real_imag()]
+    if not all(r.is_Rational for r in parts):
+        raise ValueError("Use exact Gaussian rationals")
+    if not any(parts):
+        return True, True
+
+    v = s.symbols("x:8", real=True)
+    a, b, c, d = [v[k]+s.I*v[k+1] for k in range(0, 8, 2)]
+    A, B, C, D = [z.conjugate() for z in (a, b, c, d)]
+    forms = (B*c-b*d, a*D-A*c, B*d-A*D, A*C-b*c)
+    real_forms = [r for z in forms for r in z.expand().as_real_imag()]
+    possible = False
+    for k in range(4):
+        free = v[:k]+v[k+1:]
+        equations = [(p-r).subs(v[k], 1) for p, r in zip(real_forms, parts)]
+        basis = s.groebner(equations, *free, order="grevlex", domain=s.QQ)
+        if list(basis) == [1]:
+            continue
+        possible = True
+        import z3
+        solver = z3.SolverFor("QF_NRA")
+        variables = [z3.Real(str(x)) for x in free]
+        for poly in basis.polys:
+            expr = 0
+            for powers, coeff in poly.clear_denoms(convert=True)[1].terms():
+                term = int(coeff)
+                for variable, power in zip(variables, powers):
+                    for _ in range(power):
+                        term *= variable
+                expr += term
+            solver.add(expr == 0)
+        result = solver.check()
+        if result == z3.sat:
+            return True, True
+        if result != z3.unsat:
+            raise RuntimeError(solver.reason_unknown())
+    return possible, False
+
+
+def singular_checks():
+    """Exercise all three outcomes on the singular axial plane."""
+    assert max(sum(k < 4 for k in word) for word in equation()) == 7
+    i = s.I
+    for z, w, expected in [
+        (0, 0, (True, True)), (1, 0, (True, False)), (i, 0, (True, True)),
+        (0, 1, (True, False)), (1, 2, (False, False)),
+        (i, 2*i, (True, True)), (1, -1, (True, True)),
+    ]:
+        target = [z, s.conjugate(z), w, s.conjugate(w), 0, 0, 0, 0]
+        result = fibre_status(target)
+        assert result == expected, (z, w, result)
+    print("Seven singular targets passed over C and the real form")
+
+
 def certify(f, variables):
     """Substitute exactly in Z[a,A,b,B,c,C,d,D] via base-16 exponents."""
     from collections import defaultdict
@@ -353,6 +418,10 @@ def check():
         assert sum(abs(x) for x in coeff) == 1
         assert clean(comm(s.I*modes[i], s.I*modes[j])
                      - (q-q**2)*coeff[k]*modes[k]) == s.zeros(3)
+    # Unequal mixed magnitudes are possible with both axial pairs active.
+    point = (1, 1, -1, -1, -3*s.I/2, 3*s.I/2, -s.I/2, s.I/2)
+    assert list(f.subs(dict(zip(variables, point)))) == [
+        s.I, -s.I, 2*s.I, -2*s.I, 0, 0, 0, 0]
     geometry(f, variables)
     missed_target(f, variables)
     jac = f.jacobian(variables)

@@ -68,10 +68,11 @@ Consider real targets with just the first conjugate pair (z,conj z)
 possibly nonzero in the displayed normalization. They are attainable
 **exactly when Re(z³) = 0**. In particular z = 1 is impossible.
 
-For z ≠ 0, vanishing of the last four coordinates forces
-|a||d| = |b||c| and |a||c| = |b||d|. Both shells must be nonzero,
-so summing gives |a| = |b| > 0 and then |c| = |d| > 0.
-Coordinate three gives D = Ac/a, hence d = aC/A. Coordinate eight
+For z ≠ 0, equations five and eight give
+(|a|−|b|)|d| = (|a|−|b|)|c| = 0. Both shells are nonzero,
+so |a| = |b| > 0. Now coordinate three gives |c| = |d| > 0.
+This last equality requires the extra vanishing of coordinate three.
+More precisely D = Ac/a, hence d = aC/A. Coordinate eight
 gives B = ac/C. Substitution into coordinate five forces a³ = A³.
 Therefore z = a(c²/C − C²/c) is a times a pure imaginary number,
 as required.
@@ -385,3 +386,47 @@ and 3. Independent elimination gives the unit ideal in each of the
 twelve charts across these examples. These checks illustrate the proof.
 They do not formalize the geometric theorems it uses. The criterion
 does not classify singular targets.
+
+## Deciding singular fibres
+
+For a normalized real-form target with Gaussian rational entries,
+`fibre_status` returns a pair of booleans for existence over C and
+on the real form, in that order. It applies to smooth and singular
+targets alike. The fast classifier above remains independent of Z3.
+Run the extra checks with SymPy 1.14.0 and z3-solver 4.13.3.0:
+
+```sh
+PYTHONPATH=checks python3 -B -c 'from verify_small_torus import singular_checks
+singular_checks()'
+```
+
+Write each lowercase input as x + i y and its capital as x − i y.
+The eight real and imaginary parts of the four odd-numbered outputs
+give rational polynomials in eight real variables. Complexifying
+these variables recovers the original complex problem by an invertible
+linear change on both sides. In particular no conjugation constraint
+on complex solutions survives this change.
+
+Zero is immediate. Otherwise one of the first four real coordinates
+is nonzero, so reciprocal scaling makes that coordinate 1. The same
+four charts cover the complexified problem using complex scaling.
+In each chart a Gröbner basis over Q preserves the zero set over both
+fields. The unit ideal excludes the chart entirely. Any proper ideal
+gives a complex solution by the Nullstellensatz. For real existence
+the checker clears denominators and submits polynomial equalities
+to Z3's quantifier-free nonlinear real arithmetic solver. An unknown
+result raises an error. Cost can vary substantially by target.
+
+For (z,conj z,w,conj w,0,0,0,0) the table of monomials uses at least
+four mixed factors in every term, so this whole plane is singular.
+The checker distinguishes three possibilities on it:
+
+* (1,2) has four unit ideals.
+* (1,0) admits a complex preimage but fails the three-line real test.
+* (i,2i) has the real solution a = 1, b = −1, c = −3i/2, d = −i/2.
+
+In the last example the mixed magnitudes differ. An earlier version
+incorrectly inferred their equality from the mixed output equations
+alone. The first-pair proof above now identifies the additional equation
+that gives equality. These computational decisions use exact arithmetic,
+without a Lean certificate or a uniform bound on solver time.
