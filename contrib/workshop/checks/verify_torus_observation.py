@@ -435,6 +435,54 @@ def reduction_support():
     print("Prime selection and reduced support through 512 passed")
 
 
+def recover_correlations(d, matrix, energy):
+    """Decode differences from direct Fourier and inverse-cycle scores."""
+    n = d//2
+    count = max(0, n-1-matrix.rows//2)
+    if not count:
+        return
+    # The integer kernel acts as -2d K^+ on zero-sum vectors.
+    a = Matrix(d, d, lambda i, j: ((i-j) % d)*((j-i) % d))
+    row = eye(d)[0, :]
+    system = matrix
+    for _ in range(count):
+        row = row*a
+        system = system.col_join(Matrix([[row[j+1]-row[j] for j in range(1, n)]]))
+    if d == 21:
+        assert system[[0, 1, 2, 3, 4, 10, 12, 13, 14], :].det() % 1009 == 868
+    if d == 6:
+        assert system[[0, 2], :].det() % 1009 == 13
+
+    # Independent samples from the actual cycle inverse and Fourier powers.
+    lap = Matrix(d, d, lambda i, j: 2 if i == j else
+                 -1 if (i-j) % d in (1, d-1) else 0)
+    inv = (lap + Matrix.ones(d)/d).inv() - Matrix.ones(d)/d
+
+    def measure(c):
+        total = energy(c)
+        scores = [-total.nth(j)/2 for j in range(matrix.rows)]
+        y = c
+        for k in range(1, count+1):
+            y = inv*y
+            scores.append((-2*d)**k*c.dot(y)/2)
+        return Matrix(scores)
+
+    c = Matrix([2*i-d+1 for i in range(d)])
+    other = Matrix(list(c)[::2]+list(c)[1::2])
+    rhs = measure(c)-measure(other)
+    t = system.gauss_jordan_solve(rhs)[0]
+    assert system*t == rhs and not t.free_symbols
+    assert len(system[:-1, :].nullspace()) == 1
+    decoded = zeros(d, 1)
+    for j, v in enumerate(t, 1):
+        for sign in (-1, 1):
+            decoded[sign*(j+1) % d] += v
+            decoded[sign*j % d] -= v
+    for k in range(d):
+        assert decoded[k] == sum(c[i]*c[(i+k) % d]-other[i]*other[(i+k) % d]
+                                 for i in range(d))
+
+
 def centred_classification():
     from math import lcm
     from sympy import Poly, cyclotomic_poly, isprime, symbols
@@ -496,6 +544,7 @@ def centred_classification():
                 neg = sum(v*powers[(-r*j) % d] for j, v in enumerate(row))
                 total += (scale//min(r, d-r)**2)*pos*neg
             return total.rem(phi)
+        recover_correlations(d, matrix, energy)
         assert energy(c) == energy(other)
         witnesses += 1
         if not joint_kernel:
@@ -517,6 +566,7 @@ def centred_classification():
         assert cycle(c) == cycle(other) and energy(c) == energy(other)
         joint_witnesses += 1
     assert joint_witnesses == 23 and witnesses == 26
+    print("Inverse cycle reconstruction and last-row deletion passed")
     print("Joint recovery through 40 and at 49 passed with", joint_witnesses, "swaps")
     print("Centred classification through 40 and at 49 passed with", witnesses, "swaps")
 

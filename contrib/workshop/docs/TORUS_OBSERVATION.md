@@ -896,6 +896,57 @@ after reduction and hence in characteristic zero. The Fourier and
 embedding changes of basis used to identify the rational rank
 take place in characteristic zero before this minor argument.
 
+## Recovering the correlations with the fewest extra rational scores
+
+Suppose we know the rational block multiset and the exact normalized
+centred energy of a permutation c. Set
+
+    b = max(0, n−1−φ(d)/2),     Mₖ(c) = cᵀ(K⁺)ᵏc.
+
+For d ≥ 3, recording M₁,…,M_b recovers the entire autocorrelation.
+M₁ is the cycle score already considered. Higher powers are proposed
+measurements on the initial block list, with no conservation assumption.
+This requires exact cyclotomic coordinates for the centred score.
+There is no claim about decoding noisy data or recovering phase.
+
+The count is optimal among fixed additional rational linear
+functionals of the autocorrelation that must work for every rational
+list. With fewer rows the centred kernel retains a nonzero rational
+vector, realized by the adjacent swap above. This lower bound allows
+the list to vary and does not cover adaptive or nonlinear measurements.
+
+**Proof.** For b = 0 use the centred result. Otherwise there are b+1
+nonunit frequency pairs, counting a singleton once. In the reduction
+above the new rows have weights h(s)ᵏ by Fourier diagonalization,
+up to the common Fourier normalization. Adjoin the constant row to
+represent the known total Fourier mass. On the nonunit columns the
+constant and moment rows form a square Vandermonde matrix on b+1
+distinct values of h after reduction. The centred rows vanish there
+and form a permutation matrix on the remaining columns. Thus all
+rows together have full rank. Equivalently the score rows alone
+are injective on the zero-total difference space.
+
+**Decoding and exceptional sizes.** Take any reference ordering of
+the multiset and subtract its scores from the measured ones. Use
+the integer centred matrix of the joint minor test, with right side
+the polynomial coefficients of the normalized centred difference
+Σᵢ C(i) Wᵢ multiplied by −lcm(1,…,n)²/2, where C is the unknown
+autocorrelation difference. For cycle rows set
+
+    Aᵢⱼ = r(d−r),     r = (i−j) mod d.
+
+On zero-sum lists A acts as −2d K⁺ by the Green function above.
+Append rows (Aᵏ)₀,ⱼ₊₁ − (Aᵏ)₀,ⱼ for 1 ≤ j < n, one per k,
+with right sides (−2d)ᵏ times the corresponding moment differences
+divided by two. The factor two counts both signs in Fⱼ, even at
+the middle lag. Solve for the coefficients of Fⱼ₊₁−Fⱼ and add
+the result to the reference autocorrelation.
+
+At d = 6 the new row is the earlier cycle row. At d = 21 use
+b = 3 and rows 0,1,2,3,4,10,12,13,14 of this augmented matrix.
+The determinant modulo 1009 is 868. These cover the two cases
+with b positive omitted by the prime selection.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -948,3 +999,9 @@ The joint test also checks the exact nullity formula at all these
 sizes and the seven-column minor at 21. A separate test covers
 the small prime selection and the support of the reduced weights
 through d = 512 whenever a suitable prime is needed.
+At each tested size with b positive the checker measures a ramp
+and its even-index-first permutation using direct Fourier products
+and the inverse of the cycle Laplacian on zero-sum vectors. It
+reconstructs all lag differences with the integer system, checks
+them against direct correlation sums and verifies that deleting
+the final moment leaves a one-dimensional kernel.
