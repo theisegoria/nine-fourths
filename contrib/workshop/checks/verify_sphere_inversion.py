@@ -292,6 +292,106 @@ def constrained_limit():
     print("Symbolic quartic sum and high-band probes through size 15 passed")
 
 
+def inverse_certificate(n):
+    """Return a zero-spin real stream, its metric, and a local inverse certificate.
+
+    The fourth return value represents the inverse derivative
+    in the real basis returned alongside it. Radii are squared physical
+    Hilbert-Schmidt norms. The fallback search is finite but exponential.
+    """
+    from itertools import product
+    if n < 5:
+        raise ValueError("Requires size at least five")
+    d = [(j+1)*(n-1-j) for j in range(n-1)]
+    weight = [1]
+    for w in d:
+        weight.append(weight[-1]*w)
+    metric = diag(*weight)
+    z = diag(*(j-Rational(n-1, 2) for j in range(n)))
+    up = zeros(n)
+    for j in range(n-1):
+        up[j+1, j] = 1
+    metric_inv = metric.inv()
+    down = metric_inv*up.T*metric
+
+    def lap(h):
+        return (Rational(n*n-1, 2)*h-2*z*h*z-up*h*down-down*h*up).expand()
+
+    # Real Hermitian coordinates. Eliminate two diagonal coordinates
+    # and the first ladder edge using the trace and spin equations.
+    basis = []
+    for j in range(2, n):
+        h = zeros(n)
+        h[0, 0], h[1, 1], h[j, j] = j-1, -j, 1
+        basis.append(h)
+    for j in range(2, n):
+        for k in range(j):
+            for phase in (1, I):
+                h = zeros(n)
+                h[j, k] = d[0]*phase
+                if j == k+1:
+                    h[1, 0] = -d[k]*phase
+                basis.append(h+metric_inv*h.H*metric)
+    m = n*n-4
+    assert len(basis) == m
+    assert all(h.H*metric == metric*h and all((h*p).trace() == 0
+               for p in (eye(n), z, up, down)) for h in basis)
+
+    def coords(h):
+        data = [h[j, j] for j in range(2, n)]
+        for j in range(2, n):
+            for k in range(j):
+                data.extend((h[j, k]/d[0]).expand().as_real_imag())
+        return Matrix(data)
+
+    def field(h):
+        return (I*comm(h, lap(h))).expand()
+
+    images = [lap(h) for h in basis]
+
+    def candidates():
+        yield [j*j+2*j+3 for j in range(m)]
+        yield from product(range(m+1), repeat=m)
+
+    for seed in candidates():
+        x = sum((a*b for a, b in zip(seed, basis)), zeros(n))
+        lx = lap(x)
+        jac = Matrix.hstack(*(coords((I*(comm(x, lh)+comm(h, lx))).expand())
+                              for h, lh in zip(basis, images)))
+        if jac.det(method="domain-ge") != 0:
+            break
+    else:
+        raise AssertionError("No regular grid point")
+    inv = jac.inv(method="DM")
+    rows = Matrix.hstack(*(h.reshape(n*n, 1) for h in basis))
+    dual = Matrix.hstack(*(h.T.reshape(n*n, 1) for h in basis))
+    gram = (dual.T*rows).expand()
+    assert coords((field(x+basis[0])-field(x-basis[0]))/2) == jac[:, 0]
+    a2 = (gram.inv()*inv.T*gram*inv).trace()
+    beta = 2*n*(n-1)
+    rho2 = 1/(16*beta**2*a2)
+    eta2 = rho2/(4*a2)
+    assert a2 > 0 and eta2 > 0 and jac*inv == eye(m)
+    assert jac*coords(x) == 2*coords(field(x))
+    assert Matrix.hstack(*(coords(h) for h in basis)) == eye(m)
+    assert 4*beta**2*a2*(x*x).trace().expand() >= 1
+    e = basis[0]*min(1, eta2/gram[0, 0])/2
+    h = inv*coords(e)
+    assert 0 < (h.T*gram*h)[0] <= rho2/4
+    # Exercise both first steps at a nonzero spin inside the uniform bound.
+    z2 = (z*z).trace()
+    x2 = (x*x).trace().expand()
+    spin = z*min(1, rho2/(4*z2), eta2/(64*beta**2*x2*z2))
+    target = field(x)+e/2
+    for sign in (1, -1):
+        residual = target-field(sign*x+spin)
+        step = sign*inv*coords(residual)
+        delta = sum((a*b for a, b in zip(step, basis)), zeros(n))
+        assert (delta*delta).trace().expand() <= 169*rho2/256
+        assert (I*sign*(comm(x, lap(delta))+comm(delta, lx))).expand() == residual
+    return x, metric, basis, inv, rho2, eta2
+
+
 def fixed_spin(n):
     """Certify fixed-spin ranks at real streams in the rational ladder basis."""
     from sympy import GF
@@ -430,6 +530,9 @@ if __name__ == "__main__":
     constrained_limit()
     for size in range(3, 11):
         fixed_spin(size)
+    for size in (5, 6, 7):
+        inverse_certificate(size)
+        print("Verified real inverse certificate at size", size)
     spin_four()
     cartesian()
     print("Cartesian inverse checks passed")

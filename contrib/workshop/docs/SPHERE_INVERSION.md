@@ -598,6 +598,70 @@ exist after shrinking neighbourhoods, by using X₀ and −X₀ separately.
 They need not be negatives at nonzero spin. This argument controls
 an open cone at large radius, without prescribing an arbitrary direction.
 
+## Certified local inverses with explicit radii
+
+For N ≥ 5 write V for the traceless Hermitian spin complement and
+f(X) = i[X,LX], so F(iX) = i f(X). Use the physical Hilbert–Schmidt
+norm, with squared norm tr(X²) even in the rescaled ladder basis.
+The spin A below belongs to the Hermitian **stream**. The corresponding
+vorticity spin is 2A in Hermitian coordinates.
+
+**Finding a centre.** In any real basis of V, the determinant of
+J = Df(X) restricted to V is a polynomial of degree at most
+m = N²−4 in each coordinate. The preceding proof makes it nonzero
+as a polynomial. Hence it cannot vanish throughout the Cartesian
+grid with entries 0 through m, by repeated univariate interpolation.
+The checker tries one deterministic integer vector before this finite
+but exponential fallback. In the rational ladder coordinates it uses
+the diagonal metric with first entry 1 and successive ratios dⱼ.
+Conjugation by its positive square root restores ordinary Hermitian
+matrices. For the basis B the physical Gram matrix has entries
+Gᵢⱼ = tr(Bᵢ Bⱼ).
+
+**Certificate.** At a regular centre X in V, take positive constants
+
+    a² = tr(G⁻¹ (J⁻¹)ᵀ G J⁻¹)
+    β = 2N(N−1),    ρ = 1/(4βa),    η = ρ/(2a).
+
+The Hilbert–Schmidt norm a of the inverse bounds its operator norm.
+The largest Laplacian eigenvalue is N(N−1), and the commutator
+norm is bounded by twice the product of norms. Polarization thus gives
+
+    ‖f(h)‖ ≤ β‖h‖²
+    ‖f(h)−f(k)‖ ≤ β(‖h‖+‖k‖)‖h−k‖
+    ‖Df(X)‖ ≤ 2β‖X‖.
+
+For either sign s = ±1 solve f(sX+A+h) = f(X)+e with h in V
+by iterating from zero on the closed radius ρ ball in V,
+
+    h ↦ s J⁻¹ (e − s Df(X)[A] − f(A+h)).
+
+All outputs inside the parentheses lie in V for e in V by spin
+conservation. At zero spin, ‖e‖ ≤ η gives image norm at most
+3ρ/4 and contraction factor at most 1/2. More generally require
+
+    ‖A‖ ≤ ρ/2,     ‖e‖ + 2β‖X‖ ‖A‖ ≤ η/2.
+
+Then the image norm is at most ρ/4 + 9ρ/16 = 13ρ/16 and the
+factor at most 3/4. Each ball gives a unique solution by contraction.
+They are disjoint since 1 ≤ a‖J‖ ≤ 2aβ‖X‖ implies ‖X‖ ≥ 2ρ.
+The distance to the solution is at most four times the norm of
+the next step, by the geometric series bound.
+
+In particular, for arbitrary prescribed A and positive r satisfying
+
+    r ≥ max(2‖A‖/ρ, 8β‖X‖ ‖A‖/η),
+
+use A/r in the iteration and multiply the two streams by r.
+This reaches every target r²(f(X)+e) with ‖e‖ ≤ η/4. The bounds
+depend on the chosen centre and size. They give no global count of
+preimages or guarantee for all directions.
+
+The function `inverse_certificate(n)` returns X, the ladder metric,
+B, the coordinate inverse J⁻¹, ρ² and η². The entry point exercises
+sizes 5 through 7, including exact first steps on both branches at
+nonzero spin. The contraction argument supplies convergence.
+
 ## Reproduction
 
 Run `python3 checks/verify_sphere_inversion.py` at the Workshop root.
