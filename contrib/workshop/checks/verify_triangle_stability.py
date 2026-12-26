@@ -248,6 +248,49 @@ def check_snapshots():
     print("Shared snapshots: 256 read sets, 64 tilt pairs, 36 refresh mixtures")
 
 
+def check_dependence():
+    from collections import Counter
+    # Nonreversible random refresh of a three-cycle with uniform invariant law.
+    # Enumerate paths and compare a separated pair of block votes with
+    # composition of the event kernel and transition powers.
+    states = range(3)
+    p = [[Q(1, 6)+Q((i+1) % 3 == j, 2) for j in states] for i in states]
+    assert p[0][1] != p[1][0] and all(sum(col) == 1 for col in zip(*p))
+
+    def matmul(a, b):
+        return [[sum(x*y for x, y in zip(row, col)) for col in zip(*b)] for row in a]
+
+    def path_mass(path):
+        mass = Q(1, 3)
+        for i, j in zip(path, path[1:]):
+            mass *= p[i][j]
+        return mass
+
+    # A block event is two successive zero states.
+    event = [[p[i][j] if i == j == 0 else Q(0) for j in states] for i in states]
+    gap = p
+    for k in range(1, 6):
+        joint = matmul(matmul(event, gap), event)
+        exact = sum(path_mass((0, 0, *middle, 0, 0))
+                    for middle in product(states, repeat=k-1))
+        assert sum(map(sum, joint))/3 == exact
+        gap = matmul(gap, p)
+
+    # Finite analogue over a prime field. Every two distinct ticks in
+    # one period give a bijection, yet a whole run can stay in one arc.
+    prime = 31
+    paths = [tuple((u+t*v) % prime for t in range(8))
+             for u, v in product(range(prime), repeat=2)]
+    for t in range(8):
+        for s in range(t):
+            assert len(Counter((path[s], path[t]) for path in paths)) == prime**2
+    for length in range(1, 9):
+        for u, v in product(range(prime), repeat=2):
+            if prime <= 4*u < 2*prime and 4*length*v < prime:
+                assert all(prime <= 4*z < 3*prime for z in paths[u*prime+v][:length])
+    print("Dependence: five kernel products, 28 pair bijections, eight run lengths")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -263,3 +306,4 @@ if __name__ == "__main__":
     print("Hidden targets", sum(check_budget(n) for n in range(2, 7)))
     check_fresh_samples()
     check_snapshots()
+    check_dependence()

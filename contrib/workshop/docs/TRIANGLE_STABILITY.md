@@ -392,3 +392,77 @@ bounds force 1+(T−1)γ of order at least H, hence T = Ω(H/γ)
 (the initial one is absorbed since K ≤ 1/64 and δ ≤ 1/4).
 This models observed refreshes only. A general physical trajectory
 need not have such a mechanism.
+
+### Hidden transitions and a stationary Markov bound
+
+Keep the full-snapshot testing problem with 0 < Δ ≤ ε/2 ≤ 1/32
+and H as above. Suppose the observable arrays are measurable functions
+of a stationary Markov chain with invariant law π and transition P.
+Assume a known γ in (0,1] with
+
+    ‖Pf‖₂ ≤ (1−γ) ‖f‖₂   whenever Eπ f = 0.
+
+The norm is in L²(π). The optimal worst-case horizon over this class
+is **Θ(H/γ)**. Neither the states nor transition flags need be
+observed. No reversibility is required. The independent refresh model
+has P = (1−γ)I + γΠ with Π projection onto constants. Its lower bound
+even with the flags revealed therefore still applies. The upper bound
+uses only the anchored matched products on retained ticks, since the
+cube identity reconstructs the full matched array pointwise.
+
+**A single block.** For a fixed triple let X = 1 − Re D and μ = Eπ X.
+At lag k the covariance is bounded in modulus by (1−γ)^k Var X
+by centering and Cauchy–Schwarz. Hence the variance of an average
+over L consecutive ticks is at most 2 Var X/(γL) ≤ 4μ/(γL).
+Use threshold ε+Δ/2 and take L = ⌈1536 ε/(γΔ²)⌉.
+On either promised side Chebyshev bounds the probability of a wrong
+vote by 1/64. Indeed μ divided by its squared distance to the
+threshold is at most 6ε/Δ², with the maximum on the high side at
+ε+Δ. Intermediate triples need no bound.
+
+**Many blocks.** Use an odd number m ≥ log₂(n³/δ) of blocks, rounding
+up to the next odd integer. Leave at least 2g transitions from the last
+tick of a block to the first of the next, with g = ⌈log(64)/γ⌉
+using natural log. Reject if any triple has a strict majority of
+high votes. To control dependent errors, for the fixed triple write
+
+    Af(x) = E[1{wrong block vote} f(S_last) | S_first = x].
+
+Here S denotes the hidden state. Conditional Jensen and stationarity
+give ‖A‖ ≤ 1 and ‖ΠAΠ‖ ≤ 1/64. Since ‖P^g − Π‖ ≤ 1/64,
+subtracting ΠAΠ in two steps gives ‖P^g A P^g‖ ≤ 3/64.
+
+For any specified k blocks the probability all k votes are wrong
+is the matrix element between constant ones of k copies of A
+separated by the appropriate transition powers. This follows by
+conditioning at each block boundary. Pad the outside with g transitions
+at each end, which preserves the matrix element by stationarity and
+P1 = 1. Group g transitions on each side of every A. The remaining
+transition powers are contractions, giving probability at most
+(3/64)^k. A union bound over subsets bounds majority error by
+2^m (3/64)^(m/2) ≤ 2^(−m). Union over triples in the low case,
+or use just one violating triple in the high case. The horizon is
+at most m(L+2g), as required. This bound uses joint path control
+beyond the covariance estimate for a single block.
+
+### Why pairwise independence does not suffice
+
+Take independent uniform U,V on the unit circle in additive coordinates
+and let Zₜ = U+tV modulo one at integer ticks. This process is stationary
+by translation of U conditional on V. At distinct ticks s,t, Zₛ is
+uniform independent of V, and (t−s)V is uniform, hence Zₛ and Zₜ
+are independent. Put B,C identically one and every A edge equal to
+−1 on Zₜ in [0,(ε+Δ)/2), +1 otherwise. Every deficit equals ε+Δ.
+Compare with the low process having all original edges +1. Both
+can use independent fresh vertex masks at each tick for zero off-wire
+means and pairwise independent arrays.
+
+On U in [1/4,1/2) and V in [0,1/(4T)), ticks 0 through T−1
+all have original edges +1. This event has probability 1/(16T).
+Even with full edges the conditional transcript then has exactly the
+low law, since the masks are independent. A tester with low-case
+error at most δ must therefore miss with probability at least
+(1−δ)/(16T). Thus for fixed n, ε and Δ the required horizon can
+grow at least as 1/δ despite independence of every pair of snapshots.
+This example does not assert that any specific physical flow has
+either dependence structure.
