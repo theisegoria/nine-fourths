@@ -725,6 +725,59 @@ differences is injective in both exceptional cases. Rationality
 matters here because a single real equation on three unrestricted
 real coefficients at d = 9 always has a nontrivial kernel.
 
+## Joint recovery from the two energy forms
+
+On the same rational block permutations, consider recording both
+quadratic forms at the initial matrix. Their joint equality forces
+equal cyclic autocorrelation for every such pair exactly for
+
+    d prime, or d ∈ {4, 6, 8, 9, 25}.
+
+Thus the second form adds precisely three block counts to the
+centred guarantee. This compares two functions of one matrix.
+Each evolution conserves its own energy. We do not assume it
+conserves the other form.
+
+**One extra row.** On the zero-sum subspace the cycle inverse
+has convolution kernel g(j) = −j(d−j)/(2d), 0 ≤ j < d, up to
+an additive constant. Direct second differences give Kg equal
+to the unit impulse at zero minus the constant 1/d. The cycle
+quadratic form is therefore Σⱼ g(j) C(j) and on Fⱼ₊₁−Fⱼ its
+coefficient is −(d−2j−1)/d. This adds at most one rational
+constraint to the real cyclotomic dimension bound above.
+
+For even d > 8, n−1 > φ(d)/2 + 1 since φ(d) ≤ d/2.
+For odd composite d we need d−φ(d) > 5. With p the smallest
+prime divisor this holds if d/p > 5. Otherwise the candidates
+are 9,15,25, and 15 has φ(15) = 8. Hence outside the stated
+list the simultaneous kernel contains a nonzero rational vector.
+The adjacent swap realizes it, giving distinct correlations
+despite both energy equalities and a common spectrum. Under
+either operator separately the candidates share a nonconstant
+velocity history by the central construction.
+
+**Exceptional ranks.** Use columns j = 1,…,n−1. Take the
+coefficients of lcm(1,…,n)² (Wⱼ−Wⱼ₊₁) reduced modulo the dth
+cyclotomic polynomial, with rows indexed by degree starting at
+zero. Append the row d−2j−1 at index φ(d). The following square
+minors have nonzero determinant, shown modulo 1009.
+
+| d | Rows in order | Residue |
+|---|---|---:|
+| 6 | 0, 2 | 13 |
+| 8 | 0, 1, 4 | 150 |
+| 25 | 0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 20 | 760 |
+
+Together with the centred result this proves sufficiency.
+For a concrete failure at d = 10 take
+
+    (207872, 0, 141551, −23774, −359953, 207872, 0, 0, 0, 0)
+
+and swap the first two entries, subtracting the common mean
+from both lists. This is the swap construction scaled by 207872.
+The checker verifies the normalized witness by direct Fourier
+products and the independent cycle prefix formula.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -770,3 +823,5 @@ checks both exceptional minors and constructs 25 adjacent swaps.
 For each it recomputes the two Fourier powers directly from the
 lists modulo the cyclotomic polynomial, omitting the zero frequency
 so that mean subtraction is implicit.
+The joint test checks the three minors and 22 simultaneous
+counterexamples through d = 40.

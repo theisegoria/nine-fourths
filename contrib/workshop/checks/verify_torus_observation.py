@@ -420,7 +420,7 @@ def centred_classification():
     from sympy import Poly, cyclotomic_poly, isprime, symbols
 
     x = symbols("x")
-    witnesses = 0
+    witnesses = joint_witnesses = 0
     for d in range(3, 41):
         n = d//2
         phi = Poly(cyclotomic_poly(d, x), x)
@@ -438,6 +438,14 @@ def centred_classification():
             assert matrix[[0, 1, 4], :].det() == 6475707
         kernel = matrix.nullspace()
         assert (not kernel) == (isprime(d) or d in (4, 9))
+        joint = matrix.col_join(Matrix([[d-2*j-1 for j in range(1, n)]]))
+        minors = {6: ([0, 2], 13), 8: ([0, 1, 4], 150),
+                  25: ([0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 20], 760)}
+        if d in minors:
+            rows, residue = minors[d]
+            assert joint[rows, :].det() % 1009 == residue
+        joint_kernel = joint.nullspace()
+        assert (not joint_kernel) == (isprime(d) or d in (4, 6, 8, 9, 25))
         if not kernel:
             continue
 
@@ -460,6 +468,26 @@ def centred_classification():
             return total.rem(phi)
         assert energy(c) == energy(other)
         witnesses += 1
+        if not joint_kernel:
+            continue
+
+        # Independently evaluate the cycle form by centred prefix sums.
+        def cycle(row):
+            from itertools import accumulate
+            mean = Rational(sum(row), d)
+            s = list(accumulate(v-mean for v in row))
+            return d*sum(v*v for v in s)-sum(s)**2
+
+        coeffs = list(joint_kernel[0])
+        if d == 10:
+            assert [207872*v for v in coeffs] == [141551, -23774, -359953, 207872]
+        c = [1, 0]+coeffs+[0]*(d-n-1)
+        other = [0, 1]+c[2:]
+        assert any(correlation(c, k) != correlation(other, k) for k in range(d))
+        assert cycle(c) == cycle(other) and energy(c) == energy(other)
+        joint_witnesses += 1
+    assert joint_witnesses == 22
+    print("Joint recovery through 40 passed with", joint_witnesses, "swaps")
     print("Centred classification through 40 passed with", witnesses, "swaps")
 
 
