@@ -612,7 +612,7 @@ using the cyclic stencil.
 
 **Scope.** The solver covers every nonzero rational even output
 with finitely many complex odd-shell pairs modulo reciprocal scaling.
-This includes empty fibres. Zero even output is covered separately below.
+This includes empty fibres. Zero even output and the U axis are covered separately below.
 Other positive-dimensional normalized fibres raise ValueError by
 default. An optional fallback is described below. Floating-point
 entries always raise ValueError.
@@ -744,11 +744,58 @@ The checker verifies the trace and spectral identities symbolically
 and solves sample even systems by exact linear algebra, checking each
 result with the cyclic stencil.
 
+## An exact linear test on the U axis
+
+Fix (D,U,W,A,B,M,N) = (0,u,0,0,0,0,0) with u nonzero. For **every**
+odd target, six affine systems in two unknowns suffice over ℝ or ℂ.
+The default checker uses this test for rational coordinates.
+
+Divide Y by u to solve the even equations at unit U. By reciprocal
+scaling normalize c to one when possible, otherwise a to one since
+ah−cf = 1. The two reduced lex bases in a through h after substitution
+are reproduced by `axis_checks`
+
+    c=1       a, bg, d, e, f+1, h
+    c=0, a=1  b, de, f, g, h−1.
+
+Restore u and let r be the original nonzero pivot. Write P_a through
+P_h for the matrices in `odd_blocks`. Dividing the pencil by r leaves
+its range unchanged. Put v = u/r² and let w be the one extra shell
+coordinate divided by r. The products bg and de above give exactly
+
+    P_c − v P_f + w P_b       P_c − v P_f + w P_g
+    P_a + v P_h + w P_d       P_a + v P_h + w P_e.
+
+Any such parameters lift by choosing r² = u/v. Thus require uv > 0
+over ℝ or v ≠ 0 over ℂ. Separate w ≠ 0 from the two shared cases w = 0.
+
+For each pencil in reading order followed by the two shared cases,
+`axis_constraints` lists the linear forms on the odd target that must
+vanish. The checker multiplies their coefficient matrices by the
+pencils symbolically and checks independent rows via nonzero minors.
+The matching pencil minors are
+
+    −1024 v²w, 1024 v⁴w, 1024 vw, 1024 v⁴w, −64 v², −128 v⁴.
+
+Hence the ranks are exactly six off the shared cases and five on
+them. The forms span the entire left kernel, proving sufficiency too.
+For fixed target the forms are affine in v,w. Discard inconsistent
+systems and those forcing a forbidden zero. A nonconstant affine v
+can take either sign on the real solution space even after excluding
+a proper hyperplane w = 0. Otherwise check its fixed sign directly.
+
+At u = 1, (2,−1,3,1,5,1,−1,4) passes on the third pencil with
+(v,w) = (1/2,1). For (0,0,1,1,0,0,1,1) only the first pencil works,
+at (−1,2), giving complex attainment only. For (0,0,1,1,1,1,1,0)
+neither field works. The second pencil would accept (2,0) if the
+rank drop were ignored. These conclusions concern this size-four
+torus operator and these coordinates.
+
 ## Optional exact fallback for nonzero families
 
 For rational targets with a positive-dimensional normalized even fibre,
 use `decide_torus(even, odd, families=True)`. The ordinary finite
-and zero-even cases keep their existing paths. For a reproducible
+and zero-even cases and the U axis keep their existing paths. For a reproducible
 fallback test install `z3-solver==4.13.4.0` alongside SymPy 1.14.0 in
 a disposable environment, then run from the root
 

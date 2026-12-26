@@ -506,6 +506,71 @@ def solve_part(equations, variables, timeout_ms):
     return False, list(gb) != [1]
 
 
+def axis_constraints(o, v, w):
+    """Left kernel conditions for the four open pieces and two seams."""
+    a, b, c, d, e, f, g, h = o
+    return (
+        [v*a+d+g-w*h, c-f-w*a+v*h],
+        [v*e-(1+w)*c-(1-w)*f, v*(h-e)+2*(1+w)*c],
+        [2*(v+w)*d-a+b, 2*(v-w)*g-a-b],
+        [v*(c+f)+e-w*b, v*(g-d)-b+w*e],
+        [c+f-v*e, v*a+d+g, 2*c+v*(h-e)],
+        [2*v*d-a+b, v*(c+f)+e, 2*v*g-a-b],
+    )
+
+
+def u_axis(u, odd):
+    from sympy import linsolve, symbols
+    v, w = symbols("v w")
+    complex_hit = False
+    for i, equations in enumerate(axis_constraints(odd, v, w)):
+        for scale, free in linsolve(equations, (v, w)):
+            if scale == 0 or (i < 4 and free == 0):
+                continue
+            complex_hit = True
+            if scale.free_symbols or scale*u > 0:
+                return True, True
+    return False, complex_hit
+
+
+def axis_checks():
+    from sympy import groebner, symbols
+    x = symbols("a b c d e f g h")
+    a, b, c, d, e, f, g, h = x
+    eq = [c*h-d*g, a*h-c*f-1, a*g-d*f, a*f-d*g, b*e-d*g, b*h-c*e, b*g-d*e]
+    for fix, expected in [({c: 1}, [a, b*g, d, e, f+1, h]),
+                          ({c: 0, a: 1}, [b, d*e, f, g, h-1])]:
+        assert list(groebner([p.subs(fix) for p in eq], *x)) == expected
+
+    v, w = symbols("v w")
+    a, b, c, d, e, f, g, h = odd_blocks()
+    # Row and column indices of a full rank minor, then left kernel pivots.
+    data = [
+        (c-v*f+w*b, "012345", "012456", -1024*v**2*w, [3, 2]),
+        (c-v*f+w*g, "012356", "123456", 1024*v**4*w, [4, 7]),
+        (a+v*h+w*d, "234567", "123456", 1024*v*w, [0, 1]),
+        (a+v*h+w*e, "012347", "012456", 1024*v**4*w, [2, 6]),
+        (c-v*f, "01234", "01234", -64*v**2, [5, 3, 7]),
+        (a+v*h, "01247", "01234", -128*v**4, [0, 2, 1]),
+    ]
+    for (p, rows, cols, det, pivots), forms in zip(data, axis_constraints(x, v, w), strict=True):
+        minor = p.extract(list(map(int, rows)), list(map(int, cols)))
+        assert minor.det(method="domain-ge").expand() == det
+        left = Matrix(forms).jacobian(x)
+        assert (left*p).expand().is_zero_matrix
+        assert left[:, pivots].det() in (2, 2*v, 1, v, v**2)
+
+    even = [0, 1, 0, 0, 0, 0, 0]
+    hit = [2, -1, 3, 1, 5, 1, -1, 4]
+    assert (2*a+h+2*d).row_join(Matrix(hit)).rank() == 6
+    assert decide_torus(even, hit) == (True, True)
+    gap = [0, 0, 1, 1, 0, 0, 1, 1]
+    assert decide_torus(even, gap) == (False, True)
+    assert decide_torus([0, -3, 0, 0, 0, 0, 0], gap) == (True, True)
+    assert decide_torus(even, [0, 0, 1, 1, 1, 1, 1, 0]) == (False, False)
+    print("U-axis chart, rank and attainability certificates passed")
+
+
 def family_checks():
     from sympy import Rational, symbols
     x = symbols("x")
@@ -515,23 +580,25 @@ def family_checks():
     assert family_decision([1, 0, 0, 0, 0, 1, -1],
                            [0, 1, 0, 0, 0, 0, 0, 0]) == (False, False)
     even = [0, 1, 0, 0, 0, 0, 0]
-    assert decide_torus(even, range(8), families=True) == (True, True)
+    assert family_decision(even, range(8)) == decide_torus(even, range(8)) == (True, True)
     # Independent real stream with c=1 and f=-1.
     seed = V-I*U*V**2
     target = direct(seed-seed.H+I*(U**2+2*J))
     odd = list(coords(((target-J*target*J)/2).expand())[[0, 1, 3, 4, 5, 7, 8, 11], 0])
-    assert any(odd) and decide_torus(even, odd, families=True) == (True, True)
+    assert any(odd) and family_decision(even, odd) == decide_torus(even, odd) == (True, True)
     print("Positive-dimensional fallback and independent finite tests passed")
 
 
 def decide_torus(even, odd, *, families=False, timeout_ms=10000):
-    """Return (real, complex) attainability for rational coordinates on finite charts."""
+    """Return (real, complex) attainability for rational coordinates on supported charts."""
     from sympy import sympify
     if len(even) != 7 or len(odd) != 8 or any(
             sympify(x).is_Rational is not True for x in (*even, *odd)):
         raise ValueError("Expected seven and eight exact rational coordinates")
     if not any(even):
         return True, True  # One weight-two stream plus an even correction.
+    if even[1] and not any(even[i] for i in (0, 2, 3, 4, 5, 6)):
+        return u_axis(even[1], odd)
     try:
         charts = list(normalized_branches(even))
     except InfiniteFibre:
@@ -739,5 +806,6 @@ if __name__ == "__main__":
     all_branches()
     finite_charts()
     purely_odd()
+    axis_checks()
     if args.families:
         family_checks()
