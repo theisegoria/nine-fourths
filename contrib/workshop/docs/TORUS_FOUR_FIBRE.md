@@ -612,8 +612,8 @@ using the cyclic stencil.
 
 **Scope.** The solver covers every nonzero rational even output
 with finitely many complex odd-shell pairs modulo reciprocal scaling.
-This includes empty fibres. Zero even output, the U,W,M,N axes and
-the A,B,D reductions are covered separately below.
+This includes empty fibres. Zero even output and all seven
+coordinate axes are also decided by default for rational odd targets.
 Other positive-dimensional normalized fibres raise ValueError by
 default. An optional fallback is described below. Floating-point
 entries always raise ValueError.
@@ -887,11 +887,46 @@ necessary and sufficient together with the scale condition.
 
 For finite solution sets `signed_points` removes roots with zero
 scale and refines real isolating intervals until the sign is constant.
-If the reduced equations leave a family, use `families=True` to test
-the two-variable equations with the strict inequality in Z3 and
-invert the scale for complex feasibility. The timeout caveats below
-apply. Without that option an unresolved family raises InfiniteFibre
-unless another chart already establishes real attainment.
+
+### Curves and isolated points
+
+The following completes the decision for every rational target on
+these axes using SymPy alone. It gives no uniform runtime bound.
+
+If all equations vanish identically, take any t away from ±1 and
+choose v of the required sign. Otherwise take the gcd over ℚ[t,v]
+of the nonzero equations. Their common zeros are the union of the
+gcd curves and the common zeros after dividing out the full gcd.
+The latter set is finite, possibly empty. A shared complex curve
+would give a common irreducible divisor over the algebraic closure
+and hence a rational divisor by taking its distinct monic conjugates.
+Use the finite test above on this remainder.
+
+For each distinct irreducible gcd factor f, discard it if it divides
+v(t²−1). Every other factor has a complex point off those three lines,
+since containment would force f to divide a power of their product.
+If f depends only on t, any real root works by choosing v freely.
+Otherwise project to the t-axis. Cut at every real zero of
+
+    (t²−1) lc_v(f) f(t,0) Res_v(f, ∂f/∂v).
+
+This polynomial is nonzero by the exclusions, irreducibility and
+characteristic zero. On each open interval between cuts, including
+the unbounded intervals, degree stays fixed and no root can collide
+or cross zero. Count real roots of the required sign in v at one
+rational sample by exact isolation. Any admissible real solution
+over a cut with nonzero v-derivative continues to a neighboring
+interval by the implicit function theorem and strict positivity.
+All remaining candidates, including isolated real points, lie in
+the finite intersection f = ∂f/∂v = 0. Check these by the same finite
+test. This argument needs neither smoothness nor genericity.
+
+For example, (1,1,0,0,1,0,0,−1) leaves an entire forbidden line
+t = −i in each sign chart. The default test gives complex-only
+attainment for A positive and real attainment for A negative.
+As a cross-check, adjoining zv(t²−1) = 1 before elimination gives
+no positive real z in any chart. At (i,j,t,v) = (1,−1,2,−1) the
+pencil and its augmentation both have rank six and v(t²−1) = −3.
 
 **A sign-sensitive example.** Take (1,0,0,0,1,0,0,0). The first
 chart fails. Independent elimination with both sets of unreduced

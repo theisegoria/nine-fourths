@@ -478,7 +478,7 @@ def family_decision(even, odd, timeout_ms=10000):
     return False, complex_ok
 
 
-def solve_part(equations, variables, timeout_ms, *, positive=None):
+def solve_part(equations, variables, timeout_ms):
     from sympy import Poly, QQ, groebner
     try:
         import z3
@@ -488,7 +488,7 @@ def solve_part(equations, variables, timeout_ms, *, positive=None):
     solver = z3.SolverFor("QF_NRA")
     solver.set(timeout=timeout_ms)
     unknowns = [z3.Real(str(x)) for x in variables]
-    def expression(equation):
+    for equation in equations:
         value = z3.RealVal(0)
         for powers, coefficient in Poly(equation, *variables, domain=QQ).terms():
             term = z3.RealVal(str(coefficient))
@@ -496,22 +496,12 @@ def solve_part(equations, variables, timeout_ms, *, positive=None):
                 if power:
                     term *= var if power == 1 else var**power
             value += term
-        return value
-
-    for equation in equations:
-        solver.add(expression(equation) == 0)
-    if positive is not None:
-        solver.add(expression(positive) > 0)
+        solver.add(value == 0)
     verdict = solver.check()
     if verdict == z3.sat:
         return True, True
     if verdict != z3.unsat:
         raise TimeoutError("Real feasibility undecided: "+solver.reason_unknown())
-    if positive is not None:
-        from sympy import Dummy
-        z = Dummy("inverse")
-        equations = [*equations, z*positive-1]
-        variables = (*variables, z)
     gb = groebner(equations, *variables, order="grevlex", domain=QQ)
     return False, list(gb) != [1]
 
@@ -636,37 +626,72 @@ def signed_points(equations, t, v, value):
     return False, poly.degree() > 0
 
 
-def curved_axis(value, odd, families, timeout_ms):
+def curve_hit(f, t, v, value):
+    """Real point on an irreducible curve with value*v*(t**2-1) > 0."""
+    from sympy import Poly, QQ, oo, resultant
+    p = Poly(f, v)
+    if p.degree() == 0:
+        return bool(Poly(f, t).count_roots(-oo, oo))
+    # At a simple v-root the implicit function theorem gives an open
+    # interval of t-values. Check multiple roots separately, even acnodes.
+    derivative = f.diff(v)
+    boundary = (t*t-1)*p.LC()*p.eval(0)*resultant(f, derivative, v)
+    cuts = Poly(boundary, t, domain=QQ).sqf_part()
+    intervals = [pair for pair, _ in cuts.intervals()]
+    samples = [intervals[0][0]-1, intervals[-1][1]+1]
+    for (a, b), (c, d) in zip(intervals, intervals[1:]):
+        while b >= c:
+            if a < b:
+                a, b = cuts.refine_root(a, b, steps=4)
+            if c < d:
+                c, d = cuts.refine_root(c, d, steps=4)
+        samples.append((b+c)/2)
+    for x in samples:
+        bounds = (0, oo) if value*(x*x-1) > 0 else (-oo, 0)
+        if Poly(f.subs(t, x), v).count_roots(*bounds):
+            return True
+    return signed_points([f, derivative], t, v, value)[0]
+
+
+def signed_plane(equations, t, v, value):
+    """Separate common curves from the zero-dimensional remainder."""
+    from functools import reduce
+    from sympy import Poly, QQ
+    polys = [Poly(p, t, v, domain=QQ) for p in equations if p != 0]
+    if not polys:
+        return True, True
+    common = reduce(Poly.gcd, polys)
+    exists = False
+    scale = Poly(v*(t*t-1), t, v, domain=QQ)
+    for factor, _ in common.factor_list()[1]:
+        if scale.rem(factor).is_zero:
+            continue
+        exists = True
+        if curve_hit(factor.as_expr(), t, v, value):
+            return True, True
+    rest = [p.exquo(common).as_expr() for p in polys]
+    real, hit = signed_points(rest, t, v, value)
+    return real, exists or hit
+
+
+def curved_axis(value, odd):
     from sympy import symbols
     a, b, c, d, e, f, g, h = odd_blocks()
     t, v = symbols("t v")
-    pending = None
     exists = False
     for i in (1, -1):
         for j in (1, -1):
             p = t*a+i*b+c+j*d+v*(i*e+t*f+j*g+h)
             equations, _ = axis_minors(p, odd, t, v)
-            try:
-                try:
-                    real, hit = signed_points(equations, t, v, value)
-                except InfiniteFibre:
-                    if not families:
-                        raise
-                    real, hit = solve_part(equations, (t, v), timeout_ms,
-                                           positive=value*v*(t*t-1))
-            except (TimeoutError, InfiniteFibre) as exc:
-                pending = exc
-                continue
+            real, hit = signed_plane(equations, t, v, value)
             if real:
                 return True, True
             exists |= hit
-    if pending:
-        raise pending
     return False, exists
 
 
-def single_axis(index, value, odd, families, timeout_ms):
-    """Return None when the certificates do not decide this target."""
+def single_axis(index, value, odd):
+    """Decide all seven nonzero coordinate axes."""
     if index in (5, 6):  # M,N -> -U,-W
         index -= 4
         value, odd = -value, shift_odd(odd)
@@ -684,8 +709,8 @@ def single_axis(index, value, odd, families, timeout_ms):
         _, b, c, d, e, f, g, h = odd
         if b == e == h == 0 and any(d == j*c and g == -j*f for j in (1, -1)):
             return True, True
-        return curved_axis(value, odd, families, timeout_ms)
-    return None
+        return curved_axis(value, odd)
+    raise ValueError("Invalid axis")
 
 
 def symmetry_checks():
@@ -792,12 +817,47 @@ def remaining_axis_checks():
     print("Fourier transport, reduced minors and independent octic checks passed")
 
 
+def curve_checks():
+    from sympy import Poly, QQ, groebner, oo, symbols
+    t, v = symbols("t v")
+
+    def test(*eq):
+        return signed_plane(eq, t, v, 1)
+
+    assert test(0, 0) == (True, True)
+    assert test(v*(t*t-1)**2) == (False, False)
+    assert test(t*t-2) == (True, True)
+    assert test(t*t+1) == (False, True)
+    assert test((v+1)**2+t*t) == (True, True)  # isolated real point
+    assert test((v-1)**2+t*t) == (False, True)
+    assert test((v-t*t+1)**2) == (True, True)
+    assert test(v+t*t-1) == (False, True)
+    assert test((v+t*t-1)*t, (v+t*t-1)*(v+2)) == (True, True)
+    assert test(v*(t-1), (t-1)*(v-1)) == (False, False)
+    # A positive-dimensional component t=±1 occurs in the actual pencil.
+    odd = [1, 1, 0, 0, 1, 0, 0, -1]
+    assert decide_torus([0, 0, 0, 1, 0, 0, 0], odd) == (False, True)
+    assert decide_torus([0, 0, 0, -1, 0, 0, 0], odd) == (True, True)
+    # Independently exclude zero scale with an inverse variable.
+    z = symbols("z")
+    a, b, c, d, e, f, g, h = odd_blocks()
+    for i in (1, -1):
+        for j in (1, -1):
+            p = t*a+i*b+c+j*d+v*(i*e+t*f+j*g+h)
+            eq, _ = axis_minors(p, odd, t, v)
+            gb = groebner(eq+[z*v*(t*t-1)-1], t, v, z, order="grevlex", domain=QQ)
+            elimination = gb.fglm("lex")[-1]
+            assert Poly(elimination, z).count_roots(0, oo) == 0
+            if (i, j) == (1, -1):
+                q = p.subs({t: 2, v: -1})
+                assert q.rank() == q.row_join(Matrix(odd)).rank() == 6
+    print("Curve, isolated point and forbidden scale checks passed")
+
+
 def family_checks():
     from sympy import Rational, symbols
     x = symbols("x")
     assert solve_part([x**2+Rational(1, 2)], [x], 10000) == (False, True)
-    assert solve_part([x+1], [x], 10000, positive=x) == (False, True)
-    assert solve_part([x], [x], 10000, positive=x) == (False, False)
     assert solve_part([x, x-1], [x], 10000) == (False, False)
     # Compare with the independently proved missed limit on the finite slice.
     assert family_decision([1, 0, 0, 0, 0, 1, -1],
@@ -823,9 +883,7 @@ def decide_torus(even, odd, *, families=False, timeout_ms=10000):
     support = [i for i, value in enumerate(even) if value]
     if len(support) == 1:
         index = support[0]
-        answer = single_axis(index, even[index], odd, families, timeout_ms)
-        if answer is not None:
-            return answer
+        return single_axis(index, even[index], odd)
     try:
         charts = list(normalized_branches(even))
     except InfiniteFibre:
@@ -1037,5 +1095,6 @@ if __name__ == "__main__":
     symmetry_checks()
     algebraic_axis_checks()
     remaining_axis_checks()
+    curve_checks()
     if args.families:
         family_checks()
