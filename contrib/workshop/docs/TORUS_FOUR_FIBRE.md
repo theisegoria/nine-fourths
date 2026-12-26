@@ -238,3 +238,84 @@ part of P up to sign. At v = 1 the rank is six, so for each sign the
 remaining solutions form a single line. The known lines through P
 and −P already supply both. No implicit hypersurface equation or
 genericity assumption enters this calculation.
+
+## All odd outputs above the same even target
+
+Keep the even part of T fixed and let the eight odd coordinates o vary
+freely. Use rows 0,1,3,4,5,7,8,11 of the original coordinate system
+in that order, now numbered 0 through 7. They give an isomorphism on
+the odd space, checked by projecting the original basis. This section
+classifies the entire affine slice, including its exceptional fibres.
+
+For each of I and II form the column (p₁,p₂,q₁,q₂) by multiplying o
+by the corresponding matrix below. Write p and q for the two pairs.
+
+    I     1  0 −1 −2  0  1 −2  2
+          0 −1 −1  0  0 −1  0  0
+          0  0 −1 −1  0 −1  1  0
+          1  0  0  0  0  0  0  1
+
+    II    0  0  3  3  0 −3  3  0
+          0 −1  3  3 −1 −3  3  0
+          0  2  2 −1 −1  2  1  0
+          0  2  2 −2 −1  2  0  1
+
+**Decision rule.** Accept a branch precisely when p + v q = 0 for
+some v > 0 over the reals, or some v ≠ 0 over the complex numbers.
+For q nonzero use any nonzero component to solve for v and check both
+equations. If q vanishes, all allowed v work when p vanishes and none
+otherwise. Take the union of the two branches. Each admissible v gives
+two affine lines by choosing r = ±1/√v and solving A(v)(Z,t) = o/r
+in the selected rows. Distinct choices give disjoint lines because
+the odd input determines the normalized branch and r.
+
+Indeed the first two rows plus v times the last two annihilate the
+selected A(v) identically. They remain independent since each displayed
+matrix has row rank four. In columns 0,1,2,3,4,6 of the selected A(v),
+the following minors certify rank at least six for all nonzero v.
+
+| Pair | Renumbered rows | Minor |
+|---|---|---|
+| I | 0,1,3,4,6,7 | 2048 v² |
+| II | 0,1,2,3,5,6 | 1024 v⁴ |
+
+This proves sufficiency as well as necessity without implicitization.
+
+### Closure and a missed limit
+
+Within this slice, each branch has complex closure det[p q] = 0.
+For the real Euclidean closure impose also p·q ≤ 0. Indeed the only
+additional cases are p = 0 or q = 0. For the first take p = −εq,
+and for the second q = −εp with ε positive tending to zero. Lift these
+perturbations by a linear right inverse of the rank-four matrix.
+The complex Euclidean and Zariski closures agree here by the same
+approximation and the polynomial equation. Closure of the union is
+the union of these two closures.
+
+Take o* = (0,1,0,0,0,0,0,0). In I the pairs are (0,−1) and (0,0).
+In II they are (0,−1) and (2,2). Neither works, even over the complex
+numbers. But for any positive v the odd target
+
+    o(v) = o* + (1,1,−1,1,0,0,0,0)/v
+
+passes I at that v. Thus the **full** real and complex field images
+are not Euclidean closed. In particular the missed target is approached
+by real field values while its even part stays fixed.
+
+### Sharp input growth on this slice
+
+For a real attainable target at small Euclidean odd-coordinate distance
+δ from o*, branch II is excluded by its nonzero determinant at o*.
+In I, |p₂| stays bounded below and |q₂| ≤ √2 δ, so v is at least
+a positive constant times 1/δ. The weight-six input Y₀/r alone
+therefore forces stream norm at least a constant times δ^(−1/2)
+by orthogonality. Conversely on the path above δ = 2/v. With
+r = 1/√v take the six Z coordinates and t equal to √v times
+
+    (1/(8v²), (3v−2)/(4v²), 1/(2v), (2v²+2v−1)/(8v²),
+     (v+2)/(4v²), 0, −1/(16v²)).
+
+The checker verifies this path by direct substitution in the cyclic
+stencil. Its stream norm is O(√v), matching the lower bound.
+Applying L changes the norm by factors between two and eight.
+This rate concerns approximation with the even output held fixed.
