@@ -196,6 +196,62 @@ def hidden_three():
     print("Order-three symbolic spectra, index checks and N=9 failure passed")
 
 
+def hidden_factors():
+    """Trace walks for all primitive twists, plus direct clock determinants."""
+    from collections import defaultdict
+    from math import gcd
+    from sympy import Poly, cyclotomic_poly, symbols
+
+    q, t = symbols("q t")
+    for d in range(3, 17):
+        # Key records counts of A,A*,B,B* and the phase exponent.
+        paths = {(0, 0, 0, 0, 0): 1}
+        for length in range(1, d+1):
+            nxt = defaultdict(int)
+            for (a, b, c, e, phase), count in paths.items():
+                nxt[a+1, b, c, e, (phase-c+e) % d] += count
+                nxt[a, b+1, c, e, (phase+c-e) % d] += count
+                nxt[a, b, c+1, e, phase] += count
+                nxt[a, b, c, e+1, phase] += count
+            paths = nxt
+            for (a, b, c, e, phase), count in paths.items():
+                if (a-b) % d or (c-e) % d or (a == b and c == e):
+                    continue
+                assert length == d and max(a, b, c, e) == d
+                assert count == 1 and phase == 0
+            if length == 4:
+                assert paths[2, 2, 0, 0, 0] == paths[0, 0, 2, 2, 0] == 6
+                assert paths[1, 1, 1, 1, 0] == 16
+                assert paths[1, 1, 1, 1, 1] == paths[1, 1, 1, 1, d-1] == 4
+
+    # a=1,b=-1 and a=i,b=-i give the same phase sum for odd d.
+    # For a different phase sum use a=b=1. Compare over Q[q]/Phi_d.
+    for d in (5, 7):
+        phi = Poly(cyclotomic_poly(d, q), q)
+        def char(a, b):
+            h = diag(*[a*q**j+a.conjugate()*q**((-j) % d) for j in range(d)])
+            v = eye(d)[:, list(range(1, d))+[0]]
+            return (h+b*v+b.conjugate()*v.T).charpoly(t).all_coeffs()
+
+        base = char(Rational(1), -Rational(1))
+        for a, b, delta in ((I, -I, 0), (Rational(1), Rational(1), -4)):
+            diff = [Poly((x-y).expand(), q, extension=I).rem(
+                phi.set_domain("QQ_I")).as_expr() for x, y in zip(char(a, b), base)]
+            assert diff == [0]*d+[delta]
+
+    for factors in ((5, 7), (5, 7, 11), (2, 3, 5, 7), (4, 9, 5)):
+        n = 1
+        for d in factors:
+            n *= d
+        assert len({tuple(j % d for d in factors) for j in range(n)}) == n
+        for d in factors:
+            assert gcd(n//d, d) == 1
+            for e in factors:
+                if d != e:
+                    assert (n//d)*(n//e) % n == 0
+    print("Trace walks through 16, exact d=5,7 determinants and four CRT splits passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -204,3 +260,4 @@ if __name__ == "__main__":
     hidden_circle()
     symmetry_count()
     hidden_three()
+    hidden_factors()

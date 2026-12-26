@@ -12,7 +12,9 @@ check. Even one generic scalar measurement of A suffices for generic
 states if Y is known, though the linear solve uses all of A.
 At composite sizes a nonstationary exception can persist for all time.
 At N ≡ 2 mod 4, N ≥ 6, even fixing energy and spectrum leaves a
-circle of exceptions.
+circle of exceptions. More generally the final construction gives
+at least ω(N)−1 continuous parameters whenever N has ω(N) ≥ 2
+distinct prime divisors.
 
 ## Linear reconstruction
 
@@ -296,6 +298,87 @@ shift on each clock residue class). For (a,b) = (i,0) and
 traces differ. Thus the cubic argument cannot simply drop the
 coprimality hypothesis. These exclusions concern this construction.
 
+## Independent ambiguities from coprime factors
+
+For either symbol, suppose N is a product of pairwise coprime
+integers m,d₁,…,dₖ, with m ≥ 3 and every dᵢ ≥ 2. There is a
+family of states with **one common nonconstant velocity history,
+one energy and one spectrum**, of dimension at least
+
+    k + #{i : dᵢ = 3 or 4}.
+
+This lower bound survives the finite group of global unitary
+symmetries. For example N = 35 gives one parameter, N = 385
+gives two and N = 4·3·5·7 gives five with m = 7. Taking the
+maximal prime powers as factors and choosing one odd factor for
+motion proves the bound in the introduction. Thus the dimension
+is unbounded along a sequence of odd sizes coprime to six.
+The argument does not address prime powers alone.
+
+**Factorization.** Index the clock basis by all residues modulo
+the factors simultaneously, using the Chinese remainder theorem.
+For a factor d write h = N/d. Then A = Uʰ and B = Vʰ act only
+on its coordinate, as a clock and a transitive shift by h. Their
+commutation phase ξ = q^(h²) is a primitive dth root. Distinct
+factor algebras commute and their traceless parts are mutually
+orthogonal. Each algebra is preserved by the multiplier since
+its modes have both labels divisible by h.
+
+On the moving factor m take the preceding stream i(X+Y), now
+with E = U^(N/m), G = V^(N/m). The commutator term from E and EG
+has nonzero coefficient 1−q^(−(N/m)²) and its label (2,1) in
+factor coordinates differs from (0,±1) and (−2,−1) for m ≥ 3.
+The weights differ by s(N/m) > 0. This produces a moving solution
+Z(t). On each other factor independently add iH with H as in the
+order-three construction, using that factor's A,B. For d = 2
+use C(θ) from the circle instead. Each addition lies in a single
+shell and commutes with the other factors and their streams.
+The derivatives are unchanged, the energies add, and the spectra
+combine by all pairwise sums with multiplicities. The factor
+parameters embed independently by orthogonality.
+
+**Hidden spectrum for d ≥ 3.** Put r = |a|², s = |b|²,
+p = rs and D = Re(aᵈ+bᵈ). At fixed r,s, equal D is necessary
+and sufficient for equal hidden spectra. This is the phase
+dependence in Chambers' formula for the rational Harper operator.
+Here is a direct trace proof, including what happens if the
+magnitudes vary.
+
+In the normalized trace of Hʲ a word contributes only when the
+two signed letter counts vanish modulo d, by clock and shift
+orthogonality. Through j = d this means balanced counts except
+for the four pure powers at j = d, which contribute 2D. Balanced
+words depend only on r,s and ξ. Their sum is symmetric in r,s
+since the oriented exchange A ↦ B, B ↦ A⁻¹ preserves the relation
+and normalized trace (it permutes the nonidentity mode labels).
+Newton's identities recover the characteristic polynomial from
+the first d traces and conversely. In particular the second
+normalized trace is 2(r+s), fixing the energy increment N(r+s)/s(h)
+where s(h) denotes the one-index symbol.
+
+For d ≥ 4 the balanced fourth normalized trace is
+
+    6(r+s)² + (4 + 8 Re ξ) p.
+
+There are six return words on each single axis. Among the 24
+mixed words sixteen have phase one and four each have phases
+ξ and ξ⁻¹. At d ≥ 5 the coefficient of p is nonzero since
+Re ξ = −1/2 would give order three. Thus the spectrum fixes
+the unordered pair {r,s}, then D. Conversely these data suffice
+by symmetry. For r = s = 1 take a = exp(it), b = exp(i(π/d−t)).
+This gives a circle with D = 0. At fixed positive magnitudes a
+level of D has dimension at most one since each first phase leaves
+only finitely many choices for the second.
+
+At d = 4 the full fourth trace includes 2D and Re ξ = 0.
+The third trace vanishes, so the complete data are r+s and
+2p+D. At a = exp(iπ/8), b = 1 these constraints have independent
+gradients by varying the first phase and second radius. This
+gives a local surface. The cases d = 2,3 were proved above.
+The dimension claim concerns these exhibited families. Arbitrary
+unitary conjugations still transport their histories by independent
+changes of basis on the hidden factors.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -315,3 +398,7 @@ the steady state i(U+U*) to one with nonzero velocity.
 The order-three check verifies the cubic symbolically for both
 primitive phases, tests clock labels for m = 4,…,40 and checks
 the N = 9 fourth-trace counterexample exactly.
+Finally the checker counts trace words through order d for
+3 ≤ d ≤ 16, compares direct characteristic polynomials modulo
+the cyclotomic polynomial at d = 5,7, and checks four coprime
+index decompositions.
