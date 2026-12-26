@@ -189,3 +189,68 @@ real linear-system construction without rounding its coefficients.
 If a real implemented weight differs uniformly from this exact one
 by η < 9/10, its normalized off-wire magnitudes are at most
 η/(9/10−η) by bounding the numerator error and remaining mass.
+
+## A sharp index bound for the disjoint cut example
+
+Keep T = 8192, the eight totals and the cut {7,11} above. Normalize
+the **torus** constant coefficient to 1. Assume the sum of absolute
+values of the nonconstant complex Fourier coefficients is at most
+1/10. Define the box degree to be the largest max(|i|,|j|) among
+the indices used. **The minimum box degree for exact recovery is
+202.** At that degree 13 conjugate pairs suffice with coefficient
+sum below 1/20. This lower bound uses the coefficient budget, which
+is stronger than a pointwise bound on deviation.
+
+### Reduction to real columns
+
+Center the interval at τ = 4096. Reflecting the torus around the
+phase at τ sends the reading at t to that at 2τ−t. Averaging a
+resolving weight with its reflection preserves the zeros, since
+each reflected moment is the conjugate times a unit phase. Degree
+and coefficient sum do not increase. In coordinates centered at
+that phase the resulting polynomial is even. Thus it suffices to
+consider 1 plus a sum of cosines with real amplitudes c. Each
+amplitude contributes |c| to the complex coefficient budget.
+
+Take one index from each opposite pair, with first nonzero coordinate
+positive. Write f = τ(i log 7 + j log 11) and use the 13 positive gaps
+scaled by τ as row labels g. Integration on the centered interval
+gives the exact system Ac = b where sinc(x) = sin(x)/x and
+
+    A(g,f) = (sinc(f−g) + sinc(f+g))/2,    b(g) = −sinc(g).
+
+For the upper bound use the 13 indices in `check_degree`. Let M and
+d be the rational approximations to this square matrix and right side,
+each entry within E = 10⁻¹⁰. With the induced column-sum norm set
+p = 13 E ‖M⁻¹‖₁. The checker verifies p < 1 and
+
+    (‖M⁻¹d‖₁ + p)/(1−p) < 1/20.
+
+The inverse series applied after multiplying by M⁻¹ proves the bound
+for the true solution. Its amplitudes define a strictly positive
+weight everywhere. The exact solution is specified by the system,
+without treating rounded amplitudes as resolving.
+
+For the lower bound the rational vector y in the checker satisfies
+yᵀb > 0.105 and |yᵀA(:,f)| < 1.01 for all 81,204 candidate pairs
+through degree 201. Thus any exact solution there would require
+‖c‖₁ > 0.105/1.01 > 1/10. A numerical search suggested the indices
+and y. The proof uses their independent rational verification.
+
+### Error accounting
+
+The checker encloses logs by the earlier series and rounds to units
+of 10⁻¹⁸. The input error is below 4096·407 such units. The integral
+of cos(tx) for t from zero to one shows sinc is 1/2-Lipschitz.
+For most lower-bound columns |sinc(x)| ≤ 1/|x| at the rounded
+input already suffices, including the error allowance. Beyond
+max(g)+500 the dual absolute sum below 499 suffices directly.
+Only 21 lower-bound columns require explicit sine evaluation.
+
+For those columns and the upper system the checker bounds π using
+Machin's identity π = 16 arctan(1/5) − 4 arctan(1/239) and alternating
+series. The reduction by fewer than a million multiples of π costs
+less than 10⁻¹² in the sine. The reduced argument has magnitude below
+two, so the Taylor remainder through degree 24 is at most 2²⁵/25!.
+The checked denominator magnitude is at least 1/10. These errors,
+the initial argument error and final rounding together fit within E.

@@ -102,6 +102,108 @@ def check_foreign_cut():
     print("Cut {7,11}: signed gaps, deviation bound", m, bound)
 
 
+def check_degree():
+    # Each logarithm is rounded to a grid with error below one unit.
+    # The scaled frequencies below include the half-window factor 4096.
+    from math import factorial
+    unit = 10**18
+
+    def tone(p):
+        lo, hi = log_interval(p)
+        z = round(unit*lo)
+        assert z-1 < unit*lo <= unit*hi < z+1
+        return 4096*z
+
+    a, b, c, d, e = map(tone, (2, 3, 5, 7, 11))
+    gaps = [g for i, j, k in product(range(-1, 2), repeat=3)
+            if (g := i*a+j*b+k*c) > 0]
+    assert len(set(gaps)) == len(gaps) == 13 and min(gaps) > unit
+    # Machin's formula and alternating series bound the error in pi.
+    def atan_inv(q):
+        return sum(Q((-1)**j, (2*j+1)*q**(2*j+1)) for j in range(20))
+
+    pi = 3141592653589793238
+    approx = 16*atan_inv(5)-4*atan_inv(239)
+    assert abs(approx*unit-pi)+unit*Q(20, 41*5**41) < 1
+    grid = 10**10
+    error = Q(1, grid)
+
+    def sinc(x):
+        # For the rounded input, reduce modulo pi then bound the sine
+        # by its degree-23 Taylor polynomial. Return a rounded rational.
+        n = round(Q(x, pi))
+        r = Q(x-n*pi, unit)
+        assert abs(r) < 2 and abs(n) < 10**6 and abs(x) >= unit//10
+        s = sum((-1)**j*r**(2*j+1)/factorial(2*j+1) for j in range(12))
+        result = (-1)**(n % 2)*s*unit/x
+        return Q(round(result*grid), grid)
+
+    # Sinc is 1/2-Lipschitz by its cosine integral. Include input error,
+    # sine range reduction and Taylor remainder, and final rounding.
+    assert (Q(4096*407, 2*unit) + 10*(Q(10**6, unit)+Q(2**25, factorial(25)))
+            + error/2 < error)
+
+    def column(f):
+        return [(sinc(f-g)+sinc(f+g))/2 for g in gaps]
+
+    rhs = [-sinc(g) for g in gaps]
+    modes = [[19,-14],
+             [25,-20],
+             [46,-38],
+             [61,-49],
+             [65,-52],
+             [71,-58],
+             [82,-67],
+             [86,-70],
+             [101,-81],
+             [107,-87],
+             [160,-129],
+             [185,-149],
+             [202,-164]]
+    assert max(abs(k) for pair in modes for k in pair) == 202
+    cols = [column(i*d+j*e) for i, j in modes]
+    # Gauss-Jordan on the rational midpoint matrix, with identity appended.
+    m = len(gaps)
+    rows = [list(row)+[Q(i == j) for j in range(m)] for i, row in enumerate(zip(*cols))]
+    for i in range(m):
+        pivot = next(j for j in range(i, m) if rows[j][i])
+        rows[i], rows[pivot] = rows[pivot], rows[i]
+        rows[i] = [x/rows[i][i] for x in rows[i]]
+        for j in range(m):
+            if j != i:
+                rows[j] = [x-rows[j][i]*y for x, y in zip(rows[j], rows[i])]
+    inverse = [row[m:] for row in rows]
+    norm = max(sum(map(abs, col)) for col in zip(*inverse))
+    solution = [sum(x*y for x, y in zip(row, rhs)) for row in inverse]
+    perturb = m*error*norm
+    assert perturb < 1
+    assert (sum(map(abs, solution))+perturb)/(1-perturb) < Q(1, 20)
+
+    # Dual witness for every degree through 201. Skip oscillatory
+    # evaluations when the reciprocal envelope already suffices.
+    dual = [Q(x, 1000) for x in (-17774, -11794, 64234, -55233, -12020,
+                                -35283, -9054, 2790, 32575, -48638, 67883,
+                                -16415, -6195)]
+    margin = sum(map(abs, dual))*error
+    assert sum(x*y for x, y in zip(rhs, dual))-margin > Q(105, 1000)
+    assert sum(map(abs, dual)) < 499
+    checked = 0
+    for i in range(202):
+        for j in range(-201, 202):
+            if i == 0 and j <= 0:
+                continue
+            f = abs(i*d+j*e)
+            if f > max(gaps)+500*unit:
+                continue
+            envelope = sum(abs(y)*(Q(unit, abs(f-g))+Q(unit, f+g))/2
+                           for g, y in zip(gaps, dual))
+            if envelope+margin <= 1:
+                continue
+            checked += 1
+            assert abs(sum(x*y for x, y in zip(column(f), dual)))+margin < Q(101, 100)
+    print("Minimum box degree 202, explicit dual columns", checked)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -115,3 +217,4 @@ if __name__ == "__main__":
         check_arc(size)
     print("65 exact arc certificates, including n^3 for n = 2 through 6")
     check_foreign_cut()
+    check_degree()
