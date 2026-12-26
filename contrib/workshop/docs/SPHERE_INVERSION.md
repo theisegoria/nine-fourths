@@ -606,13 +606,54 @@ norm, with squared norm tr(X²) even in the rescaled ladder basis.
 The spin A below belongs to the Hermitian **stream**. The corresponding
 vorticity spin is 2A in Hermitian coordinates.
 
-**Finding a centre.** In any real basis of V, the determinant of
-J = Df(X) restricted to V is a polynomial of degree at most
-m = N²−4 in each coordinate. The preceding proof makes it nonzero
-as a polynomial. Hence it cannot vanish throughout the Cartesian
-grid with entries 0 through m, by repeated univariate interpolation.
-The checker tries one deterministic integer vector before this finite
-but exponential fallback. In the rational ladder coordinates it uses
+**Finding a centre in polynomially many trials.** Write J for
+Df(X) restricted to V and m = N²−4. For sizes 5 and 6 the checker
+directly verifies one dense integer seed in its real basis. For N ≥ 7
+put r = N−1 and use the following three-parameter tridiagonal family.
+Define the column of polynomials
+
+    Pⱼ(s) = sʲ − (Σ dᵢ sⁱ)/(Σ dᵢ),    0 ≤ j < r.
+
+Use triples (a, Re b, Im b) with columns
+
+    a = ΔD₀ + u P(s),    Re b = t P′(s),    Im b = t P″(s),
+
+where Δ here means successive differences and D₀ is the centred
+square of S₃. All three columns have weighted sum zero.
+
+First put t = 1. Multiply the r−2 consecutive triple determinants,
+the one determinant of the three weighted-sum derivative columns
+above, and all positive high determinants det Mₖ, k ≥ 2. This
+product is a **nonzero polynomial** in s and u for two reasons.
+
+* Each low determinant uses three independent linear functionals on
+  the weighted-sum kernel by the low-band proof. Its coefficient of
+  u is the Wronskian of those functionals applied to P. The coefficients
+  of P span the kernel, being projections of the standard basis, so
+  the three polynomials are independent. Their Wronskian is nonzero
+  in characteristic zero. Indeed row reduction gives distinct leading
+  degrees, and the leading coefficient then contains the nonzero
+  Vandermonde product of those degrees.
+* Each high determinant either is nonzero at u = 0 or has nonzero
+  differential there in the space of allowed diagonals, by the
+  simple-defect perturbations above. In the second case its coefficient
+  of u is nonzero as a polynomial in s because the coefficients of P
+  span all allowed differences. Recovering a traceless diagonal from
+  its differences is linear.
+
+Put D = 3(r−1) + (N−1)(N−2)/2, the sum of the matrix orders.
+The degrees in s and u are at most (r−1)D and D respectively.
+Thus some pair from s = 2 through (r−1)D+2 and u = 1 through D+1
+works by univariate interpolation in each variable. For this pair
+the block limit proves that det J is nonzero as a polynomial in t.
+Its degree is at most m since the unscaled derivative is affine in t.
+Trying t = 1 through m+1 therefore suffices. The checker can simply
+test det J directly throughout this grid and stop at the first success.
+This takes at most ((r−1)D+1)(D+1)(m+1) = O(N⁷) full determinant
+tests. This bound counts candidates, not arithmetic operations.
+Starting at s = 2 avoids the degenerate P(1) = 0.
+
+In the rational ladder coordinates it uses
 the diagonal metric with first entry 1 and successive ratios dⱼ.
 Conjugation by its positive square root restores ordinary Hermitian
 matrices. For the basis B the physical Gram matrix has entries
@@ -659,7 +700,7 @@ preimages or guarantee for all directions.
 
 The function `inverse_certificate(n)` returns X, the ladder metric,
 B, the coordinate inverse J⁻¹, ρ² and η². The entry point exercises
-sizes 5 through 7, including exact first steps on both branches at
+sizes 5 through 8, including exact first steps on both branches at
 nonzero spin. The contraction argument supplies convergence.
 
 ## Reproduction

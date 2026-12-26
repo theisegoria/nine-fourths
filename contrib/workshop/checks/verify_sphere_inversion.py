@@ -292,14 +292,38 @@ def constrained_limit():
     print("Symbolic quartic sum and high-band probes through size 15 passed")
 
 
+def regular_candidates(n, d):
+    """Tridiagonal centres for n >= 7 in rational ladder coordinates."""
+    r = n-1
+    m = n*n-4
+    # Degree of the product of the low determinants and positive high blocks.
+    degree = 3*(r-1)+(n-1)*(n-2)//2
+    base = [2*j-n+2 for j in range(r)]  # the differences of S3 squared
+    for s in range(2, (r-1)*degree+3):
+        jets = Matrix([[s**j, j*s**(max(j-1, 0)),
+                        j*(j-1)*s**(max(j-2, 0))] for j in range(r)])
+        jets -= Matrix.ones(r, 1)*(Matrix([d])*jets)/sum(d)
+        for u in range(1, degree+2):
+            a = [base[j]+u*jets[j, 0] for j in range(r)]
+            values = [0]
+            for gap in a:
+                values.append(values[-1]+gap)
+            diagonal = diag(*values)-eye(n)*Rational(sum(values), n)
+            band = zeros(n)
+            for j in range(r):
+                b = jets[j, 1]+I*jets[j, 2]
+                band[j+1, j], band[j, j+1] = b, d[j]*b.conjugate()
+            for t in range(1, m+2):
+                yield diagonal+t*band
+
+
 def inverse_certificate(n):
     """Return a zero-spin real stream, its metric, and a local inverse certificate.
 
     The fourth return value represents the inverse derivative
     in the real basis returned alongside it. Radii are squared physical
-    Hilbert-Schmidt norms. The fallback search is finite but exponential.
+    Hilbert-Schmidt norms. The search uses polynomially many candidates.
     """
-    from itertools import product
     if n < 5:
         raise ValueError("Requires size at least five")
     d = [(j+1)*(n-1-j) for j in range(n-1)]
@@ -349,19 +373,22 @@ def inverse_certificate(n):
 
     images = [lap(h) for h in basis]
 
-    def candidates():
-        yield [j*j+2*j+3 for j in range(m)]
-        yield from product(range(m+1), repeat=m)
+    if n < 7:
+        seed = [j*j+2*j+3 for j in range(m)]
+        candidates = [sum((a*b for a, b in zip(seed, basis)), zeros(n))]
+    else:
+        candidates = regular_candidates(n, d)
 
-    for seed in candidates():
-        x = sum((a*b for a, b in zip(seed, basis)), zeros(n))
+    for x in candidates:
+        assert x.H*metric == metric*x
+        assert all((x*p).trace().expand() == 0 for p in (eye(n), z, up, down))
         lx = lap(x)
         jac = Matrix.hstack(*(coords((I*(comm(x, lh)+comm(h, lx))).expand())
                               for h, lh in zip(basis, images)))
         if jac.det(method="domain-ge") != 0:
             break
     else:
-        raise AssertionError("No regular grid point")
+        raise AssertionError("No regular centre")
     inv = jac.inv(method="DM")
     rows = Matrix.hstack(*(h.reshape(n*n, 1) for h in basis))
     dual = Matrix.hstack(*(h.T.reshape(n*n, 1) for h in basis))
@@ -530,7 +557,7 @@ if __name__ == "__main__":
     constrained_limit()
     for size in range(3, 11):
         fixed_spin(size)
-    for size in (5, 6, 7):
+    for size in (5, 6, 7, 8):
         inverse_certificate(size)
         print("Verified real inverse certificate at size", size)
     spin_four()
