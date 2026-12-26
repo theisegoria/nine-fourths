@@ -56,6 +56,59 @@ def direct(x):
     return comm(x, stencil(x)).expand()
 
 
+def ray():
+    """Eliminate all other preimages of the displayed target."""
+    from sympy import symbols
+    variables = symbols("a b c d e f g h", real=True)
+    a, b, c, d, e, f, g, h = variables
+    v = symbols("v", real=True)
+
+    def pair(w, m):
+        return (w*m-(w*m).H).expand()
+
+    x = pair(a+I*b, U)+pair(c+I*d, V)
+    y = pair(e+I*f, U*V**2)+pair(g+I*h, U**2*V)
+    assert lap(x) == 2*x and lap(y) == 6*y
+    target = direct(P)
+    even = ((target+J*target*J)/8).expand()
+    odd = coords(((target-J*target*J)/2).expand())
+    residual = coords(comm(x, y).expand()-even)
+    equations = Matrix([c*h-d*g-1, a*h-c*f, a*g-d*f, a*f-d*g,
+                        b*e-d*g, b*h-c*e-1, b*g-d*e+1])
+    # Compare equation spans including constants, without solving numerically.
+    terms = [p*q for p in variables[:4] for q in variables[4:]]+[1]
+
+    def coefficients(polys):
+        return Matrix([[z.coeff(t) for t in terms[:-1]] +
+                       [z.subs(dict.fromkeys(variables, 0))] for z in polys])
+
+    left, right = coefficients(residual), coefficients(equations)
+    assert left.rank() == right.rank() == left.col_join(right).rank() == 7
+
+    projected = [((m+J*m*J)/2-trace(J*m)*J/4).expand() for m in basis()]
+    shell = [projected[j] for j in (0, 3, 4, 6, 7, 8)]
+    assert Matrix.hstack(*(coords(m) for m in shell)).rank() == 6
+    assert all(lap(m) == 4*m for m in shell)
+    cases = [
+        ((0, 1, 1, 0, 0, 0, -1, 1), [0, 1, 3, 4, 5, 8, 11], -16384*v**3),
+        ((0, 0, 1, -1, -1, 0, 0, 1), [0, 1, 3, 4, 5, 7, 8], -49152*v**3*(v-1)),
+    ]
+    for values, rows, expected in cases:
+        sub = dict(zip(variables, values))
+        assert residual.subs(sub) == zeros(15, 1)
+        u, w = x.subs(sub), y.subs(sub)
+        cols = [coords(comm(m, -2*u+2*v*w).expand()) for m in shell]
+        cols.append(coords(comm(I*J, -6*u-2*v*w).expand()))
+        system = Matrix.hstack(*cols)
+        minor = system.row_join(odd)[rows, [0, 1, 2, 3, 4, 6, 7]]
+        assert (minor.det(method="domain-ge")-expected).expand() == 0
+        if expected.subs(v, 1) == 0:
+            assert (u+w+(P-J*P*J)/2).expand() == zeros(4)
+            assert system.subs(v, 1).rank() == 6
+    assert direct(I*P) == -target
+    print("Explicit ray: even equations, both augmented minors and surviving line passed")
+
+
 def main():
     assert J.H == J and J**2 == eye(4)
     assert Matrix.hstack(*(coords(h) for h in basis())) == eye(15)
@@ -106,3 +159,4 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable certificate checks")
     main()
+    ray()

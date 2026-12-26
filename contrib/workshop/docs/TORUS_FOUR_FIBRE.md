@@ -161,3 +161,80 @@ Thus the real obstruction persists on a relatively open smooth
 patch of the real hypersurface. The test assumes membership and
 smoothness in Y and access to its normal. It does not decide singular
 targets or the remaining exceptional locus.
+
+## An explicit ray with no normal or smoothness assumption
+
+Take exactly the displayed P, set T = F(P) and use the nonzero
+direction H = i(R²−tr(R²)I/4) computed there. Then the **whole**
+complex fibre over T is
+
+    (P + ℂ H) ∪ (−P + ℂ H).
+
+Consequently, on the real line of targets s T with s nonzero,
+precisely the positive half is attained by real streams. Multiply
+the two lines by √s over the complex numbers. For s negative their
+odd parts are nonzero imaginary multiples of a real vector, ruling
+out real points. For s positive take the two real lines with real
+parameters. This gives a specific missed target −T even though iP
+is a complex preimage. Zero is attained separately.
+
+### First solve the even output
+
+Split by conjugation with J. Write a general stream as X + Y + Z + t iJ
+with odd shells X,Y of weights 2,6 and Z in the even weight-4 space.
+Use pair(w,M) = wM − (wM)* and set
+
+    X = pair(a+ib,U) + pair(c+id,V),
+    Y = pair(e+if,UV²) + pair(g+ih,U²V).
+
+These are real coordinates before complexification. Extend the real
+coordinate formulas linearly, so conjugation in pair changes the
+sign of i without conjugating the variables. The eight directions
+form a basis of the odd space by their distinct pairs of Fourier
+supports and independent real and imaginary coefficients.
+
+The even output is 4[X,Y] because Z commutes with J. Equating it to
+the even part of T gives, by entry comparison,
+
+    ch−dg = 1,    ah = cf,    ag = df,
+    af = be = dg,    bh−ce = 1,    bg−de = −1.
+
+The first equation makes the two equations in a,f nonsingular.
+Thus a = f = 0, be = dg = 0 and ch = 1. Normalize c to one by
+reciprocal rescaling of X,Y. If d = 0 then bg = −1, e = 0 and
+b = 1. If g = 0 then de = 1, b = 0 and e = −1. The complete list
+of normalized tuples in alphabetical order is therefore
+
+    I    (0,1,1, 0, 0,0,−1,1)
+    II   (0,0,1,−1,−1,0, 0,1).
+
+### Then solve the odd output
+
+For either normalized pair X₀,Y₀ write X = r X₀ and Y = Y₀/r
+with r nonzero. Put v = 1/r². Dividing the odd output by r gives
+the linear operator on the seven even variables
+
+    A(v)(Z,t) = [Z,−2X₀+2vY₀] + t[iJ,−6X₀−2vY₀].
+
+Its rank is at most six for every complex v. Indeed the first six
+columns have a nontrivial kernel by the block SVD argument applied
+to the odd matrix −2X₀+2vY₀ for real v, hence by polynomial
+continuation also for complex v. Adjoin the odd part of T as a last
+column. The omitted factor 1/r does not affect consistency.
+
+Use the coordinate basis above, projecting basis elements numbered
+0,3,4,6,7,8 onto weight 4 by sending M to
+(M+JMJ)/2 − tr(JM)J/4, followed by iJ. The checker verifies the
+following order-seven minors of the augmented matrix, using zero-based
+indices and columns 0,1,2,3,4,6,7 throughout.
+
+| Pair | Rows | Minor |
+|---|---|---|
+| I | 0,1,3,4,5,8,11 | −16384 v³ |
+| II | 0,1,3,4,5,7,8 | −49152 v³(v−1) |
+
+Thus only II with v = 1 survives. Its odd stream is exactly the odd
+part of P up to sign. At v = 1 the rank is six, so for each sign the
+remaining solutions form a single line. The known lines through P
+and −P already supply both. No implicit hypersurface equation or
+genericity assumption enters this calculation.
