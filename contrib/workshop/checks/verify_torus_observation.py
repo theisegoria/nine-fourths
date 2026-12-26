@@ -415,6 +415,33 @@ def centred_energy():
     print("Centred prime ranks through 31 and opposite six-block collisions passed")
 
 
+def sixth_order():
+    from math import gcd
+
+    for h in range(2, 129):
+        units = [j for j in range(h) if gcd(j, h) == 1]
+        pairs = {(r+s) % h for r in units for s in units}
+        assert pairs == {2*j % h for j in range(h)}
+        assert pairs | {(j+1) % h for j in pairs} == set(range(h))
+
+    a, b = (-1, 0, 1), (-4, -3, -2, 1, 8)
+    c, z = (tuple((-1)**j*(sign*a[j % 3]+b[j % 5]) for j in range(30))
+            for sign in (1, -1))
+    assert sorted(c) == sorted(z) and sum(c) == 0
+    assert all(z != x[t:]+x[:t] for x in (c, c[::-1]) for t in range(30))
+
+    def inner(x, y, order):
+        return sum(sum(x[j]*y[(j+t) % 30] for j in range(30))**order
+                   for t in range(30))
+
+    for k in range(2, 7):
+        distance = inner(c, c, k)+inner(z, z, k)-2*inner(c, z, k)
+        assert distance == (0 if k < 6 else 147416785920000)
+    assert sum(c[j]**5*c[(j+1) % 30]-z[j]**5*z[(j+1) % 30]
+               for j in range(30)) == 16560
+    print("Order-five collision and sixth-order separation at 30 blocks passed")
+
+
 def higher_correlations():
     from itertools import permutations, product
     from math import prod
@@ -622,5 +649,6 @@ if __name__ == "__main__":
     cycle_energy()
     centred_energy()
     higher_correlations()
+    sixth_order()
     reduction_support()
     centred_classification()

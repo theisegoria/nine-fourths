@@ -1015,6 +1015,82 @@ the checker exhausts the multiset and finds exactly four rotation
 classes with this T₂, paired by reflection. Including rotations
 gives 16 classes modulo reversal in this fixed list family.
 
+## A sharp uniform bound for rational block lists
+
+For every d, the correlations T₂ through T₆ determine any rational
+zero-sum list up to rotation, even with Fourier zeros. Order five
+can fail even given the multiset and even modulo reflection. This
+is a cyclic reconstruction argument applied to the block statistics.
+We give a self-contained proof and make no priority claim.
+
+**Characters on each order.** Given two such lists with equal data,
+use the Fourier ratio u above on the common nonzero support. This
+support is a union of whole sets of generators of subgroups H of
+the frequency group Z/d. Indeed frequencies of equal order evaluate
+the rational list polynomial at conjugate primitive roots. Zero
+frequency is absent. For every zero-sum tuple of supported frequencies
+of length two through six the product of their ratios is one, by
+Fourier transformation of the corresponding correlation.
+
+Identify a supported generator class with the units modulo h = |H|.
+Every element of 2H is a sum of two generators. Modulo each odd
+prime dividing h, choose the first summand avoiding zero and the
+target residue, so the other is also nonzero. At two take both odd.
+Combine the choices by the Chinese remainder theorem and take the
+second summand by subtraction. Thus every element of H outside 2H
+is a sum of three generators by first subtracting one generator.
+
+On 2H define v(a+b) = u(a)u(b) for generators a,b. The four-term
+relation makes this well defined by negating the other representation.
+The six-term relation makes it multiplicative under addition, using
+pairs for two inputs and the negative of their sum. Hence v is a
+character. For h odd this already gives u on generators by the
+three-term relation. For h even extend v to H by choosing a square
+root of v(2g) as the value at a generator g. Its hth power is one.
+Dividing u by this extension on generators leaves ratios whose
+pairwise products are one, hence a common sign. Either sign can be
+absorbed into the extension since all generators are odd multiples
+of g. We have a character on H agreeing with u.
+
+**Compatibility.** For two such subgroups, express any common
+element in each as a sum of two or three generators. Comparing the
+sums uses at most six terms and proves that the two characters agree
+there. A character on H is specified by an exponent modulo h at the
+generator d/h, with value exp(2πi exponent/h). Agreement on overlaps
+means congruence modulo each pairwise gcd. The generalized Chinese
+remainder theorem gives a single exponent on the whole support.
+Thus the Fourier ratio is a rotation character, proving the assertion
+by inversion. Empty support gives the zero list.
+
+**Why five can fail.** At d = 30 take a = (−1,0,1) and
+b = (−4,−3,−2,1,8). Compare
+
+    cⱼ = (−1)^j ( a[j mod 3] + b[j mod 5] ),
+    zⱼ = (−1)^j (−a[j mod 3] + b[j mod 5] ),
+
+where the subscripts use residues modulo three and five respectively.
+Parity and the two residues vary independently. Negating a permutes
+its entries, giving the same multiset. Both lists change sign after
+15 steps, killing every odd correlation. In each expanded even
+correlation through order four, a term changing sign has odd counts
+of both a and b, hence a singleton factor. Its sum vanishes by
+independence and the zero mean of that factor, even with shifted
+indices. Yet
+
+    T₆(c)(0,0,0,0,1) − T₆(z)(0,0,0,0,1) = 16560.
+
+This excludes rotation. Reflection is also impossible. Averaging
+over the other two residues after removing the parity factor shows
+that any reflection j ↦ t−j would require b to agree with its
+reflection times (−1)^t. Its distinct entries exclude the positive
+sign and its asymmetric multiset excludes the negative sign.
+
+In the identical-block construction at N = 30m, m ≥ 2, this gives
+inequivalent states for each symbol with the same spectrum, energy,
+nonconstant velocity history and cyclic block correlations through
+order five. The upper bound concerns lists modulo rotation. Absolute
+block labels still require additional information.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -1076,3 +1152,9 @@ the final moment leaves a one-dimensional kernel.
 The higher-order check enumerates 7! orderings anchored at one,
 compares all fourth correlations on the four surviving classes
 and tests the factored construction for b = 2,…,32.
+The order-six check compares all lags of the 30-block example
+without materializing the tensors. The inner product of Tₗ(x)
+and Tₗ(y) equals Σₜ (Σⱼ xⱼ yⱼ₊ₜ)^l by expanding and grouping
+the two base indices by their difference t. Thus an integer
+squared distance of zero checks every component. The checker
+also tests generator decompositions through order 128.
