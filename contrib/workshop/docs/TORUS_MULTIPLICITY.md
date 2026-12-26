@@ -74,3 +74,62 @@ on a nonempty Zariski open set, which meets every real open ball
 because a nonzero complex polynomial cannot vanish on such a ball.
 This yields the generic complex lower bound without assuming the
 specific central fibre is finite. No global real coverage follows.
+
+## Distinct spectra and a single distinguishing acceleration
+
+Throughout the same target ball the 100 certified solutions lie on
+**100 distinct unitary orbits**. Even the cubic trace separates them.
+Moreover the imaginary part of the (0,0) entry of W″ separates them.
+Thus the instantaneous right hand side alone can conceal a difference
+visible in its next derivative. These statements compare the certified
+branches only.
+
+Here are the exact bounds used by the checker. Put ε = 10⁻⁸.
+For each signed center c shrink its certified radius to
+
+    d = min(r, 2(‖R(F(c)−y)‖∞ + aε)).
+
+This follows by summing the contraction steps from zero. Write
+Z(x) = 2L H(x) = −2iW and let K be its matrix in the same real
+coordinates, so H(Kx) = Z(x). We have ‖H(h)‖_F ≤ 6‖h‖∞
+by counting entries (the last diagonal contributes at most 9
+to the squared bound). The largest multiplier of 2L is 16.
+Thus the Frobenius uncertainty in Z is at most D = 96d.
+
+For z = Z(c) and S = ‖z‖_F², the cubic trace tr(Z³) differs
+from tr(z³) by at most 6D(S+D²). Indeed the difference telescopes
+into three terms bounded by D(√S+D)² each, by Frobenius
+Cauchy–Schwarz and submultiplicativity. The checker separates every
+pair of these intervals by more than 150. In particular the spectra
+of W differ. The [isospectral evolution](https://github.com/todd866/workshop/blob/dd89ff7b1537c5123b92a3b954649188736da953/note/note.tex#L92-L100)
+preserves each such trace for all time.
+
+Along that evolution, K x′ = F(x), because W = i H(Kx)/2.
+Hence −2iW″ = H(DF(x) K⁻¹ F(x)). Set v = K⁻¹y and J = DF(c).
+For each solution the coordinates on the right differ from Jv
+by at most
+
+    Bd ‖v‖∞ + (‖J‖∞ + Bd) ‖K⁻¹‖∞ ε
+
+in infinity norm, by linearity of DF and the same B = 160.
+The checker separates the first-coordinate intervals by more than
+1/25, giving a gap greater than 1/50 for Im W″₀₀.
+Both the cubic and acceleration comparisons use all 4,950 pairs.
+The signs reverse under c ↦ −c.
+
+## A second observation at positive time
+
+Start two branches with **the same** velocity V(0) = Q(W(0)).
+For every 0 < t ≤ 4·10⁻¹² their Im V₀₀(t) values differ by
+more than t/100 in the stated time convention.
+
+Indeed 2(S+D²) < 2000² on every box, so ‖W‖_F < 1000 throughout
+by isospectrality. Also ‖V(0)‖_F ≤ 3‖y+e‖∞ < 63.
+Since ‖L⁻¹‖ = 1 on traceless matrices, the Frobenius commutator
+bound gives ‖DQ(W)‖ ≤ 4000 and ‖D²Q‖ ≤ 4. Gronwall bounds
+‖V(t)‖_F by 63 exp(4000t) < 126 on this interval. Differentiating
+V′ = DQ(W)V gives ‖V″‖_F ≤ C = 4·126² + 4000²·126.
+Taylor's formula for the two scalar readings gives a gap greater
+than t/50 − Ct² > t/100. This conservative time interval is a
+mathematical separation guarantee. It gives no practical measurement
+precision or uniqueness among unexamined solutions.
