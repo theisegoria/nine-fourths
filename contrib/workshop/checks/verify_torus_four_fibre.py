@@ -478,7 +478,7 @@ def family_decision(even, odd, timeout_ms=10000):
     return False, complex_ok
 
 
-def solve_part(equations, variables, timeout_ms):
+def solve_part(equations, variables, timeout_ms, *, positive=None):
     from sympy import Poly, QQ, groebner
     try:
         import z3
@@ -488,7 +488,7 @@ def solve_part(equations, variables, timeout_ms):
     solver = z3.SolverFor("QF_NRA")
     solver.set(timeout=timeout_ms)
     unknowns = [z3.Real(str(x)) for x in variables]
-    for equation in equations:
+    def expression(equation):
         value = z3.RealVal(0)
         for powers, coefficient in Poly(equation, *variables, domain=QQ).terms():
             term = z3.RealVal(str(coefficient))
@@ -496,12 +496,22 @@ def solve_part(equations, variables, timeout_ms):
                 if power:
                     term *= var if power == 1 else var**power
             value += term
-        solver.add(value == 0)
+        return value
+
+    for equation in equations:
+        solver.add(expression(equation) == 0)
+    if positive is not None:
+        solver.add(expression(positive) > 0)
     verdict = solver.check()
     if verdict == z3.sat:
         return True, True
     if verdict != z3.unsat:
         raise TimeoutError("Real feasibility undecided: "+solver.reason_unknown())
+    if positive is not None:
+        from sympy import Dummy
+        z = Dummy("inverse")
+        equations = [*equations, z*positive-1]
+        variables = (*variables, z)
     gb = groebner(equations, *variables, order="grevlex", domain=QQ)
     return False, list(gb) != [1]
 
@@ -581,7 +591,81 @@ def shift_odd(o):
     return [-b, a, -f, g, -h, -c, d, e]
 
 
-def single_axis(index, value, odd):
+def fourier_odd(o):
+    from sympy import S
+    a, b, c, d, e, f, g, h = o
+    return [d+g, f-c, (b-e)*S.Half, (a+h)*S.Half,
+            -c-f, -(b+e)*S.Half, (a-h)*S.Half, g-d]
+
+
+def flat_axis(odd):
+    """Existence with c = 0 for either sign of nonzero A."""
+    a, b, _, _, e, _, _, h = odd
+    return (a == 0 or e == 0) and (b != 0 or h != 0 or a == e == 0)
+
+
+def axis_minors(p, odd, t, v):
+    """Remove the common factor of a six-column exterior product."""
+    from itertools import combinations
+    from sympy import Poly, gcd_list
+    q = p[:, [0, 1, 2, 3, 4, 6]]
+    minors = {rows: q[rows, :].det(method="domain-ge")
+              for rows in combinations(range(8), 6)}
+    common = Poly(gcd_list(list(minors.values())), t, v)
+    reduced = {k: Poly(m, t, v).exquo(common).as_expr() for k, m in minors.items()}
+    equations = []
+    for rows in combinations(range(8), 7):
+        equations.append(sum((-1)**k*odd[row]*reduced[rows[:k]+rows[k+1:]]
+                             for k, row in enumerate(rows)).expand())
+    return equations, reduced
+
+
+def signed_points(equations, t, v, value):
+    """Keep the nonzero scales and test the sign at each real root."""
+    points = finite_points(equations, (t, v))
+    if points is None:
+        return False, False
+    poly, (x, y) = points
+    sign = (value*y*(x*x-1)).rem(poly)
+    poly = poly.exquo(poly.gcd(sign))
+    for (lo, hi), _ in poly.intervals():
+        while sign.count_roots(lo, hi):
+            lo, hi = poly.refine_root(lo, hi, steps=8)
+        if sign.eval(lo) > 0:
+            return True, True
+    return False, poly.degree() > 0
+
+
+def curved_axis(value, odd, families, timeout_ms):
+    from sympy import symbols
+    a, b, c, d, e, f, g, h = odd_blocks()
+    t, v = symbols("t v")
+    pending = None
+    exists = False
+    for i in (1, -1):
+        for j in (1, -1):
+            p = t*a+i*b+c+j*d+v*(i*e+t*f+j*g+h)
+            equations, _ = axis_minors(p, odd, t, v)
+            try:
+                try:
+                    real, hit = signed_points(equations, t, v, value)
+                except InfiniteFibre:
+                    if not families:
+                        raise
+                    real, hit = solve_part(equations, (t, v), timeout_ms,
+                                           positive=value*v*(t*t-1))
+            except (TimeoutError, InfiniteFibre) as exc:
+                pending = exc
+                continue
+            if real:
+                return True, True
+            exists |= hit
+    if pending:
+        raise pending
+    return False, exists
+
+
+def single_axis(index, value, odd, families, timeout_ms):
     """Return None when the certificates do not decide this target."""
     if index in (5, 6):  # M,N -> -U,-W
         index -= 4
@@ -591,11 +675,16 @@ def single_axis(index, value, odd):
     if index == 1:
         return u_axis(value, odd)
     if index == 4:  # B -> -A
-        index, odd = 3, shift_odd(odd)
+        index, value, odd = 3, -value, shift_odd(odd)
+    if index == 0:  # D -> -A
+        index, value, odd = 3, -value, fourier_odd(odd)
     if index == 3:
+        if flat_axis(odd):
+            return True, True
         _, b, c, d, e, f, g, h = odd
         if b == e == h == 0 and any(d == j*c and g == -j*f for j in (1, -1)):
             return True, True
+        return curved_axis(value, odd, families, timeout_ms)
     return None
 
 
@@ -648,10 +737,67 @@ def algebraic_axis_checks():
     print("A and B algebraic subspace certificates passed")
 
 
+def remaining_axis_checks():
+    from itertools import combinations
+    from sympy import Poly, QQ, Rational, groebner, symbols
+    fourier = Matrix(4, 4, lambda i, j: I**(i*j)/2)
+    assert fourier*fourier.H == eye(4)
+    for m in basis():
+        assert (lap(fourier*m*fourier.H)-fourier*lap(m)*fourier.H).expand().is_zero_matrix
+    modes = [m for q in (U, V, U*V**2, U**2*V) for m in (q-q.H, I*(q+q.H))]
+    assert (fourier*comm(modes[2], modes[7])*fourier.H+comm(modes[0], modes[5])).expand().is_zero_matrix
+    rows = [0, 1, 3, 4, 5, 7, 8, 11]
+    for m in modes:
+        assert list(coords((fourier*m*fourier.H).expand())[rows, 0]) == fourier_odd(coords(m)[rows, 0])
+
+    a, b, c, d, e, f, g, h = odd_blocks()
+    t, v, z = symbols("t v z")
+    target = Matrix([1, 0, 0, 0, 1, 0, 0, 0])
+    for p, form in [(a+v*f+t*b, [0, 3*t, 0, 0, 2*v, 0, 0, t*v]),
+                    (a+v*f+t*e, [-2*v, -t, 0, 0, 0, 0, 0, t*v])]:
+        assert (Matrix([form])*p).expand().is_zero_matrix
+        assert (p.extract([1, 2, 3, 5, 6, 7], range(1, 7)).det(method="domain-ge")
+                - 2048*v*(t*t-v*v-1)**2).expand() == 0
+
+    octic = Poly(v**8+4*v**7-8*v**6-4*v**5-26*v**4+44*v**3-8*v**2-12*v+9, v)
+    r = (2*v**7+11*v**6-4*v**5-32*v**4-64*v**3+19*v**2+134*v-66)/72
+    sign = Poly(v*(r*r-1), v)
+    roots = octic.intervals(eps=Rational(1, 100000))
+    assert len(roots) == 4
+    for (lo, hi), _ in roots:
+        assert not sign.count_roots(lo, hi) and sign.eval(lo) < 0
+    for i in (1, -1):
+        for j in (1, -1):
+            p = t*a+i*b+c+j*d+v*(i*e+t*f+j*g+h)
+            assert all(p[k, :].det(method="domain-ge") == 0 for k in combinations(range(8), 7))
+            _, reduced = axis_minors(p, target, t, v)
+            assert list(groebner([*reduced.values(), z*(t*t-1)-1], z, t, v, domain=QQ)) == [1]
+            # Independent elimination using two unreduced column sets.
+            rank_test = [z*(t*t-1)-1]
+            equations = [z*v*(t*t-1)-1]
+            for cols in [(0, 1, 2, 3, 4, 6), (0, 1, 3, 4, 5, 6)]:
+                rank_test.extend(p.extract(k, cols).det(method="domain-ge")
+                                 for k in combinations(range(8), 6))
+                m = p[:, cols].row_join(target)
+                equations.extend(m[k, :].det(method="domain-ge") for k in combinations(range(8), 7))
+            assert list(groebner(rank_test, z, t, v, domain=QQ)) == [1]
+            gb = groebner(equations, z, t, v, order="grevlex", domain=QQ).fglm("lex")
+            assert len(gb) == 3 and gb[-1] == octic.as_expr()
+            assert (gb[1]-t+i*j*r).expand() == 0 and gb[0].diff(z) == 1
+
+    assert decide_torus(list(eye(7)[:, 3]), list(target)) == (False, True)
+    assert decide_torus(list(-eye(7)[:, 3]), list(target)) == (True, True)
+    assert decide_torus(list(eye(7)[:, 0]), [0]*8) == (True, True)
+    assert flat_axis([0, 1, 2, 0, 1, 0, 0, 0])
+    print("Fourier transport, reduced minors and independent octic checks passed")
+
+
 def family_checks():
     from sympy import Rational, symbols
     x = symbols("x")
     assert solve_part([x**2+Rational(1, 2)], [x], 10000) == (False, True)
+    assert solve_part([x+1], [x], 10000, positive=x) == (False, True)
+    assert solve_part([x], [x], 10000, positive=x) == (False, False)
     assert solve_part([x, x-1], [x], 10000) == (False, False)
     # Compare with the independently proved missed limit on the finite slice.
     assert family_decision([1, 0, 0, 0, 0, 1, -1],
@@ -677,7 +823,7 @@ def decide_torus(even, odd, *, families=False, timeout_ms=10000):
     support = [i for i, value in enumerate(even) if value]
     if len(support) == 1:
         index = support[0]
-        answer = single_axis(index, even[index], odd)
+        answer = single_axis(index, even[index], odd, families, timeout_ms)
         if answer is not None:
             return answer
     try:
@@ -780,7 +926,7 @@ def all_branches():
     assert list(odd) == [80, 96, 180, -48, -96, -12, -8, 48]
     assert decide_torus(even, list(odd)) == (True, True)
     assert decide_torus([-z for z in even], list(-odd)) == (False, True)
-    for values in ([0, 0, 0, 1, 0, 0, 0], [0.1]*7):
+    for values in ([1, 1, 0, 0, 0, 0, 0], [0.1]*7):
         try:
             decide_torus(values, [1]*8)
         except ValueError:
@@ -890,5 +1036,6 @@ if __name__ == "__main__":
     axis_checks()
     symmetry_checks()
     algebraic_axis_checks()
+    remaining_axis_checks()
     if args.families:
         family_checks()

@@ -613,7 +613,7 @@ using the cyclic stencil.
 **Scope.** The solver covers every nonzero rational even output
 with finitely many complex odd-shell pairs modulo reciprocal scaling.
 This includes empty fibres. Zero even output, the U,W,M,N axes and
-parts of the A,B axes are covered separately below.
+the A,B,D reductions are covered separately below.
 Other positive-dimensional normalized fibres raise ValueError by
 default. An optional fallback is described below. Floating-point
 entries always raise ValueError.
@@ -833,6 +833,77 @@ remaining rows. These exact checks in `algebraic_axis_checks` establish
 the whole subspace for each sign by linearity. They give no exclusion
 outside these subspaces.
 
+## A two-variable criterion for A, B and D
+
+The shift sends B to −A. Conjugation by the unitary Fourier matrix
+with entries i^(kl)/2 for indices 0 through 3 sends D to −A and
+commutes with L. The checker verifies this and the odd transformation
+`fourier_odd` on bases. Thus take A nonzero with other even outputs
+zero, and write the odd target as (p,q,r,s,k,l,m,n).
+
+**When c = 0**, af = A gives a,f nonzero, hence h = 0. Now dg = 0
+and ag = df force d = g = 0. Also be = 0. Divide the pencil by a
+and put v = f/a. Write t for b/a or e/a respectively. The two cases
+give the following necessary relations by direct left multiplication
+
+    p = 0,   t(3q+vn) = −2vk
+    k = 0,   t(vn−q)  =  2vp.
+
+Both pencils have a six-row minor 2048v(t²−v²−1)². Away from its
+zeros the two independent equations suffice. If q or n is nonzero,
+take v of the sign of A avoiding the finitely many denominator and
+minor zeros. Indeed substitution for t cannot give t² = v²+1
+identically, since v²+1 has simple complex roots. If both vanish,
+p and k must vanish too and t is free. Thus this chart works exactly
+when at least one of p,k vanishes and either (q,n) is nonzero or
+both p,k vanish. This also decides complex existence on this chart.
+
+**When c ≠ 0**, divide all eight shell coordinates by c. Then h = dg,
+f = ah and h(a²−1) = A/c² ≠ 0. From e = bh, be = h and bg = de
+we obtain b² = 1, g = dh and d² = 1. Hence the divided coordinates are
+
+    (t,i,1,j,iv,tv,jv,v),    i,j independently ±1.
+
+Conversely these give precisely the required even components after
+rescaling when A v(t²−1) is positive over ℝ or nonzero over ℂ.
+
+For each sign pair form the odd pencil P at these coordinates. All
+seven-row determinants vanish identically. Take columns 0,1,2,3,4,6
+and divide their 28 maximal minors by the polynomial gcd. The reduced
+minors cannot vanish simultaneously off t² = 1, by the unit ideal
+check adjoining z(t²−1)−1. They represent the range even at zeros of
+the gcd. Indeed wedging the reduced six-vector with **each** column
+gives zero identically by cancellation in the polynomial ring.
+To see that P itself still has rank six, the alternative columns
+0,1,3,4,5,6 supply a second set of minors.
+The two gcds up to constants are
+
+    (t−i)(v²+2jv−1),    (t+i)(v²−2jv−1).
+
+They cannot both vanish here. The checker also verifies that the
+two unreduced sets together generate the unit ideal off t² = 1. Thus wedging the reduced vector with
+the target gives eight polynomial equations in just t,v that are
+necessary and sufficient together with the scale condition.
+
+For finite solution sets `signed_points` removes roots with zero
+scale and refines real isolating intervals until the sign is constant.
+If the reduced equations leave a family, use `families=True` to test
+the two-variable equations with the strict inequality in Z3 and
+invert the scale for complex feasibility. The timeout caveats below
+apply. Without that option an unresolved family raises InfiniteFibre
+unless another chart already establishes real attainment.
+
+**A sign-sensitive example.** Take (1,0,0,0,1,0,0,0). The first
+chart fails. Independent elimination with both sets of unreduced
+minors and zv(t²−1) = 1 gives, for each sign pair,
+
+    v⁸ + 4v⁷ − 8v⁶ − 4v⁵ − 26v⁴ + 44v³ − 8v² − 12v + 9 = 0,
+    72t = ij(2v⁷ + 11v⁶ − 4v⁵ − 32v⁴ − 64v³ + 19v² + 134v − 66).
+
+The triangular basis fixes z as well. All four real roots have
+v(t²−1) negative by exact isolation. Thus negative A is attainable
+over ℝ, positive A only over ℂ. This concerns the size-four operator.
+
 ## Optional exact fallback for nonzero families
 
 For rational targets with a positive-dimensional normalized even fibre,
@@ -850,7 +921,7 @@ and arbitrary b with all remaining coordinates zero. The checker
 decides this family with odd coordinates (0,1,2,3,4,5,6,7), and
 also tests a target generated directly from a real stream.
 
-The fallback works in the original fifteen real coordinates. It keeps
+Outside the axis reductions the fallback works in the original fifteen real coordinates. It keeps
 the seven even equations and forms the eight odd equations by summing
 the eight derivative blocks weighted by a through h, then multiplying
 by the seven even input coordinates. There is no scale variable.
