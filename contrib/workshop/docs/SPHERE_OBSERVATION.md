@@ -10,10 +10,11 @@ initial angular momentum measurement is needed.
 | N | Sufficient order r | Evidence |
 |---|---:|---|
 | 4 | 2 | spin recovery and one linear parameter |
-| 5–32 | 2 | linear conservation certificates |
+| 5–34 | 2 | linear conservation certificates |
+| every N ≥ 9 | 2 | line lemma and fibre dimension |
 | every N ≥ 5 | 3 | uniform argument and an exact N = 6 check |
 
-Order two is minimal wherever shown. Order three is an upper bound.
+Order two is minimal for every N ≥ 4. Order three gives an independent linear method.
 Generic means outside a proper algebraic
 subset of states. The reconstruction also works after complexification.
 At N = 3 velocity and acceleration generically recover spin alone,
@@ -36,7 +37,7 @@ determine every input component. The stacked minors are polynomials
 in W, so one complex full-rank example suffices for generic rank on
 the real form, which is Zariski dense.
 
-## Two derivatives are enough and necessary at sizes 4 through 32
+## Two derivatives are enough and necessary for every N ≥ 4
 
 Write Y = W′, A = W″. Every candidate X must satisfy
 
@@ -75,7 +76,7 @@ nonzero at the witness, hence generically nonzero. Solve for t
 using any nonzero slope entry and check the remaining entries.
 This excludes all competing states, even outside the generic set.
 
-### Linear recovery using conservation at sizes 5 through 32
+### Linear recovery using conservation at sizes 5 through 34
 
 Let R = L⁻¹ and pair matrices by ⟨X,Z⟩ = tr(XZ). For real
 skew-Hermitian matrices this is the negative Hilbert–Schmidt
@@ -98,15 +99,15 @@ three scalar rows are the minimum number that could complete
 J(Y), because its image misses the three spin directions.
 
 Run `python3 -B checks/verify_sphere_conservation.py` with NumPy.
-For each N from 5 through 32 the checker certifies rank N²−1
+For each N from 5 through 34 the checker certifies rank N²−1
 at the same rational ladder witness formula given below. It works
 modulo the prime 1009 and explicitly checks L on every inverse
 basis column. The only denominators before inversion are powers
 of two. Invertibility modulo 1009 makes the inverse entries valid
 reductions too. All matrix products use signed 64-bit integers
 with reduction between operations. The largest dense product
-length is at most 1024 with reduced factors at most 1008 in
-absolute value, and the seed cube is below 2000³. The checker
+length is at most 1156 with reduced factors at most 1008 in
+absolute value, and the seed cube is below 10000³. The checker
 also verifies the right hand sides against the original state.
 A nonzero maximal minor after reduction is nonzero over the
 rationals. As the rows depend polynomially on W, this proves
@@ -116,9 +117,136 @@ At size four this particular system cannot be injective.
 For spin-free Y the degree-three output of J(Y) has rank at most
 three as above, and degree two has dimension five. Thus even
 adding all four scalar rows gives rank at most twelve. This
-explains the separate size-four construction. For N > 32 the
+explains the separate size-four construction. For N > 34 the
 linear test remains sufficient whenever it passes. The argument
 does not assume it generically passes there.
+
+### Uniform two-derivative recovery
+
+Here is a characteristic-zero argument for N ≥ 9. The finite
+certificates already cover the smaller cases. Work over C and let V
+be the spin complement in the traceless matrices. By the
+[fixed-spin result](SPHERE_INVERSION.md#holding-all-three-angular-momenta-fixed),
+Q restricted to V is dominant onto V. Thus for generic Y in V,
+Y and Q(Y) are independent. Indeed proportionality and
+⟨Y,Q(Y)⟩ = 0 would force Q(Y) = 0 when ⟨Y,Y⟩ ≠ 0.
+
+**Line lemma.** For generic Y in V the equations
+
+    J(Y)D = 0,     ⟨Y,D⟩ = ⟨RY,D⟩ = 0
+
+cut out a line, and its nonzero generators satisfy dim ker J(D) = 3.
+We prove this below. Both properties are open rank tests since
+J always misses spin and one can choose D rationally by a maximal minor.
+
+**Why this suffices.** Take such a Y. The acceleration equation
+and the two undifferentiated conservation laws leave an affine
+line X + tD through any true state X. A second solution would give
+
+    J(D)X = −t Q(D),    t ≠ 0.
+
+Put K = ker J(D). If Q(D) = 0, this forces X into K. In the
+three-dimensional K the condition Q(X) = Y cuts out a set of
+dimension at most two since zero fails it.
+
+Otherwise J(D)D = 2Q(D) puts X in the direct sum K + C D.
+Write X = H + sD. Then
+
+    Q(H) + s² Q(D) = Y.
+
+Modulo C Q(D) this imposes a proper polynomial condition on H in K.
+Otherwise H = 0 would give Y proportional to Q(D), and H = Y
+(allowed by J(D)Y = J(Y)D = 0) would give Q(Y) proportional to
+Q(D) too. There are at most two values of s for each H. Again
+the bad states over Y have dimension at most two.
+
+By the fibre dimension bound the constructible set of competing
+states over this open set has dimension at most dim V + 2,
+strictly below the state dimension dim V + 3. Here one can project
+the polynomial incidence of two distinct states with equal data
+onto the first state. Exceptional velocities also pull back to a
+proper closed subset by dominance. This proves generic uniqueness
+even against exceptional competitors. The real form is Zariski
+dense. To recover the state, solve on the line and check all entries
+of Q(X) = Y. This does not require the extra acceleration pairing
+to complete the linear system.
+
+**Proof of the line lemma.** Use the
+[path coordinates](SPHERE_INVERSION.md#a-path-of-vectors) with
+r = N−1, h = r−1, dⱼ = (j+1)(r−j). Choose generic triples
+vⱼ = (aⱼ,bⱼ,cⱼ) with Σ dⱼ vⱼ = 0. Let RY have triples
+(aⱼ,t bⱼ,t cⱼ) and no higher bands. In the scaled derivative of
+[the band argument](SPHERE_INVERSION.md#restoring-the-other-bands)
+the limiting high block is invertible by the fixed-spin proof.
+The limiting kernel in stream coordinates RD has zero high
+bands and unscaled triples
+
+    wⱼ = α (−1)ʲ vⱼ + β [j=0] v₁ + γ [j=h] vₕ₋₁,
+
+where brackets denote indicators. The two scalar rows at t = 0,
+writing u for the first components of w, become
+
+    Σ dⱼ aⱼ uⱼ = Σ dⱼ (Ba)ⱼ uⱼ = 0.
+
+This follows by summing the diagonal Laplacian by parts, using
+D = L(RD) and the difference operator B of the path coordinates.
+
+We show generically that these equations solve uniquely for β,γ
+at α = 1 and that the diagonal with differences u has invertible
+high blocks. These are rational nonvanishing tests in a alone.
+It suffices to approach u = 1 (the spin diagonal with invertible
+high blocks) with nonsingular endpoint system. The determinant
+for the unknown endpoints u₀,uₕ is nonzero precisely when
+
+    a₀ aₕ₋₁ − aₕ a₁ ≠ 0.
+
+Take all interior aⱼ = (−1)ʲ, so the interior uⱼ are one.
+For odd r the interior weighted sum is (r+1)/2 − 2r by pairing
+terms. Choose unequal endpoints making the total zero. The
+determinant test holds, and u = 1 solves both rows since
+Σ dⱼ (Ba)ⱼ = 2 Σ dⱼ aⱼ.
+
+For even r start with the fully alternating vector. It has zero
+weighted sum but the endpoint determinant vanishes. Perturb by
+ε times a vector p supported at 2,3,h with
+
+    d₂ p₂ = d₃ − d₀,    d₃ p₃ = −(d₂ − d₀),
+    dₕ pₕ = d₂ − d₃.
+
+The determinant now has a simple zero at ε = 0 since d₂ ≠ d₃
+and r ≥ 8. Subtract the constant solution one from u in both
+rows (one always satisfies the pairings). The interior deviations
+are ε (−1)ʲ pⱼ. At ε = 0 we have (Ba)ⱼ = (4dⱼ−2)aⱼ.
+Subtract (4d₀−2) times the first row from the second. Its
+endpoint coefficients are O(ε) and its interior contribution
+is O(ε²) since Σ over j = 2,3 of dⱼ(dⱼ−d₀)pⱼ vanishes.
+Cramer's rule gives both endpoint deviations O(ε), as required.
+In both constructions a₁ and aₕ₋₁ are nonzero, so solving for
+the endpoints is equivalent to solving for β,γ.
+
+Intersect these nonempty open conditions with the generic conditions
+on v above. Consecutive triples of w are bases since alternation
+and adding a neighbour at either endpoint preserve independence.
+The limiting stacked kernel is now one-dimensional. Normalize
+by a coordinate nonzero on its generator. In scaled variables the
+generator continues analytically to small t by an invertible minor
+(the rank cannot increase). Its high bands are O(t²) because the
+low-to-high block is O(t²) and the high block remains invertible.
+
+Finally apply the same derivative scaling at RD. Its limiting
+low block is the path derivative at w. The O(t²) high bands cannot
+change that block since a high offset cannot reach the diagonal
+against a low input, and the first outputs divide by only t.
+Against high inputs they give bounded terms even after division
+by t². The low-to-high block still vanishes in the limit and the
+limiting high block is invertible by construction of u. Hence
+J(D) has maximal rank for small nonzero t, proving the lemma.
+
+The conservation checker also tests this lemma at the rational
+witness velocities for N = 5–12, 33 and 34. It omits one output
+in each spin band, normalizes the line by a coordinate, rechecks
+all rows and computes the rank at D independently of acceleration.
+These finite checks are separate from the uniform proof.
 
 ### Independent quadratic check at sizes five through nine
 

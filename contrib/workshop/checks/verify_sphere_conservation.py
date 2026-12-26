@@ -69,13 +69,32 @@ def check(n):
     rhs = np.r_[flat(acc)[0], 0, 0, -np.trace(y@y)] % P
     assert np.array_equal(system@flat(w)[0] % P, rhs)
     assert (np.trace(w@stream(acc))+np.trace(y@v)) % P == 0
+    if n <= 12 or n > 32:
+        # Complete the first two conservation rows with an arbitrary
+        # coordinate, independently of the measured acceleration.
+        line = system[:-1]
+        # Drop three dependent outputs using the spin constraints.
+        keep = np.delete(line, [0, 1, n], axis=0)
+        for row in np.eye(dim, dtype=np.int64)[:5]:
+            square = np.vstack((keep, row))
+            if reduce_matrix(square) == dim:
+                break
+        else:
+            raise AssertionError("No tested normalizing coordinate worked")
+        d = (reduce_matrix(square, invert=True)[:, -1] @ basis.reshape(dim, -1)
+             % P).reshape(n, n)
+        assert not np.any(line@flat(d)[0] % P)
+        jd = flat((comm(stream(d), basis)+comm(pre, d)) % P).T
+        assert reduce_matrix(jd) == dim-3
+        assert reduce_matrix(flat(np.stack((y, comm(v, y))))) == 2
     return reduce_matrix(system), dim
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
-    for size in range(5, 33):
+    for size in range(5, 35):
         actual, expected = check(size)
         assert actual == expected, (size, actual, expected)
-    print("Conservation system has full column rank at sizes 5 through 32")
+    print("Conservation system has full column rank at sizes 5 through 34")
+    print("Kernel direction has maximal Jacobian rank at 5–12, 33 and 34")
