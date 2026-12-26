@@ -333,6 +333,51 @@ def check_reference():
     print("Nonreal reference phase comparisons passed")
 
 
+def check_four(n):
+    """Two invariant phases, with exact Laurent coefficients and elimination."""
+    e, f, z = ladder(n)
+    r = n-1
+
+    def lap(x):
+        return bracket(z, bracket(z, x))+bracket(e, bracket(f, x))-bracket(z, x)
+
+    p = diagonal_stream(n, 8, lap)
+    u, v = e**r, f**r
+    xmat = lap(p)+u+v
+    a, b = symbols("a b", nonzero=True)
+    for k in range(1, 8):
+        u, v = bracket(f, u), bracket(v, e)
+        if k % 2:
+            phase = {1: a, 3: 1, 5: 1, 7: b}[k]
+            xmat += phase*u+v/phase
+    coeffs = xmat.charpoly().all_coeffs()
+    terms = (a, b, a*b, a*b**2)
+    rows = []
+    for degree in (4, 6):
+        poly = coeffs[degree].expand()
+        row = [poly.as_coefficients_dict()[t] for t in terms]
+        assert (poly-sum(c*(t+1/t) for c, t in zip(row, terms))).expand().is_Rational
+        rows.append(row)
+    (A, B, C, zero), (D, E, F, G) = rows
+    assert zero == 0 and A*G != 0
+    K = (D-G)*B-A*E
+    assert abs(A*F-C*(D-G)) > abs(2*A*G)
+    assert (A*A+B*B)*G+B*K != 0
+
+    # Generate observed coefficients independently at two specific phase pairs.
+    y = symbols("y")
+    for first, second in ((1, 1), ((3+4*I)/5, (5+12*I)/13)):
+        actual = xmat.subs({a: first, b: second}).expand().charpoly().all_coeffs()
+        s, t = [(actual[j]-coeffs[j].expand().as_coefficients_dict()[1])/2 for j in (4, 6)]
+        den = A*F-C*(D-G)+2*A*G*y
+        num = A*t-(D-G)*s+K*y
+        xn = (s-B*y)*den-C*num
+        poly = (xn**2+A**2*((y**2-1)*den**2+num**2)-2*A*xn*y*num).as_poly(y)
+        assert poly.degree() == 4
+        assert poly.eval((second+1/second).expand()/2 if second != 1 else 1) == 0
+    print(n, "two-relation quartic certificate passed")
+
+
 def check_phase_counts():
     best = 0
     for width in range(2, 17, 2):
@@ -353,6 +398,8 @@ if __name__ == "__main__":
     check_one_relation()
     check_moments(18, (1, 3, 11, 17), 6)
     check_reference()
+    for n in range(17, 23):
+        check_four(n)
     for m in range(2, 6):
         check_moments(4*m-2, (2*m-3, 2*m-1, 4*m-3), 2*m)
     for h in range(3, 8):

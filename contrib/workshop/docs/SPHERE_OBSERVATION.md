@@ -1134,3 +1134,64 @@ needed for this set. At that first length each nonzero return
 must be simple, since splitting a repeated vertex would give a
 shorter nonzero return. These are exact graph checks, not a claim
 that J = {1} for every support.
+
+### Two relations on modes 1, 3, 5, 7
+
+Here is a sufficient test giving **at most eight diagonal conjugacy
+classes per spectrum** for arbitrary reference phases. Keep the
+diagonal, corner and four positive amplitudes fixed as before.
+The test passes at N = 17 through 22 with width eight, c = r!
+and unit multipliers of the four Bₖ. For those examples every
+attained spectrum therefore has continuous dimension exactly two
+within the four-phase family. We do not assert the test always
+passes or that eight classes occur.
+
+Write the original phases in order as α, β, γ, δ. The two collision
+equations give the invariants
+
+    a = αγ/β²,     b = βδ/γ².
+
+Indeed removing 7 yields index 3 and removing 5 yields index 1.
+Two choices with equal invariants are diagonally conjugate by
+applying the reduction to their ratios. Each class has a unique
+representative of the form (a,1,1,b) and is parametrized freely
+by β and γ before normalization.
+
+**Coefficient test.** For X = −iW(0) let cⱼ be the coefficient
+of degree N−j in its monic characteristic polynomial. Write
+x = Re a, y = Re b and z = Re(ab). Check the following identities
+as Laurent polynomials, with constants independent of the phases.
+
+    s = (c₄ − constant term in the phases)/2 = A x + B y + C z
+    t = (c₆ − constant term in the phases)/2 = D x + E y + F z + G Re(ab²)
+
+Here all coefficients are real and the constant terms are the
+zero Laurent coefficients. Put K = (D−G)B − AE. Require
+
+    AG ≠ 0,     |AF − C(D−G)| > |2AG|,     (A²+B²)G + BK ≠ 0.
+
+**Elimination.** Since Re(ab²) = 2yz − x, set
+
+    d = AF − C(D−G) + 2AGy,    u = At − (D−G)s + Ky,
+    v = (s−By)d − Cu.
+
+The equations give z = u/d and x = v/(Ad). The strict inequality
+keeps d nonzero throughout [−1,1]. Unit phases satisfy
+x² + y² + z² − 2xyz = 1 by the cosine addition formula. Thus
+
+    v² + A²((y²−1)d² + u²) − 2Avyu = 0.
+
+The leading coefficient is 4A²G((A²+B²)G + BK), so at most four
+real y survive. For each, x and z are fixed. The real parts x,y
+fix both imaginary magnitudes and xy−z fixes their signed product.
+This leaves at most two pairs, related by simultaneous conjugation,
+including when an imaginary part vanishes. Check the full spectrum
+on the candidates to discard spurious roots. This proves the bound
+without a genericity restriction on the measured spectrum.
+
+The history checker computes the two full Laurent identities and
+the three coefficient tests over the rationals at each listed size.
+It also computes characteristic polynomials directly at (1,1)
+and ((3+4i)/5,(5+12i)/13) and verifies the quartic at the true y.
+The symbolic coefficient tests cover every unit phase at those
+sizes. The two substitutions are independent regression checks.
