@@ -241,6 +241,46 @@ def fibre_status(target):
     return possible, False
 
 
+def axial_status(r):
+    """Complex and real attainability of (1,1,r,r,0,0,0,0) for rational r."""
+    r = s.sympify(r, strict=True)
+    if not r.is_Rational:
+        raise ValueError("Use an exact rational slope")
+    return r not in (s.S.Half, 2), bool(r == -1 or s.S.Half < r < 2)
+
+
+def axial_checks(f, variables):
+    """Verify the reductions in the real-coefficient slice over Q(i)."""
+    x, y, h, t, u, v, p, q, r = s.symbols("x y h t u v p q r")
+    coords = (x, y, h, t, u, v, p, q)
+    inputs = [a + sign*s.I*b for a, b in zip(coords[::2], coords[1::2])
+              for sign in (1, -1)]
+    raw = f.subs(dict(zip(variables, inputs)))
+    out = [s.expand(z) for a, b in zip(raw[::2], raw[1::2])
+           for z in ((a+b)/2, (a-b)/(2*s.I))]
+    assert s.expand(x*out[0]+h*out[2]+t*out[3]+y*out[1]) == 0
+    target = [1, 0, r, 0, 0, 0, 0, 0]
+    for slope, point in [
+        (-1, [1, 0, 1, 0, 1, 0, 0, 0]),
+        (0, [0, 0, 1, -s.I, s.S.One/4, s.I/4, -s.S.One/4, s.I/4]),
+    ]:
+        assert [z.subs(dict(zip(coords, point))) for z in out] == [
+            1, 0, slope, 0, 0, 0, 0, 0]
+
+    S = s.symbols("S")
+    delta = r*(y*t*S-1)
+    chart = {x: 1, h: -1/r, u: (S+delta)/2, p: (S-delta)/2,
+             v: (y-r*t)*S/2, q: (y+r*t)*S/2}
+    residual = [s.cancel(z.subs(chart)-w) for z, w in zip(out, target)]
+    assert residual[:4] == [0]*4
+    assert s.cancel(residual[4]+residual[6]-(r+1)*(2*y*t*S-1)) == 0
+    reduced = [s.cancel(4*r*t*y*z.subs(S, 1/(2*y*t))) for z in residual[4:]]
+    H = r**2*t**2 + r*y**2 - r - 1
+    Y, T = r*y**2+r-2, r**2*t**2-2*r+1
+    assert reduced == [s.expand(z) for z in (H, r*t*Y-y*T, -H, r*t*Y+y*T)]
+    print("Axial slope reduction, inverse and exceptional witnesses passed")
+
+
 def singular_checks():
     """Exercise all three outcomes on the singular axial plane."""
     assert max(sum(k < 4 for k in word) for word in equation()) == 7
@@ -253,7 +293,10 @@ def singular_checks():
         target = [z, s.conjugate(z), w, s.conjugate(w), 0, 0, 0, 0]
         result = fibre_status(target)
         assert result == expected, (z, w, result)
-    print("Seven singular targets passed over C and the real form")
+    for slope in (-3, -1, 0, s.Rational(1, 3), s.S.Half, s.Rational(2, 3),
+                  1, s.Rational(3, 2), 2, 3):
+        assert fibre_status([1, 1, slope, slope, 0, 0, 0, 0]) == axial_status(slope)
+    print("Seven singular targets and ten slope comparisons passed")
 
 
 def certify(f, variables):
@@ -422,6 +465,7 @@ def check():
     point = (1, 1, -1, -1, -3*s.I/2, 3*s.I/2, -s.I/2, s.I/2)
     assert list(f.subs(dict(zip(variables, point)))) == [
         s.I, -s.I, 2*s.I, -2*s.I, 0, 0, 0, 0]
+    axial_checks(f, variables)
     geometry(f, variables)
     missed_target(f, variables)
     jac = f.jacobian(variables)

@@ -430,3 +430,65 @@ incorrectly inferred their equality from the mixed output equations
 alone. The first-pair proof above now identifies the additional equation
 that gives equality. These computational decisions use exact arithmetic,
 without a Lean certificate or a uniform bound on solver time.
+
+## A singular slice with an open interval and an isolated slope
+
+For real r consider the normalized target (1,1,r,r,0,0,0,0).
+Homogeneity covers every nonzero real first coefficient by dividing
+both axial coefficients by the first. The tests are
+
+* **Real image:** 1/2 < r < 2 or r = −1.
+* **Complex image:** all r except 1/2 and 2.
+
+Outside r = 0,−1, each attainable target has exactly four reciprocal
+scaling orbits over the field in question. In particular the real image
+on this slice is not closed. Every point on it is singular on the
+degree-11 hypersurface, including the two missing endpoints.
+
+**Proof.** Write the four lowercase inputs as x+iy, h+it, u+iv, p+iq
+with capitals obtained by changing the sign of i. The eight parameters
+are real for real attainability and independent complex numbers for
+complex attainability. Call the four pairs of output components in the
+same convention (Rⱼ,Iⱼ), j = 1,…,4. Direct substitution gives
+
+    R₁ = h(u−p) + t(v+q),     I₁ = h(v−q) − t(u+p),
+    R₂ = x(p−u) + y(q−v),     I₂ = y(u+p) − x(v+q),
+    R₃ = (h−x)p + (y+t)q,     I₃ = (x+h)q + (y−t)p,
+    R₄ = (x−h)u + (t−y)v,     I₄ = −(x+h)v − (y+t)u.
+
+The identity xR₁ + hR₂ + tI₂ + yI₁ = 0 gives x = −rh.
+At r = 0 the three-line test excludes real solutions. A complex
+witness in parameter order is (0,0,1,−i,1/4,i/4,−1/4,i/4).
+At r = −1 take (1,0,1,0,1,0,0,0).
+
+Now exclude both special slopes. If x = 0 then h = 0 and
+t(v+q) = 1, y(q−v) = r. In particular y,t are nonzero. The last
+two real output components R₃,R₄ require (y+t)q = (t−y)v = 0.
+If q is nonzero then y = −t and v = 0. Otherwise v is nonzero
+and y = t. Both give r = −1, a contradiction.
+
+Thus normalize x = 1 by reciprocal scaling, so h = −1/r.
+With S = u+p the first four equations give exactly
+
+    u−p = r(ytS−1),    v = (y−rt)S/2,    q = (y+rt)S/2.
+
+Now R₃ + R₄ = (r+1)(2ytS−1), forcing S = 1/(2yt).
+Put Y = ry²+r−2 and T = r²t²−2r+1. Multiplication by 4rty
+takes (R₃,I₃,R₄,I₄) to
+
+    (T + Y, rtY−yT, −T−Y, rtY+yT).
+
+Thus Y = T = 0, and conversely those two equalities suffice.
+Equivalently
+
+    y² = (2−r)/r,      t² = (2r−1)/r².
+
+Both must be nonzero. Both must also be positive over the reals.
+This proves the tests. Each of the four independent sign choices
+determines exactly one normalized input by the displayed formulas,
+which proves the orbit count.
+
+For rational r, `axial_status(r)` returns the complex and real
+decisions without Z3. The default script verifies polynomial identities
+and the two special witnesses. The optional `singular_checks()` compares
+ten slopes with the separate chart solver, including both endpoints.
