@@ -670,14 +670,13 @@ over all sign choices. The proof for all sizes uses no sampling.
 
 ### Continuous ambiguity at fixed spectrum, spin and energy
 
-For each N ≥ 5 there is a **circle** of initial states giving the
-same nonconstant velocity at every time and agreeing in spectrum,
-spin and energy. For N ≥ 9 there is a **two-dimensional torus** of
-such states. Here torus describes the parameters, still for the
-spherical field. No maximality claim is needed.
+For each integer d ≥ 1 and N ≥ 2^(d+1)+1 there is a **d-dimensional
+torus** of spherical initial states with the same nonconstant velocity
+history, spectrum, spin and energy. Thus the ambiguity can have at
+least floor(log₂((N−1)/2)) continuous parameters. The torus describes
+the parameters of exceptional spherical states. This is a lower bound.
 
-**Choosing the diagonal.** Keep r, λ, U, V as above. Choose width
-b = 2 for the circle or b = 4 for the torus, with N ≥ 2b+1.
+**Choosing the diagonal.** Keep r, λ, U, V as above. Set b = 2^d.
 Take a real diagonal P odd under reflection, supported on the first
 and last b positions, such that H = P − LP/λ satisfies
 
@@ -694,8 +693,8 @@ entry to vanish and the nonzero adjacent ladder coefficients
 propagate this back to zero. Thus solve the principal block and
 extend by odd reflection. H is odd as well.
 
-**Hidden modes.** Write E,F for raising and lowering. For k = 1
-and, when b = 4, also k = 3, put
+**Hidden modes.** Write E,F for raising and lowering. For each
+k = 2^m − 1 with m = 1,…,d put
 
     Bₖ = i (ad F)^k E^r.
 
@@ -714,16 +713,17 @@ The inverse Laplacian gives i P + (C+M)/λ. Consequently the field is
 Bₖ recover their phases from W(0), yet every velocity is identical.
 Spin agrees because the whole varying part has degree r > 1.
 
-**Simultaneous conjugation.** Set α = ζ₁ and, when present, β = ζ₃.
-Use a diagonal unitary with entries one except for
+**Simultaneous conjugation.** Assign unitary diagonal entries aⱼ to
+the first b positions and their reciprocals to the reflected positions.
+Use one elsewhere. Set a₀ = 1 to fix the moving corner. At step m
+let h = 2^(m−1), so k = 2h−1. For 0 ≤ j < h set
 
-| index j | 1 | 2 | 3 |
-|---|---|---|---|
-| entry | 1/α | α/β | 1/β |
+    aₖ₋ⱼ = 1/(ζₖ aⱼ).
 
-Use only the first column for b = 2. At r−j put the reciprocal of
-the entry at j. The two endpoints are unchanged. The row to column
-ratio on the support of each Bₖ is ζₖ. Conjugation therefore takes
+The indices k−j cover exactly the fresh interval h,…,2h−1.
+No earlier constraint changes. By symmetry aⱼ aₖ₋ⱼ = 1/ζₖ holds
+for the whole range 0 ≤ j ≤ k. Thus the row to column ratio at
+(r−k+j,j) is ζₖ for every supporting entry. Conjugation therefore takes
 both W and RW at phases one to the specified pair at every time.
 This proves equality of spectrum and energy.
 
@@ -736,7 +736,22 @@ vertical axis, so the rotation fixes that axis. A vertical rotation
 fixing U has angle a multiple of 2π/r. Only finitely many phase
 choices can therefore be identified this way.
 
-The same history checker verifies the circle at sizes 5–8 and both
-phases together at 9–18. It treats the phases and exp(2it) as
-independent Laurent variables and checks the field identity, both
-conjugations, spin and energy exactly in the rational ladder basis.
+**Why skip modes?** Taking k = 1,3,5 instead does not give three
+independent phases by diagonal conjugation. Even allowing unrelated
+left entries aⱼ and reflected entries cⱼ, the required equations
+are cₖ₋ⱼ/aⱼ = ζₖ. Comparing c₁ and c₃ using j = 0,2 gives
+
+    a₂/a₀ = ζ₁/ζ₃ = ζ₃/ζ₅.
+
+This only obstructs that conjugation argument. It gives no upper
+bound for arbitrary isospectral families.
+
+The same history checker uses independent Laurent variables for all
+phases and exp(2it). It checks the field identity, both conjugations,
+spin and energy at sizes 5–18, 33 and 65, reaching five hidden
+phases. It independently checks the phase counts for (1,3,5),
+(1,3,7) and (1,3,7,15) by linearizing the diagonal equations in
+angles. The dimension of possible phase increments equals the number
+of modes minus the increase in rank on appending the phase columns
+to the diagonal system. The analytic construction proves the result
+for every d.

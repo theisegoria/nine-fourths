@@ -49,7 +49,8 @@ def check(n):
 
     if n >= 5:
         # Solve for an odd diagonal stream P with the required frequency gaps.
-        width = 4 if n >= 9 else 2
+        depth = (r//2).bit_length()-1
+        width = 2**depth
         block = eye(width)
         for j in range(width):
             h = zeros(n)
@@ -61,29 +62,38 @@ def check(n):
             p[j, j], p[r-j, r-j] = I*entry, -I*entry
         w = lap(p)
         assert list((p-w/lam).diagonal())[:width] == list(I*target)
-        hidden = I*bracket(f, e**r)
-        dual = -metric.inv()*hidden.H*metric
-        assert hidden != zeros(n) and lap(hidden) == lam*hidden and lap(dual) == lam*dual
-        phase, time = symbols("phase time", nonzero=True)
+        phases = symbols(f"phase0:{depth}", nonzero=True)
+        time = symbols("time", nonzero=True)
         moving = time*u+v/time
-        static = phase*hidden+dual/phase
+        static = zeros(n)
+        hidden = u
         change = eye(n)
-        change[1, 1], change[r-1, r-1] = 1/phase, phase
-        other = symbols("other", nonzero=True)
-        if width == 4:
-            h = bracket(f, bracket(f, hidden))
-            assert h != zeros(n) and lap(h) == lam*h
-            static += other*h-metric.inv()*h.H*metric/other
-            change[2, 2], change[r-2, r-2] = phase/other, other/phase
-            change[3, 3], change[r-3, r-3] = 1/other, other
+        old = 0
+        for level, phase in enumerate(phases, 1):
+            k = 2**level-1
+            for _ in range(k-old):
+                hidden = bracket(f, hidden)
+            dual = -metric.inv()*hidden.H*metric
+            assert lap(hidden) == lam*hidden and lap(dual) == lam*dual
+            assert all(hidden[r-k+j, j] != 0 for j in range(k+1))
+            static += phase*hidden+dual/phase
+            for j in range(old+1):
+                change[k-j, k-j] = 1/(phase*change[j, j])
+                change[r-k+j, r-k+j] = phase*change[j, j]
+            old = k
         x = w+static+moving
         stream = p+(static+moving)/lam
         assert (bracket(stream, x)-2*I*(time*u-v/time)).expand() == zeros(n)
         for mat in (x, stream):
-            assert (mat*change-change*mat.subs({phase: 1, other: 1})).expand() == zeros(n)
+            assert (mat*change-change*mat.subs(dict.fromkeys(phases, 1))).expand() == zeros(n)
         for g in (e, f, z):
             assert (static*g).trace().expand() == 0
-        assert not (stream*x).trace().expand().has(phase, other)
+        assert not (stream*x).trace().expand().has(*phases)
+
+    # Keep the exponential sign enumeration separate from the phase test.
+    if n > 18:
+        print(n, "phases", depth)
+        return
 
     # Enumerate independent swaps on the reflected diagonal.
     count = (n-2)//4
@@ -111,11 +121,21 @@ def check(n):
         invariants.add((spin, (stream*x).trace(), tuple(x.charpoly().all_coeffs())))
         seen.add(tuple(values))
     assert len(invariants) == 1 and len(seen) == 2**count
-    print(n, "torus" if n >= 9 else "circle" if n >= 5 else "diagonal only", "fixed-spin diagonal nullity", r-rows.rank(), "diagonal examples", len(seen))
+    print(n, "phases", depth if n >= 5 else 0, "fixed-spin nullity", r-rows.rank(),
+          "diagonal examples", len(seen))
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
-    for size in range(3, 19):
+    # Rank of free phase increments for unrestricted diagonal conjugations.
+    for modes, expected in (((1, 3, 5), 2), ((1, 3, 7), 3), ((1, 3, 7, 15), 4)):
+        b = max(modes)+1
+        unit = eye(2*b+len(modes))
+        rows = [unit[b, :]-unit[0, :]]  # fixed moving corner
+        for i, k in enumerate(modes):
+            rows.extend(unit[b+k-j, :]-unit[j, :]-unit[2*b+i, :] for j in range(k+1))
+        equations = Matrix.vstack(*rows)
+        assert len(modes)+equations[:, :2*b].rank()-equations.rank() == expected
+    for size in (*range(3, 19), 33, 65):
         check(size)
