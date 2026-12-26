@@ -36,6 +36,68 @@ def reconstruction():
     print("Exact reconstruction, inconsistent pair and uniform bound passed")
 
 
+def active_recovery():
+    from sympy import sqrt
+
+    for n, q, weights in [(3, (-1+I*sqrt(3))/2, (0, 3, 3)),
+                          (3, (-1+I*sqrt(3))/2, (0, 1, 1)),
+                          (4, I, (0, 2, 4, 2)), (4, I, (0, 1, 4, 1))]:
+        u = diag(*[(q**j).expand() for j in range(n)])
+        v = eye(n)[:, list(range(1, n))+[0]]
+        modes = [(a, b) for a in range(n) for b in range(n) if a or b]
+        basis = [(u**a*v**b).expand() for a, b in modes]
+        eigen = [weights[a]+weights[b] for a, b in modes]
+        # Parameterize by stream coordinates. Assemble the response from
+        # matrix commutators, without assuming the predicted blind modes.
+        rows = []
+        for g, lam in [(u, weights[1]), (u*v, 2*weights[1]),
+                       (u**2*v, weights[2]+weights[1]), (v, weights[1])]:
+            h = (I*((2+I)*g+(2-I)*g.H)).expand()
+            assert h.H == -h and h.trace() == 0
+            rows.append(Matrix.hstack(*[
+                ((s-lam)*(h*x-x*h)).expand().reshape(n*n, 1)
+                for x, s in zip(basis, eigen)]))
+        pair = Matrix.vstack(*rows[:2])
+        exceptional = n == 4 and weights[1] == 2
+        assert pair.rank() == n*n-1-int(exceptional)
+        if exceptional:
+            assert pair[:, modes.index((2, 0))] == zeros(2*n*n, 1)
+        chosen = Matrix.vstack(rows[0], rows[2 if exceptional else 1])
+        assert chosen.rank() == n*n-1
+        if n == 4:
+            assert rows[-1][:, modes.index((2, 0))] != zeros(n*n, 1)
+        # Solve from direct differences of the quadratic field.
+        p = (I*(u+u.H+v+v.H)+v-v.H).expand()
+        w = weights[1]*p
+        if n == 4:
+            p += I*u**2
+            w += I*weights[2]*u**2
+        def velocity(stream, state):
+            return (stream*state-state*stream).expand()
+
+        rhs = []
+        for g, lam in [(u, weights[1]), (u**2*v, 6) if exceptional
+                       else (u*v, 2*weights[1])]:
+            h = (I*((2+I)*g+(2-I)*g.H)).expand()
+            rhs.append((velocity(p+h, w+lam*h)-velocity(p, w)).reshape(n*n, 1))
+        coeff = chosen.gauss_jordan_solve(Matrix.vstack(*rhs))[0]
+        assert (sum((a*x for a, x in zip(coeff, basis)), zeros(n))-p).expand() == zeros(n)
+
+        if n == 4:
+            # Recover the U² coefficient with a nuisance V² component.
+            p = I*(3*u**2+v**2+u+u.H)
+            w = I*(weights[2]*(3*u**2+v**2)+weights[1]*(u+u.H))
+            h = I*((2+I)*v+(2-I)*v.H)
+            diff = velocity(p+h, w+weights[1]*h)-velocity(p, w)
+            f = Matrix(n, n, lambda j, k: Rational(1, 2)*I**(j*k))
+            delta, eig = (f.H*diff*f).expand(), (f.H*h*f).expand()
+            off = Matrix(n, n, lambda j, k: 0 if j == k else
+                         delta[j, k]/(eig[j, j]-eig[k, k]))
+            raw = (u**2*f*off*f.H).trace().expand()/n
+            assert raw/(1-Rational(weights[1], weights[2])) == 3*I*weights[2]
+    print("Active Weyl recovery and exceptional kernel at N=3,4 passed")
+
+
 def collision():
     # N = 4, d = 2. The central shift U^2 commutes with both generators.
     u = diag(1, I, -1, -I)
@@ -639,6 +701,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     reconstruction()
+    active_recovery()
     collision()
     hidden_circle()
     symmetry_count()
