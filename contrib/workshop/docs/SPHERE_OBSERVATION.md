@@ -860,20 +860,32 @@ Every such difference is nonnegative and at least one is strictly
 positive. This contradicts condition 2. Finally 3 implies 1 by
 unitary conjugation and 1 implies 2 by the trace formula.
 
-### One even trace suffices, but its order must grow
+### Sharp order for a single even trace
 
 Under exactly the aligned-reference assumptions above, condition 2
 may be replaced by equality of **one unshifted moment**, tr(X^p)
-for p = 2 floor(b/2), b ≥ 2. In fact every even p at least this
-large works. No fixed bound on the orders of ordinary power traces
-works uniformly in b.
+at the sharp worst-case order
+
+    p = 2 floor(b/2) − 2    for b ≥ 6.
+
+Every larger even order also works. There are examples in which
+all ordinary power traces of lower order together fail. For b ≤ 5
+all phases give the aligned spectrum within this construction.
 
 **Upper bound.** Every odd-mode edge joins opposite index parities
 in the left and right indexing. Without the corner there are two
 separate groups, left even with right odd and left odd with right
 even. Each contains b vertices. The corner is the sole edge between
-the groups and belongs to no simple cycle. Hence any simple cycle
-has even length at most 2 floor(b/2).
+the groups and belongs to no simple cycle.
+
+Put h = floor(b/2). In each group index vertices by half their
+original label rounded down. Thus in the first group left i and
+right j represent labels 2i and 2j+1. The other group reverses
+these parities. An edge of mode k has i+j = (k−1)/2 ≤ h−1.
+Any vertex of index ≥ h is isolated after removing the corner,
+and index h−1 has at most one neighbour. Thus cycles use only
+indices 0,…,h−2 on each side. They have length at most 2h−2
+and none exist when h ≤ 2.
 
 To control signed diagonal entries, write X = D + A with D diagonal
 and A off-diagonal after the sign adjustment above. Group the trace
@@ -902,7 +914,24 @@ immediate edge reversals. This keeps the phase and gives a strict
 deficit in the s = p group. Equality therefore forces all cycles
 to be balanced, proving the one-moment criterion.
 
-**Lower bound.** For m ≥ 2 take b = 4m−2, N ≥ 2b+1 and three modes
+**Sharpness.** For h ≥ 3 choose modes 1, 2h−3, 2h−1. Vary
+only the first phase q. In the reduced indexing the edge sums are
+0, h−2 and h−1. Each group has exactly one edge of sum zero,
+joining the two vertices indexed zero. The other two sums form a
+path through all indices in 0,…,h−1. Starting at right h−1,
+visit left 0, right h−2, left 1, right h−3 and so on, ending
+at right 0 and then left h−1. Consecutive sums alternate between
+h−1 and h−2. This exhausts all h + (h−1) edges of those sums.
+
+The sum-zero edge closes a cycle of length 2h−2, omitting just
+the two leaves of the path. This is the only simple cycle in the
+group and its product is q or its inverse. For q ≠ 1 the shortest
+unbalanced cycle therefore has length 2h−2. The preceding walk
+argument gives equality of every lower moment and a strict deficit
+at this order. The example works for both b = 2h and b = 2h+1,
+with N ≥ 2b+1.
+
+**A second family.** For m ≥ 2 take b = 4m−2, N ≥ 2b+1 and three modes
 
     a = 2m−3,    a+2 = 2m−1,    a+2m = 4m−3.
 
@@ -920,13 +949,13 @@ to left 2j+2. From left 2m−2 take the last mode to right 2m−1
 and return by mode a+2 to left 0. All vertices before closing
 are distinct. The phase is q, so for q ≠ 1 the aligned trace
 deficit is strict at order 2m. The **first** distinguishing order
-is therefore (b+2)/2 in these examples. The upper and lower
-bounds establish linear growth in width, without an optimal
-constant claim. This comparison concerns ordinary power traces
+is therefore (b+2)/2 in these examples. This comparison concerns
+ordinary power traces
 and does not preclude other spectral statistics.
 
 The history checker computes the first changed trace symbolically
-for m = 2,…,5 at N = 13,21,29,37. In each case it verifies all
-lower moments are constant and the change at order 2m is a positive
+for both width parities at h = 3,…,7 in the sharp examples and
+for m = 2,…,5 at N = 13,21,29,37 in the second family. In each case it verifies all
+lower moments are constant and the first change is a positive
 rational multiple of q + 1/q − 2. It also compares the single
 cutoff trace at q = 1 and −1 with both diagonal signs present.

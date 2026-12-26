@@ -131,8 +131,10 @@ def check(n):
           "diagonal examples", len(seen))
 
 
-def check_moments(width, modes, first):
-    """Vary only the last phase and detect its first spectral obstruction."""
+def check_moments(width, modes, first, variable=None):
+    """Vary one phase and detect its first spectral obstruction."""
+    if variable is None:
+        variable = modes[-1]
     n = 2*width+1
     r = n-1
     e, f, z = ladder(n)
@@ -147,7 +149,7 @@ def check_moments(width, modes, first):
     for k in range(1, width):
         lower, upper = bracket(f, lower), bracket(upper, e)
         if k in modes:
-            q = phase if k == modes[-1] else 1
+            q = phase if k == variable else 1
             x += q*lower+upper/q
     assert (bracket(p-lap(p)/(r*n), x)-2*(e**r-f**r)).expand() == zeros(n)
     power = eye(n)
@@ -163,9 +165,9 @@ def check_moments(width, modes, first):
     # Direct unshifted comparison at the common even cutoff for this width.
     aligned = x.subs(phase, 1)
     assert min(aligned.diagonal()) < 0 < max(aligned.diagonal())
-    cutoff = 2*(width//2)
+    cutoff = 2*(width//2-1)
     assert (aligned**cutoff).trace() > (x.subs(phase, -1)**cutoff).trace()
-    print(modes, "first phase-sensitive moment", first, "cutoff", cutoff)
+    print("width", width, modes, "first phase-sensitive moment", first, "cutoff", cutoff)
 
 
 def phase_rank(modes):
@@ -214,5 +216,8 @@ if __name__ == "__main__":
     check_phase_counts()
     for m in range(2, 6):
         check_moments(4*m-2, (2*m-3, 2*m-1, 4*m-3), 2*m)
+    for h in range(3, 8):
+        for width in (2*h, 2*h+1):
+            check_moments(width, (1, 2*h-3, 2*h-1), 2*h-2, variable=1)
     for size in (*range(3, 19), 33, 65):
         check(size)
