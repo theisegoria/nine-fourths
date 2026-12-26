@@ -254,3 +254,59 @@ less than 10⁻¹² in the sine. The reduced argument has magnitude below
 two, so the Taylor remainder through degree 24 is at most 2²⁵/25!.
 The checked denominator magnitude is at least 1/10. These errors,
 the initial argument error and final rounding together fit within E.
+
+## A pointwise budget permits smaller indices
+
+Keep the same example and torus constant coefficient 1. Replace the
+coefficient budget by |w−1| ≤ 1/10 everywhere on the cut torus.
+The minimum box degree now lies **between 40 and 107 inclusive**.
+In particular the degree 202 result cannot extend to this weaker
+constraint. The two bounds below do not determine the exact minimum.
+
+### Certifying the upper bound between samples
+
+Use the 13 modes listed as `small` in the checker. Solve the same
+centered cosine system on these columns. With M,d,p as above, put
+x = M⁻¹d. For the true solution c,
+
+    ‖c−x‖₁ ≤ p(1+‖x‖₁)/(1−p).
+
+This follows by applying M⁻¹ to the residual at x and bounding the
+inverse series. Round each component of x to the nearest multiple
+of 10⁻⁹, obtaining amplitudes a. The checker bounds ‖a−c‖₁ below
+0.00001, so this also bounds the uniform change in the correction.
+
+Change angular coordinates by the integer matrix with rows (5,−4)
+and (16,−13). Its determinant is −1, so it maps the torus bijectively
+onto itself. The original mode (i,j) becomes
+(u,v) = (13i+16j,−4i−5j). This reduces the curvature of the polynomial
+in the sampling coordinates. The box degree still uses the original
+coordinates.
+
+On the 512 by 512 equispaced grid the rounded correction has absolute
+value below 0.0996. The checker evaluates each possible cosine using
+the degree-28 Taylor polynomial on [−π,π]. The omitted degree-29
+term is zero and the total error including π and rounding is below
+10⁻⁹ per cosine. At a global extremum the gradient vanishes. Moving
+to the nearest grid point changes the value by at most
+
+    (π/512)² Σ |aᵤᵥ| (|u|+|v|)² / 2 < 0.00017
+
+by Taylor's theorem on the joining segment. Adding both allowances
+gives a uniform bound below 0.09978. Only the true system solution
+is used to assert exact moment cancellation.
+
+### Excluding degrees below 40
+
+Reflection preserves a pointwise bound by convexity. For the resulting
+centered cosine amplitudes c, Parseval with normalized torus measure
+gives ‖c‖₂²/2 ≤ 1/100. For all 3,120 opposite pairs through degree 39
+the rational vector y called `witness` satisfies
+
+    yᵀb > 0,    (yᵀb)² > (2/100) ‖Aᵀy‖₂².
+
+The checker subtracts E‖y‖₁ from the computed left pairing and adds
+the same error to every absolute column pairing before squaring.
+Cauchy–Schwarz contradicts Ac = b. As in the coefficient proof,
+numerical exploration selected the data and the final tests use only
+rational bounds.

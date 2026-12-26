@@ -161,21 +161,26 @@ def check_degree():
              [185,-149],
              [202,-164]]
     assert max(abs(k) for pair in modes for k in pair) == 202
-    cols = [column(i*d+j*e) for i, j in modes]
-    # Gauss-Jordan on the rational midpoint matrix, with identity appended.
     m = len(gaps)
-    rows = [list(row)+[Q(i == j) for j in range(m)] for i, row in enumerate(zip(*cols))]
-    for i in range(m):
-        pivot = next(j for j in range(i, m) if rows[j][i])
-        rows[i], rows[pivot] = rows[pivot], rows[i]
-        rows[i] = [x/rows[i][i] for x in rows[i]]
-        for j in range(m):
-            if j != i:
-                rows[j] = [x-rows[j][i]*y for x, y in zip(rows[j], rows[i])]
-    inverse = [row[m:] for row in rows]
-    norm = max(sum(map(abs, col)) for col in zip(*inverse))
-    solution = [sum(x*y for x, y in zip(row, rhs)) for row in inverse]
-    perturb = m*error*norm
+
+    def solve(modes):
+        cols = [column(i*d+j*e) for i, j in modes]
+        # Gauss-Jordan on the rational midpoint matrix, with identity appended.
+        rows = [list(row)+[Q(i == j) for j in range(m)] for i, row in enumerate(zip(*cols))]
+        for i in range(m):
+            pivot = next(j for j in range(i, m) if rows[j][i])
+            rows[i], rows[pivot] = rows[pivot], rows[i]
+            rows[i] = [x/rows[i][i] for x in rows[i]]
+            for j in range(m):
+                if j != i:
+                    rows[j] = [x-rows[j][i]*y for x, y in zip(rows[j], rows[i])]
+        inverse = [row[m:] for row in rows]
+        norm = max(sum(map(abs, col)) for col in zip(*inverse))
+        solution = [sum(x*y for x, y in zip(row, rhs)) for row in inverse]
+        perturb = m*error*norm
+        return solution, perturb
+
+    solution, perturb = solve(modes)
     assert perturb < 1
     assert (sum(map(abs, solution))+perturb)/(1-perturb) < Q(1, 20)
 
@@ -202,6 +207,56 @@ def check_degree():
             checked += 1
             assert abs(sum(x*y for x, y in zip(column(f), dual)))+margin < Q(101, 100)
     print("Minimum box degree 202, explicit dual columns", checked)
+
+    # A different basis for the pointwise tolerance.
+    small = [(19, -14), (25, -20), (38, -30), (46, -38), (61, -49),
+             (63, -50), (65, -52), (71, -58), (80, -65), (82, -67),
+             (86, -70), (101, -81), (107, -87)]
+    assert max(abs(k) for pair in small for k in pair) == 107
+    amplitudes, perturb = solve(small)
+    size = sum(map(abs, amplitudes))
+    assert perturb < 1 and size > Q(11, 100)
+    scale = 10**9
+    coeff = [round(scale*x) for x in amplitudes]
+    drift = perturb*(1+size)/(1-perturb)+Q(m, 2*scale)
+    assert drift < Q(1, 100000)
+    # New torus coordinates given by rows (5,-4), (16,-13).
+    modes2 = [(13*i+16*j, -4*i-5*j) for i, j in small]
+    assert [(5*u+16*v, -4*u-13*v) for u, v in modes2] == small
+    n = 512
+    cosines = []
+    for k in range(n):
+        x = Q(2*(k if k <= n//2 else k-n)*pi, n*unit)
+        assert abs(x) < 4
+        z = sum((-1)**j*x**(2*j)/factorial(2*j) for j in range(15))
+        cosines.append(round(scale*z))
+    assert Q(4**30, factorial(30))+Q(1, unit) < Q(1, 2*scale)
+    peak = max(abs(sum(c*cosines[(u*i+v*j) % n]
+                       for c, (u, v) in zip(coeff, modes2)))
+               for i in range(n) for j in range(n))
+    sample_bound = Q(peak+sum(map(abs, coeff)), scale**2)
+    curvature = sum(Q(abs(c), scale)*(abs(u)+abs(v))**2
+                    for c, (u, v) in zip(coeff, modes2))
+    between = curvature*Q(22, 7*n)**2/2
+    assert sample_bound < Q(996, 10000) and between < Q(17, 100000)
+    assert sample_bound+between+drift < Q(1, 10)
+
+    # Dual lower bound using Parseval instead of the coefficient sum.
+    witness = [Q(x, 10000) for x in (-51448, -161964, 806, 1522, -20705,
+                                     -32013, -15366, 17265, 4368, -9624,
+                                     83407, -9867, 42)]
+    radius = error*sum(map(abs, witness))
+    lower = sum(y*x for y, x in zip(witness, rhs))-radius
+    squared = Q(0)
+    for i in range(40):
+        for j in range(-39, 40):
+            if not i and j <= 0:
+                continue
+            f = abs(i*d+j*e)
+            bound = abs(sum(y*x for y, x in zip(witness, column(f))))
+            squared += (bound+radius)**2
+    assert lower > 0 and lower**2 > Q(2, 100)*squared
+    print("Pointwise 10%: degrees 0 through 39 excluded, degree 107 certified")
 
 
 if __name__ == "__main__":
