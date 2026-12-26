@@ -159,6 +159,48 @@ def check_budget(n):
     return len(triples)
 
 
+def check_fresh_samples():
+    q = (Q(12, 13), Q(5, 13))
+    d, e = 1-q[0], 1-power(q, 7)[0]
+    assert e == Q(121066009, 62748517)
+    triples = list(product(range(2), repeat=3))
+    for eps in (Q(1, 16), Q(1, 1000)):
+        for gap in (eps, eps/7):
+            b = eps/4
+            a, rho = (eps-b*e)/d, gap/(e-d)
+            null = [1-a-b, a, b]
+            alt = [1-a-b, a-rho, b+rho]
+            for p, r in ((null, alt), (alt, null)):
+                assert min(p) > 0 and sum(p) == 1
+                chi = sum((x-y)**2/y for x, y in zip(p, r))
+                assert chi <= 20*gap**2/eps
+            for target in triples:
+                for location in triples:
+                    law = {}
+                    for u in (q, conjugate(q)):
+                        x, y, z = (i == j for i, j in zip(location, target))
+                        phase = times(power(u, 1-2*x-2*y+4*x*y),
+                                      power(u, -2*z+4*y*z), power(u, 4*z*x))
+                        for atom, mass in [((1, 0), null[0]), (u, a-rho),
+                                           (power(u, 7), b), (phase, rho)]:
+                            law[atom] = law.get(atom, 0)+mass/2
+                    p = alt if location == target else null
+                    assert len(law) == 5 and law[1, 0] == p[0]
+                    for k, mass in [(1, p[1]), (7, p[2])]:
+                        assert law[power(q, k)] == law[power(q, -k)] == mass/2
+                    assert sum((1-z[0])*m for z, m in law.items()) == eps+gap*(location == target)
+
+            # Three locations sampled 0, 1 and 2 times. Enumerate all
+            # transcripts after dropping the independent fair signs.
+            ratio = [y/x for x, y in zip(null, alt)]
+            divergence = 0
+            for i, j, k in product(range(3), repeat=3):
+                likelihood = (1+ratio[i]+ratio[j]*ratio[k])/3
+                divergence += null[i]*null[j]*null[k]*(likelihood-1)**2
+            assert divergence == (chi+(1+chi)**2-1)/9
+    print("Fresh samples: 256 exact location laws and four mixture identities")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -172,3 +214,4 @@ if __name__ == "__main__":
     assert Q(489999, 10000) < ratios[-1] < 49
     print("15 exact laws, 16 atoms each, all eight reconstructed joint products")
     print("Hidden targets", sum(check_budget(n) for n in range(2, 7)))
+    check_fresh_samples()

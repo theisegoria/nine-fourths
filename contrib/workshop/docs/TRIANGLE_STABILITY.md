@@ -182,3 +182,108 @@ already detects every promised violation with certainty.
 
 This concerns randomized selection of exact means. No assertion about
 estimating an individual expectation from finitely many samples is needed.
+
+## Fresh samples and the value of adaptivity
+
+Let N = n³ and n ≥ 2. In one query choose one matched triple and
+observe its **complex product** on a fresh independent draw from the
+same law. The tester sees neither the edges nor other entries on that
+draw. For 0 < Δ ≤ ε ≤ 1/16 and 0 < δ ≤ 1/4 distinguish
+
+* every matched deficit at most ε, from
+* some matched deficit at least ε+Δ.
+
+Require both error probabilities at most δ. Up to absolute constants,
+the optimal worst-case number of queries is
+
+| Choice of triples | Budget |
+| --- | --- |
+| Adaptive | N ε Δ⁻² log(1/δ) |
+| Fixed in advance, possibly randomized | N ε Δ⁻² log(N/δ) |
+
+The bounds hold even if all off-wire means are promised zero. They do
+not cover shared samples, simultaneous access to a whole array, or
+dependent observations along a single trajectory.
+
+### Upper bounds
+
+For each observation let X = 1 − Re D. Then 0 ≤ X ≤ 2 and
+Var X ≤ 2μ for μ = E X. Keep a triple when the batch average is at
+least ε+Δ/2. On either promised side of the threshold its probability
+of wrong classification after b draws is at most
+
+    exp(−b Δ²/(40 ε)).
+
+Indeed the one-sided Bernstein inequality gives exponent at least
+b s²/(4μ + 4s/3) for distance s to the threshold. On the low side
+μ ≤ ε and s ≥ Δ/2. On the high side μ = ε+Δ/2+s and the ratio
+increases with s, so substitute Δ/2 and μ = ε+Δ ≤ 2ε. A union bound
+with per-triple risk δ/N gives the fixed design.
+
+For the adaptive design start with all triples. At round r ≥ 1 set
+pᵣ = δ/2^(r+1). Take ⌈40 ε Δ⁻² log(1/pᵣ)⌉ fresh samples per survivor
+and keep only those passing the threshold. If more than half survive,
+immediately declare a violation. If none survive, declare the low case.
+
+Under the low hypothesis, conditional on any history the expected
+surviving fraction is at most pᵣ. Markov bounds early rejection by
+2pᵣ. Under the high hypothesis fix one violating triple. Missing it
+requires discarding it in some round, of conditional probability at
+most pᵣ while active. Summing gives the claimed risks without any
+promise on intermediate means. Every continuing round halves the
+population, so the sample cap follows by summing N/2^(r−1) times
+the batch size. This is a deterministic cap, including on atypical data.
+
+### A hidden alternative with common support
+
+Use a fair sign to choose q = (12 ± 5i)/13. Write d = 1/13 and
+e = 1 − Re(q⁷) = 121066009/62748517, so 1 < e < 2.
+Under the null take a common matched product equal to 1, q or q⁷
+with probabilities 1−a−b, a, b where
+
+    b = ε/4,     a = (ε−be)/d,     ρ = Δ/(e−d).
+
+These are valid since 13ε/2 < a < 13ε and ρ < 2ε. Put the common
+phase on every A edge and take B,C constant one. To hide a violation
+at location h, replace mass ρ of the q component with the indicator
+edge construction above for h. Its output is q⁷ at h and q or its
+conjugate everywhere else. Fairness gives exactly the same single-query
+law elsewhere. At h the probabilities change to 1−a−b, a−ρ, b+ρ.
+The null deficit is ε and the exceptional deficit is ε+Δ. As above
+independent vertex signs can erase every off-wire mean.
+
+Let P and Q be the null and exceptional single-query laws. The two
+signs in each nonconstant component are equiprobable and the three
+supports disjoint. Both chi-square divergences are at most
+K = 20 Δ²/ε. Indeed they are ρ² times either 1/a + 1/b or
+1/(a−ρ) + 1/(b+ρ), each sum at most 5/ε. This also bounds both
+relative entropies by log x ≤ x−1.
+
+### Lower bounds
+
+Include the random seed in the transcript. Under the null let Tₕ
+count queries of h. The chain rule for relative entropy from null to
+alternative h gives E₀ Tₕ times KL(P‖Q), since other answers have the
+same law. One may pad a stopped transcript with deterministic blanks.
+By data processing to the verdict this is at least
+
+    (1−2δ) log((1−δ)/δ) ≥ ¼ log(1/δ).
+
+Summing over h proves the adaptive lower bound.
+
+For a nonadaptive budget m, condition on the seed and choose h uniformly
+independently. At least 3N/4 locations receive at most 4m/N samples.
+Mix the alternatives uniformly on these light locations. Under the
+null their likelihood ratios are independent with mean one and second
+moments at most (1+K)^(4m/N). Thus the light mixture's chi-square
+divergence is at most (exp(4mK/N)−1)/(3N/4). Total variation is at
+most half its square root. The full uniform mixture is within this
+bound plus 1/4 of the null, since the heavy locations have mass at
+most 1/4. The bound survives averaging over seeds, whereas the required
+verdict probabilities differ by at least 1−2δ ≥ 1/2. Consequently
+
+    m ≥ N log(1+3N/16)/(4K).
+
+Combine this with the adaptive lower bound to obtain the second row.
+The probability inequalities prove the rates. The exact regressions
+check the phase laws, divergences and mixture identity on finite cases.
