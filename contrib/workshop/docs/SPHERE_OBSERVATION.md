@@ -277,8 +277,8 @@ degrees and unrestricted query count is of order
 
 Here N ≥ 8, states are unrestricted and errors may be adversarial.
 The elementary upper bound uses N²+3 evaluations including the
-baseline. The unitary construction below reduces this to eight
-for all sufficiently large N.
+baseline. The unitary and Gaussian constructions below reduce
+this to eight and five respectively for all sufficiently large N.
 The lower bound allows even adaptive repetition. This does not
 determine the optimum with only three evaluations.
 
@@ -407,6 +407,74 @@ This also tests seeded designs numerically at N = 5,8,12,
 computing the channel gap and the stacked singular values directly
 and solving from quadratic observations. These finite checks
 do not assert the two sufficient asymptotic conditions at small N.
+
+### Five evaluations with one Gaussian probe
+
+Keep the baseline and the three normalized axes. For the fourth
+offset use Mt where t = G/(2N) and G has independent standard
+real normal coordinates in a Frobenius orthonormal basis of
+traceless skew-Hermitian matrices. Reject draws with ‖t‖ > 1.
+With probability tending to one the stacked response has least
+gain at least N^(−7/6)/10 before multiplication by M. Equal-weight
+least squares therefore gives state error at most 40 N^(7/6) ε/M.
+This alternative uses no expander theorem.
+
+**Design estimates.** Put K = ceil(32 N^(1/3)). Only sufficiently
+large N with K < N−1 are needed. With probability tending to one,
+
+* ‖t‖ ≤ 1, ‖t‖op ≤ 8/√N and ‖L⁻¹t‖op ≤ N^(−5/4),
+* ‖[t,P]‖ ≥ ‖P‖/(2√N) for all physical P of degrees 1 through K.
+
+The first norm follows by chi-square concentration (or Chebyshev).
+For the operator norm, the quadratic form of the Hermitian matrix i·t
+on any fixed complex unit vector is real normal of variance at
+most 1/(4N²), by orthogonal projection of the rank-one projector.
+Use a 1/4-net of the complex unit sphere with at most 9^(2N)
+points. If all absolute forms there are ≤ 4/√N, approximating
+a maximizing vector costs at most half the operator norm.
+The failure probability is at most 2·9^(2N) exp(−32N).
+The inverse Laplacian estimate follows as for the unitary probes
+since E‖Πℓt‖² = (2ℓ+1)/(4N²). Rejection thus preserves the
+high-probability conclusions.
+
+For fixed unit P, ‖[G,P]‖² is a weighted sum of independent
+squared standard normals with weights w given by the squared
+singular values of commutation with P. Their sum is 2N by the
+full-basis identity above. Their maximum is at most 4‖P‖op²,
+hence at most B = 4K(K+2)/N on this low space by the same
+adjoint-product argument. For s = 1/(8B), exponential Markov
+and log(1+x) ≥ x−x²/2 give
+
+    Pr(‖[G,P]‖² ≤ 3N/2)
+      ≤ exp(3Ns/2 − s Σw + s² Σw²) ≤ exp(−N/(32B)).
+
+Take a 1/256-net of the low unit sphere. Its size is at most
+513^(K(K+2)), since its real dimension is K(K+2). Both nets
+used here follow by packing disjoint half-radius balls around
+a maximal separated set. The negative exponent has order N^(4/3)
+and dominates the log net size of order N^(2/3). On the operator
+norm event, passing from a net point to any unit vector loses
+at most 16/(256√N) in the t commutator. Since √(3/8)−1/16 > 1/2,
+this proves the second design estimate.
+
+**Why one random direction suffices.** As before the axes handle
+any unit W with at least half its squared mass in degrees ≥ N^(1/3).
+Otherwise split P = L⁻¹W at degree K. The part through K has norm
+at least N^(−2/3)/(2√2) from the degrees below N^(1/3). The
+remaining tail has norm at most 1/K². Thus even allowing cancellation,
+
+    ‖J(t)W‖ ≥ (1/(4√2) − 16/1024) N^(−7/6) − 2N^(−5/4).
+
+Here the tail costs at most 2‖t‖op/K² and the final term bounds
+[L⁻¹t,W]. This gives the asserted gain for sufficiently large N.
+The design is drawn once and works simultaneously for all states.
+
+The same `--unitary` command also tests the Gaussian system by
+direct reconstruction at 5,8,12. It reports the scaled least gain
+of the full system and separately checks the commutator on degrees
+through ceil(N^(1/3)) for illustration. The latter cutoff is smaller
+than in the proof because the asymptotic cutoff exceeds the entire
+spectrum at these test sizes.
 
 ### Reproducing the exact checks
 

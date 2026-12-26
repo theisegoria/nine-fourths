@@ -52,7 +52,7 @@ def traces():
 
 
 def unitary_probes():
-    """Numerical checks of the eight-query design in the physical basis."""
+    """Numerical checks of the eight- and five-query designs in the physical basis."""
     import numpy as np
 
     rng = np.random.default_rng(202)
@@ -89,14 +89,32 @@ def unitary_probes():
         def field(t):
             return stream(t)@t-t@stream(t)
 
-        system = np.vstack([(ad(stream(t))-ad(t)@inv)@tr for t in probes])
-        w = 1j*z+e-e.T+1j*(z@z-ident*np.trace(z@z)/n)
-        rhs = np.concatenate([(field(w+t)-field(w)-field(t)).ravel() for t in probes])
-        x, _, rank, singular = np.linalg.lstsq(system, rhs, rcond=None)
-        assert rank == n*n-1 and np.linalg.norm(tr@x-w.ravel()) < 1e-9
-        gain = singular[-1]*n**(7/6)
-        assert gain > 0.05
+        def solve(offsets):
+            system = np.vstack([(ad(stream(t))-ad(t)@inv)@tr for t in offsets])
+            w = 1j*z+e-e.T+1j*(z@z-ident*np.trace(z@z)/n)
+            rhs = np.concatenate([(field(w+t)-field(w)-field(t)).ravel() for t in offsets])
+            x, _, rank, singular = np.linalg.lstsq(system, rhs, rcond=None)
+            assert rank == n*n-1 and np.linalg.norm(tr@x-w.ravel()) < 1e-9
+            gain = singular[-1]*n**(7/6)
+            assert gain > 0.05
+            return gain
+
+        gain = solve(probes)
         print(f"N={n} numerical unitary gap {gap:.4f}, scaled gain {gain:.4f}")
+
+        # Project a real isotropic Gaussian in complex matrix space.
+        random = np.random.default_rng(500+n)
+        raw = random.normal(size=(n, n))+1j*random.normal(size=(n, n))
+        t = (raw-raw.conj().T)/(4*n)
+        t -= np.trace(t)*ident/n
+        assert np.linalg.norm(t) <= 1
+        # A smaller cutoff here keeps the low space proper at test sizes.
+        cutoff = int(np.ceil(n**(1/3)))
+        low = tr[:, :cutoff*(cutoff+2)]
+        low_gain = np.linalg.svd(ad(t)@low, compute_uv=False)[-1]*np.sqrt(n)
+        assert low_gain > 0.05
+        gain = solve(probes[:3]+[t])
+        print(f"N={n} Gaussian low gain {low_gain:.4f}, scaled gain {gain:.4f}")
 
 
 def oscillating_diagonal():
