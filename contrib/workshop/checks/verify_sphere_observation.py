@@ -51,6 +51,27 @@ def traces():
     print("Trace polynomial certificates passed")
 
 
+def oscillating_diagonal():
+    # Numerical cross-check only. Use first differences of the centred
+    # stream independently of the factored expression in the proof.
+    from cmath import exp
+    from math import sqrt
+
+    for n in (8, 9, 16, 27, 64, 125, 256, 512):
+        theta = n**(-2/3)
+        p = [exp(1j*theta*j) for j in range(n)]
+        mean = sum(p)/n
+        p = [x-mean for x in p]
+        flux = [(j+1)*(n-1-j)*(p[j]-p[j+1]) for j in range(n-1)]
+        flux.append(0)
+        w = [flux[j]-flux[j-1] for j in range(n)]
+        assert abs(sum(w)) < 1e-8
+        assert max(abs(w[j]-w[j-1]) for j in range(1, n)) <= 5
+        assert max(sum(f(x)**2 for x in w) for f in
+                   (lambda x: x.real, lambda x: x.imag)) >= (n**(7/6)/(16*sqrt(2)))**2
+    print("Numerical diagonal obstruction checks through N=512 passed")
+
+
 def check(n):
     up, down, z = ladder(n)
 
@@ -136,6 +157,24 @@ def check(n):
     weighted = Matrix([[-(p*q).trace().expand() for q in streams] for p in images])
     assert (4*weighted-gram(restricted)).is_positive_definite
     print(f"N={n} balanced weighted gain above 1/2 passed")
+    # Trace of the squared response in a nonorthogonal ladder basis.
+    # The inverse trace metric contracts the two probe indices.
+    if n <= 6:
+        metric = gram(basis)
+        dual = metric.inv()
+        for ell in range(1, n):
+            v = up**ell-down**ell
+            lam = ell*(ell+1)
+            j = jac(v)
+            avg = (dual*j.T*metric*j).trace()/((n*n-1)*gram([v])[0, 0])
+            spin = Rational(lam, 1)*(Rational(1, 2)-Rational(1, lam))**2
+            spin /= gram([I*z])[0, 0]
+            assert avg + spin >= Rational(1, 16*n**2)/n**Rational(1, 3)
+            if ell == 1:
+                assert avg == sum((2*l+1)*l*(l+1)*
+                                  (Rational(1, 2)-Rational(1, l*(l+1)))**2
+                                  for l in range(1, n))/(3*gram([I*z])[0, 0]*(n*n-1))
+        print(f"N={n} all-degree response averages passed")
     active = first.col_join(second)
     data = Matrix.vstack(*(flat(field(w+t)-field(w)-field(t)) for t in (h, k)))
     assert (active*flat(w)-data).expand() == zeros(2*(n*n-1), 1)
@@ -220,5 +259,6 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     traces()
+    oscillating_diagonal()
     for size in range(3, 10):
         check(size)

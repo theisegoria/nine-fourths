@@ -267,6 +267,77 @@ this error model. Worst-case error is at least δ, with
 ‖Z‖² = N(N²−1)/12. This lower bound assumes unrestricted states
 and does not address higher-degree probes or random noise.
 
+### Allowing all probe degrees
+
+With the same Frobenius budget M per offset and absolute error ε
+per velocity, the worst-case recovery error with unrestricted
+degrees and unrestricted query count is of order
+
+    N^(7/6) ε/M.
+
+Here N ≥ 8, states are unrestricted and errors may be adversarial.
+The upper bound uses N²+3 evaluations including the baseline.
+The lower bound allows even adaptive repetition. This does not
+determine the optimum with only three evaluations.
+
+**Upper bound.** Use unit probes along the three spin axes, and
+separately an orthonormal basis of all N²−1 traceless skew-Hermitian
+matrices adapted to degree. Scale each by M. After baseline and
+self-interaction subtraction and division by M, solve by least
+squares, giving the basis group total weight one (uniform average)
+and the three axis probes weight one each. Repeated probes may
+reuse the same answer. The stacked error is at most 4ε/M.
+
+The squared response form is rotation invariant since each sum
+over an orthonormal basis is independent of basis and J is equivariant.
+It is therefore scalar on each degree with no cross terms by the
+multiplicity-one decomposition. For a unit vector v of degree ℓ,
+λ = ℓ(ℓ+1), the axis sum alone gives
+
+    λ(1/2−1/λ)² / ‖Z‖²
+
+by the Casimir identity. For ℓ ≥ N^(1/3) this is at least
+N^(−7/3) since ℓ ≥ 2.
+
+For ℓ < N^(1/3) sum over basis elements t of degrees j ≥ 2ℓ.
+Then ‖J(t)v‖ ≥ ‖[t,v]‖/(2λ). The unweighted commutator sum of
+squares over the full basis is 2N by diagonalizing v and summing
+squared eigenvalue differences. The omitted degrees contribute
+at most 4((2ℓ)²−1)/N. Indeed Σ t†t over the omitted basis is
+scalar by irreducibility on the physical space, with trace equal
+to the omitted dimension (here † denotes adjoint). Apply the
+squared triangle bound to tv−vt. Since 16ℓ² ≤ N² for N ≥ 8,
+at least N remains. Thus the averaged squared response is at
+least N/(4λ²(N²−1)) ≥ N^(−7/3)/16. Inverting the stacked map
+gives error ≤ 16 N^(7/6) ε/M.
+
+**Matching obstruction.** Put θ = N^(−2/3), z = exp(iθ) and
+start with the complex diagonal Pⱼ = z^j. Subtract its mean.
+For dⱼ = (j+1)(N−1−j) including d₋₁ = d_{N−1} = 0, the diagonal
+W = LP has entries
+
+    Wⱼ = z^j [dⱼ(1−z) + dⱼ₋₁(1−conjugate(z))].
+
+The real part of the bracket is (dⱼ+dⱼ₋₁)(1−cos θ). Summing it
+and using Cauchy–Schwarz gives ‖W‖ ≥ N^(5/2)θ²/16 since the
+weight sum is N(N²−1)/3 and 1−cos θ ≥ θ²/4.
+The bracket has modulus ≤ N²θ²/4 + Nθ by its real and imaginary
+parts. Its consecutive difference has modulus ≤ Nθ² + 2θ
+by the first and second differences of d. Thus consecutive W
+entries differ by at most 5N²θ³ = 5.
+
+Take the larger in norm of the real and imaginary parts of W
+and multiply it by i, applying the same operation to P. Denote
+the resulting physical pair by W₀,P₀. We have ‖P₀‖op ≤ 2,
+‖W₀‖ ≥ N^(7/6)/(16√2), and Q(W₀) = 0. For any allowed offset t,
+
+    ‖J(t)W₀‖ ≤ 4M + 5‖[Z,L⁻¹t]‖ ≤ 7M.
+
+Indeed entrywise diagonal differences of W₀ are bounded by five
+times the index distance, and the magnetic multiplier |m|/λ is
+at most 1/2. Hence ±εW₀/(7M) both allow the identical answer
+Q(t) at every step. This gives the claimed lower order.
+
 Run `python3 -B checks/verify_sphere_observation.py`. In rational
 ladder coordinates the checker restricts the second response to
 the first kernel and verifies full combined rank at N = 3,…,9.
@@ -276,7 +347,12 @@ both Gram formulas and the exact one-dimensional nullspace of
 three times the response Gram matrix minus sixteen times the
 input Gram matrix on the first kernel at sizes 3–9. At these
 sizes it checks the balanced norm budget and the weighted Gram
-inequality directly using inverse Laplacian solves. These are exact finite checks
+inequality directly using inverse Laplacian solves. At sizes 3–6 it also computes the
+all-degree averages in the trace metric and checks the spin case
+against the Casimir sum. These small tests are separate from the
+N ≥ 8 estimates. An additional numerical check uses first
+differences of the centred diagonal stream at eight sizes
+from 8 to 512. The lower bound follows from the inequalities above. These are exact finite checks
 of the written proof.
 
 ## Linear reconstruction
