@@ -6,6 +6,19 @@ from sympy import I, Matrix, Rational, diag, eye, symbols, zeros
 from verify_sphere_observation import bracket, ladder
 
 
+def diagonal_stream(n, width, lap):
+    block = eye(width)
+    for j in range(width):
+        h = zeros(n)
+        h[j, j] = 1
+        block[:, j] -= lap(h).diagonal().T[:width, :]/((n-1)*n)
+    p = zeros(n)
+    target = Matrix([(-1)**(i+1) for i in range(width)])
+    for j, entry in enumerate(block.inv()*target):
+        p[j, j], p[n-1-j, n-1-j] = entry, -entry
+    return p
+
+
 def check(n):
     e, f, z = ladder(n)
     r = n-1
@@ -51,15 +64,8 @@ def check(n):
         # Solve for an odd diagonal stream P with the required frequency gaps.
         depth = (r//2).bit_length()-1
         width = 2**depth
-        block = eye(width)
-        for j in range(width):
-            h = zeros(n)
-            h[j, j] = 1
-            block[:, j] -= lap(h).diagonal().T[:width, :]/lam
+        p = I*diagonal_stream(n, width, lap)
         target = Matrix([(-1)**(j+1) for j in range(width)])
-        p = zeros(n)
-        for j, entry in enumerate(block.inv()*target):
-            p[j, j], p[r-j, r-j] = I*entry, -I*entry
         w = lap(p)
         assert list((p-w/lam).diagonal())[:width] == list(I*target)
         phases = symbols(f"phase0:{depth}", nonzero=True)
@@ -125,6 +131,38 @@ def check(n):
           "diagonal examples", len(seen))
 
 
+def check_moments(width, modes, first):
+    """Vary only the last phase and detect its first spectral obstruction."""
+    n = 2*width+1
+    r = n-1
+    e, f, z = ladder(n)
+
+    def lap(x):
+        return bracket(z, bracket(z, x))+bracket(e, bracket(f, x))-bracket(z, x)
+
+    p = diagonal_stream(n, width, lap)
+    phase = symbols("q", nonzero=True)
+    upper, lower = f**r, e**r
+    x = lap(p)+upper+lower
+    for k in range(1, width):
+        lower, upper = bracket(f, lower), bracket(upper, e)
+        if k in modes:
+            q = phase if k == modes[-1] else 1
+            x += q*lower+upper/q
+    assert (bracket(p-lap(p)/(r*n), x)-2*(e**r-f**r)).expand() == zeros(n)
+    power = eye(n)
+    for degree in range(1, first+1):
+        power = (power*x).expand()
+        moment = power.trace().expand()
+        if degree < first:
+            assert not moment.has(phase)
+        else:
+            coeff = moment.coeff(phase, 1)
+            assert coeff > 0
+            assert (moment-moment.subs(phase, 1)-coeff*(phase+1/phase-2)).expand() == 0
+    print(modes, "first phase-sensitive moment", first)
+
+
 def phase_rank(modes):
     """Dimension of attainable phase increments under diagonal conjugation."""
     if not modes:
@@ -169,5 +207,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     check_phase_counts()
+    check_moments(6, (1, 3, 5), 4)
+    check_moments(10, (3, 5, 9), 6)
     for size in (*range(3, 19), 33, 65):
         check(size)

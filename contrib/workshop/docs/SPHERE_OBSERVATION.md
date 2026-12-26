@@ -804,3 +804,67 @@ reduction for all 255 nonempty subsets of the odd modes through
 15. At sizes 5–18, 33 and 65 the checker also uses independent
 Laurent variables for the constructed phases and exp(2it) to
 check the field identity, both conjugations, spin and energy.
+
+### Spectrum alone at aligned phases
+
+Fix the preceding P, a positive corner amplitude c, and a subset S
+of the odd modes below b. Give each selected Bₖ a fixed positive
+amplitude and allow its unit phase to vary. Compare at time zero
+with the **aligned** state (all phases one). Within this family the
+following are equivalent.
+
+1. The spectrum equals the aligned spectrum, with multiplicities.
+2. The even trace moments of X = −iW(0) through order 2b equal
+   the aligned moments.
+3. The phase vector satisfies the diagonal conjugation equations
+   above for some unit entries aⱼ,cⱼ.
+
+Thus allowing arbitrary isospectral changes of basis between these
+states gives exactly the same phase set as diagonal conjugation.
+The sharp dimension bound applies to this spectral fibre. We hold
+the amplitudes, diagonal and mode support fixed throughout. The
+argument does not classify fibres at arbitrary reference phases.
+
+**Proof.** Work in the orthonormal basis. Regard each nonzero
+off-diagonal pair of the Hermitian matrix X as an undirected edge.
+Edges run from a left vertex j to a right vertex indexed by k−j
+(actual index r−k+j), with one extra edge joining the two endpoints
+for the moving corner. The sign of the aligned forward entry is
+(−1)^j from the j right multiplications in the commutator expansion.
+All ladder factors are positive. Conjugating by (−1)^j on the left
+and one elsewhere therefore makes every aligned edge positive.
+The variable matrix differs only by the indicated phase factors,
+inverted on reverse traversal. Diagonal entries may have either sign.
+
+If all simple cycles have phase product one, assign a unit number
+to each vertex by multiplying phases along a path from a root in
+each component. Cancelling backtracks and splitting repeated vertices
+shows path independence. The endpoint ratio on each edge gives
+its phase, including one on the corner. This proves condition 3.
+Conversely those ratios telescope around cycles.
+
+Otherwise let ℓ be the shortest length of a simple cycle with
+nontrivial product. The graph is bipartite on at most 2b active
+vertices, so ℓ is even and at most 2b. Expand tr(X^ℓ) in closed
+walks. Any walk with a diagonal step, a backtrack or an intermediate
+repetition splits into shorter closed walks or reduces to one after
+deleting a step. Its phase product is one by minimality, so its
+contribution is unchanged even with signed diagonal entries.
+Only simple cycles of length ℓ can change the sum. Pairing opposite
+orientations, each starting vertex gives an aligned minus actual
+difference
+
+    2 (product of edge magnitudes) (1 − Re(product of phases)).
+
+Every such difference is nonnegative and at least one is strictly
+positive. This contradicts condition 2. Finally 3 implies 1 by
+unitary conjugation and 1 implies 2 by the trace formula.
+
+**Exact examples.** The history checker sets the last phase to a
+Laurent variable q, the others to one, and uses the same diagonal
+construction with c = r!. At N = 13 with modes (1,3,5) the first
+changing moment has degree four. At N = 21 with (3,5,9) it has
+degree six, so checking the fourth moment alone can miss an
+obstruction. In each example it verifies every smaller moment is
+constant and the first difference from alignment is a positive
+rational multiple of q + 1/q − 2.
