@@ -1305,3 +1305,55 @@ degree tests symbolically in the phases, and compares the bridge
 formula at T = i with a direct full determinant at nonreal phases.
 These matrix checks are regressions. Only the two fixed polynomial
 sign computations enter the general proof.
+
+### Recovering the phases up to conjugation
+
+For N = 17,…,22 with c = r! and unit mode multipliers, **each
+spectrum gives exactly one conjugate pair of classes**, identified
+to a singleton when a and b are both real. This holds also with
+mode seven alone rescaled by the original A/C. The certificate
+covers all phases for each of these twelve parameter choices.
+
+Here is a sufficient test for any parameters in the preceding
+width-eight family. Divide out the known interior diagonal factors.
+Let hⱼ denote the coefficient of T^(16−j) in the resulting bridge
+polynomial. Form it from P,Q above treating x,y,z,w = Re(ab²)
+as four independent real variables. The hⱼ have degree at most
+two in these variables. Both h₄ and h₆ are affine, h₄ has no w
+term, and their respective x and w pivots are nonzero by the
+cycle signs. Write S and T₆ for their observed values minus their
+respective constant terms. These use the reduced polynomial, so
+do not substitute the earlier full-spectrum s,t without conversion.
+
+Solve the first equation for x and then the second for w. Substitute
+these affine expressions into h₈,h₁₀,h₁₂,h₁₄,h₁₆. Take the five
+rows of coefficients in the ordered columns
+
+    y, z, y², yz, z².
+
+With S,T₆ known, subtract the constant terms from the five measured
+values. If the resulting matrix is invertible, solving gives y,z,
+hence x,w. This uses only a linear system even though the last
+three unknowns are products. For attained data they automatically
+agree with those products.
+
+For a uniform certificate bound |S| and |T₆| by L₄ and L₆, the
+sums of absolute nonconstant coefficients in h₄ and h₆ before
+substitution. Check that the determinant has the form
+
+    d₀ + d₁ S + d₂ T₆,     |d₀| > |d₁| L₄ + |d₂| L₆.
+
+The function check_recovery in checks/verify_sphere_history.py
+checks both conditions over the rationals in each case above.
+It also compares all seven coefficients with a direct 16-vertex
+characteristic polynomial for one nonreal phase pair per case.
+The strict inequality persists nearby when the affine determinant
+identity persists. More generally, nonsingularity for all phases
+persists under small parameter changes by continuity on the compact
+phase torus, even if higher determinant terms appear.
+
+Finally x,y,z determine (a,b) up to simultaneous conjugation as
+above, and both choices realize the same spectrum by the bridge
+formula. Thus the two-class bound is attained whenever either
+invariant is nonreal. This test does not settle the maximum over
+all sizes and amplitudes.

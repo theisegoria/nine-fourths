@@ -377,8 +377,58 @@ def check_diagonal_gaps():
     print("Both diagonal gaps passed for r >= 16")
 
 
-def check_exceptional(xmat, a, b, scale):
-    """Force A=C by scaling mode seven. Test both blocks and the bridge."""
+def check_recovery(m, a, b, lam, p, q):
+    """Certify a nonsingular five-by-five system uniformly over unit phases."""
+    x, y, z, w, s, t = symbols("x y z w s t")
+
+    def real_coeffs(poly):
+        result = []
+        for h in poly.as_poly(lam).all_coeffs():
+            dc = h.expand().as_coefficients_dict()
+            result.append(dc[1]+2*sum(dc[k]*v for k, v in zip(
+                (a, b, a*b, a*b**2), (x, y, z, w))))
+        return result
+
+    def pair(row, j):
+        return sum((-1)**i*row[i]*row[j-i] for i in range(len(row))
+                   if 0 <= j-i < len(row))
+
+    left, minor = real_coeffs(p), real_coeffs(q)
+    bridge = m[0, -1]*m[-1, 0]
+    coeffs = [(pair(left, j)-bridge*pair(minor, j-2)).expand()
+              for j in range(4, 17, 2)]
+    substitutions = {}
+    bounds = []
+    for h, target, pivot in zip(coeffs, (s, t), (x, w)):
+        poly = h.as_poly(x, y, z, w)
+        assert poly.total_degree() == 1 and h.coeff(pivot) != 0
+        bounds.append(sum(abs(c) for c in poly.coeffs())-abs(poly.TC()))
+        residual = h-h.coeff(pivot)*pivot-poly.TC()
+        substitutions[pivot] = (target-residual.xreplace(substitutions))/h.coeff(pivot)
+    assert not substitutions[x].has(w)
+
+    rows = []
+    for h in coeffs[2:]:
+        poly = h.xreplace(substitutions).as_poly(y, z)
+        assert poly.total_degree() <= 2
+        rows.append([poly.coeff_monomial(k) for k in (y, z, y*y, y*z, z*z)])
+    det = Matrix(rows).det(method="domain-ge").as_poly(s, t)
+    assert det.total_degree() <= 1
+    assert abs(det.TC()) > sum(abs(det.coeff_monomial(k))*bound
+                               for k, bound in zip((s, t), bounds))
+
+    # Compare every coefficient with a fresh 16-vertex determinant.
+    first, second = (3+4*I)/5, (5+12*I)/13
+    phases = {a: first, b: second}
+    real = {v: k.expand().as_real_imag()[0] for v, k in zip(
+        (x, y, z, w), (first, second, first*second, first*second**2))}
+    ends = list(range(8))+list(range(m.rows-8, m.rows))
+    direct = m.extract(ends, ends).subs(phases).expand().charpoly().all_coeffs()
+    assert [h.subs(real) for h in coeffs] == direct[4::2]
+
+
+def check_blocks(xmat, a, b, scale):
+    """Check unit amplitudes or force A=C by scaling mode seven."""
     r = xmat.rows-1
     m = xmat.copy()
     for j in range(8):
@@ -405,6 +455,9 @@ def check_exceptional(xmat, a, b, scale):
     p, (px, _, pz, pw) = block(group, [(1, 0), (0, 1), (1, 1), (1, 2)])
     q, (qy,) = block(group[1:], [(0, 1)])
     assert qy.as_poly(lam).degree() == 3
+    check_recovery(m, a, b, lam, p, q)
+    if scale == 1:
+        return
     assert px.coeff(lam, 4) == pz.coeff(lam, 4) != 0
     assert (pz-px-pw).as_poly(lam).degree() == 3
 
@@ -445,7 +498,9 @@ def check_four(n):
     (A, B, C, zero), (D, E, F, G) = rows
     assert zero == 0 and A < 0 and B < 0 and C < 0 and G < 0
     assert len({A, B, C}) == 3
-    check_exceptional(xmat, a, b, A/C)
+    for scale in (1, A/C):
+        check_blocks(xmat, a, b, scale)
+    print(n, 'two-class recovery passed for both amplitude choices')
     K = (D-G)*B-A*E
     assert abs(A*F-C*(D-G)) > abs(2*A*G)
     assert (A*A+B*B)*G+B*K != 0
