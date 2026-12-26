@@ -152,6 +152,50 @@ def symmetry_count():
     print("Generator counts and moving-part stabilizers through N=32 passed")
 
 
+def hidden_three():
+    from math import gcd
+    from sympy import sqrt, symbols
+
+    # Both possible primitive clock phases on the three-dimensional block.
+    t, x, y, z, w = symbols("t x y z w", real=True)
+    b = eye(3)[:, [1, 2, 0]]
+    for sign in (1, -1):
+        omega = (-1+sign*I*sqrt(3))/2
+        a = diag(1, omega, (omega**2).expand())
+        assert (a*b-omega*b*a).expand().is_zero_matrix
+        h = (x+I*y)*a+(z+I*w)*b
+        h = (h+h.H).expand()
+        cubic = x**3-3*x*y**2+z**3-3*z*w**2
+        expected = t**3-3*(x*x+y*y+z*z+w*w)*t-2*cubic
+        assert ((t*eye(3)-h).det()-expected).expand() == 0
+        # A transverse direction on the unit sphere at the zero level.
+        assert cubic.subs({x: 0, z: 0}) == 0
+        assert cubic.diff(x).subs({x: 0, y: 1}) == -3
+
+    # Full clock indices, grouped by residue mod m. Repeated blocks
+    # differ by a cyclic reordering. Check moving and hidden labels.
+    for m in range(4, 41):
+        n = 3*m
+        for residue in range(m):
+            labels = [(residue+j*m) % 3 for j in range(3)]
+            assert (len(set(labels)) == 3) == (gcd(m, 3) == 1)
+        if m % 3 == 0:
+            continue
+        assert 9 % n != 0 and (6 % n, 3) not in (
+            (0, 3), (0, n-3), (-6 % n, n-3))
+        assert {(3*i % n, 3*j % n) for i in range(m) for j in range(m)} & {
+            (m, 0), (2*m, 0), (0, m), (0, 2*m)} == set()
+
+    # At N=9 the hidden generators commute. Equal cubic data alone
+    # no longer guarantee equality of spectra.
+    a = diag(1, (-1+I*sqrt(3))/2, (-1-I*sqrt(3))/2)
+    from sympy import kronecker_product
+    h = I*(a-a.H)
+    p, q = kronecker_product(h, eye(3)), kronecker_product(eye(3), h)
+    assert (p**4).trace().expand() != (((3*p+4*q)/5)**4).trace().expand()
+    print("Order-three symbolic spectra, index checks and N=9 failure passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -159,3 +203,4 @@ if __name__ == "__main__":
     collision()
     hidden_circle()
     symmetry_count()
+    hidden_three()

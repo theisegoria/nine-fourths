@@ -226,6 +226,76 @@ with e = ±1. The axial condition is 2j = 0 modulo N. Since
 e = 1 or 2(j+k) = −4 for e = −1. This gives eight maps fixing
 the moving part, inducing four sign pairs.
 
+## A two-dimensional ambiguity including odd sizes
+
+Let N = 3m with m ≥ 4 and 3 not dividing m. This includes
+15, 21, 33 and 39. For either symbol there is a smooth surface
+of initial states sharing the same **nonconstant velocity history,
+energy and spectrum**. A two-dimensional ambiguity survives the
+finite group of full-field unitary symmetries just classified.
+
+**Commuting factors.** Set A = Uᵐ, B = Vᵐ, E = U³, G = V³.
+The first pair commutes with the second pair. In clock indices
+(j mod 3, j mod m), which label the basis bijectively, A and B
+act only on the first factor and E and G only on the second.
+Indeed A reads the first index and B adds m to it modulo 3,
+while E reads the second index and G adds 3 to it modulo m.
+Each pair generates the full matrix algebra on its own factor
+by distinct diagonal labels and transitive shifts.
+
+Let Z(t) solve the equation in the second algebra, which is
+invariant under the Fourier multiplier and its traceless inverse.
+Start with stream i(X+Y), X = E+E*, Y = EG+(EG)*. The weights
+are s(3) and 2s(3). The term at (6,3) in [X,Y] has coefficient
+1−q⁻⁹ and does not collide with (0,±3) or (−6,−3). This proves
+motion, and norm conservation excludes a constant nonzero velocity.
+
+**Hidden factor.** For complex a,b put
+
+    H = aA + conjugate(a) A* + bB + conjugate(b) B*,
+    W(t) = Z(t) + iH.
+
+All four modes have weight s(m), so the added state is steady
+and both mixed commutators vanish. Thus W′ = Z′ for all time.
+On the three-dimensional factor the characteristic polynomial is
+
+    T³ − 3(|a|²+|b|²) T − 2 Re(a³+b³).
+
+Indeed the trace is zero, the trace of the square is six times
+the squared coefficient norm and only pure cubes contribute
+to the trace of the cube. Every other word of length three has
+nonzero total label modulo three. Newton's identities give the
+formula. On fixing
+
+    |a|²+|b|² = 1,    Re(a³+b³) = 0,
+
+the hidden eigenvalues are 0 and ±√3. The full eigenvalues are
+the pairwise sums of the second-factor eigenvalues and i times
+these three numbers. The energy increment is N/s(m) by trace
+orthogonality. As before, arbitrary unitary conjugation can
+transport the histories by acting on just the hidden factor.
+
+The two real constraints have independent gradients at (i,0),
+in the imaginary and real a directions respectively. The implicit
+function theorem gives a surface there, embedded in the state
+space by independence of the four Fourier modes. For a concrete
+curve take a = i cos θ, b = i sin θ. The finite symmetry quotient
+preserves dimension. Explicitly the moving axial term rules out
+axis swaps, so on the hidden coefficients only multiplication by
+cube roots and possible simultaneous conjugation remain. Away
+from zero coefficients and the finitely many fixed phase lines
+of these reflections a sufficiently small surface patch has
+no distinct equivalent points. Such points exist near (i,0)
+by taking small nonzero b on the displayed curve.
+
+**Limits.** At m = 2, E and G are anticommuting involutions
+and EG+(EG)* vanishes. At m = 3 the two hidden generators commute
+and their nine joint characters each occur once (diagonalize the
+shift on each clock residue class). For (a,b) = (i,0) and
+(3i/5,4i/5) the two scalar constraints still hold but the fourth
+traces differ. Thus the cubic argument cannot simply drop the
+coprimality hypothesis. These exclusions concern this construction.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -242,3 +312,6 @@ The checker also enumerates the generator images and relevant
 stabilizers at sizes 5 through 32. For both symbols at N = 6
 it checks directly that the displayed transport rotation sends
 the steady state i(U+U*) to one with nonzero velocity.
+The order-three check verifies the cubic symbolically for both
+primitive phases, tests clock labels for m = 4,…,40 and checks
+the N = 9 fourth-trace counterexample exactly.
