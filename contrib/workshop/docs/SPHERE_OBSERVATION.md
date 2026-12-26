@@ -9,10 +9,12 @@ initial angular momentum measurement is needed.
 
 | N | Sufficient order r | Evidence |
 |---|---:|---|
-| 4 | 4 | exact rational rank |
+| 4 | 2 | spin recovery and one linear parameter |
+| 5–9 | 2 | exact rank-nine certificates |
 | every N ≥ 5 | 3 | uniform argument and an exact N = 6 check |
 
-These are upper bounds. Generic means outside a proper algebraic
+Order two is minimal wherever shown. Order three is an upper bound.
+Generic means outside a proper algebraic
 subset of states. The reconstruction also works after complexification.
 At N = 3 velocity and acceleration generically recover spin alone,
 and even a complete velocity history cannot recover the whole state.
@@ -33,6 +35,72 @@ its **output** by angular momentum conservation. Stacking can still
 determine every input component. The stacked minors are polynomials
 in W, so one complex full-rank example suffices for generic rank on
 the real form, which is Zariski dense.
+
+## Two derivatives are enough and necessary at sizes 4 through 9
+
+Write Y = W′, A = W″. Every candidate X must satisfy
+
+    J(Y)X = A,    Q(X) = Y.
+
+These conditions also suffice for the specified derivatives by starting
+the equation at X. One derivative cannot suffice generically since
+Q(W) = Q(−W). In fact at a regular point of the [reduced spherical
+map](SPHERE_INVERSION.md) the velocity fibre has local dimension three.
+
+### Size four
+
+Let P = (L−2I)(L−6I), a nonzero multiple of projection onto degree
+three. The [size-four equations](SPHERE_INVERSION.md#every-reduced-real-target-at-size-four)
+give P Q(X) = P J(S)X where S is the degree-one component of X.
+Indeed only the interaction of degrees one and three contributes.
+Since Y has zero spin, P J(Y)X depends on S alone. At the rational
+witness below this last map has rank three. Thus P A determines
+S uniquely on a nonempty Zariski open set.
+
+With S known the constraints fixing spin, J(Y)X = A and
+P J(S)X = P Y are all linear. The checker stacks the spin rows,
+J(Y) and P J(W) at the witness. This gives the same row space as
+using P J(S), since the difference depends only on the spin of
+the variation. Its rank is 14. For any state the stack has a
+nonzero kernel vector of degree two. On this five-dimensional
+space only J(Y) contributes, acting by a scalar times commutation
+with the degree-three part of Y. This preserves degree two and
+is skew for the nondegenerate trace pairing, hence singular in
+odd dimension. Thus generically the rank is exactly 14 and the
+remaining affine line has direction D of degree two.
+
+Since Q(D) = 0, on this line Q(X₀+tD) = Q(X₀)+t J(X₀)D.
+The slope is independent of the base point on the line and is
+nonzero at the witness, hence generically nonzero. Solve for t
+using any nonzero slope entry and check the remaining entries.
+This excludes all competing states, even outside the generic set.
+
+### Sizes five through nine
+
+At each witness J(Y) has nullity three, the minimum permitted by
+the spin constraints. Solve the acceleration equation, writing
+X = X₀ + Σ tᵢ Dᵢ for a kernel basis D₁,D₂,D₃. Form nine columns
+
+    J(X₀)Dᵢ  (1 ≤ i ≤ 3),    J(Dᵢ)Dⱼ  (1 ≤ i ≤ j ≤ 3).
+
+The velocity equation is linear in nine unknowns with right hand
+side Y−Q(X₀). The unknowns are tᵢ, tᵢ²/2 on the diagonal and
+tᵢtⱼ off the diagonal. The checker finds rank nine at each size.
+Therefore even the relaxed linear system has at most one solution.
+For arbitrary data check the products and the original equations
+before accepting a candidate.
+
+Changing the affine base adds combinations of quadratic columns
+to the linear columns. A change of kernel basis acts invertibly on
+both the linear and symmetric-square coordinates. Hence the rank
+test is intrinsic. On a chart where a fixed maximal minor of J(Y)
+is nonzero one may use rational elimination to choose the basis and
+take X₀ = W for proving generic rank. The nonzero nine-column minor
+at the witness then stays nonzero on a nonempty Zariski open set
+after clearing denominators. The same argument handles the size-four
+line direction. The witness need not be a real state since the real
+form is Zariski dense. These certificates do not establish the
+nine-column rank for untested larger sizes.
 
 ## Three derivatives for every N ≥ 5
 

@@ -94,11 +94,35 @@ def check(n):
         spin = Matrix([[(g*h).trace() for h in basis] for g in (up, down, z)])
         keep = (matrix-2*eye(15))*(matrix-6*eye(15))
         assert rank(keep*jac(y)) == rank((keep*jac(y)).col_join(spin)) == 3
+        # The degree-three velocity equation is linear once spin is known.
+        linear = spin.col_join(jac(y)).col_join(keep*jac(w))
+        assert rank(linear) == 14
+        direction, = linear.nullspace()
+        h = unpack(direction)
+        assert lap(h) == 6*h and field(h) == zeros(n)
+        assert jac(w)*direction != zeros(15, 1)
         assert rank(jac(w).col_join(jac(y)).col_join(spin)) == 15
         a = unpack(jac(w)*flat(y))
         j = unpack(jac(w)*flat(a))+2*field(y)
         assert rank(stacked.col_join(jac(j))) == 15
         print("N=4 spin, local and fourth-order ranks 3, 15 and 15")
+        return
+    # On the affine acceleration fibre, solve simultaneously for the
+    # three parameters and their six quadratic monomials.
+    kernel = jac(y).nullspace()
+    assert len(kernel) == 3
+    directions = [unpack(k) for k in kernel]
+    quadcols = Matrix.hstack(*(jac(u)*flat(v) for i, u in enumerate(directions)
+                               for v in directions[i:]))
+    base = w+directions[0]-2*directions[1]+3*directions[2]
+    linear = jac(base)*Matrix.hstack(*kernel)
+    lift = linear.row_join(quadcols)
+    assert rank(lift) == 9
+    params = Matrix([-1, 2, -3, Rational(1, 2), -2, 3, 2, -6, Rational(9, 2)])
+    assert lift*params == flat(y-field(base))
+    assert jac(y)*flat(base) == flat(unpack(jac(w)*flat(y)))
+    print("N =", n, "lift rank 9")
+    if n > 8:
         return
     assert rank(stacked) == n*n-1
     print("N =", n, "stack rank", n*n-1)
@@ -133,5 +157,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     traces()
-    for size in range(3, 9):
+    for size in range(3, 10):
         check(size)
