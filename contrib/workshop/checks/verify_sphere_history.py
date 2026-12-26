@@ -1,7 +1,7 @@
 """Exact coefficient tests for indistinguishable spherical histories."""
 from itertools import product
 
-from sympy import I, Matrix, Rational, diag, eye, zeros
+from sympy import I, Matrix, Rational, diag, eye, symbols, zeros
 
 from verify_sphere_observation import bracket, ladder
 
@@ -47,6 +47,44 @@ def check(n):
                    [(z*diag(*b)).trace() for b in basis]])
     assert rows.rank() == (1 if n <= 4 else 2)
 
+    if n >= 5:
+        # Solve for an odd diagonal stream P with the required frequency gaps.
+        width = 4 if n >= 9 else 2
+        block = eye(width)
+        for j in range(width):
+            h = zeros(n)
+            h[j, j] = 1
+            block[:, j] -= lap(h).diagonal().T[:width, :]/lam
+        target = Matrix([(-1)**(j+1) for j in range(width)])
+        p = zeros(n)
+        for j, entry in enumerate(block.inv()*target):
+            p[j, j], p[r-j, r-j] = I*entry, -I*entry
+        w = lap(p)
+        assert list((p-w/lam).diagonal())[:width] == list(I*target)
+        hidden = I*bracket(f, e**r)
+        dual = -metric.inv()*hidden.H*metric
+        assert hidden != zeros(n) and lap(hidden) == lam*hidden and lap(dual) == lam*dual
+        phase, time = symbols("phase time", nonzero=True)
+        moving = time*u+v/time
+        static = phase*hidden+dual/phase
+        change = eye(n)
+        change[1, 1], change[r-1, r-1] = 1/phase, phase
+        other = symbols("other", nonzero=True)
+        if width == 4:
+            h = bracket(f, bracket(f, hidden))
+            assert h != zeros(n) and lap(h) == lam*h
+            static += other*h-metric.inv()*h.H*metric/other
+            change[2, 2], change[r-2, r-2] = phase/other, other/phase
+            change[3, 3], change[r-3, r-3] = 1/other, other
+        x = w+static+moving
+        stream = p+(static+moving)/lam
+        assert (bracket(stream, x)-2*I*(time*u-v/time)).expand() == zeros(n)
+        for mat in (x, stream):
+            assert (mat*change-change*mat.subs({phase: 1, other: 1})).expand() == zeros(n)
+        for g in (e, f, z):
+            assert (static*g).trace().expand() == 0
+        assert not (stream*x).trace().expand().has(phase, other)
+
     # Enumerate independent swaps on the reflected diagonal.
     count = (n-2)//4
     invariants = set()
@@ -73,7 +111,7 @@ def check(n):
         invariants.add((spin, (stream*x).trace(), tuple(x.charpoly().all_coeffs())))
         seen.add(tuple(values))
     assert len(invariants) == 1 and len(seen) == 2**count
-    print(n, "fixed-spin diagonal nullity", r-rows.rank(), "isospectral states", len(seen))
+    print(n, "torus" if n >= 9 else "circle" if n >= 5 else "diagonal only", "fixed-spin diagonal nullity", r-rows.rank(), "diagonal examples", len(seen))
 
 
 if __name__ == "__main__":

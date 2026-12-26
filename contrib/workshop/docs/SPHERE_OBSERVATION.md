@@ -598,8 +598,9 @@ state recovery at this size.
 ## Indistinguishable nonsteady histories
 
 For every N ≥ 3 there are moving physical solutions with the same
-entire velocity history and the same angular momenta. For N ≥ 6
-one history has **at least 2^⌊(N−2)/4⌋ distinct initial states even
+entire velocity history and the same angular momenta. For N ≥ 5 even fixing energy and spectrum allows a continuous
+family, as proved below. Within the narrower diagonal construction
+for N ≥ 6 one history has **at least 2^⌊(N−2)/4⌋ distinct initial states even
 with energy and the entire spectrum fixed**. Thus every trace power,
 including enstrophy, agrees as well. This concerns exceptional data.
 It does not contradict generic recovery or assert identical histories
@@ -666,3 +667,76 @@ raising and lowering matrices. At sizes 3–18 it computes the two
 functional ranks, checks the differential equation coefficient by
 coefficient and compares spin, energy and characteristic polynomial
 over all sign choices. The proof for all sizes uses no sampling.
+
+### Continuous ambiguity at fixed spectrum, spin and energy
+
+For each N ≥ 5 there is a **circle** of initial states giving the
+same nonconstant velocity at every time and agreeing in spectrum,
+spin and energy. For N ≥ 9 there is a **two-dimensional torus** of
+such states. Here torus describes the parameters, still for the
+spherical field. No maximality claim is needed.
+
+**Choosing the diagonal.** Keep r, λ, U, V as above. Choose width
+b = 2 for the circle or b = 4 for the torus, with N ≥ 2b+1.
+Take a real diagonal P odd under reflection, supported on the first
+and last b positions, such that H = P − LP/λ satisfies
+
+    Hⱼ = (−1)^(j+1)    for 0 ≤ j < b.
+
+Indeed the first b equations use just the first b entries of P
+because L is tridiagonal on diagonals and there is a gap before
+the reflected support. The corresponding principal block of
+I − L/λ is positive definite. The whole operator is positive
+semidefinite by the degree decomposition, and a null vector
+supported on the first b positions would be an eigenvector of
+L at λ. Its equation in the first omitted row forces the preceding
+entry to vanish and the nonzero adjacent ladder coefficients
+propagate this back to zero. Thus solve the principal block and
+extend by odd reflection. H is odd as well.
+
+**Hidden modes.** Write E,F for raising and lowering. For k = 1
+and, when b = 4, also k = 3, put
+
+    Bₖ = i (ad F)^k E^r.
+
+These are nonzero degree-r matrices by lowering the highest weight.
+Their only entries are at (r−k+j,j) for j = 0,…,k, all nonzero
+by the binomial expansion of the iterated commutator. At each entry
+H has equal row and column values since k is odd. Thus [H,Bₖ] = 0.
+With independent unit complex phases ζₖ define
+
+    C = Σₖ (ζₖ Bₖ − conjugate(ζₖ) Bₖ*),
+    M(t) = exp(2it) U + exp(−2it) V,
+    W(t) = i LP + C + M(t).
+
+The inverse Laplacian gives i P + (C+M)/λ. Consequently the field is
+[i H,C+M] = M′ since Hᵣ − H₀ = 2. The distinct offsets of the
+Bₖ recover their phases from W(0), yet every velocity is identical.
+Spin agrees because the whole varying part has degree r > 1.
+
+**Simultaneous conjugation.** Set α = ζ₁ and, when present, β = ζ₃.
+Use a diagonal unitary with entries one except for
+
+| index j | 1 | 2 | 3 |
+|---|---|---|---|
+| entry | 1/α | α/β | 1/β |
+
+Use only the first column for b = 2. At r−j put the reciprocal of
+the entry at j. The two endpoints are unchanged. The row to column
+ratio on the support of each Bₖ is ζₖ. Conjugation therefore takes
+both W and RW at phases one to the specified pair at every time.
+This proves equality of spectrum and energy.
+
+These families persist modulo physical rotations at fixed time
+origin. Any such rotation identifying two histories must preserve
+M′(t) for all t, hence U and V separately by their distinct temporal
+frequencies. It then fixes the highest weight line (the range of U).
+A unit highest weight vector has nonzero spin expectation along the
+vertical axis, so the rotation fixes that axis. A vertical rotation
+fixing U has angle a multiple of 2π/r. Only finitely many phase
+choices can therefore be identified this way.
+
+The same history checker verifies the circle at sizes 5–8 and both
+phases together at 9–18. It treats the phases and exp(2it) as
+independent Laurent variables and checks the field identity, both
+conjugations, spin and energy exactly in the rational ladder basis.
