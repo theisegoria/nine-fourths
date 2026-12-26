@@ -492,3 +492,83 @@ For rational r, `axial_status(r)` returns the complex and real
 decisions without Z3. The default script verifies polynomial identities
 and the two special witnesses. The optional `singular_checks()` compares
 ten slopes with the separate chart solver, including both endpoints.
+
+## Sharp approximation with bounded inputs
+
+How close can F get to a missed point if the inputs cannot grow
+arbitrarily large? Use Euclidean norms on the **eight normalized
+coefficients**, counting both members of each pair. Let
+
+    E_T(R) = min ‖F(x,y) − T‖  subject to  ‖x‖² + ‖y‖² ≤ R².
+
+Here x,y are the two shells of the stream input P. The output may
+move in all eight coordinates. The same leading equivalents hold
+whether we allow complex inputs or restrict to the real form:
+
+| Target T | E_T(R) as R tends to infinity |
+| --- | --- |
+| Smooth missed point (1+i,1−i,−1,−1,1,1,−1+2i,−1−2i) | ∼ (16√5/3) R⁻² |
+| Axial slope 2 | ∼ (64/3) R⁻⁴ |
+| Axial slope 1/2 | ∼ (8/3) R⁻⁴ |
+
+These are finite-dimensional inverse estimates. A bound on vorticity
+W instead of P would weight the two shells differently.
+
+**Local expansion.** All three targets are missed even over C and are
+limits of real outputs by the results above. Any sequence approaching
+one must have ‖x‖ ‖y‖ tending to infinity. Otherwise reciprocal scaling
+balances the two norms on a bounded subsequence, giving a preimage by
+compactness. Pass to converging projective directions. Their limit is
+a base pair, and the closure argument forces T to belong to its
+derivative space.
+
+Apply a unitary character change taking that base pair to (e,e),
+and write Z for the transformed target. Then Z lies in L. Divide each
+transformed shell by its coordinate mean, calling the resulting pair
+(e,e)+d. Here d lies in L and tends to zero. Write t for the reciprocal
+of the product of the two means. It tends to zero and can be complex.
+With J the derivative at (e,e), the transformed output is
+
+    (Jd + F(d))/t,      |t| ≥ 8/R².
+
+Indeed each normalized shell has norm at least 2 by orthogonality,
+so the product of the original norms is at least 4/|t| and at most
+R²/2. Let Π project orthogonally onto L by removing block means,
+N = I−Π, and G be the inverse of J on L extended by zero on its
+orthogonal complement. The two radial directions span the kernel,
+so GJ = JG = Π. Define
+
+    h = GZ,    k = −G F(h),    B = F(h+k) − F(h) − F(k).
+
+The following table gives the two block sums σ of the indicated
+vectors. Character indices (a,b) multiply label (i,j) by q^(ai+bj).
+The script checks all nine possibilities for each target.
+
+| Target | Changes with Z in L | σ(F(h)) | σ(B) when needed |
+| --- | --- | --- | --- |
+| Smooth example | (0,0) | (8/3,−4/3) | — |
+| Slope 2 | (0,±1) | (0,0) | (2/3,0) |
+| Slope 1/2 | (±1,0) | (0,0) | (1/12,0) |
+
+**Upper bound.** Choose d = t h + t² k − t³ G B for positive real t.
+All operations preserve the real form. The transformed output minus Z
+is t N F(h) + t² N B + O(t³). Undo the character change and multiply
+each normalized shell by 1/√t. The squared input norm is
+(8 + ‖d‖²)/t = 8/t + O(t), so t = (8/R²)(1 + R⁻²) is feasible
+for large R. Since ‖N v‖ = ‖σ(v)‖/2, this yields the stated constants.
+
+**Matching lower bound.** Take minimizers along any sequence R → ∞
+and pass to a base pair as above. Write ε for the transformed output
+error vector and m for the leading order in t (1 or 2). The upper
+bound and |t| ≥ 8/R² give ‖ε‖ = O(|t|ᵐ). Applying G yields
+
+    d = t h + t G ε − G F(d).
+
+As d tends to zero, the quadratic term can be absorbed in the norm
+estimate, giving d = O(|t|), hence d = t h + O(|t|²). For m = 2
+substitution once more gives d = t h + t² k + O(|t|³).
+Consequently N ε = N F(d)/t has leading term t N F(h) for m = 1
+and t² N B for m = 2, with remainder O(|t|ᵐ⁺¹). The norm of this
+projection bounds the error below. Every allowed base direction in
+each row gives the same nonzero leading norm. Using |t| ≥ 8/R²
+therefore proves the matching lower bound on every such subsequence.

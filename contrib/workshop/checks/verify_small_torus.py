@@ -241,6 +241,55 @@ def fibre_status(target):
     return possible, False
 
 
+def approximation_checks(f, variables, q):
+    """Check all candidate base directions and the projected Taylor terms."""
+    one = s.ones(8, 1)
+    block = s.eye(4) - s.ones(4)/4
+    proj = s.diag(block, block)
+    normal = s.eye(8) - proj
+    jac = f.jacobian(variables).subs(dict.fromkeys(variables, 1))
+    inv = (jac + normal).inv()*proj
+    assert jac*inv == inv*jac == proj
+
+    def at(point):
+        return clean(f.subs(dict(zip(variables, point))))
+
+    def sums(point):
+        return tuple(s.expand(sum(point[k:k+4])) for k in (0, 4))
+
+    def paired(point):
+        return all(s.expand(point[k].conjugate()-point[k ^ 1]) == 0 for k in range(8))
+
+    smooth = [1+s.I, 1-s.I, -1, -1, 1, 1, -1+2*s.I, -1-2*s.I]
+    cases = [
+        (smooth, {(0, 0)}, 1, (s.Rational(8, 3), -s.Rational(4, 3))),
+        ([1, 1, 2, 2]+[0]*4, {(0, 1), (0, 2)}, 2, (s.Rational(2, 3), 0)),
+        ([1, 1, s.S.Half, s.S.Half]+[0]*4, {(1, 0), (2, 0)}, 2, (s.S.One/12, 0)),
+    ]
+    t = s.Symbol("t", real=True)
+    for target, expected, order, coeff in cases:
+        found = set()
+        for a, b in product(range(3), repeat=2):
+            labels = (a, -a, b, -b, a+b, -a-b, a-b, b-a)
+            point = clean(s.Matrix([z*q**(j % 3) for z, j in zip(target, labels)]))
+            if sums(point) != (0, 0):
+                continue
+            found.add((a, b))
+            h = clean(inv*point)
+            k = clean(-inv*at(h))
+            cross = clean(at(h+k)-at(h)-at(k))
+            ell = clean(-inv*cross)
+            assert all(paired(z) and sums(z) == (0, 0) for z in (h, k, ell))
+            path = one + t*h + t**2*k + t**3*ell
+            residual = clean(at(path)-t*point)
+            for j in range(1, order+1):
+                assert residual.applyfunc(lambda z: z.coeff(t, j)) == s.zeros(8, 1)
+            lead = residual.applyfunc(lambda z: z.coeff(t, order+1))
+            assert proj*lead == s.zeros(8, 1) and sums(lead) == coeff
+        assert found == expected
+    print("All 27 character tests and five bounded-input expansions passed")
+
+
 def axial_status(r):
     """Complex and real attainability of (1,1,r,r,0,0,0,0) for rational r."""
     r = s.sympify(r, strict=True)
@@ -465,6 +514,7 @@ def check():
     point = (1, 1, -1, -1, -3*s.I/2, 3*s.I/2, -s.I/2, s.I/2)
     assert list(f.subs(dict(zip(variables, point)))) == [
         s.I, -s.I, 2*s.I, -2*s.I, 0, 0, 0, 0]
+    approximation_checks(f, variables, q)
     axial_checks(f, variables)
     geometry(f, variables)
     missed_target(f, variables)
