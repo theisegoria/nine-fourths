@@ -184,19 +184,65 @@ def phase_rank(modes):
     return len(modes)+equations[:, :2*b].rank()-equations.rank()
 
 
-def reduced_rank(modes):
-    """Eliminate overlapping supports, counting independent fresh phases."""
-    remaining = set(modes)
-    count = 0
-    while len(remaining) > 1:
-        k = max(remaining)
-        remaining.remove(k)
-        m = max(remaining)
-        if k > 2*m:
-            count += 1
+def relations(modes):
+    """Record Laurent exponents when a reduced mode collides with an existing one."""
+    active = {k: tuple(int(k == j) for j in modes) for k in modes}
+    constraints = []
+    while len(active) > 1:
+        k = max(active)
+        v = active.pop(k)
+        m = max(active)
+        t = 2*m-k
+        if t < 0:
+            continue
+        w = tuple(2*x-y for x, y in zip(active[m], v))
+        if t in active:
+            constraints.append(tuple(x-y for x, y in zip(active[t], w)))
         else:
-            remaining.add(2*m-k)
-    return count+len(remaining)
+            active[t] = w
+    return constraints
+
+
+def first_cycle(modes, weights):
+    """Shortest closed walk with nonzero signed weight, using BFS from each left vertex."""
+    width = max(modes)+1
+    graph = [[] for _ in range(2*width)]
+    for k, weight in zip(modes, weights):
+        for j in range(k+1):
+            right = width+k-j
+            graph[j].append((right, weight))
+            graph[right].append((j, -weight))
+    best = 2*width+1
+    for root in range(width):
+        depth, total, queue = {root: 0}, {root: 0}, [root]
+        for x in queue:
+            for y, weight in graph[x]:
+                if y not in depth:
+                    depth[y] = depth[x]+1
+                    total[y] = total[x]+weight
+                    queue.append(y)
+                elif total[y] != total[x]+weight:
+                    best = min(best, depth[x]+depth[y]+1)
+    return best
+
+
+def check_one_relation():
+    count = 0
+    for length in range(3, 7):
+        for modes in combinations(range(1, 34, 2), length):
+            constraints = relations(modes)
+            if len(constraints) != 1:
+                continue
+            vector, = constraints
+            degree = first_cycle(modes, vector)
+            assert gcd(*vector) == 1
+            assert sum(map(abs, vector)) <= degree < 2*sum(map(abs, vector))
+            count += 1
+    print(count, "single-relation supports passed the length test")
+    modes = (3, 11, 17, 33)
+    assert relations(modes) == [(-2, 2, 1, -1)]
+    assert phase_rank(modes) == 3
+    assert first_cycle(modes, relations(modes)[0]) == 8
 
 
 def check_triples():
@@ -263,7 +309,7 @@ def check_phase_counts():
         for flags in product((False, True), repeat=width//2-1):
             modes = tuple(2*i+1 for i, used in enumerate(flags) if used)+(width-1,)
             rank = phase_rank(modes)
-            assert rank == reduced_rank(modes), modes
+            assert rank == len(modes)-len(relations(modes)), modes
             best = max(best, rank)
         assert best == width.bit_length()-1
     print("All 255 nonempty odd mode sets through width 16 passed")
@@ -274,6 +320,8 @@ if __name__ == "__main__":
         raise SystemExit("Enable assertions")
     check_phase_counts()
     check_triples()
+    check_one_relation()
+    check_moments(18, (1, 3, 11, 17), 6)
     check_reference()
     for m in range(2, 6):
         check_moments(4*m-2, (2*m-3, 2*m-1, 4*m-3), 2*m)

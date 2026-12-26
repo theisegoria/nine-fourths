@@ -1025,3 +1025,62 @@ characteristic polynomials and sixth moments for nonreal reference
 phases at reduced sums (1,2,3), including equal, conjugate and
 different-real-part invariants, and checks phase independence at
 (0,1,3) on a pair of examples.
+
+### One relation on larger supports
+
+Keep the fixed data and arbitrary reference phases of the preceding
+comparison, now with any number of odd modes. Suppose the diagonal
+phase reduction has exactly one collision (a step where t is already
+present). Track each current phase as a monomial in the original
+phases ζ. At a fresh overlap replace ζₖ by ζₘ²/ζₖ as above. At
+the collision record the exponent vector v of ζₜ ζₖ / ζₘ² in
+original variables, using the current monomials. Write
+
+    χ = ∏ ζⱼ^vⱼ,      H = Σ |vⱼ|.
+
+Then diagonal conjugation from alignment is equivalent to χ = 1.
+Indeed every other step is free or a reversible monomial change
+of coordinates. Each fresh replacement has an integer monomial
+inverse, and the collision equation has exponent one on the removed
+coordinate. Thus v is primitive (its entries have gcd one).
+
+For a directed cycle let n count uses of each mode from left to
+right minus uses in reverse. Let L be the shortest cycle length
+with n nonzero. **If L < 2H**, two phase vectors have equal spectra
+exactly when their values of Re χ agree. The first distinguishing
+trace order for different real parts is L. This is a sufficient
+length test. No assertion that it always passes is needed.
+
+**Proof.** The cycle monomial is one whenever χ = 1, by the
+diagonal conjugation equations. Varying small angles orthogonal to
+v forces n parallel to v, so n = jv for an integer j by primitivity.
+Some n is nonzero since otherwise every phase choice would admit
+diagonal conjugation. Each such cycle uses at least |j|H edges.
+Consequently H ≤ L, and at length L < 2H only j = ±1 can
+contribute phase dependence. Pairing reverse orientations as above
+gives a constant plus a strictly positive multiple of Re χ, with
+all lower moments constant. Conversely, equality of χ gives a
+diagonal conjugation on taking phase ratios. Conjugating the
+reference matrix accounts for the inverse value of χ as well.
+
+**Computing L.** Give edges of mode k signed weight vₖ from left
+to right and its negative in reverse. A cycle has weight j Σ vₖ²,
+so the test is exact. Ignore the corner bridge. From each left root
+build a breadth-first tree, recording distances and signed path
+weights. For each edge whose weight disagrees with the difference
+of the path weights, take the sum of the two distances plus one.
+The minimum of these numbers is L. Each candidate describes a
+nonzero closed walk containing a nonzero simple cycle. Conversely,
+root at a left vertex of a shortest such cycle. At least one cycle
+edge disagrees by telescoping. For any such edge the rest of the
+cycle gives paths from the root to its endpoints of total length
+L−1, so the candidate is at most L.
+
+**Why length matters.** Modes (3,11,17,33) give v = (−2,2,1,−1)
+and H = 6, yet L = 8. The history checker verifies this by the
+tree test and checks the phase dimension independently by exact
+rank. It finds H ≤ L < 2H for all 865 single-collision supports
+among subsets of three through six odd modes at most 33. This
+enumeration is finite evidence. For (1,3,11,17) the checker also
+computes the symbolic trace change directly at N = 37, finding
+the first change at degree six when varying the last phase.
