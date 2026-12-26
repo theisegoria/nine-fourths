@@ -61,8 +61,60 @@ def collision():
     print("Nonstationary central shifts passed for both symbols")
 
 
+def hidden_circle():
+    # N=6, q^2 is a primitive cube root. Use the actual clock basis.
+    from sympy import sqrt
+    n = 6
+    q = (1+I*sqrt(3))/2
+    u = diag(*[(q**j).expand() for j in range(n)])
+    v = eye(n)[:, list(range(1, n))+[0]]
+    a, b = (u**3).expand(), v**3
+    assert a*b == -b*a and a*a == b*b == eye(n)
+    e, g = (u**2).expand(), v**2
+    x, y = (e+e.H).expand(), (e*g+(e*g).H).expand()
+    rot = (3*eye(n)+4*b*a)/5
+    z = (-7*a+24*b)/25
+    assert rot*rot.H == eye(n) and rot*a*rot.H == z
+    assert all((p*h-h*p).expand().is_zero_matrix for p in (a, b) for h in (e, g))
+
+    for centred in (False, True):
+        # First row of the circulant by inverse DFT of the symbol.
+        weights = (0, 1, 4, 9, 4, 1) if centred else (0, 1, 3, 4, 3, 1)
+        kernel = [sum(weights[j]*q**((j*k) % n) for j in range(n)).expand()/n
+                  for k in range(n)]
+
+        def lap(h):
+            return sum((kernel[k]*s**k*h*(s.H)**k for k in range(n)
+                        for s in (u, v)), zeros(n)).expand()
+
+        assert lap(x) == weights[2]*x and lap(y) == (2*weights[2]*y).expand()
+        assert lap(a) == weights[3]*a and lap(b) == weights[3]*b
+        data = []
+        for hidden in (a, z):
+            stream = I*(x+y+hidden)
+            state = lap(stream)
+            velocity = (stream*state-state*stream).expand()
+            assert velocity != zeros(n)
+            data.append((state, velocity, (stream*state).trace().expand()))
+        assert data[0][1:] == data[1][1:]
+        assert data[0][0] != data[1][0]
+        assert (rot*data[0][0]*rot.H-data[1][0]).expand().is_zero_matrix
+        # Seven evaluations determine a degree-six polynomial.
+        for t in range(7):
+            def at(state):
+                return (t*eye(n)-state).det(method="berkowitz")
+            assert (at(data[0][0])-at(data[1][0])).expand() == 0
+
+    for m in range(2, 33):
+        sign = diag(*[(-1)**j for j in range(2*m)])
+        shift = eye(2*m)[:, list(range(m, 2*m))+list(range(m))]
+        assert sign*shift == (-1)**m*shift*sign
+    print("Isospectral circle at N=6 for both symbols and parity through N=64 passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     reconstruction()
     collision()
+    hidden_circle()

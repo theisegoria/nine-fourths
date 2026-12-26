@@ -11,6 +11,8 @@ by (Y,A). Reconstruction is a linear solve followed by a consistency
 check. Even one generic scalar measurement of A suffices for generic
 states if Y is known, though the linear solve uses all of A.
 At composite sizes a nonstationary exception can persist for all time.
+At N ≡ 2 mod 4, N ≥ 6, even fixing energy and spectrum leaves a
+circle of exceptions.
 
 ## Linear reconstruction
 
@@ -113,10 +115,66 @@ by the clock and shift relation (coincident shifts at m = 2 add).
 This applies to both symbols, including centred N = 4. The exceptional
 histories necessarily have singular J(Y).
 
+## A circle with fixed spectrum and energy
+
+Take N = 2m with m odd and m ≥ 3. For **either** symbol there is
+a circle of distinct solutions with identical nonconstant W′(t),
+the same vorticity spectrum and the same kinetic energy. Thus adding
+these invariants to an arbitrarily long exact velocity record still
+does not identify the initial matrix everywhere. The examples are
+unitarily conjugate, so this statement concerns matrix recovery in
+a fixed basis. It does not separate unitary orbits.
+
+**Two commuting algebras.** Let A = Uᵐ and B = Vᵐ. Both are
+traceless Hermitian involutions, with AB = −BA since
+q^(m²) = (−1)^m. Each commutes with the entire algebra D generated
+by U²,V². The even-even modes span D, which is closed under adjoint
+and invariant under L and its traceless inverse. Neither A nor B
+belongs to D, and both are Hilbert–Schmidt orthogonal to D by
+Fourier orthogonality. Their common eigenvalue under L is s(m).
+
+For any solution W₀ in D and any fixed ρ > 0 put
+
+    C(θ) = cos(θ) A + sin(θ) B,
+    Wθ(t) = W₀(t) + iρ C(θ).
+
+The added stream is iρ C(θ)/s(m). Both mixed commutators vanish
+and the added stream commutes with the added state. Consequently
+Wθ solves the equation with exactly W₀′ at every time. Distinct
+angles modulo 2π give distinct matrices by linear independence.
+In fact allowing arbitrary real coefficients of iA,iB gives a
+whole plane of velocity ambiguity before fixing invariants.
+
+**Invariants.** C(θ)² = I. In the convention
+−Tr(W L⁻¹W)/2 the energy increment is Nρ²/(2s(m)), with zero
+cross terms. Moreover BA is skew-Hermitian with square −I, so
+
+    Rθ = cos(θ/2) I + sin(θ/2) BA
+
+is unitary, fixes D pointwise by conjugation and takes A to C(θ).
+This proves equality of all spectra across θ by a single constant
+conjugation for each history. It does not require L to commute
+with arbitrary unitary conjugations.
+
+**Moving example.** Take E = U² and G = V². Use initial stream
+i(X+Y) with X = E+E* and Y = EG+(EG)*. Their weights are s(2)
+and 2s(2). In [X,Y] the mode U⁴V² has coefficient 1−q^(−4),
+which is nonzero since m is odd and greater than one. The other
+products have labels (0,2), (0,−2) or (−4,−2), all different
+from (4,2) modulo N. Hence W₀′(0) ≠ 0. A nonzero constant
+derivative for all time would contradict conservation of the
+Frobenius norm. For m even A and B commute and C(θ)² generally
+differs from I. This parity check limits this construction only.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
 the sibling multiplicity checker. It verifies the exact matrix bounds,
 recovers both signs of a known state from direct commutator data,
 rejects a spurious acceleration and checks the central shift at N = 4.
-The generic and delay arguments are written proofs.
+The circle check builds both Laplacians independently by inverse
+discrete Fourier transform at N = 6 and compares two orientations
+with cosine −7/25 and sine 24/25 for the relative rotation. It
+checks velocity, energy, unitary transport and seven determinant
+values (enough for degree six), plus the parity sign at even sizes
+4 through 64. The all-time and all-size results are written proofs.
