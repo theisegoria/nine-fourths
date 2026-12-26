@@ -241,6 +241,57 @@ def two_spins(n):
     print("Size five: skew slice, sharp norm and two fixed-spin runs passed")
 
 
+def constrained_limit():
+    """Symbolic offset-two sum and independent high-band determinant probes."""
+    from sympy import symbols, summation, cancel, factor
+    n, j = symbols("n j", integer=True)
+    m = symbols("m")
+    quartic = m**4-(3*n**2-13)*m**2/14
+    weight = (n**2-1)/4-m*(m+1)
+    lap = (weight*(quartic-quartic.subs(m, m+1)) +
+           weight.subs(m, m-1)*(quartic-quartic.subs(m, m-1)))
+    assert (lap-20*quartic).expand().has(m) is False
+    ratio = cancel((quartic.subs(m, m+2)-quartic)/(4*(m+1)))
+    term = (j+1)*(n-1-j)*(j+2)*(n-2-j)*ratio.subs(m, j-(n-1)/2)
+    total = summation(term.expand(), (j, 0, n-3))
+    assert factor(210*total+n*(n**2-16)*(n**2-4)*(n**2-1)) == 0
+
+    for size in range(5, 16):
+        d = [(j+1)*(size-1-j) for j in range(size-1)]
+        rows = Matrix([d, [(-1)**j*w for j, w in enumerate(d)],
+                       list(eye(size-1)[1, :]), list(eye(size-1)[size-3, :])])
+        assert rows.rank() == (3 if size == 6 else 4)
+        spin = Matrix([2*j-size+1 for j in range(size)])
+        lapdiag = zeros(size)
+        for j, w in enumerate(d):
+            step = eye(size)[:, j+1]-eye(size)[:, j]
+            lapdiag += w*step*step.T
+        if size >= 7:
+            for j in range((size-1)//2):
+                if size-1-2*j < 2:
+                    continue
+                u = eye(size)[:, size-1-j]-eye(size)[:, j]
+                assert Matrix.hstack(u, spin, lapdiag*u).rank() == 3
+        # A different diagonal: unit differences with spin removed at the left.
+        a = [1]*len(d)
+        a[0] -= Rational(sum(d), d[0])
+        assert sum(x*y for x, y in zip(a, d)) == 0
+        b = [0]+[x*y for x, y in zip(a, d)]+[0]
+        p = [b[j]-b[j+1] for j in range(size)]
+        for k in range(2, size):
+            block = zeros(size-k)
+            for j in range(size-k):
+                gap = sum(a[j:j+k])
+                diag_l = (size**2-1-(2*j-size+1)*(2*j+2*k-size+1))//2
+                block[j, j] = gap*diag_l - (p[j+k]-p[j])
+                if j:
+                    block[j, j-1] = -gap*d[j-1]
+                if j+1 < size-k:
+                    block[j, j+1] = -gap*d[j+k]
+            assert block.det() != 0
+    print("Symbolic quartic sum and high-band probes through size 15 passed")
+
+
 def fixed_spin(n):
     """Certify fixed-spin ranks at real streams in the rational ladder basis."""
     from sympy import GF
@@ -376,6 +427,7 @@ if __name__ == "__main__":
         if size >= 3:
             check(size, planar=True)
     check(3, planar=True, t=Rational(1, 2))
+    constrained_limit()
     for size in range(3, 11):
         fixed_spin(size)
     spin_four()
