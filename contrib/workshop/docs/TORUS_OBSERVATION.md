@@ -438,6 +438,62 @@ base eigenvalue plus i cⱼ must belong to the prescribed finite
 multiset. So a continuous extension would require a different
 construction.
 
+## More states by independently rotating digits
+
+The same base trajectory gives a larger discrete family for
+composite block counts d. Factor d = b₁⋯bₗ in any order with
+each bᵢ ≥ 2. Set P₀ = 1 and Pᵢ = b₁⋯bᵢ. For either torus operator
+at N = dm with m ≥ 2 and d ≥ 3 the following number of candidates
+share the full nonconstant velocity history, spectrum and energy,
+even after quotienting by global unitary symmetries:
+
+    (P₁⋯Pₗ)/2    if every bᵢ is two,
+    P₁⋯Pₗ        otherwise.
+
+This counts the constructed family only. For example at N = 32
+use m = 2 and d = 16 to obtain 512 inequivalent states. At N = 81
+use m = 3 and d = 27 to obtain 729. In general at N = pᵏ with
+p prime and k ≥ 2 take m = p and k−1 copies of p. For d ≥ 3
+this gives p^(k(k−1)/2), halved for p = 2. Thus along powers of
+each fixed prime the count grows faster than every fixed power
+of N, while the central-shift construction still has finite fibres
+at fixed spectrum.
+
+**Construction.** Write digit i as
+
+    fᵢ(j) = floor(j/Pᵢ₋₁) mod bᵢ.
+
+Choose tᵢ independently modulo Pᵢ. Use the central list
+
+    c(j) = 2 Σᵢ Pᵢ₋₁ fᵢ(j+tᵢ) − d + 1.
+
+This permutes the ramp. Indeed for a specified output digit vector,
+solve successively for j modulo Pᵢ. Given its residue modulo Pᵢ₋₁,
+the bᵢ lifts give every value of the translated digit once and
+preserve the earlier digits. Moreover c recovers each shifted
+digit by ordinary positional expansion of (c+d−1)/2. Each digit
+has least period Pᵢ since within one period it enters its zero
+run exactly once. Thus all P₁⋯Pₗ lists are distinct.
+
+**Autocorrelation.** Subtract the mean (bᵢ−1)/2 from each digit,
+absorbing the constant in c. For i < j, the centred digit i is
+Pⱼ₋₁-periodic, whereas the centred digit j sums to zero over all
+lifts of any residue modulo Pⱼ₋₁. Both properties persist after
+arbitrary translations. Consequently all mixed correlations
+vanish at every lag. Each self-correlation is translation
+invariant. This proves the claim for both symbols by the central
+energy argument, without requiring any coprimality.
+
+**Counting the quotient.** As above only identity and reversal
+on block labels are possible. Reversal is realized by the clock
+basis permutation j ↦ d−1−j modulo N, a translated half turn
+which also fixes Vᵈ+V⁻ᵈ. If any radix exceeds two, the corresponding
+reversed digit runs through its values in decreasing cyclic order,
+impossible for a translate of the increasing digit. Otherwise
+each reversed binary digit is again a translate. Reversal then
+pairs the lists without fixed points since each list has distinct
+entries. This proves the count.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -466,3 +522,7 @@ block spectra for single-spike shifts, check the geometric factors
 by cyclotomic reduction and enumerate the interval stabilizer.
 For the ramp lists they check the cyclic autocorrelations and
 exclusion of reversal at d ≥ 3.
+The digit test exhausts nine ordered factorizations, comparing
+every list with the ramp at every lag and counting reversal classes.
+An arbitrary permutation of four distinct entries can already
+change the lag-one correlation.

@@ -290,6 +290,41 @@ def central_blocks():
     print("Central block spectra and orbit counts passed")
 
 
+def digit_shifts():
+    """Independently rotate periodic digits and check the entire short families."""
+    from itertools import product
+    from math import prod
+
+    def correlations(c):
+        size = len(c)
+        return tuple(sum(c[i]*c[(i+k) % size] for i in range(size)) for k in range(size))
+
+    for radices in ((2, 2), (2, 2, 2), (2, 2, 2, 2), (3, 3), (3, 3, 3),
+                    (2, 3), (3, 2), (2, 2, 3), (5, 5)):
+        periods = [prod(radices[:i+1]) for i in range(len(radices))]
+        d = periods[-1]
+        places = [1]+periods[:-1]
+        ramp = tuple(2*j-d+1 for j in range(d))
+
+
+        expected = correlations(ramp)
+        family = set()
+        for shifts in product(*(range(period) for period in periods)):
+            c = tuple(2*sum(place*((j+t)//place % radix)
+                            for place, radix, t in zip(places, radices, shifts))-d+1
+                      for j in range(d))
+            assert tuple(sorted(c)) == ramp and correlations(c) == expected
+            family.add(c)
+        count = prod(periods)
+        assert len(family) == count
+        orbits = {min(c, c[::-1]) for c in family}
+        assert len(orbits) == (count//2 if max(radices) == 2 else count)
+
+    # An arbitrary permutation can change autocorrelation.
+    assert correlations((0, 1, 2, 3)) != correlations((0, 2, 1, 3))
+    print("Nine exhaustive digit-shift families passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -300,3 +335,4 @@ if __name__ == "__main__":
     hidden_three()
     hidden_factors()
     central_blocks()
+    digit_shifts()
