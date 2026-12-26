@@ -612,7 +612,8 @@ using the cyclic stencil.
 
 **Scope.** The solver covers every nonzero rational even output
 with finitely many complex odd-shell pairs modulo reciprocal scaling.
-This includes empty fibres. Zero even output and the U axis are covered separately below.
+This includes empty fibres. Zero even output, the U,W,M,N axes and
+parts of the A,B axes are covered separately below.
 Other positive-dimensional normalized fibres raise ValueError by
 default. An optional fallback is described below. Floating-point
 entries always raise ValueError.
@@ -791,11 +792,52 @@ neither field works. The second pencil would accept (2,0) if the
 rank drop were ignored. These conclusions concern this size-four
 torus operator and these coordinates.
 
+## Transport and algebraic witnesses on other axes
+
+Conjugation by the clock or shift commutes with L and preserves
+commutators. It therefore preserves reachability in both directions,
+also after complexification. The clock sends W to U, while the shift
+sends M,N to −U,−W and interchanges A,B with a sign change. Here each
+letter denotes a unit output axis. Apply the same conjugation to the
+odd target. The signed permutations in `clock_odd` and `shift_odd`
+are checked on the eight modes, the even images on the corresponding
+commutators, and equivariance of L on all fifteen basis elements.
+This gives the full U-axis decision on W,M,N as well.
+
+**Partial result on A and B.** For any nonzero real A with other even
+entries zero, all odd targets of the following form are attainable
+over ℝ, with x,y,z arbitrary and j either sign
+
+    (x,0,y,jy,0,z,−jz,0).
+
+The shift transports the result to B. This is a sufficient condition.
+In particular the first odd coordinate alone can be prescribed.
+
+Take v to be a root of 2v⁶−v⁴−28v²−9 in (2,51/25) or its negative
+interval. Each contains one root by exact root counting. Set
+
+    t = j(−2v⁵+3v³+29v)/12,
+    (a,b,c,d,e,f,g,h) = λ(t,1,1,j,v,vt,jv,v).
+
+The even tuple has only A = λ²v(t²−1) possibly nonzero. Modulo the
+sextic, v(t²−1) equals v(2v⁴+v²−33)/12, of the same sign as v since
+|v| > 2. Choose the matching root and a real λ by taking a square
+root. The nonzero overall factor λ does not affect the odd range.
+
+To check the range, retain columns 0,1,2,3,4,6 of the odd pencil at
+λ = 1. The first six rows have determinant coprime to the sextic.
+For each of the three displayed target generators append it as a
+column. Both seven-row determinants using the first six rows vanish
+modulo the sextic. Thus solving on the first six rows satisfies both
+remaining rows. These exact checks in `algebraic_axis_checks` establish
+the whole subspace for each sign by linearity. They give no exclusion
+outside these subspaces.
+
 ## Optional exact fallback for nonzero families
 
 For rational targets with a positive-dimensional normalized even fibre,
 use `decide_torus(even, odd, families=True)`. The ordinary finite
-and zero-even cases and the U axis keep their existing paths. For a reproducible
+and zero-even cases and the axis certificates keep their existing paths. For a reproducible
 fallback test install `z3-solver==4.13.4.0` alongside SymPy 1.14.0 in
 a disposable environment, then run from the root
 

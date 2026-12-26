@@ -571,6 +571,83 @@ def axis_checks():
     print("U-axis chart, rank and attainability certificates passed")
 
 
+def clock_odd(o):
+    a, b, c, d, e, f, g, h = o
+    return [a, b, d, -c, -e, -g, f, -h]
+
+
+def shift_odd(o):
+    a, b, c, d, e, f, g, h = o
+    return [-b, a, -f, g, -h, -c, d, e]
+
+
+def single_axis(index, value, odd):
+    """Return None when the certificates do not decide this target."""
+    if index in (5, 6):  # M,N -> -U,-W
+        index -= 4
+        value, odd = -value, shift_odd(odd)
+    if index == 2:  # W -> U
+        index, odd = 1, clock_odd(odd)
+    if index == 1:
+        return u_axis(value, odd)
+    if index == 4:  # B -> -A
+        index, odd = 3, shift_odd(odd)
+    if index == 3:
+        _, b, c, d, e, f, g, h = odd
+        if b == e == h == 0 and any(d == j*c and g == -j*f for j in (1, -1)):
+            return True, True
+    return None
+
+
+def symmetry_checks():
+    modes = [m for t in (U, V, U*V**2, U**2*V) for m in (t-t.H, I*(t+t.H))]
+    pairs = [(2, 7), (0, 7), (0, 6), (0, 5), (1, 4), (1, 7), (1, 6)]
+    even = [4*comm(modes[i], modes[j]) for i, j in pairs]
+    for s, action, images in [
+        (U, clock_odd, [-even[2], even[1], -even[3], -even[4], -even[6], even[5]]),
+        (V, shift_odd, [even[5], even[6], -even[4], -even[3], -even[1], -even[2]]),
+    ]:
+        for m in basis():
+            assert (lap(s*m*s.H)-s*lap(m)*s.H).expand().is_zero_matrix
+        for m, image in zip(even[1:], images, strict=True):
+            assert (s*m*s.H-image).expand().is_zero_matrix
+        rows = [0, 1, 3, 4, 5, 7, 8, 11]
+        for m in modes:
+            assert list(coords((s*m*s.H).expand())[rows, 0]) == action(coords(m)[rows, 0])
+
+    gap = Matrix([0, 0, 1, 1, 0, 0, 1, 1])
+    for s, index, sign in [(U.H, 2, 1), (V.H, 5, -1), (V.H*U.H, 6, -1)]:
+        mat = Matrix.hstack(*(coords(m)[rows, 0] for m in modes))
+        m = sum((z*t for z, t in zip(mat.inv()*gap, modes)), zeros(4))
+        odd = list(coords((s*m*s.H).expand())[rows, 0])
+        assert decide_torus(list(sign*eye(7)[:, index]), odd) == (False, True)
+    print("Clock and shift symmetry checks passed")
+
+
+def algebraic_axis_checks():
+    from sympy import Poly, Rational, symbols
+    v, t = symbols("v t")
+    s = Poly(2*v**6-v**4-28*v**2-9, v)
+    r = (-2*v**5+3*v**3+29*v)/12
+    assert s.count_roots(2, Rational(51, 25)) == 1
+    assert s.count_roots(-Rational(51, 25), -2) == 1
+    assert Poly(v*(r*r-1), v).rem(s).as_expr() == v**5/6+v**3/12-11*v/4
+    a, b, c, d, e, f, g, h = odd_blocks()
+    for j in (1, -1):
+        p = t*a+b+c+j*d+v*(e+t*f+j*g+h)
+        q = p[:, [0, 1, 2, 3, 4, 6]]
+        det = q[:6, :].det(method="domain-ge").subs(t, j*r)
+        assert Poly(det, v).gcd(s).degree() == 0
+        z = eye(8)
+        for o in [z[:, 0], z[:, 2]+j*z[:, 3], z[:, 5]-j*z[:, 6]]:
+            for row in (6, 7):
+                m = q.row_join(o)[[0, 1, 2, 3, 4, 5, row], :]
+                assert Poly(m.det(method="domain-ge").subs(t, j*r), v).rem(s).is_zero
+            assert decide_torus(list(eye(7)[:, 3]), list(o)) == (True, True)
+            assert decide_torus(list(-eye(7)[:, 4]), shift_odd(o)) == (True, True)
+    print("A and B algebraic subspace certificates passed")
+
+
 def family_checks():
     from sympy import Rational, symbols
     x = symbols("x")
@@ -597,8 +674,12 @@ def decide_torus(even, odd, *, families=False, timeout_ms=10000):
         raise ValueError("Expected seven and eight exact rational coordinates")
     if not any(even):
         return True, True  # One weight-two stream plus an even correction.
-    if even[1] and not any(even[i] for i in (0, 2, 3, 4, 5, 6)):
-        return u_axis(even[1], odd)
+    support = [i for i, value in enumerate(even) if value]
+    if len(support) == 1:
+        index = support[0]
+        answer = single_axis(index, even[index], odd)
+        if answer is not None:
+            return answer
     try:
         charts = list(normalized_branches(even))
     except InfiniteFibre:
@@ -701,7 +782,7 @@ def all_branches():
     assert decide_torus([-z for z in even], list(-odd)) == (False, True)
     for values in ([0, 0, 0, 1, 0, 0, 0], [0.1]*7):
         try:
-            decide_torus(values, [0]*8)
+            decide_torus(values, [1]*8)
         except ValueError:
             continue
         raise AssertionError("Unsupported input should not return a decision")
@@ -807,5 +888,7 @@ if __name__ == "__main__":
     finite_charts()
     purely_odd()
     axis_checks()
+    symmetry_checks()
+    algebraic_axis_checks()
     if args.families:
         family_checks()
