@@ -89,6 +89,18 @@ def hidden_circle():
 
         assert lap(x) == weights[2]*x and lap(y) == (2*weights[2]*y).expand()
         assert lap(a) == weights[3]*a and lap(b) == weights[3]*b
+        # A rotation transporting the histories need not preserve the field.
+        steady = I*(u+u.H)
+        moved = (rot*steady*rot.H).expand()
+        assert lap(steady) == steady
+        # The new sidebands (m +/- 1,m) have a common weight.
+        axial = -7*steady/25
+        side = (moved-axial).expand()
+        weight = weights[2]+weights[3]
+        assert lap(side) == (weight*side).expand()
+        stream = axial+side/weight
+        assert lap(stream) == moved
+        assert (stream*moved-moved*stream).expand() != zeros(n)
         data = []
         for hidden in (a, z):
             stream = I*(x+y+hidden)
@@ -112,9 +124,38 @@ def hidden_circle():
     print("Isospectral circle at N=6 for both symbols and parity through N=64 passed")
 
 
+def symmetry_count():
+    # Enumerate generator images preserving the clock relation. Phases
+    # are exponents modulo n. Test the stabilizer of the moving part.
+    from itertools import product
+    axes = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    for n in range(5, 33):
+        m = n//2
+        count, stabilizer = 0, []
+        for (a, b), (c, d) in product(axes, repeat=2):
+            if (a*d-b*c-1) % n:
+                continue
+            for j, k in product(range(n), repeat=2):
+                count += 1
+                if n % 4 != 2:
+                    continue
+                # X fixes the first axis and its squared generator phase.
+                if b or (2*j) % n:
+                    continue
+                # Y=U^2 V^2 + q^(-4) U^(-2) V^(-2).
+                if (2*(j+k)+(4 if a == -1 else 0)) % n == 0:
+                    stabilizer.append(((j*m) % n, (k*m) % n))
+        assert count == 4*n*n
+        if n % 4 == 2:
+            assert len(stabilizer) == 8
+            assert set(stabilizer) == set(product((0, m), repeat=2))
+    print("Generator counts and moving-part stabilizers through N=32 passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     reconstruction()
     collision()
     hidden_circle()
+    symmetry_count()

@@ -166,6 +166,66 @@ derivative for all time would contradict conservation of the
 Frobenius norm. For m even A and B commute and C(θ)² generally
 differs from I. This parity check limits this construction only.
 
+## Which conjugations preserve the equation?
+
+For either torus symbol and N ≥ 5, exactly **4N² distinct unitary
+conjugation maps** satisfy Q(SW) = S Q(W) for all traceless
+skew-Hermitian W, where S acts by conjugation by a fixed unitary.
+They are the clock and shift translations followed by quarter turns.
+Scalar multiples of the implementing unitary give the same map.
+
+**Recovering the operator from the field.** Set
+T = S⁻¹ L⁻¹ S − L⁻¹ on the real Lie algebra su(N). Since S preserves
+brackets, equivariance gives [TW,W] = 0 for every W. Polarization
+gives [TX,Y] = [X,TY]. The map T is self-adjoint for the invariant
+inner product −Tr(XY), since L is a real Fourier multiplier with
+opposite modes equally weighted and S is orthogonal. Distinct
+eigenspaces of T therefore commute with one another. Each is an
+ideal, since the bracket of two elements in it is orthogonal to
+every other eigenspace by invariance. Simplicity of su(N) forces
+T to be scalar, and its operator trace vanishes by similarity.
+Hence T = 0. Conversely commuting with L suffices for equivariance.
+
+**Restricting the generators.** Complexify and take the lowest
+positive eigenspace of L. For both symbols this is precisely the
+span of U,U⁻¹,V,V⁻¹. A unitary in this span has only one nonzero
+coefficient. Indeed in the product with its adjoint, the coefficients
+at labels (2,0) and (0,2) each come from just one ordered pair
+for N ≥ 5. Their vanishing rules out opposite terms on either
+axis. If one term on each axis survives, their cross term also
+has a unique label and cannot vanish.
+
+Thus SU and SV (meaning the images under S) are each an axial
+generator or inverse times an Nth root of unity by their Nth powers.
+The relation UV = qVU requires the determinant of the two axial
+labels to equal 1 modulo N. This leaves the four oriented quarter
+turns. All are realized since the Fourier matrix with entries
+q^(jk)/√N sends U to V⁻¹ and V to U by conjugation. Conjugating
+by powers of U and V supplies both phases independently. These
+actions preserve the symbol, and the two images determine the
+map on every mode. This proves the count.
+
+**Quotient of the moving example.** For the preceding N = 2m
+with m odd, consider the specific initial stream i(X+Y) and
+fixed ρ > 0. The even-even modes are preserved by every listed
+symmetry, separately from the span of A,B. Since the axial pair
+in X cannot move to the other axis while preserving the even-even
+part, only the identity and half turn are possible on labels.
+They send A and B to themselves up to independent signs. All four
+sign choices occur since conjugations by A and B fix the whole
+moving algebra pointwise. Consequently two histories on this
+circle are related by a global unitary symmetry exactly when
+their absolute cosines agree. The closed interval [0,π/2] thus
+parametrizes inequivalent histories, even with the spectrum,
+energy and entire velocity record fixed. This classifies only
+unitary conjugations preserving the vector field on all states.
+
+For an explicit stabilizer check, write U ↦ qʲ Uᵉ and V ↦ qᵏ Vᵉ
+with e = ±1. The axial condition is 2j = 0 modulo N. Since
+(EG)* = q⁻⁴ E⁻¹G⁻¹, the second condition is 2(j+k) = 0 for
+e = 1 or 2(j+k) = −4 for e = −1. This gives eight maps fixing
+the moving part, inducing four sign pairs.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -178,3 +238,7 @@ with cosine −7/25 and sine 24/25 for the relative rotation. It
 checks velocity, energy, unitary transport and seven determinant
 values (enough for degree six), plus the parity sign at even sizes
 4 through 64. The all-time and all-size results are written proofs.
+The checker also enumerates the generator images and relevant
+stabilizers at sizes 5 through 32. For both symbols at N = 6
+it checks directly that the displayed transport rotation sends
+the steady state i(U+U*) to one with nonzero velocity.
