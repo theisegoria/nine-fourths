@@ -261,7 +261,7 @@ Keep the same example and torus constant coefficient 1. Replace the
 coefficient budget by |w−1| ≤ 1/10 everywhere on the cut torus.
 The minimum box degree now lies **between 40 and 107 inclusive**.
 In particular the degree 202 result cannot extend to this weaker
-constraint. The two bounds below do not determine the exact minimum.
+constraint. The final section sharpens both bounds to equality.
 
 ### Certifying the upper bound between samples
 
@@ -310,3 +310,70 @@ the same error to every absolute column pairing before squaring.
 Cauchy–Schwarz contradicts Ac = b. As in the coefficient proof,
 numerical exploration selected the data and the final tests use only
 rational bounds.
+
+## Sharp pointwise degree for the same example
+
+**The minimum is 84** at 10% pointwise tolerance, with T = 8192,
+constant coefficient 1 and cut {7,11}. The earlier degree-107 proof
+is a smaller, standard-library-only certificate. To verify the sharp
+result from the Workshop root with NumPy 2.3.5 use
+
+    OPENBLAS_NUM_THREADS=1 python3 -B checks/verify_fold_weights.py --optimal
+
+The FFT iterations in `propose_witnesses` only search for candidates.
+They produce rounded data for separate integer and rational tests.
+Changing numerical libraries could change the candidates. The proof
+requires the inequalities to pass, with no convergence assumption.
+
+### Lower certificate using a signed grid measure
+
+For degree 83, index all 13,944 nonconstant cosine columns up to sign.
+As before we may center and reflect. Put h = w−1 with amplitudes c.
+Then Ac = b and ‖c‖₂ ≤ √2/10 by Parseval. On a 512 by 512 grid of
+equally spaced angles take a signed density d relative to the uniform
+grid measure. Write M for the grid mean of |d| and z for the vector
+of grid means of d times each cosine. For every real row witness y,
+
+    yᵀb = mean(d h) + (Aᵀy−z)ᵀc
+        ≤ M/10 + √2 ‖Aᵀy−z‖₂/10.
+
+This inequality uses only evaluations of the bounded polynomial.
+There is no quadrature assumption. The checker finds y and d with
+yᵀb > 0.999, M < 9.93 and squared residual below 1/4000. These
+inequalities contradict the display, excluding every degree ≤ 83.
+
+The grid density consists of integers divided by 1000, bounded by
+200 in magnitude. The cosine table rounded to millionths has error
+below 2·10⁻⁶ per entry by the earlier Taylor bound. The sine table
+is a quarter-period shift. Both tables are bounded by one. Expanding
+cos(a+b) gives four scalar error contributions, costing at most
+8·10⁻⁶ M. Each of the two first matrix products is rounded to the
+nearest integer after removing the table scale. Averaging over the
+second index costs at most another 1/(1000·512) in total after
+normalization. The checker includes these errors and E‖y‖₁ in
+each residual and verifies the signed 64-bit product bounds by
+the input ranges. The second product has magnitude at most
+512·102400001·10⁶ before normalization.
+
+### Upper certificate using a corrected polynomial
+
+The trial polynomial h₀ has 269 listed-by-search cosine amplitudes
+rounded to billionths within the degree-84 box. To enforce the exact
+moments, add a correction on the 13 columns in `basis`. With M₀
+their rational midpoint matrix and p = 13 E ‖M₀⁻¹‖₁ < 1, the
+required correction has coefficient sum at most
+
+    ‖M₀⁻¹‖₁ (‖d₀−A₀c₀‖₁ + 13 E (1+‖c₀‖₁)) / (1−p),
+
+where c₀ lists the trial amplitudes and d₀,A₀ approximate b and
+the trial columns. This follows by the same inverse series as above.
+No grid approximation enters the moment equations.
+
+Use the earlier torus coordinate change and extremum bound on a
+256 by 256 grid. Integer grid sums have magnitude below 10¹⁵ by
+the checked coefficient sum and table scale. The grid maximum,
+table error, between-grid curvature allowance and correction bound
+together are below 0.091. This gives a strictly positive resolving
+weight. The proof concerns this spectrum and window. It optimizes
+degree under a pointwise budget, without minimizing the number of
+terms or asserting a uniform degree bound for other spectra.

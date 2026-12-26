@@ -1,4 +1,4 @@
-"""Exact checks for FOLD_WINDOW_WEIGHTS.md. Python 3.10+, standard library."""
+"""Exact checks for FOLD_WINDOW_WEIGHTS.md. Python 3.10+, NumPy for --optimal."""
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import product
@@ -102,7 +102,62 @@ def check_foreign_cut():
     print("Cut {7,11}: signed gaps, deviation bound", m, bound)
 
 
-def check_degree():
+def propose_witnesses():
+    """Floating point search only. Return integer data for independent checks."""
+    import numpy as np
+
+    gaps = np.array([x for a in product((-1, 0, 1), repeat=3)
+                     if (x := a @ np.log([2, 3, 5])) > 0])
+
+    def sinc(x):
+        return np.sinc(x*4096/np.pi)
+
+    def design(k):
+        pairs = np.array([(i, j) for i in range(k+1) for j in range(-k, k+1)
+                          if i or j > 0])
+        f = pairs @ np.log([7, 11])
+        return pairs, (sinc(f-gaps[:, None])+sinc(f+gaps[:, None]))/2
+
+    b = sinc(gaps)
+    pairs, matrix = design(83)
+    inv = np.linalg.inv(matrix @ matrix.T)
+    direction = inv @ b
+    direction /= -b @ direction
+    projector = inv @ matrix
+
+    def project(values):
+        z = np.fft.fft2(values).real/512**2
+        y = projector @ z[tuple(pairs.T)]
+        y += direction*(1+b @ y)
+        z[tuple(pairs.T)] = z[tuple(-pairs.T)] = y @ matrix
+        return np.fft.fft2(z).real, y
+
+    # Alternate soft thresholding and affine projection with reflection.
+    state, _ = project(np.zeros((512, 512)))
+    for _ in range(400):
+        soft = np.sign(state)*np.maximum(abs(state)-5, 0)
+        density, y = project(2*soft-state)
+        state += density-soft
+
+    pairs, matrix = design(84)
+    change = pairs @ np.array([[13, -4], [16, -5]])
+    keep = np.max(abs(change), axis=1) <= 25
+    change, pairs, matrix = change[keep], pairs[keep], matrix[:, keep]
+    right = matrix.T @ np.linalg.inv(matrix @ matrix.T)
+    c = right @ (-b)
+    z = np.zeros((128, 128))
+    for _ in range(250):
+        z[tuple(change.T)] = c
+        f = np.fft.fft2(z).real
+        residual = f-np.clip(f, -.086, .086)
+        c -= 2*np.fft.fft2(residual).real[tuple(change.T)]/128**2
+        c += right @ (-b-matrix @ c)
+    return ([round(float(x)*10**6) for x in y],
+            np.rint(density*1000).astype(np.int64),
+            [(int(i), int(j), round(float(x)*10**9)) for (i, j), x in zip(pairs, c)])
+
+
+def check_degree(optimal=False):
     # Each logarithm is rounded to a grid with error below one unit.
     # The scaled frequencies below include the half-window factor 4096.
     from math import factorial
@@ -258,6 +313,72 @@ def check_degree():
     assert lower > 0 and lower**2 > Q(2, 100)*squared
     print("Pointwise 10%: degrees 0 through 39 excluded, degree 107 certified")
 
+    if not optimal:
+        return
+    import numpy as np
+
+    y, density, trial = propose_witnesses()
+    y = [Q(z, 10**6) for z in y]
+    assert len(y) == m and density.shape == (512, 512)
+    assert density.min() >= -200000 and density.max() <= 200000
+    mass = Q(int(abs(density).sum()), 1000*n*n)
+    assert mass < Q(993, 100)
+    # Separable integer cosine and sine contractions. First round each
+    # root to within 2e-6, then round the first product back to integers.
+    # Each dot product is bounded by 512*200000*1000000 or
+    # 512*102400001*1000000, both below 2^63.
+    roots = np.array([round(Q(z, 1000)) for z in cosines], dtype=np.int64)
+    assert max(abs(roots)) <= 10**6
+    indices = np.arange(-83, 84)[:, None]*np.arange(n)
+    cos = roots[indices % n]
+    sin = roots[(n//4-indices) % n]
+
+    def contract(table):
+        return ((table @ density+500000)//10**6) @ table.T
+
+    transform = contract(cos)-contract(sin)
+    # Four scalar errors in cos(a+b), plus two half-unit roundings.
+    tolerance = 8*mass/10**6+Q(1, 1000*n)+error*sum(map(abs, y))
+    residual = Q(0)
+    for i in range(84):
+        for j in range(-83, 84):
+            if i == 0 and j <= 0:
+                continue
+            pairing = sum(z*x for z, x in zip(y, column(i*d+j*e)))
+            observed = Q(int(transform[i+83, j+83]), 10**9*n*n)
+            residual += (abs(pairing-observed)+tolerance)**2
+    target = sum(z*x for z, x in zip(y, rhs))-error*sum(map(abs, y))
+    assert target > Q(999, 1000) and residual < Q(1, 4000)
+    assert (10*target-mass)**2 > 2*residual
+
+    # Add an exact correction on thirteen modes to the rounded polynomial.
+    basis = [(61, -49), (19, -14), (46, -38), (65, -52), (71, -58),
+             (25, -20), (82, -67), (84, -68), (38, -30), (80, -65),
+             (36, -29), (63, -50), (48, -38)]
+    _, p = solve(basis)
+    assert p < 1
+    size = Q(0)
+    defect = rhs.copy()
+    values = np.zeros((256, 256), dtype=np.int64)
+    axis = np.arange(256)
+    curvature = Q(0)
+    assert len(trial) == 269
+    assert sum(abs(z) for _, _, z in trial) < 10**9
+    for i, j, z in trial:
+        assert 0 < max(abs(i), abs(j)) <= 84
+        u, v = 13*i+16*j, -4*i-5*j
+        assert max(abs(u), abs(v)) <= 25
+        values += z*roots[(2*(u*axis[:, None]+v*axis)) % n]
+        amplitude = Q(z, 10**9)
+        size += abs(amplitude)
+        curvature += abs(amplitude)*(abs(u)+abs(v))**2
+        defect = [x-amplitude*w for x, w in zip(defect, column(i*d+j*e))]
+    correction = p/(m*error*(1-p))*(sum(map(abs, defect))+m*error*(1+size))
+    sampled = Q(int(abs(values).max()), 10**15)+2*size/10**6
+    between = curvature*Q(22, 7*256)**2/2
+    assert sampled+between+correction < Q(91, 1000)
+    print("Pointwise optimum 84: certified grid dual and corrected polynomial")
+
 
 if __name__ == "__main__":
     if not __debug__:
@@ -272,4 +393,7 @@ if __name__ == "__main__":
         check_arc(size)
     print("65 exact arc certificates, including n^3 for n = 2 through 6")
     check_foreign_cut()
-    check_degree()
+    from argparse import ArgumentParser
+    parser = ArgumentParser()
+    parser.add_argument("--optimal", action="store_true", help="verify degree 84 with NumPy")
+    check_degree(parser.parse_args().optimal)
