@@ -421,6 +421,85 @@ in the norm bound, and three strict decreases in the full residual
 at each of two diagonal choices for the same mixed target. The finite
 iterates have nonzero residual. Exact existence follows from contraction.
 
+## Holding all three angular momenta fixed
+
+The preceding symmetric construction restricts both inputs and targets.
+Here we allow **every variation orthogonal to spin** and measure rank
+against the entire spin complement. Fix the projection of X onto the
+spin space, writing X = A + H₀ in Hermitian **stream** coordinates
+P = iX. Since L acts as 2 on spin, this is equivalent to fixing the
+three angular momenta of W = LP. No other invariants are fixed.
+
+For **real** prescribed spin the exact maximum ranks are:
+
+| N | Zero spin | Any nonzero spin | Target dimension |
+| --- | ---: | ---: | ---: |
+| 2 | 0 | 0 | 0 |
+| 3 | 0 | 4 | 5 |
+| 4 | 5 | 11 | 12 |
+| 5 through 10 | N²−4 | N²−4 | N²−4 |
+
+The last row covers six sizes by separate exact certificates. It
+implies a real open set with local analytic inverses and complex
+dominance after complexifying each fixed real slice. Global
+surjectivity and the pattern beyond ten remain undecided here.
+
+**Upper bounds at small sizes.** At size three H₀ has degree two
+only. In Hermitian output coordinates the field is 4{A,H₀}.
+A nonzero spin has one zonal kernel direction and rank four.
+At size four use the equations for U,V above. At A = 0 only U
+remains. For fixed nonzero A, V = 10{A,C} varies in a six-dimensional
+subspace of degree three. Adding the five possible dimensions of U
+gives at most eleven. The witnesses below attain both bounds.
+
+**Certificates.** In the rational ladder basis used earlier, put
+Z = 2S₃ and use the raising matrix with subdiagonal entries one.
+Start from the Hermitian seed with diagonal j³ and lower entries
+(j+1)²+k+i(k+1)² for j > k, indexing from zero. Complete the upper
+triangle by the metric in the script. Project out I, Z and the two
+ladder matrices by trace pairing. Denote the result by X₀. The two
+test points are X₀ and X₀+Z.
+
+For every matrix unit H stack the entries of
+
+    [H,LX] + [X,LH]
+
+with tr(H), tr(ZH), tr(S₊H), tr(S₋H). Subtract four from the rank
+of this stack to get the derivative rank on the constraint kernel,
+by rank-nullity. The four functionals are independent. The sign of
+the stream field does not affect rank. This calculation complexifies
+a real derivative at a physical point: Hermitian variations span
+the complex matrix space over C and the constraint kernel is the
+complexification of the real spin complement.
+
+The script reduces the Gaussian rational entries modulo 1009 with
+i mapped to 469, checking the square relation and inverting each
+denominator. A nonzero minor remains evidence of a nonzero minor in
+characteristic zero. These lower bounds meet the upper bounds, so
+there is no inference from a vanishing modular minor. For sizes three
+through five the script also checks every column by central differences
+and recomputes rank over characteristic zero. Rotating and scaling
+X₀+Z gives every prescribed nonzero spin since the field is equivariant
+and homogeneous quadratic. The fixed-spin variation space is preserved.
+
+**A common open set of directions at large amplitude.** For each of
+the six full-rank sizes, let f be the Hermitian output map in stream
+coordinates and T₀ = f(X₀). This is nonzero by homogeneity and
+invertibility on the zero-spin slice. The parameterized inverse
+function theorem applied to
+
+    (A,H₀) ↦ (A, f(A+H₀))
+
+at (0,X₀) supplies neighbourhoods of 0 and T₀ whose product admits
+an analytic inverse branch. For any fixed A and sufficiently large
+positive r, solve there for (A/r,T), then multiply the resulting
+stream by r. This reaches **every** r²T in the indicated neighbourhood
+of directions at the originally prescribed spin. The lower threshold
+on r is uniform for A in any bounded set. Two distinct branches
+exist after shrinking neighbourhoods, by using X₀ and −X₀ separately.
+They need not be negatives at nonzero spin. This argument controls
+an open cone at large radius, without prescribing an arbitrary direction.
+
 ## Reproduction
 
 Run `python3 checks/verify_sphere_inversion.py` at the Workshop root.

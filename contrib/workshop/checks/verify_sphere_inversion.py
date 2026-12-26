@@ -241,6 +241,70 @@ def two_spins(n):
     print("Size five: skew slice, sharp norm and two fixed-spin runs passed")
 
 
+def fixed_spin(n):
+    """Certify fixed-spin ranks at real streams in the rational ladder basis."""
+    from sympy import GF
+    z = diag(*(2*j-n+1 for j in range(n)))
+    up, down = zeros(n), zeros(n)
+    metric = [1]
+    for j in range(n-1):
+        d = (j+1)*(n-1-j)
+        up[j+1, j], down[j, j+1] = 1, d
+        metric.append(d*metric[-1])
+
+    def lap(x):
+        return (comm(z, comm(z, x))/4 +
+                (comm(up, comm(down, x))+comm(down, comm(up, x)))/2)
+
+    # Project a Hermitian seed away from trace and all three spins.
+    x = zeros(n)
+    for j in range(n):
+        x[j, j] = j**3
+        for k in range(j):
+            x[j, k] = (j+1)**2+k+I*(k+1)**2
+            x[k, j] = x[j, k].conjugate()*(metric[j]//metric[k])
+    for p, dual in [(eye(n), eye(n)), (z, z), (up, down), (down, up)]:
+        x -= p*((dual*x).trace()/(dual*p).trace())
+    x = x.expand()
+    assert x.H*diag(*metric) == diag(*metric)*x
+    assert all((g*x).trace() == 0 for g in [eye(n), z, up, down])
+
+    # Stack four linear constraints below the derivative. The rank
+    # on their common kernel is the stacked rank minus four.
+    def rank(point):
+        prime = 1009
+        root = 469
+        assert (root*root+1) % prime == 0
+        lp = lap(point)
+        columns, exact = [], []
+        constraints = (eye(n), z, up, down)
+
+        def reduce_entry(w):
+            real, imag = w.as_real_imag()
+            return sum(int(t.p)*pow(int(t.q), -1, prime)*weight
+                       for t, weight in [(real, 1), (imag, root)]) % prime
+        for j in range(n):
+            for k in range(n):
+                h = zeros(n)
+                h[j, k] = 1
+                y = (comm(h, lp)+comm(point, lap(h))).expand()
+                col = list(y)+[g[k, j] for g in constraints]
+                columns.append([reduce_entry(w) for w in col])
+                if n <= 5:
+                    direct = (comm(point+h, lap(point+h))-comm(point-h, lap(point-h)))/2
+                    assert direct.expand() == y
+                    exact.append(col)
+        result = DomainMatrix.from_list(columns, GF(prime)).rank()-4
+        if n <= 5:
+            assert DomainMatrix.from_Matrix(Matrix(exact)).to_field().rank() == result+4
+        return result
+
+    actual = rank(x), rank(x+z)
+    dim = n*n-4
+    assert actual == {3: (0, 4), 4: (5, 11)}.get(n, (dim, dim))
+    print("Fixed spin", n, "zero and nonzero ranks", actual)
+
+
 def spin_four():
     from sympy import sqrt, symbols, factor, solve
     z = diag(-3, -1, 1, 3)/2
@@ -312,6 +376,8 @@ if __name__ == "__main__":
         if size >= 3:
             check(size, planar=True)
     check(3, planar=True, t=Rational(1, 2))
+    for size in range(3, 11):
+        fixed_spin(size)
     spin_four()
     cartesian()
     print("Cartesian inverse checks passed")
