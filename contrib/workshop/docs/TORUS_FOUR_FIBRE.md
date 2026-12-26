@@ -487,6 +487,100 @@ algebraic data the test is finite. Find the roots of all nonzero
 minor polynomials of both matrices, test each allowed root, then
 test one allowed point outside their union where both ranks are
 constant. Recover the two choices of r from v and solve the linear
-system with right side o/r as above. The checker verifies the
-elimination and examples, without implementing a general algebraic
-root solver for this last step.
+system with right side o/r as above. The next section simplifies the generic test and implements
+the rank comparison for rational pencils.
+
+## Eight quartic components over a generic even output
+
+For a generic fixed complex even output the Zariski closure of the
+attainable odd outputs in the eight odd coordinates has **degree 32**.
+It is the union of eight distinct irreducible quartic hypersurfaces.
+This is a degree in the odd variables with the even output fixed.
+It makes no assertion about the total degree in all fifteen variables.
+
+### Two quadratic tests on one normalized branch
+
+Write the selected eight rows of A(v) as C + v D, using D locally
+for a matrix. For generic normalized shell data the matrix has rank
+six at every finite complex v and D also has rank six. The upper
+bound follows from the earlier SVD argument and polynomial continuation
+in all shell coordinates. For the lower bound the checker uses the
+normalized tuple (1,2,1,3,5,6,7,8). Two order-six minors have degree
+six and nonzero resultant, an open condition.
+
+Seek polynomial left relations with rows l₀ + v l₁ + v² l₂. The
+linear map on 24 coefficients sends them to the four rows
+
+    l₀ C,    l₀ D + l₁ C,    l₁ D + l₂ C,    l₂ D.
+
+It has rank at most 22. Indeed the polynomial right kernel vector
+given by the traceless part of i(−2X₀+2vY₀)², in weight-four
+coordinates with final coordinate zero, has degree at most two.
+It commutes with the odd matrix and lies in weight four by the equal
+block trace argument. Generically it is nonzero. Multiplying any
+output row polynomial of degree at most three by this vector gives
+zero. Check
+that the three coefficient vectors of the right kernel polynomial
+are independent at the displayed tuple. This open condition makes
+the multiplication map onto all scalar polynomials of degree at
+most five, since constant row combinations give 1,v,v² and shifts
+by up to three give every remaining monomial.
+
+At that same tuple the checker obtains rank 22 and the two left
+relations have six independent coefficient rows. These properties
+persist on an open set by choosing a pivot minor and solving for
+a local basis. The six independent rows imply the two relations
+remain independent at every v, including infinity after homogenizing.
+Thus the odd target o is consistent precisely when the two scalar
+quadratics obtained by applying the relations to o have a common
+finite nonzero root. For real normalized data and real streams the
+root must be positive. This test includes identically zero quadratics.
+
+### Degree and distinctness
+
+The six coefficients of the two quadratics can be assigned arbitrarily
+by varying o. Their homogeneous resultant is an irreducible quartic
+in these coordinates. Indeed pairs with a common projective root
+are parametrized by a shared linear factor and two linear cofactors,
+so the resultant locus is irreducible. The resultant has degree two
+in each polynomial, and vanishes simply at a pair with exactly one
+common simple root and otherwise distinct roots, by the product
+formula. The extra two free coordinates preserve irreducibility.
+Restricting the shared root to finite nonzero values leaves a dense
+subset, so this is exactly the branch closure.
+
+The normalized shell data with c = 1 form an irreducible affine
+seven-space, mapping dominantly and generically eight-to-one to the
+even outputs by the earlier elimination. Each failed open condition
+above has image closure of dimension at most six. Thus all eight
+branches pass simultaneously for generic even data. They cannot
+generically share a quartic component. Indeed the exceptional set
+in the full image closure where the generic two-line fibre theorem
+does not apply has dimension at most 13. Over a generic even output
+its fibre has dimension at most six by the fibre dimension theorem
+(discard nondominating components). Each branch closure lies in the
+full image closure and has dimension seven. If two coincided, their
+dense constructible attained subsets would overlap on a dense open
+subset there, giving at least four distinct lines through the inverse
+construction, contradicting the two-line theorem. This proves the
+degree claim.
+
+### Exact rank test including exceptional pencils
+
+For rational polynomial matrices the checker provides
+`odd_reachable(pencil, target, v, real=True)`. It takes the selected
+matrix and a rational target column for one branch. It uses Smith
+normal form over ℚ[v], whose invertible row and column operations
+remain invertible at every specialization. Equal generic ranks of
+the matrix and its augmentation give consistency away from finitely
+many scales. Otherwise the generic ranks differ by one. At each
+allowed scale the augmented rank drops by exactly one more than
+the original rank if consistent, and by the same amount otherwise.
+Thus compare the total drops by summing distinct allowed root counts
+of each nonzero Smith factor separately. Ignore zero roots and use
+positive real roots or all nonzero complex roots as requested.
+Repeated factors within one diagonal entry count once per root.
+
+The checker uses SymPy 1.14.0 for the Smith and root counts. The
+generic quadratic proof also applies to algebraic branches. The
+rational routine does not enumerate those branches automatically.

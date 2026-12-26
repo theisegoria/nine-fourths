@@ -109,6 +109,79 @@ def odd_slice(index, system, v, u, w, shell):
         assert odd == eye(8)[:, 1]+Matrix([1, 1, -1, 1, 0, 0, 0, 0])/s**2
 
 
+def odd_reachable(pencil, target, v, *, real=True):
+    """Decide A(v)x = target for v > 0 (complex mode: v != 0).
+
+    Inputs are a rational polynomial matrix and a rational column.
+    Compare rank drops by counting distinct roots of Smith factors.
+    """
+    from sympy import Poly, QQ, oo
+    from sympy.matrices.normalforms import smith_normal_form
+
+    def profile(matrix):
+        diagonal = smith_normal_form(matrix, domain=QQ[v]).diagonal()
+        factors = [Poly(d, v, domain=QQ) for d in diagonal if d != 0]
+        drops = 0
+        for factor in factors:
+            roots = factor.sqf_part()
+            if roots.eval(0) == 0:
+                roots = roots.exquo(Poly(v, v, domain=QQ))
+            drops += roots.count_roots(0, oo) if real else roots.degree()
+        return len(factors), drops
+
+    rank, drops = profile(pencil)
+    augmented, extra = profile(pencil.row_join(target))
+    return rank == augmented or extra > drops
+
+
+def odd_quadratics(x, y, variables, shell, v):
+    """Witness an open set of pencils with two quadratic left relations."""
+    from sympy import resultant
+    sub = dict(zip(variables, (1, 2, 1, 3, 5, 6, 7, 8)))
+    u, w = x.subs(sub), y.subs(sub)
+    cols = [coords(comm(m, -2*u+2*v*w).expand()) for m in shell]
+    cols.append(coords(comm(I*J, -6*u-2*v*w).expand()))
+    pencil = Matrix.hstack(*cols)[[0, 1, 3, 4, 5, 7, 8, 11], :]
+    f = pencil[:6, [0, 1, 2, 3, 4, 6]].det(method="domain-ge")
+    g = pencil[[0, 1, 2, 3, 4, 6], [0, 1, 2, 3, 5, 6]].det(method="domain-ge")
+    assert f.coeff(v, 6) and g.coeff(v, 6) and resultant(f, g, v)
+    square = (-2*u+2*v*w)**2
+    direction = coords((I*(square-trace(square)*eye(4)/4)).expand())
+    assert Matrix.hstack(*(direction.applyfunc(lambda z: z.coeff(v, j))
+                           for j in range(3))).rank() == 3
+    c = pencil.subs(v, 0)
+    d = pencil.subs(v, 1)-c
+    linear = zeros(24, 28)
+    for j in range(3):
+        linear[8*j:8*j+8, 7*j:7*j+14] = c.row_join(d)
+    kernel = linear.T.nullspace()
+    assert len(kernel) == 2
+    coeffs = Matrix.hstack(*kernel).T.reshape(6, 8)
+    assert coeffs.rank() == 6
+    for i in (0, 3):
+        row = Matrix([[1, v, v**2]])*coeffs[i:i+3, :]
+        assert (row*pencil).expand() == zeros(1, 7)
+
+    # Prescribe the two quadratics independently. Compare against Smith form.
+    pivots = list(coeffs.rref()[1])
+    lift = eye(8)[:, pivots]*coeffs[:, pivots].inv()
+    for root in (-1, 0, 2):
+        target = lift*Matrix([-root, 1, 0, 0, -root, 1])
+        assert odd_reachable(pencil, target, v) == (root > 0)
+        assert odd_reachable(pencil, target, v, real=False) == (root != 0)
+    assert not odd_reachable(pencil, lift*Matrix([1, 0, 1, 0, 0, 0]), v)
+    assert odd_reachable(pencil, zeros(8, 1), v)
+
+    # A rank drop at 1 alone must not give a false positive. At 2
+    # the second target is consistent. Also test an isolated rank drop.
+    block = Matrix([[(v-1)**2, 0], [0, 1], [0, v-2]])
+    assert not odd_reachable(block, Matrix([1, 1, -1]), v)
+    assert odd_reachable(block, Matrix([0, 1, 0]), v)
+    assert odd_reachable(Matrix([[1, 0], [0, v-2], [v-2, 0]]),
+                         Matrix([1, 0, 0]), v)
+    print("Quadratic odd relations and exact Smith rank tests passed")
+
+
 def ray():
     """Eliminate all other preimages of the displayed target."""
     from sympy import symbols
@@ -157,6 +230,7 @@ def ray():
     shell = [projected[j] for j in (0, 3, 4, 6, 7, 8)]
     assert Matrix.hstack(*(coords(m) for m in shell)).rank() == 6
     assert all(lap(m) == 4*m for m in shell)
+    odd_quadratics(x, y, variables, shell, v)
     cases = [
         ((0, 1, 1, 0, 0, 0, -1, 1), [0, 1, 3, 4, 5, 8, 11], -16384*v**3),
         ((0, 0, 1, -1, -1, 0, 0, 1), [0, 1, 3, 4, 5, 7, 8], -49152*v**3*(v-1)),
