@@ -201,6 +201,53 @@ def check_fresh_samples():
     print("Fresh samples: 256 exact location laws and four mixture identities")
 
 
+def check_snapshots():
+    from collections import Counter
+    from math import comb
+
+    # The eight matched signs are functions of twelve independent edge bits.
+    rows = [(1 << (2*i+j)) | (1 << (4+2*j+k)) | (1 << (8+2*k+i))
+            for i, j, k in product(range(2), repeat=3)]
+    counts = Counter(sum(((x & row).bit_count() % 2) << h
+                         for h, row in enumerate(rows)) for x in range(4096))
+    assert len(counts) == 128 and set(counts.values()) == {32}
+    for mask in range(256):
+        span = {0}
+        for h, row in enumerate(rows):
+            if mask & (1 << h):
+                span |= {x ^ row for x in span}
+        exposed = [h for h, row in enumerate(rows) if row in span]
+        assert len(exposed)**2 <= mask.bit_count()**3
+        # Group by actual observed answers and test conditional cancellation.
+        fibres = {}
+        for x in counts:
+            fibres.setdefault(x & mask, []).append(x)
+        for h in range(8):
+            for fibre in fibres.values():
+                bias = sum(1-2*((x >> h) & 1) for x in fibre)
+                assert abs(bias) == (len(fibre) if h in exposed else 0)
+
+    eps, lam = Q(1, 16), Q(1, 2)
+    kappa = eps*lam**2
+    for h, g in product(range(8), repeat=2):
+        def sign(x, i):
+            return 1-2*((x >> i) & 1)
+
+        moment = sum(m*(1-lam*sign(x, h))*(1-lam*sign(x, g))
+                     for x, m in counts.items())/4096
+        assert 1-eps+eps*moment == 1+kappa*(g == h)
+        deficit = sum(m*(1-lam*sign(x, h))*(1-sign(x, g))
+                      for x, m in counts.items())/4096
+        assert deficit == 1+lam*(g == h)
+
+    for gamma in (Q(1, 5), Q(1, 2), Q(1)):
+        for ticks in range(12):
+            avg = sum(comb(ticks, r)*gamma**r*(1-gamma)**(ticks-r)
+                      *((1+kappa)**(r+1)-1)/8 for r in range(ticks+1))
+            assert avg == ((1+kappa)*(1+gamma*kappa)**ticks-1)/8
+    print("Shared snapshots: 256 read sets, 64 tilt pairs, 36 refresh mixtures")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -215,3 +262,4 @@ if __name__ == "__main__":
     print("15 exact laws, 16 atoms each, all eight reconstructed joint products")
     print("Hidden targets", sum(check_budget(n) for n in range(2, 7)))
     check_fresh_samples()
+    check_snapshots()

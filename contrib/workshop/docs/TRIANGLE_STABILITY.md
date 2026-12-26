@@ -287,3 +287,108 @@ verdict probabilities differ by at least 1−2δ ≥ 1/2. Consequently
 Combine this with the adaptive lower bound to obtain the second row.
 The probability inequalities prove the rates. The exact regressions
 check the phase laws, divergences and mixture identity on finite cases.
+
+## Shared snapshots and the cost of reading them
+
+Keep the same testing problem, now with 0 < Δ ≤ ε/2. A snapshot is
+one independent draw of the entire phase array. One read returns one
+matched product from that draw. Fix the sets of reads in advance,
+allowing randomization, with at most b reads per snapshot. Let
+
+    B = min(b,n²),    H = ε Δ⁻² log(n³/δ),    b ≥ 1.
+
+Up to absolute constants the optimal snapshot count is **n³ H/B^(3/2)**
+and the optimal total read count is **n³ H/√B**. One schedule attains
+both. At b ≥ n² this gives order H independent draws with order n²
+reads per draw. The snapshot lower bound there holds even for adaptive
+access to the full edge arrays. The read lower bound below concerns
+fixed schedules only. As before, off-wire means can all be zero.
+
+### Upper bounds by local reconstruction
+
+Partition each label set into groups of at most
+s = max(1,⌊√(B/3)⌋), using ⌈n/s⌉ groups. For each product of three
+groups read the anchored faces, with one anchor per group. The same
+cube cancellation holds with three different anchors. The cost is
+at most 3s², or one when s = 1. Reconstruct all matched products in
+this box on that draw. Repeat each box on ⌈40H⌉ independent snapshots.
+The single-triple Bernstein bound and a union bound suffice regardless
+of dependence within a snapshot. There are O(n³/B^(3/2)) boxes.
+
+### Lower bounds by a hidden parity
+
+With probability 1−ε all edge signs are +1. On the remaining active
+draws use independent uniform signs on the 3n² edges under the null.
+Under alternative h tilt the active law by the density
+
+    1 − λ D(h),    λ = Δ/ε ≤ 1/2.
+
+Distinct triple products are orthogonal sign characters. Thus all null
+deficits are ε, only h changes, and its deficit becomes ε+Δ. Independent
+vertex signs as above preserve all matched answers and eliminate
+off-wire means. We can even reveal the activation flags. For full-array
+lower bounds reveal the original signs and the independent masks too.
+
+Represent each triple by its three-edge incidence row over the binary
+field. On active draws the conditional expectation of D(h) given the
+chosen signs of products is D(h) when its row is in the queried span,
+and zero otherwise. In the first case multiply the corresponding answers.
+In the second, flipping along a vector orthogonal to the span but
+pairing to one with h preserves the transcript and swaps the sign.
+
+How many triples can one set of r reads expose this way? Each of the
+three edge projections of the exposed triples has at most r elements,
+since a fresh edge cannot occur in a row sum. Write U,V,W for the
+zero-one matrices of these projections in cyclic order. The number
+exposed is at most
+
+    tr(UVW) ≤ ‖U‖F ‖V‖F ‖W‖F ≤ r^(3/2),
+
+by Frobenius Cauchy–Schwarz and submultiplicativity. It is also at most
+n³. Consequently the sum of exposure counts Tₕ over all locations
+is at most C = min(number of snapshots × B^(3/2), total reads × √B),
+using worst-case budgets. For full-array access simply use C equal
+to n³ times the snapshot count.
+
+Put K = ελ². On exposed snapshots the observable likelihood ratio is
+1 on inactive draws and 1−λD(h) otherwise. Its null second moment is
+1+K. On unexposed snapshots it is identically one. For h ≠ g the null
+expectation of the product of their ratios is one, even if both are
+exposed, by orthogonality. Independence across snapshots gives the
+same cross moment for the complete transcript conditional on the seed.
+No independence between different locations is needed.
+
+The null-to-alternative divergence per exposure is
+−ε log(1−λ²)/2 ≤ K. The verdict bound above forces
+C ≥ n³ log(1/δ)/(4K). Conditional on each seed, at least 3n³/4
+locations have Tₕ ≤ 4C/n³. Their uniform mixture has chi-square
+divergence at most (exp(4CK/n³)−1)/(3n³/4) by the cross moments.
+The same heavy-location and total-variation argument gives
+C ≥ n³ log(1+3n³/16)/(4K). This proves both rates. An adaptive
+observer of whole arrays can always be simulated from the fixed
+sequence of full draws, so the latter lower bound applies there too.
+
+### One dependent observation model
+
+Suppose the first snapshot has the target law and at each subsequent
+tick an independent visible flag refreshes the whole array with
+probability γ in (0,1]. Otherwise the old array is repeated. With
+full snapshots, the optimal fixed observation horizon is **Θ(H/γ)**.
+Put H′ = ε Δ⁻² log(2n³/δ).
+For the upper bound wait for ⌈40H′⌉ fresh arrays. Taking ⌈100H′/γ⌉
+additional ticks makes the probability of too few refreshes at most
+exp(−100H′/8) ≤ δ/2 by the binomial lower-tail bound. The Bernstein
+error for the fresh arrays is at most δ/2 by the union bound.
+
+For the lower bound, condition on the flags. The independent draw
+count at horizon T is R = 1+Binomial(T−1,γ). Repeated arrays add no
+information. Null-to-alternative divergence is at most K E R and
+the uniform mixture chi-square divergence equals
+
+    ((1+K)(1+γK)^(T−1)−1)/n³,
+
+by averaging the second moments. The same verdict and variation
+bounds force 1+(T−1)γ of order at least H, hence T = Ω(H/γ)
+(the initial one is absorbed since K ≤ 1/64 and δ ≤ 1/4).
+This models observed refreshes only. A general physical trajectory
+need not have such a mechanism.
