@@ -367,6 +367,54 @@ def cycle_energy():
     print("Cycle inverse, score means and exhaustive multiplicities through d=10 passed")
 
 
+def centred_energy():
+    from math import lcm
+    from sympy import Poly, cyclotomic_poly, primerange, symbols
+
+    x = symbols("x")
+    for d in (*primerange(3, 32), 6):
+        phi = Poly(cyclotomic_poly(d, x), x)
+        scale = lcm(*range(1, d//2+1))**2
+        weights = [Poly(sum((scale//min(j, d-j)**2)*x**((i*j) % d)
+                            for j in range(1, d)), x).rem(phi) for i in range(d)]
+        if d != 6:
+            # Pair opposite lags. Test independence over Q after reduction.
+            columns = [[w.nth(k) for k in range(phi.degree())]
+                       for w in weights[1:d//2+1]]
+            assert Matrix(columns).rank() == d//2
+        else:
+            six = [w.as_expr() for w in weights]
+            assert six == [94, 23, -41, -58, -41, 23]
+
+    def prefix_score(row):
+        from itertools import accumulate
+        s = list(accumulate(v-3 for v in row))
+        return 7*sum(v*v for v in s)-sum(s)**2
+
+    first, second = (0, 1, 2, 3, 5, 6, 4), (0, 1, 2, 3, 6, 5, 4)
+    assert prefix_score(first) == prefix_score(second)
+    assert [sum(x*y for x, y in zip(c, c[1:]+c[:1])) for c in (first, second)] == [77, 76]
+
+    def scores(values):
+        c = Matrix(values)-Matrix.ones(6, 1)*Rational(sum(values), 6)
+        corr = [sum(c[i]*c[(i+k) % 6] for i in range(6)) for k in range(6)]
+        centred = sum(h*w for h, w in zip(corr, six))
+        v = eye(6)[:, [1, 2, 3, 4, 5, 0]]
+        cycle = (c.T*(2*eye(6)-v-v.T+Matrix.ones(6)/6).inv()*c)[0]
+        return centred, cycle, corr
+
+    for a, b, same in (((1, 2, 17, 0, 64, 0), (2, 1, 17, 0, 64, 0), 0),
+                       ((0, 1, 2, 3, 4, 5), (0, 1, 2, 5, 3, 4), 1)):
+        p, q = scores(a), scores(b)
+        assert sorted(a) == sorted(b) and p[2] != q[2]
+        assert p[same] == q[same] and p[1-same] != q[1-same]
+        if same == 0:
+            assert p[:2] == (303610, Rational(4948, 3)) and q[1] == Rational(3303, 2)
+        else:
+            assert p[:2] == (2844, Rational(329, 24)) and q[0] == 2818
+    print("Centred prime ranks through 31 and opposite six-block collisions passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
@@ -379,3 +427,4 @@ if __name__ == "__main__":
     central_blocks()
     digit_shifts()
     cycle_energy()
+    centred_energy()

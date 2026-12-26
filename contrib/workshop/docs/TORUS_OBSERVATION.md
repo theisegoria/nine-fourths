@@ -600,6 +600,67 @@ enumerates lists with the minimum pinned first and sums squared
 interval sums, restoring rotations. This includes the earlier
 B = 2161 example.
 
+## What the centred energy determines
+
+Use the same block construction at N = dm. For **prime d** and
+two permutations of one rational zero-sum list, equality of the
+centred energies is equivalent to equality of every cyclic
+autocorrelation. Thus in this setting a centred collision also
+gives a double-commutator collision. The converse need not hold
+and at six blocks neither implication holds in general.
+
+Let ζ be a primitive dth root corresponding to the clock on block
+labels, C(k) = Σⱼ cⱼ cⱼ₊ₖ and P(r) = Σₖ C(k) ζ^(rk).
+Then P(r) is the squared modulus of the unnormalized Fourier sum.
+The centred energy increment is
+
+    (1/(2md)) Σᵣ₌₁ᵈ⁻¹ P(r)/min(r,d−r)²,
+
+since the mode U^(mr) has weight m² min(r,d−r)² and the list
+repeats m times. The same P values determine the cycle energy
+by replacing the Fourier weights with those of the cycle inverse.
+
+**Prime proof.** Write Δ for the difference between lists.
+For odd prime d, rationality permits applying every cyclotomic
+automorphism ζ ↦ ζᵘ, 1 ≤ u < d, to the centred energy equality.
+Using evenness and cancelling the common factor gives
+
+    ΔP(u) = − Σᵣ₌₂^((d−1)/2) ΔP(ur)/r².
+
+Take u maximizing |ΔP(u)| over nonzero residues. The sum of
+weights on the right is strictly less than one by comparison
+with 1/(r(r−1)). Hence this maximum vanishes. The constant
+frequency agrees by zero sum, so Fourier inversion gives ΔC = 0.
+For d = 2 the lists differ at most by rotation. This argument
+also works for rational autocorrelations with matching DC power.
+For composite d the automorphisms need not reach every frequency.
+
+At d = 7 the permutations (0,1,2,3,5,6,4) and (0,1,2,3,6,5,4)
+after mean subtraction have matching cycle energies but different
+lag-one correlations (77 and 76 before mean subtraction). The
+prime result separates their centred energies.
+
+**Six blocks.** Subtract the mean from each row below. Write
+S = 36 Σᵣ₌₁⁵ P(r)/min(r,6−r)² and use cᵀK⁺c with K⁺ the cycle
+inverse above (the table labels this scalar as cycle score).
+The two increments are S/(432m) and m times the cycle score / 2.
+
+| Initial list | S | Cycle score |
+|---|---:|---:|
+| (1,2,17,0,64,0) | 303610 | 4948/3 |
+| (2,1,17,0,64,0) | 303610 | 3303/2 |
+| (0,1,2,3,4,5) | 2844 | 329/24 |
+| (0,1,2,5,3,4) | 2818 | 329/24 |
+
+Indeed the coefficients of C(0),…,C(5) in S are
+(94,23,−41,−58,−41,23). Swapping entries zero and one leaves
+S fixed whenever 64(c₂−c₅)+17(c₃−c₄) = 0, giving the first pair.
+Within each pair the spectra agree by permutation. The different
+autocorrelations exclude reversal, so each pair gives inequivalent
+states with the same nonconstant velocity history and energy for
+the indicated operator. These comparisons use the base trajectory
+of each operator separately.
+
 ## Reproduction
 
 Run `python3 -B checks/verify_torus_observation.py` with SymPy and
@@ -637,3 +698,6 @@ direct rational cycle inverses on two permutations per size
 and enumerates all ramp permutations up to rotation and reversal.
 It restores the d rotations per dihedral class when counting
 inequivalent states, and verifies the mean and congruence.
+The centred check reduces the weights modulo cyclotomic polynomials
+at odd primes through 31 and d = 6. It verifies the six-block table
+against direct cycle inverses and the seven-block example.
