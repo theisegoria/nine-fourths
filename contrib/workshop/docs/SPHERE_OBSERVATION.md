@@ -736,22 +736,71 @@ vertical axis, so the rotation fixes that axis. A vertical rotation
 fixing U has angle a multiple of 2π/r. Only finitely many phase
 choices can therefore be identified this way.
 
-**Why skip modes?** Taking k = 1,3,5 instead does not give three
-independent phases by diagonal conjugation. Even allowing unrelated
-left entries aⱼ and reflected entries cⱼ, the required equations
-are cₖ₋ⱼ/aⱼ = ζₖ. Comparing c₁ and c₃ using j = 0,2 gives
+### Sharp phase count for diagonal conjugation
 
-    a₂/a₀ = ζ₁/ζ₃ = ζ₃/ζ₅.
+Keep two disjoint end blocks of width b as above, with N ≥ 2b+1.
+Among **all subsets of odd modes** k in [1,b−1], the largest
+dimension of the phase family obtained by diagonal conjugation
+fixing the moving corner is exactly floor(log₂ b). Here arbitrary
+unitary diagonal entries are allowed, including choices without
+reflection symmetry. This upper bound concerns just the stated
+mechanism. It imposes no bound on other isospectral constructions.
 
-This only obstructs that conjugation argument. It gives no upper
-bound for arbitrary isospectral families.
+**Exact reduction.** Write aⱼ and cⱼ for the diagonal entries at j
+and r−j. The required conditions for a set S of modes are
 
-The same history checker uses independent Laurent variables for all
-phases and exp(2it). It checks the field identity, both conjugations,
-spin and energy at sizes 5–18, 33 and 65, reaching five hidden
-phases. It independently checks the phase counts for (1,3,5),
-(1,3,7) and (1,3,7,15) by linearizing the diagonal equations in
-angles. The dimension of possible phase increments equals the number
-of modes minus the increase in rank on appending the phase columns
-to the diagonal system. The analytic construction proves the result
-for every d.
+    c₀ = a₀,      cₖ₋ⱼ = ζₖ aⱼ     (k in S, 0 ≤ j ≤ k).
+
+All the supporting entries of each mode are nonzero. Different
+modes occupy disjoint offsets. Thus the conditions are necessary
+as well as sufficient. Normalize a₀ = c₀ = 1 by a common scalar.
+Let D(S) be the dimension of the attainable phase vectors. An empty
+set gives zero, and a singleton gives one. In the latter case the
+endpoint equations are consistent for any chosen phase and one
+can fill the remaining pairs independently.
+
+For at least two modes let k > m be the two largest and remove k
+to obtain T. There are two cases.
+
+* If k > 2m then D(S) = D(T)+1. No pair of indices summing to k
+  lies entirely in [0,m]. Hence for any ζₖ extend a solution on
+  [0,m] by filling the missing member of each pair (aⱼ,cₖ₋ⱼ),
+  choosing one freely when both are missing. Each variable occurs
+  in exactly one such pair.
+* If k < 2m put s = k−m and t = m−s. Then
+  D(S) = D(T ∪ {t}). The new index t is positive and odd.
+  The k equations whose two indices are already present are
+  exactly those with j = s+i for 0 ≤ i ≤ t. Using the m equations,
+  they read
+
+      ζₖ aₛ₊ᵢ = cₘ₋ᵢ = ζₘ aᵢ,
+      cₜ₋ᵢ = ζₘ aₛ₊ᵢ = (ζₘ²/ζₖ) aᵢ.
+
+  These identities are reversible. Thus the overlap is equivalent
+  to the t equations with ζₜ = ζₘ²/ζₖ. If t was already present,
+  this fixes ζₖ. Otherwise the phase change is invertible by
+  ζₖ = ζₘ²/ζₜ. All remaining pairs extend freely as before.
+  This proves equality of dimensions even when other modes add
+  constraints.
+
+Equality k = 2m is impossible for odd k. For example (1,3,5)
+reduces to (1,3) with ζ₁ ζ₅ = ζ₃², whereas (1,3,7) allows all
+three phases. The reduction works directly on unit phases, without
+choosing logarithms.
+
+**Optimality.** Induct on the largest mode k. Each overlap step
+decreases k and preserves dimension. A free step adds one but
+k+1 ≥ 2(m+1). Thus D(S) ≤ floor(log₂(k+1)), including the
+singleton base case. Choosing the earlier modes 2^j−1 for
+j = 1,…,floor(log₂ b) attains the bound.
+
+The history checker independently computes phase dimensions by
+linearizing the diagonal equations in angles. The dimension of
+possible phase increments equals the number of modes minus the
+increase in rank on appending phase columns to the diagonal system.
+This measures the dimension of the image of the compact solution
+group under projection onto phases. Exact ranks agree with the
+reduction for all 255 nonempty subsets of the odd modes through
+15. At sizes 5–18, 33 and 65 the checker also uses independent
+Laurent variables for the constructed phases and exp(2it) to
+check the field identity, both conjugations, spin and energy.

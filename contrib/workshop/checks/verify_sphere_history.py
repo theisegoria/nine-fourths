@@ -125,17 +125,49 @@ def check(n):
           "diagonal examples", len(seen))
 
 
+def phase_rank(modes):
+    """Dimension of attainable phase increments under diagonal conjugation."""
+    if not modes:
+        return 0
+    b = max(modes)+1
+    unit = eye(2*b+len(modes))
+    rows = [unit[b, :]-unit[0, :]]  # fixed moving corner
+    for i, k in enumerate(modes):
+        rows.extend(unit[b+k-j, :]-unit[j, :]-unit[2*b+i, :] for j in range(k+1))
+    equations = Matrix.vstack(*rows)
+    return len(modes)+equations[:, :2*b].rank()-equations.rank()
+
+
+def reduced_rank(modes):
+    """Eliminate overlapping supports, counting independent fresh phases."""
+    remaining = set(modes)
+    count = 0
+    while len(remaining) > 1:
+        k = max(remaining)
+        remaining.remove(k)
+        m = max(remaining)
+        if k > 2*m:
+            count += 1
+        else:
+            remaining.add(2*m-k)
+    return count+len(remaining)
+
+
+def check_phase_counts():
+    best = 0
+    for width in range(2, 17, 2):
+        for flags in product((False, True), repeat=width//2-1):
+            modes = tuple(2*i+1 for i, used in enumerate(flags) if used)+(width-1,)
+            rank = phase_rank(modes)
+            assert rank == reduced_rank(modes), modes
+            best = max(best, rank)
+        assert best == width.bit_length()-1
+    print("All 255 nonempty odd mode sets through width 16 passed")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
-    # Rank of free phase increments for unrestricted diagonal conjugations.
-    for modes, expected in (((1, 3, 5), 2), ((1, 3, 7), 3), ((1, 3, 7, 15), 4)):
-        b = max(modes)+1
-        unit = eye(2*b+len(modes))
-        rows = [unit[b, :]-unit[0, :]]  # fixed moving corner
-        for i, k in enumerate(modes):
-            rows.extend(unit[b+k-j, :]-unit[j, :]-unit[2*b+i, :] for j in range(k+1))
-        equations = Matrix.vstack(*rows)
-        assert len(modes)+equations[:, :2*b].rank()-equations.rank() == expected
+    check_phase_counts()
     for size in (*range(3, 19), 33, 65):
         check(size)
