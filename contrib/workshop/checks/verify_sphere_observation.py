@@ -127,6 +127,15 @@ def check(n):
     keep = [i for i in range(n+1) if i != 3]
     assert gap[keep, keep].is_positive_definite
     print(f"N={n} sharp squared gain 16/3 on first kernel passed")
+    # Degree-weighted output metric is <Y,L^-1 Y>.
+    balanced = 2*x+6*I*b/n
+    assert gram([balanced])[0, 0] <= 4*n**3
+    images = [(field(balanced+t)-field(balanced)-field(t)).expand()
+              for t in restricted]
+    streams = [stream(y).expand() for y in images]
+    weighted = Matrix([[-(p*q).trace().expand() for q in streams] for p in images])
+    assert (4*weighted-gram(restricted)).is_positive_definite
+    print(f"N={n} balanced weighted gain above 1/2 passed")
     active = first.col_join(second)
     data = Matrix.vstack(*(flat(field(w+t)-field(w)-field(t)) for t in (h, k)))
     assert (active*flat(w)-data).expand() == zeros(2*(n*n-1), 1)

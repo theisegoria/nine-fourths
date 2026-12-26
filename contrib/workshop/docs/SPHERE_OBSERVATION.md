@@ -199,6 +199,74 @@ All other directions have strictly greater squared gain than g
 except the degree-two diagonal. This proves sharpness for the
 restricted solve. The combined noise bound need not be sharp.
 
+### Balancing the probe under a norm budget
+
+Keep h and replace k by k₀ = 2X + 6iB/N. Use the same first
+solve, then minimize the second residual in the norm
+
+    ‖Y‖₋ = ‖L^(−1/2)Y‖.
+
+Project noisy data onto the traceless skew-Hermitian space first.
+With offsets αh and βk₀ and the preceding error assumptions, the
+physical Frobenius state error is bounded by
+
+    51 ε/|α| + 4 ε/|β|.
+
+Thus the amplification is bounded uniformly in N for fixed steps.
+The probe norms themselves grow, as quantified below.
+
+**Lower gain on the first kernel.** In the preceding proof divide
+the spin and last terms by N and weight each output degree by
+1/√λ. The middle term now has squared gain 2(1−2/λ)², at least
+8/9 on degree two and 25/18 on higher degrees. All orthogonality
+statements persist since the projections respect degree. For the
+coupled pair replace a,b by a₀ = a/(6N²), b₀ = b/(6N²) because
+the spin output has degree two. We have a₀ ≥ 8/27 and b₀ < a₀/2
+when the pair exists. For target squared gain 1/4 the determinant
+
+    (a₀−1/4)(25/18−1/4) − b₀/4
+
+is positive by these bounds. The uncoupled spin directions also
+clear 1/4. Hence the second inverse has norm at most two from
+weighted output to physical input.
+
+**Upper gain for propagation of first-stage errors.** For any
+test matrix Y with ‖L^(1/2)Y‖ = 1, the three squared commutator
+norms with the Cartesian spin generators sum to one by definition
+of L. Thus ‖[X,Y]‖ ≤ 2 and ‖[B,Y]‖ ≤ 2√2 r by expanding
+B = 2(ZS₁+S₁Z) and using operator norms r/2 for Z and S₁.
+Duality and cyclicity of trace therefore give
+
+    ‖J(k₀)W‖₋ ≤ (2 + 4√2 r/N) ‖W‖ ≤ 8 ‖W‖,
+
+since the input multipliers 1−2L⁻¹ and 1−6L⁻¹ have norms at
+most one and two respectively. The first error is ≤ 3ε/|α|.
+The second is ≤ 2(2ε/|β| + 8·3ε/|α|), proving the estimate.
+
+**Cost of fixed physical perturbations.** Both offsets before
+scaling have norm at most 2N^(3/2). Indeed ‖B‖² equals
+‖[B,Z]‖² by its weights ±1, so the Gram formulas above and
+orthogonality give
+
+    ‖k₀‖² = 16 N(N²−1)/12 + 36 N(N²−1)(N²−4)/(15N²).
+
+Taking both steps equal to M/(2N^(3/2)) for M > 0 therefore
+gives error ≤ 110 N^(3/2) ε/M with each offset norm ≤ M.
+
+This order in N is necessary for any probes confined to degrees
+one and two under the same per-offset budget and adversarial
+absolute error. Take the unit spin v = iZ/‖Z‖. For any allowed
+offset t with degree-two part t₂,
+
+    ‖J(t)v‖ = ‖[v,t₂]‖/3 ≤ 2M/(3‖Z‖)
+
+by the magnetic weights. The states ±δv with δ = 3‖Z‖ε/(2M)
+both admit the same noisy answer Q(t) to every query since
+Q(v) = 0. Even adaptive repetition cannot distinguish them in
+this error model. Worst-case error is at least δ, with
+‖Z‖² = N(N²−1)/12. This lower bound assumes unrestricted states
+and does not address higher-degree probes or random noise.
+
 Run `python3 -B checks/verify_sphere_observation.py`. In rational
 ladder coordinates the checker restricts the second response to
 the first kernel and verifies full combined rank at N = 3,…,9.
@@ -206,7 +274,9 @@ It checks the right sides by direct field differences and solves
 explicitly at sizes three and four. The checker also verifies
 both Gram formulas and the exact one-dimensional nullspace of
 three times the response Gram matrix minus sixteen times the
-input Gram matrix on the first kernel at sizes 3–9. These are exact finite checks
+input Gram matrix on the first kernel at sizes 3–9. At these
+sizes it checks the balanced norm budget and the weighted Gram
+inequality directly using inverse Laplacian solves. These are exact finite checks
 of the written proof.
 
 ## Linear reconstruction
