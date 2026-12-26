@@ -586,15 +586,15 @@ vectors. In a vector d write x(d), y(d) for its two blocks.
     dₙ = −G bₙ       (n ≥ 2).
 
 Stop at the first n with N bₙ nonzero. Record m = n−1 and
-c = ‖N bₙ‖. This always stops by **n = 20** under the stated
+c = ‖N bₙ‖. This always stops by **n = 4** under the stated
 hypotheses. Select the largest m across the eligible characters and
 then the smallest c at that order. The sharp equivalent is
 
     E_T(R) ∼ c (8/R²)ᵐ.
 
 This is a bound on the number of coefficient steps per character.
-It neither asserts that all orders occur nor replaces the initial
-test of nonattainment. With algebraic data these steps use exact field
+All three orders occur, as witnessed by the examples here. The rule
+still requires the initial test of nonattainment. With algebraic data these steps use exact field
 operations and comparisons of squared norms.
 
 **Analytic branch.** In the mean-one chart solve the six equations
@@ -610,25 +610,57 @@ otherwise every small positive t gives an exact preimage after undoing
 the character and scaling by 1/√t. This also excludes identical
 vanishing on the complexified branch in the real problem.
 
-**Finite bound.** Work over C, including for the complexification of
-the real calculation. On P³ × P³ the condition Π F ∈ span(Z) is five
-independent linear conditions on the projected output, each pulling
-back to a form of bidegree (1,1). At (e,e) their differentials have
-rank five. In the mean-one chart their common zero set is exactly
-the smooth curve above with local coordinate t, since Z ≠ 0.
-Choose one linear functional of N F detecting the first nonzero
-coefficient on this curve. Its vanishing is a sixth (1,1) equation.
-The point is isolated in this intersection, of local multiplicity n:
-in the curve coordinate the last equation is tⁿ times a unit.
+**Sharp cutoff.** We show that if N b₂, N b₃ and N b₄ all vanish
+then the target is attained. Parametrize h = d₁ in L by
 
-For clarity, the local bound does not require the entire intersection
-to be finite. Perturb all six hyperplanes in the Segre embedding to
-general ones. Locally the first five equations still solve for five
-coordinates analytically in terms of t and the perturbation parameters.
-On a small circle about zero the sixth restricted equation stays close
-to the original nonvanishing boundary values. Rouché's theorem gives
-n roots inside counted with multiplicity. The general global intersection
-has length 20 by the Segre degree calculation above, so n ≤ 20.
+    (a+ib, a−ib, −a+ic, −a−ic, d+ie, d−ie, −d+ig, −d−ig).
+
+These six local parameters are real on the real form and independent
+over C on the complexification. The following six linear subspaces
+of L have a useful property:
+
+    A: a = b = c = 0             B: d = e = g = 0
+    C: d = c = 0, g = e          D: d = b = 0, g = −e
+    E: a = g = 0, b = c          F₀: a = e = 0, b = −c.
+
+For each subspace V and every h in V, F(h) belongs to L and
+−G F(h) belongs to V. The script verifies these polynomial identities
+by substitution and projection against a basis of the annihilator
+of V. Thus if d₁ belongs to V, the equation
+
+    d(t) + G F(d(t)) = t d₁
+
+can be solved inside V by the implicit function theorem at zero
+(the derivative is the identity). The normal residual vanishes
+identically there. Hence Z, and so T, is attained. This construction
+works over the reals as well, since the parameters and equations
+respect the real form.
+
+To see that these subspaces exhaust the simultaneous zeros, use
+σ for the two block sums. Put P = b(e−g) − c(e+g). Direct expansion
+gives σ(b₂) = (−8ad−2P, 8ad−2P), forcing ad = P = 0.
+
+* If a ≠ 0 then d = 0. Write U = b(e−g) + c(e+g), V = e²−g².
+  Then 3σ(b₃) = 4a(U−V, −2U−V), forcing U = V = 0. Either
+  e = g = 0 (B), or g = e ≠ 0 and c = 0 (C), or g = −e ≠ 0
+  and b = 0 (D).
+* If d ≠ 0 then a = 0. Write W = b²−c², Z₀ = b(e+g) − c(e−g).
+  Now 3σ(b₃) = 4d(W−2Z₀, W+Z₀), forcing W = Z₀ = 0.
+  Thus b = c = 0 (A), or b = c ≠ 0 and g = 0 (E), or b = −c ≠ 0
+  and e = 0 (F₀).
+* Suppose a = d = 0. If b = c = 0 we are in A. Otherwise P = 0
+  gives (e,g) = r(b+c,b−c) for some scalar r, including when
+  b+c = 0. The recurrence gives
+
+      3σ(b₄) = −4bcr(b−c)(b+c) ((r−1)(2r−1), (r+1)(2r+1)).
+
+  The two factors in the ordered pair have no common root. Thus
+  r = 0 (B), c = 0 (C), b = 0 (D), b = c (E) or b = −c (F₀).
+
+This proves the cutoff without the earlier coarser intersection
+bound of 20. Vanishing through order four suffices for attainment
+in this chart. An attained point might also have preimages elsewhere,
+so a nonzero coefficient alone does not certify nonattainment.
 
 **Sharpness.** For the upper bound take the selected branch d(t)
 and the same feasible positive t as before. Its full residual after
@@ -655,5 +687,5 @@ and σ(b₄) = (0,−48), hence c = 24. For both problems
 
 The default script checks these eliminations, the character tests,
 and the leading coefficients both by convolution and by direct
-substitution of truncated paths. The general stopping bound and
-minimization argument are written proofs.
+substitution of truncated paths. The script also verifies the cutoff identities symbolically.
+The case split and minimization argument are written proofs.

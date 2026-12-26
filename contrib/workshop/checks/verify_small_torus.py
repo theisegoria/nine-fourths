@@ -241,6 +241,49 @@ def fibre_status(target):
     return possible, False
 
 
+def cutoff_checks(at, sums, inv):
+    """Polynomial identities for the three possible error orders."""
+    a, b, c, d, e, g, r = s.symbols("ha hb hc hd he hg ratio")
+    i = s.I
+    h = s.Matrix([a+i*b, a-i*b, -a+i*c, -a-i*c,
+                  d+i*e, d-i*e, -d+i*g, -d-i*g])
+    k = clean(-inv*at(h))
+
+    def cross(x, y):
+        return clean(at(x+y)-at(x)-at(y))
+
+    def verify(vector, expected):
+        assert all(s.expand(x-y) == 0 for x, y in zip(sums(vector), expected))
+
+    p = b*(e-g)-c*(e+g)
+    verify(at(h), (-8*a*d-2*p, 8*a*d-2*p))
+    cubic = cross(h, k)
+    u, v = b*(e-g)+c*(e+g), e**2-g**2
+    w, z = b**2-c**2, b*(e+g)-c*(e-g)
+    verify(3*cubic.subs(d, 0), (4*a*(u-v), -4*a*(2*u+v)))
+    verify(3*cubic.subs(a, 0), (4*d*(w-2*z), 4*d*(w+z)))
+
+    # Specialize before expanding the quartic to keep the check small.
+    sub = {a: 0, d: 0, e: r*(b+c), g: r*(b-c)}
+    ell = clean(-inv*cubic.subs(sub))
+    quartic = at(k.subs(sub)) + cross(h.subs(sub), ell)
+    scale = -4*b*c*r*(b-c)*(b+c)
+    verify(3*quartic, (scale*(r-1)*(2*r-1), scale*(r+1)*(2*r+1)))
+
+    for constraints in [
+        {a: 0, b: 0, c: 0}, {d: 0, e: 0, g: 0},
+        {d: 0, c: 0, g: e}, {d: 0, b: 0, g: -e},
+        {a: 0, b: c, g: 0}, {a: 0, b: -c, e: 0},
+    ]:
+        point = h.subs(constraints)
+        assert sums(at(point)) == (0, 0)
+        basis = point.jacobian([a, b, c, d, e, g]).columnspace()
+        assert len(basis) == 3
+        for row in s.Matrix.hstack(*basis).T.nullspace():
+            assert s.expand(row.dot(k.subs(constraints))) == 0
+    print("Quadratic, cubic, quartic and six invariant subspaces passed")
+
+
 def approximation_checks(f, variables, q):
     """Check all candidate base directions and the projected Taylor terms."""
     one = s.ones(8, 1)
@@ -260,6 +303,7 @@ def approximation_checks(f, variables, q):
     def paired(point):
         return all(s.expand(point[k].conjugate()-point[k ^ 1]) == 0 for k in range(8))
 
+    cutoff_checks(at, sums, inv)
     smooth = [1+s.I, 1-s.I, -1, -1, 1, 1, -1+2*s.I, -1-2*s.I]
     third = [-s.I, s.I, 3*s.I, -3*s.I, 4*s.I, -4*s.I, -8*s.I, 8*s.I]
     for k in range(4):
