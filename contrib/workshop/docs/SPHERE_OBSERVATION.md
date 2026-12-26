@@ -23,6 +23,77 @@ At N = 2 the field vanishes. At every N ≥ 3 there are also
 [nonsteady exceptions](#indistinguishable-nonsteady-histories)
 with identical velocity for all time.
 
+Under [controlled initial changes](#controlled-initial-changes)
+two fixed perturbations and the baseline suffice for every state
+at N ≥ 3, including the passive exceptions.
+
+## Controlled initial changes
+
+Suppose Q can be evaluated at W and at two fixed translates of
+the same unknown W. For every N ≥ 3 these three observations
+determine W globally. Two fixed translates are minimal with the
+baseline. This is an active experiment, separate from observing
+derivatives along one trajectory.
+
+In the physical spin basis write E = S₊, F = S₋, Z = S₃ and set
+
+    X = E − F,     B = Z(E+F) + (E+F)Z.
+    h = 2iZ,       k = 2X + 6iB.
+
+Both vorticity increments are traceless skew-Hermitian. The spin
+generators have L eigenvalue two and B has eigenvalue six by the
+spin relations. For each t in {h,k} form
+
+    Q(W+t) − Q(W) − Q(t) = J(t)W.
+
+In particular subtract the known self-interaction of the mixed
+probe. Solve these two stacked linear equations and verify the
+original observations. Both steps may be independently rescaled
+by known nonzero factors, scaling the self-interaction quadratically.
+
+**Injectivity.** Test a common kernel element W = LP over the
+complex numbers. Use the usual spin decomposition of traceless
+matrices, one copy of each degree 1,…,N−1 with eigenvalue ℓ(ℓ+1)
+and one weight-zero line per degree. The first equation gives
+
+    [Z,(L−2)P] = 0.
+
+Thus P = S+D with S in the spin span and D diagonal of degrees
+at least two. The second equation becomes
+
+    [X,(L−2)D] + i[B,(L−6)D] − 4i[B,S] = 0.
+
+Transpose in the physical basis separates the first term
+(symmetric) from the middle term (antisymmetric). The last term
+lies in degree two because the spin action preserves each degree.
+Transpose preserves each degree as it commutes with L. Hence
+[X,(L−2)D] lies in degree two. Since X acts within each degree
+and a diagonal matrix commuting with X is scalar (every adjacent
+entry of X is nonzero), D has only degree two. Thus (L−6)D = 0
+and D is proportional to Z² minus its scalar part.
+
+Now [X,Z²] = −B. The trace pairing of B with [B,S] is zero,
+whereas Tr(B²) > 0 since B is nonzero Hermitian for N ≥ 3.
+So D vanishes. Finally no nonzero spin element commutes with B.
+Indeed [E,B] and [F,B] have nonzero opposite weight-two components
+proportional to E² and F² respectively, and [Z,B] has nonzero
+weight-one components. Thus S vanishes as well.
+
+**Lower bound.** For any one fixed translate t the real linear
+map J(t) has image orthogonal to spin by angular momentum
+conservation and polarization. Take a nonzero real kernel element
+v. The states ±v have identical Q values and their translates
+t±v do too. More generally any two fixed offsets reduce to this
+case by translating the unknown. At N = 2 the field vanishes
+identically, so no number of such evaluations suffices.
+
+Run `python3 -B checks/verify_sphere_observation.py`. In rational
+ladder coordinates the checker restricts the second response to
+the first kernel and verifies full combined rank at N = 3,…,9.
+It checks the right sides by direct field differences and solves
+explicitly at sizes three and four. These are exact finite checks
+of the written proof.
+
 ## Linear reconstruction
 
 Write Q(W) = [L⁻¹W,W], J(Y)H = [L⁻¹Y,H]+[L⁻¹H,Y] and Wₖ = W⁽ᵏ⁾.

@@ -83,6 +83,30 @@ def check(n):
 
     w = Matrix(n, n, lambda j, k: ((17*j+31*k+7*j*k+11)**3 % 101)-50)
     w[-1, -1] -= w.trace()
+    # Complex coordinates after similarity. In the physical basis the
+    # stream probes are i*z and up-down+i*b, both skew-Hermitian.
+    from sympy import I
+    x = up-down
+    b = z*(up+down)+(up+down)*z
+    assert lap(b) == 6*b and lap(x) == 2*x
+    assert bracket(x, z*z) == -b and (b*b).trace() > 0
+    spin_action = Matrix.hstack(*(flat(bracket(b, s)) for s in (z, up, down)))
+    assert rank(spin_action) == 3
+    h, k = 2*I*z, 2*x+6*I*b
+    first, second = jac(h), jac(k)
+    assert rank(first) == n*n-n-2
+    unresolved = Matrix.hstack(*first.nullspace())
+    assert rank(second*unresolved) == n+1
+    active = first.col_join(second)
+    data = Matrix.vstack(*(flat(field(w+t)-field(w)-field(t)) for t in (h, k)))
+    assert (active*flat(w)-data).expand() == zeros(2*(n*n-1), 1)
+    if n <= 4:
+        assert active.gauss_jordan_solve(data.expand())[0] == flat(w)
+    # A single fixed translate cannot distinguish opposite kernel states.
+    v = z
+    assert v != zeros(n) and (field(v+h)-field(-v+h)).expand() == zeros(n)
+    print(f"N={n} active rank {n*n-1} and single-probe collision passed")
+
     stacked, rhs = observations(w)
     y = field(w)
     if n == 3:
