@@ -248,6 +248,50 @@ in each spin band, normalizes the line by a coordinate, rechecks
 all rows and computes the rank at D independently of acceleration.
 These finite checks are separate from the uniform proof.
 
+### Constructive inverse using only Y and A
+
+Run `python3 -B checks/recover_sphere.py` with SymPy. The function
+`recover(y, acc)` takes two exact matrices in the rational ladder
+basis described below. Use Gaussian rational entries and exact
+arithmetic. The return value solves the complexified problem.
+For physical data the unique solution is the original physical state.
+For arbitrary complex input check the real form separately.
+
+The size-four system or the two conservation rows together with
+J(Y) give a particular solution X and a kernel generator D. Set
+
+    B = J(X)D,    C = Q(D),    F = Y − Q(X).
+
+If C vanishes solve B t = F. Otherwise solve the two-column
+linear system B t + C u = F, then require u = t². Return X + tD
+only after checking both forward equations. In particular no
+quadratic root choice is needed. On a fixed pivot chart this gives
+a rational inverse with nonvanishing denominators, hence a locally
+analytic inverse on the image. It gives no uniform conditioning bound.
+
+To justify the rank tests, changing X along the line only adds a
+multiple of C to B. At size four the slope is generically nonzero
+and C vanishes. For sizes five through eight the rank-nine test
+below gives independence of B and C for every nonzero kernel
+direction (the linear and symmetric-square coordinate vectors
+occupy disjoint blocks), and the linear conservation certificates
+give the line. For larger sizes the dimension argument above already
+excludes B in the span of C generically, including B = 0 when C = 0.
+Thus the solver applies on a dense open set for each N ≥ 4.
+A rank failure is inconclusive. Inconsistency of a necessary system
+or a failed square check with unique lifted coordinates excludes
+a solution on the line.
+
+The tests construct skew-adjoint streams for the diagonal metric
+G with G₀ = 1 and Gⱼ = j(N−j)Gⱼ₋₁. They compute W = LP and
+Y = [P,W] directly. To generate acceleration independently of the
+solver's matrix inverse, start with residual Y and accumulate its
+successive values divided by ℓ(ℓ+1), subtracting L of each term
+from the residual. Each step kills that eigenspace and preserves
+earlier zeros, so the sum is RY. The checks recover W and −W from
+(Y,A) and (Y,−A) respectively at sizes 4–6. They also require
+rejection of the singular zero pair and of (Y,2A) at these witnesses.
+
 ### Independent quadratic check at sizes five through nine
 
 At each witness J(Y) has nullity three, the minimum permitted by
