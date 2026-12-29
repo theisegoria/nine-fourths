@@ -543,8 +543,10 @@ sufficiently large N on these events. Subtract the self-interaction
 of each **combined** offset, including its cross term. As the
 stacked noise after differencing and dividing by M is bounded by
 2√3 ε/M, least squares gives error ≤ 2000√3 N^(7/6) ε/M.
-This proves a four-evaluation upper bound. It leaves open whether
-three evaluations attain the same rate.
+Together with the [two-offset obstruction](SPHERE_TWO_PROBES.md),
+this makes four evaluations minimal for a uniform guarantee of
+this order in the deterministic baseline model. The adaptive lower
+bound uses small noise. The optimal three-evaluation order is open.
 
 The `--unitary` test also verifies the projection identity by SVD,
 checks the projected low commutator at the smaller illustrative
@@ -755,8 +757,8 @@ is at most 2‖L^(1/2)H‖ by the Casimir formula. Dividing by
 
 Apply this to H = L⁻¹bⱼ. For [L⁻¹v,bⱼ] keep the earlier
 operator-norm bound. Adding the unchanged spin term and using
-the same antipodal states proves the result. This still leaves
-open designs with enough strength at intermediate degrees.
+the same antipodal states proves the result. This estimate alone does
+not exclude designs with enough strength at intermediate degrees.
 
 The checker verifies the squared product estimate by integer
 arithmetic through N = 128 and both telescoping identities
