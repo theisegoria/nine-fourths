@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import permutations, product
-from math import factorial, gcd, prod
+from math import factorial, gcd, lcm, prod
 
 
 def law(h, N):
@@ -104,6 +104,91 @@ def check_periods(limit):
     print(f"Rational periods passed for {limit**2} ordered period/grid pairs")
 
 
+def two_active(a, b, N, M):
+    """Target x with ax = by mod 1, both source coordinates observed."""
+    if N % M == 0:
+        return True
+    if N % b or (a*N) % (b*M):
+        return False
+    d = M // gcd(N, M)
+    assert d >= 2 and a % d == 0
+
+    def span(j):
+        return (a//d * j + b - 1) // b
+
+    return all(span(j) + span(d-j) <= N//b for j in range(1, d))
+
+
+def readable(h, source, x, N, M):
+    """Whether digit x at M is determined by the source at N, r >= 2."""
+    if M == 1 or (x in source and N % M == 0):
+        return True
+    others = [i for i, c in enumerate(h) if c and i != x]
+    if not h[x] or len(others) != 1 or others[0] not in source:
+        return False
+    a, b = abs(h[x]), abs(h[others[0]])
+    if x in source:
+        return two_active(a, b, N, M)
+    return a == 1 and N % (b*M) == 0
+
+
+def check_sheets(limit):
+    for a, b, N, M in product(range(1, limit+1), repeat=4):
+        L = lcm(N, M)
+        # Sweep branches y = (a x + j)/b mod 1. On subintervals of
+        # length 1/(aL) no source or target digit can change.
+        seen = {}
+        for i in range(a*L):
+            x = i*N // (a*L)
+            target = i*M // (a*L)
+            for j in range(b):
+                y = ((i+j*L)*N // (b*L)) % N
+                seen.setdefault((x, y), set()).add(target)
+        assert all(len(v) == 1 for v in seen.values()) == two_active(a, b, N, M)
+    assert not two_active(2, 3, 3, 2)
+    for x, y, digit in [(Fraction(3, 8), Fraction(1, 4), 0),
+                        (Fraction(5, 8), Fraction(1, 12), 1)]:
+        assert (2*x - 3*y) % 1 == 0
+        assert (int(3*x), int(3*y), int(2*x)) == (1, 0, digit)
+    assert all(two_active(N, 1, N, N*N) for N in range(2, 65))
+    print(f"Two-mode branch sweeps passed for {limit**4} coefficient/grid tuples")
+
+
+def check_mixed():
+    checks = 0
+    for h in product(range(-1, 3), repeat=3):
+        if sum(a != 0 for a in h) < 2:
+            continue
+        for N, M in product(range(1, 5), repeat=2):
+            L = lcm(N, M)
+            F = law(h, L)
+            B = sum(-a for a in h if a < 0)
+            exact = pivot_counts(h, L)
+            fine = {}
+            for y in product(range(L), repeat=3):
+                q = (B-sum(a*j for a, j in zip(h, y, strict=True))) % L
+                if F[q]:
+                    fine[y] = F[q] / L**2
+            assert exact.keys() == fine.keys()
+            for pick in product((False, True), repeat=3):
+                source = tuple(i for i in range(3) if pick[i])
+                for x in range(3):
+                    # Marginalize over any coordinates that neither record sees.
+                    joint = defaultdict(Counter)
+                    formula = defaultdict(Counter)
+                    for y, hits in exact.items():
+                        u = tuple(y[i]*N//L for i in source)
+                        v = y[x]*M//L
+                        joint[u][v] += hits
+                        formula[u][v] += fine[y]
+                    mass = sum(max(row.values()) for row in joint.values())
+                    best = sum(max(row.values()) for row in formula.values())
+                    assert Fraction(mass, exact.total()) == best
+                    assert (best == 1) == readable(h, source, x, N, M)
+                    checks += 1
+    print(f"Mixed-grid prediction and translation passed for {checks} source/target cases")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so assertions execute")
@@ -117,3 +202,5 @@ if __name__ == "__main__":
                 check_relation(h, N)
                 done += 1
     print(f"Slice masses, support, uniformity and all source subsets passed for {done} relation/grid pairs")
+    check_sheets(10)
+    check_mixed()
