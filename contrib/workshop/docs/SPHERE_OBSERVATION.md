@@ -546,15 +546,17 @@ stacked noise after differencing and dividing by M is bounded by
 2√3 ε/M, least squares gives error ≤ 2000√3 N^(7/6) ε/M.
 Together with the [two-offset obstruction](SPHERE_TWO_PROBES.md),
 this makes four evaluations minimal for a uniform guarantee of
-this order in the deterministic baseline model. The adaptive lower
-bound uses small noise.
+this order in the deterministic baseline model. For arbitrary
+offset rules the obstruction already follows at small noise.
 
 For the baseline and only two offsets, the [polar pair](SPHERE_POLAR_PAIR.md)
 and the [universal obstruction](SPHERE_TWO_PROBES.md#lower-bound)
 give optimal worst-case error Θ(N^(55/46) ε/M) with fixed probes
-for all ε > 0. For deterministic adaptive probes the same order
-holds when 0 < ε ≤ M² / N^(55/46). The adaptive large-noise
-order remains open.
+for all ε > 0. The [adaptive extension](SPHERE_ADAPTIVE.md)
+gives the same order at every ε > 0 for continuous deterministic
+offset rules, and for 0 < ε ≤ M² N^(−37/46) for arbitrary
+deterministic rules. The order for discontinuous rules at
+larger noise remains unresolved here.
 
 The `--unitary` test also verifies the projection identity by SVD,
 checks the projected low commutator at the smaller illustrative

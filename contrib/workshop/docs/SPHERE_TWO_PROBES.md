@@ -22,10 +22,13 @@ For all sufficiently large N put
 
 With fixed offsets of Frobenius norm at most M > 0, the worst-case
 state error is at least c D_N ε/M for every ε > 0, even for a
-nonlinear decoder. For deterministic adaptive offsets subject to
-the same budget the bound holds for
+nonlinear decoder. The argument here also covers deterministic
+adaptive offsets under the same budget when 0 < ε ≤ M² / D_N.
+The [adaptive extension](SPHERE_ADAPTIVE.md) improves this to
 
-    0 < ε ≤ M² / D_N.
+    0 < ε ≤ M² N^(−37/46),
+
+and covers every ε > 0 for continuous deterministic offset rules.
 
 Each additive velocity error may be adversarial with Frobenius
 norm at most ε. States are unrestricted. In particular a uniform
@@ -38,12 +41,13 @@ The [polar pair](SPHERE_POLAR_PAIR.md) improves the [equatorial
 pair](SPHERE_WEIGHTED_PAIR.md) from O(N^(17/14) ε/M) to
 O(N^(55/46) ε/M). Together these estimates give the optimal
 worst-case order Θ(N^(55/46) ε/M) for fixed probes at every
-positive noise level. The same order holds for deterministic
-adaptive strategies when 0 < ε ≤ M² / N^(55/46). The optimal
-adaptive order at larger noise remains unresolved. Exact recovery
-at zero noise is consistent with these estimates.
+positive noise level. The same order holds in both adaptive
+regimes above. The optimal order for arbitrary discontinuous
+offset rules at larger noise remains unresolved here. Exact
+recovery at zero noise is consistent with these estimates.
 
-It suffices to prove that for **every** pair t₁,t₂ in the budget
+For the bounds proved on this page it suffices to show that for
+**every** pair t₁,t₂ in the budget
 there is a physical unit state v with
 
     maxᵢ ‖J(tᵢ)v‖ ≤ C M / D_N,     ‖L⁻¹v‖op ≤ C / D_N.          (1)
@@ -55,7 +59,7 @@ For adaptive offsets use t₁,t₂
 on the path of the exact zero-state answers and give those very
 answers Q(t) on both inputs. In the latter case the noise required
 is at most C c ε + 2C c² D_N ε²/M², at most ε for small enough
-absolute c in the stated regime. Thus one error is at least δ.
+absolute c when ε ≤ M² / D_N. Thus one error is at least δ.
 No continuity of the offset choices is needed.
 
 ## Spin quantization and a uniform commutator estimate

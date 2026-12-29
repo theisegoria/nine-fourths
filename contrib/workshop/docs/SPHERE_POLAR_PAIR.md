@@ -28,10 +28,13 @@ offsets admit worst-case state error
 The [universal lower bound](SPHERE_TWO_PROBES.md#lower-bound)
 matches this rate. Thus the optimal worst-case order for the
 baseline and two fixed offsets is Θ(N^(55/46) ε/M) for every
-ε > 0. For deterministic adaptive offsets the same conclusion
-holds when 0 < ε ≤ M² / N^(55/46). The lower bound leaves
-larger adaptive noise levels open. This improves the [equatorial
-design](SPHERE_WEIGHTED_PAIR.md), which has power 17/14.
+ε > 0. The [adaptive bounds](SPHERE_ADAPTIVE.md) give the
+same order for continuous deterministic offset rules at every
+ε > 0, and for arbitrary deterministic rules when
+0 < ε ≤ M² N^(−37/46). The order for discontinuous rules
+at larger noise remains unresolved here. The fixed design
+improves the [equatorial design](SPHERE_WEIGHTED_PAIR.md),
+which has power 17/14.
 
 The design moves the maximum of the raising weights towards
 one pole and concentrates part of the random variance there.

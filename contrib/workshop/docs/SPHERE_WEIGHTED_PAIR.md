@@ -13,8 +13,10 @@ for deleting the third mixed probe. The order 17/14 is sharp
 for the equatorial design below. The [polar pair](SPHERE_POLAR_PAIR.md)
 improves this to O(N^(55/46) ε/M), matching the
 [universal lower bound](SPHERE_TWO_PROBES.md#lower-bound).
-That lower bound holds for all ε > 0 with fixed probes and
-for 0 < ε ≤ M² / N^(55/46) with deterministic adaptation.
+That lower bound holds for all ε > 0 with fixed probes.
+The [adaptive extension](SPHERE_ADAPTIVE.md) covers continuous
+deterministic offset rules at every ε > 0, and arbitrary
+deterministic rules when 0 < ε ≤ M² N^(−37/46).
 
 The design strengthens the two transverse spin commutators near
 the equator, where their response is weakest. A matching weight
