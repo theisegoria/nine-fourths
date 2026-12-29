@@ -9,9 +9,12 @@ known Q(t) from Q(W+t) to observe J(t)W with error at most 2ε.
 For all sufficiently large N the baseline and two **fixed** changes
 admit worst-case state error O(N^(17/14) ε/M). This improves the
 [N^(13/10) order](SPHERE_OBSERVATION.md#what-happens-if-we-drop-the-third-mixed-probe)
-for deleting the third mixed probe. The order 17/14
-is sharp for the design below. This leaves a gap to the universal
-three-evaluation lower bound.
+for deleting the third mixed probe. The order 17/14 is sharp
+for the equatorial design below. The [polar pair](SPHERE_POLAR_PAIR.md)
+improves this to O(N^(55/46) ε/M), matching the
+[universal lower bound](SPHERE_TWO_PROBES.md#lower-bound).
+That lower bound holds for all ε > 0 with fixed probes and
+for 0 < ε ≤ M² / N^(55/46) with deterministic adaptation.
 
 The design strengthens the two transverse spin commutators near
 the equator, where their response is weakest. A matching weight
@@ -354,5 +357,6 @@ order. These examples do not certify those constants.
 
 This is a written asymptotic argument for a specific randomized
 construction fixed before any state is observed. The matching
-obstruction is for that construction. It does not prove that
-17/14 is the best possible exponent for all two-offset designs.
+obstruction is specific to this construction. The polar pair
+achieves the smaller power by changing both the ladder profile
+and the Gaussian weights.

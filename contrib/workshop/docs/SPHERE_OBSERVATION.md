@@ -279,8 +279,9 @@ Here N ≥ 8, states are unrestricted and errors may be adversarial.
 The elementary upper bound uses N²+3 evaluations including the
 baseline. The constructions below reduce this to eight, five
 and finally four for all sufficiently large N.
-The lower bound allows even adaptive repetition. This does not
-determine the optimum with only three evaluations.
+The lower bound allows even adaptive repetition. For three
+evaluations the [polar pair](SPHERE_POLAR_PAIR.md) attains the
+optimal fixed-probe rate below.
 
 **Upper bound.** Use unit probes along the three spin axes, and
 separately an orthonormal basis of all N²−1 traceless skew-Hermitian
@@ -546,7 +547,14 @@ stacked noise after differencing and dividing by M is bounded by
 Together with the [two-offset obstruction](SPHERE_TWO_PROBES.md),
 this makes four evaluations minimal for a uniform guarantee of
 this order in the deterministic baseline model. The adaptive lower
-bound uses small noise. The optimal three-evaluation order is open.
+bound uses small noise.
+
+For the baseline and only two offsets, the [polar pair](SPHERE_POLAR_PAIR.md)
+and the [universal obstruction](SPHERE_TWO_PROBES.md#lower-bound)
+give optimal worst-case error Θ(N^(55/46) ε/M) with fixed probes
+for all ε > 0. For deterministic adaptive probes the same order
+holds when 0 < ε ≤ M² / N^(55/46). The adaptive large-noise
+order remains open.
 
 The `--unitary` test also verifies the projection identity by SVD,
 checks the projected low commutator at the smaller illustrative

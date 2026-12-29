@@ -18,7 +18,7 @@ For the baseline and two offsets, **no degree or symmetry assumption**
 is needed to rule out the unrestricted-query noise exponent 7/6.
 For all sufficiently large N put
 
-    D_N = N^(55/46) / √(log N).
+    D_N = N^(55/46).
 
 With fixed offsets of Frobenius norm at most M > 0, the worst-case
 state error is at least c D_N ε/M for every ε > 0, even for a
@@ -34,10 +34,14 @@ since 55/46 − 7/6 = 2/69. The constants are independent of
 N, M, ε and the offsets. A randomized design fixed in advance
 also obeys this bound for each realized pair. This is not an
 expected-risk bound against a state chosen before the draw.
-A [weighted pair](SPHERE_WEIGHTED_PAIR.md) gives an upper bound
-of order N^(17/14) ε/M. The optimal exponent and the adaptive
-large-noise regime remain open. It does not obstruct
-exact recovery at zero noise.
+The [polar pair](SPHERE_POLAR_PAIR.md) improves the [equatorial
+pair](SPHERE_WEIGHTED_PAIR.md) from O(N^(17/14) ε/M) to
+O(N^(55/46) ε/M). Together these estimates give the optimal
+worst-case order Θ(N^(55/46) ε/M) for fixed probes at every
+positive noise level. The same order holds for deterministic
+adaptive strategies when 0 < ε ≤ M² / N^(55/46). The optimal
+adaptive order at larger noise remains unresolved. Exact recovery
+at zero noise is consistent with these estimates.
 
 It suffices to prove that for **every** pair t₁,t₂ in the budget
 there is a physical unit state v with
@@ -151,18 +155,13 @@ Split Hᵢ=L⁻¹tᵢ at degree √N, writing
 where hᵢ is real, mean zero and has degrees ≤ √N. The lower
 bound on b_d applied to −Δhᵢ gives ‖Δhᵢ‖₂ ≤ C. In particular
 
-    ‖hᵢ‖_{H²} ≤ C,     ‖∇hᵢ‖∞ ≤ C √log N,     ‖∇²hᵢ‖∞ ≤ C √N.      (3)
+    ‖hᵢ‖_{H²} ≤ C.                                                (3)
 
 Indeed on a unit degree-d harmonic the L² gradient norm is √λ,
 λ=d(d+1), and the squared Hessian norm is λ²−λ by integrating
 by parts and commuting derivatives (unit sphere Ricci curvature
 one). These integrated identities are diagonal by degree.
-On an orthonormal basis of degree d the pointwise sums of the
-squared derivative norms are constant by rotation invariance,
-so equal (2d+1) times the respective integrals for a single
-unit harmonic. Cauchy–Schwarz with coefficient weights λ² gives
-the last two estimates using Σ_{d≤√N, d≥1}(2d+1)/λ = O(log N)
-and Σ_{d≤√N}(2d+1)=O(N).
+The mean-zero condition controls the function norm as well.
 
 For packets below, use a smooth real p with frequency parameter
 k=o(√N) and amplitude A satisfying
@@ -203,77 +202,149 @@ has direction ∇(ξₐ·y), differing from the parallel translate
 by O(w) in normal coordinates. Here k w² ≤ 1, and terms with
 at least one derivative on a coefficient or cutoff cost O(A/w).
 
-Two elementary controls on the gradient of h=hᵢ will be useful.
-For a ball B of radius w, the mean squared oscillation of the
-ambient vector g=∇h from its average g_B satisfies
+The packet centers will be selected using **smoothed** versions
+uᵢ of hᵢ, to avoid a pointwise Sobolev loss. Write t=N^(−1/23),
+so w=t⁷. Average hᵢ over rotations through angles ≤ w, with a
+smooth probability density bounded by C w⁻³ in Haar measure.
+Such a density follows by rescaling a fixed smooth bump in
+exponential coordinates. For any center a its rotated image has
+density at most C w⁻² on B=B(a,w). In local coordinates for
+rotations over points near a the remaining fiber is rotation
+about a, of length O(w), with uniformly bounded Jacobian by
+rotational invariance. Averaging rotations preserves the H²
+bound. Moreover, using ambient gradient vectors,
 
-    ∫_B |g−g_B|² dμ ≤ C w² ∫_B |∇g|² dμ.
+    ∫_B |∇hᵢ−∇uᵢ(a)|² dμ
+        ≤ C w² ∫_B (|∇²hᵢ|²+|∇hᵢ|²) dμ.                         (5)
 
-This is the disk Poincaré inequality in normal coordinates with
-uniformly comparable measures and metrics. For estimates at the
-center a, telescope means across concentric annuli of radii
-[r/2,r], r=w,w/2,… down to r ≤ N⁻⁸. First compare the
-outer annulus to the ball. The squared difference of consecutive
-means is bounded by C times the integral of |∇g|² on their union
-by the rescaled Poincaré inequality on [r/4,r]. These unions have
-bounded overlap, and at the final scale use (3) to compare with
-the center value. This gives
+Indeed subtract the mean of ∇hᵢ on B and apply the rescaled
+disk Poincaré inequality (uniform metric comparison in normal
+coordinates). The gradient at a of the smoothed symbol averages
+the same vectors rotated back, costing an additional O(w)
+times their norm. Use the density bound and Jensen's inequality.
+Also ‖∇uᵢ−∇hᵢ‖₂ ≤ Cw by integrating the rotation derivative
+along each rotation arc, whose speed is ≤w on a unit time
+interval. The derivative of the gradient vector is bounded
+in L² by Cw ‖hᵢ‖_{H²}, including the rotation of the vector
+itself. Both estimates need only the H² bound (3).
 
-    ∫_B |g−g(a)|² dμ ≤ C w² [ log N ∫_B |∇g|² dμ + N^(−10) ].    (5)
+### Controlling large gradients
 
-Uniform Poincaré constants here need only the fixed unit disk
-and fixed annulus. Parallel transport of a unit vector changes
-its ambient value by O(w), and the same holds for x over B.
-The resulting O(Akw √log N) error is absorbed by O(A√log N/w).
+Let H=maxᵢ osc(uᵢ), G²=Σᵢ|∇uᵢ|² and F={u₁,u₂}. We have H≤C
+by H² embedding. Equivalently use Cauchy–Schwarz with weights
+λ² and the convergent sum Σ_{d≥1}(2d+1)/λ², since the sum of squared
+values of an orthonormal harmonic basis in degree d is the
+constant 2d+1 by rotation invariance. On the sphere
 
-Set F={h₁,h₂}. Choose a maximal 4w-separated set of zeros of F.
-Such zeros exist since ∫ F dμ=0 by Stokes' theorem (in the usual
-orientation 4πF dμ = d(h₁ dh₂)).
+    ∫ G⁴ dμ ≤ C H²,       ∫ |∇(G³)| dμ ≤ C H.
 
-* **Many zeros.** If there are at least N^(6/23) centers, use
-  that many rounded up and k=N^(10/23). At each center pick ξₐ
-  on the line of the nonzero gradients, choosing any direction
-  if both vanish. The leading Poisson terms at a vanish. Estimate the
-  variation by (5) and sum over disjoint balls using (3).
-  The variation term costs at most C A k w √log N in L².
-  The cutoff term costs C A w √R √log N / w. Thus
+For the first integrate div(|∇uᵢ|² ∇uᵢ) against uᵢ minus its
+mean. This bounds ∫|∇uᵢ|⁴ by C H ‖∇²uᵢ‖₂ ‖∇uᵢ‖₄² by
+Cauchy–Schwarz. Apply (3) and sum over the two symbols. For
+the second apply Cauchy–Schwarz to C G² Σᵢ|∇²uᵢ|.
 
-      ‖{hᵢ,f}‖₂ ≤ C √log N (1/w + k/√R) ≤ C √log N N^(7/23).
+For a sufficiently large absolute B₀, choose regular values
+Lⱼ ∈ [2^j B₀,(3/2)2^j B₀] with level-set lengths
 
-  Here A ≤ N^(4/23).
+    length{G=Lⱼ} ≤ C H/(2^j B₀)³,       j≥0.
 
-* **Few zeros.** Otherwise the zeros are covered by closed balls
-  of radius 4w with total radii ≤4 N^(−1/23). Merge any two
-  intersecting balls into a ball of radius the sum, taking the
-  center along a minimizing geodesic. Iterate until the closed
-  balls are pairwise disjoint. Their total area is O(N^(−2/23)).
-  Their complement is connected (paths can detour around finitely
-  many disjoint disks) and F has constant sign there. Since
-  ∫F=0 and ‖F‖∞ ≤ C log N, this gives
+This follows from coarea for G³ and Sard's theorem (positive
+levels are smooth away from G=0). Only finitely many levels
+are nonempty. Each regular level is a finite union of closed
+smooth curves. Cover the curves at L=L₀ by closed geodesic
+disks of radii equal to their lengths. Merge any intersecting
+disks into one disk of radius the sum with center on the segment
+between centers, until disjoint. Their total radii are O(H/B₀³),
+so their area is small. The complement is connected and avoids
+the level. Since μ{G≥L} ≤ C H²/B₀⁴ is small, the complement
+must have G<L. Hence the high set {G≥L} is covered.
 
-      ∫ |F| dμ ≤ C N^(−2/23) log N.
+We also claim that the length of the scalar image uᵢ({G≥L})
+is at most C H/B₀². For each strip Lⱼ<G<Lⱼ₊₁ every connected
+component, including its closure, lies in a single small disk
+of the cover with bounded-distortion planar coordinates. Its
+intrinsic diameter allowing boundary paths is at most a constant times
+its boundary length. To see this in local coordinates with
+bounded distortion, the Euclidean diameter is bounded by the
+perimeter by projecting onto a line through any two points.
+Join interior points by a segment and replace excursions outside
+the component by arcs of its boundary curves. Each boundary
+curve is a simple closed curve. The component lies entirely on one side, and the curves are disjoint. Thus by
+Jordan separation the path must return across the same curve
+before reentering the component. At the first exit take an
+arc directly to the last return on that curve, so no curve is
+needed twice. One may perturb the segment slightly to arrange
+transverse crossings. Thus the path length is at most
+the diameter plus the perimeter. Consequently the oscillation
+on the component is at most C Lⱼ₊₁ times its perimeter. Sum over
+the strips. Each boundary loop occurs at most twice, and its
+own image length is at most the gradient bound on that loop
+times its length. The resulting geometric series gives the claim.
+Choose B₀ large enough that this scalar image length is ≤H/2.
+When H=0 the same conclusions hold with an empty high set.
+
+### The two cases
+
+Take a maximal 4w-separated family in {F=0, G≤L}.
+
+* **Many centers.** If there are at least t⁻⁶, use that many
+  rounded up and k=t⁻¹⁰. At each center choose ξₐ parallel
+  to both smoothed gradients, arbitrary when both vanish.
+  The leading Poisson term with those gradients vanishes at
+  the center. Using (5) and summing over disjoint disks, the
+  combined L² gradient error costs O(w), and the changes from
+  parallel transport and the position vector cost O(w) also
+  because G≤L at the centers. The cutoff error is O(1/w)
+  since the combined L² size of the center gradients on the
+  disks is O(w√R) and A=1/(w√R). Therefore
+
+      ‖{hᵢ,f}‖₂ ≤ C (1/w + A k w) ≤ C t⁻⁷.
+
+  Here A≤t⁻⁴.
+
+* **Few centers.** Otherwise H≤Ct. To see this, choose the uᵢ
+  with oscillation H. Each of its levels contains a zero of F.
+  Maximize the other function on that level and use Lagrange
+  multipliers, or a vanishing gradient if the point is critical.
+  Levels attained only at zeros with G>L account for scalar
+  length at most H/2 by the image bound. The rest are covered
+  by the values on the 4w disks of our family. Each such disk
+  has oscillation O(w). Indeed by (5), bounded center gradients
+  and the H² estimate, ‖∇hᵢ‖₂ on the concentric 6w disk is O(w).
+  Apply Poincaré there about its mean and compare that mean to
+  the mean on the w disk. The smoothing density bound gives
+  ‖∇uᵢ‖∞ ≤ C on the 4w disk. Thus H/2 ≤ C w t⁻⁶ = C t.
+
+  All zeros are now covered by disks of total radii O(t), using
+  also the high-set cover above. Merge to disjoint disks as before.
+  Their area is O(t²). The complement is connected and F has
+  constant sign on it. Since ∫F dμ=0 by Stokes' theorem
+  (4πF dμ=d(u₁ du₂)) and ‖F‖₂ ≤ C H, this gives
+
+      ∫ |F| dμ ≤ C t H ≤ C t².
 
   Use a maximal 4w-separated family on the whole sphere, so
-  R is comparable to w⁻² by area and A=O(1). Put k=N^(8/23).
+  R is comparable to w⁻² by area and A=O(1). Put k=t⁻⁸.
   On each ball choose a point b satisfying both
 
       |F(b)| ≤ 4 average_B |F|,
-      Σᵢ |∇hᵢ(b)−(∇hᵢ)_B|² ≤ 4 average_B Σᵢ |∇hᵢ−(∇hᵢ)_B|².
+      Σᵢ |∇uᵢ(b)−(∇uᵢ)_B|² ≤ 4 average_B Σᵢ |∇uᵢ−(∇uᵢ)_B|².
 
-  Such a point exists by Markov’s inequality. The matrix
-  with rows the two tangent gradients at b has smaller
-  singular value at most √|F(b)|
-  since the absolute determinant is |F(b)|. Choose a tangent
-  direction whose oriented products with both gradients have
-  magnitude ≤ √|F(b)| (rotate the minimizing right singular
-  vector by π/2), and parallel transport it to the center.
+  Such a point exists by Markov's inequality. The matrix
+  with rows the two tangent gradients at b has smaller singular
+  value ≤ √|F(b)| since the absolute determinant is |F(b)|.
+  Choose a tangent direction whose oriented products with both
+  gradients have magnitude ≤ √|F(b)| (rotate a minimizing right
+  singular vector by π/2), and parallel transport it to the center.
   The combined L² norm of the gradient variations about the
-  chosen values is O(w) by the disk Poincaré estimate and (3). The
-  integral of the squared leading coefficient at those values
-  costs at most C k² Σ_B μ(B)|F(b)| ≤ C k² ‖F‖₁. Thus
+  chosen values is O(w) by disk Poincaré and (3), including the
+  O(w) error replacing ∇uᵢ by ∇hᵢ. The center values as piecewise
+  constant vectors on the balls have bounded L² norm, so changes
+  from transport and position also cost O(w). The integral of
+  the squared leading coefficient at the chosen values costs
+  at most C k² Σ_B μ(B)|F(b)| ≤ C k² ‖F‖₁. Hence
 
-      ‖{hᵢ,f}‖₂ ≤ C (√log N / w + k ‖F‖₁^(1/2) + k w)
-                  ≤ C √log N N^(7/23).
+      ‖{hᵢ,f}‖₂ ≤ C (1/w + k ‖F‖₁^(1/2) + k w) ≤ C t⁻⁷.
 
 In both cases A/(√N k²) ≤ C N^(−55/46), A k ≤ C N^(14/23)
 and 3/2−7/23=55/46. Substituting into (4) proves (1).
