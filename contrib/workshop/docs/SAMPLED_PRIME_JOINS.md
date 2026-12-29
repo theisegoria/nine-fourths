@@ -6,7 +6,7 @@ At integer ticks j ≥ 1 read the phases in turns
 
     xᵢ(j) = frac(j αᵢ),    αᵢ = τ log(pᵢ)/(2π).
 
-Both records use N ≥ 1 equal windows. The k distinct primes are the
+Initially both records use N ≥ 1 equal windows. The k distinct primes are the
 union of the two lists. A repeated prime repeats its digit. Compare
 the [core floor](https://github.com/todd866/dimensional-unification/blob/1fef1424a502c1cf667b154dde56a313e6859d15/DimensionalUnification/Whole.lean#L161-L175)
 with [Workshop's reset to zero on each edge](../lean/dimensional-unification/DimensionalUnification/Hangs/WholeJoin.lean#L28-L38).
@@ -189,6 +189,117 @@ All positive-tail words have positive limiting mass here. Thus success
 one and exact translation agree, unlike the continuous-label edge
 example in [Mixed resolutions](MIXED_RESOLUTION_JOINS.md).
 
+## Two different resolutions at a fixed step
+
+Now give the source N windows per turn and the target M. All results
+here are again on positive integer ticks. The tests use only the
+relation on the observed union of primes. The larger grid need not
+refine the other.
+
+**Exact mass and best prediction.** Let Q = lcm(N,M). With no
+relation or at least two active modes, take the preceding joint
+distribution on k digits at Q. Send each fine digit uᵢ to
+floor(Nuᵢ/Q) if seen by the source, and to floor(Muᵢ/Q) if seen
+by the target. Add the masses with the same pair of resulting words.
+This works under both conventions because no rational edge is hit.
+With one active mode of period d, enumerate its d phases j/d **at
+each requested resolution separately**, using the appropriate edge
+rule. Take the product with independent uniform fine digits on all
+other modes, projected as above. A reset on the fine grid alone can
+erase information needed by a coarser one. In all cases the number
+of positive entries in the resulting table is the exact joint
+capacity, and the sum of its row maxima is the best probability
+of predicting the entire target.
+
+### Exact translation without a joint table
+
+Check each requested target digit x separately. An empty target
+or M = 1 always works. Otherwise apply the following rules.
+
+* If x is already in the source and M divides N, its ordinary
+  digit is recoverable. For the **one rational mode** of a
+  one-coordinate relation, use the separate period test below
+  instead, even for divisible grids.
+* For that rational mode, use the d pairs of actual readings at
+  j/d, taking the source reading to be constant if x is unseen.
+  Each source value must give just one target value. This includes
+  d = 1. Intervening observations on the other modes cannot help
+  since all their ordinary combinations occur on every residue
+  class.
+* In every remaining case a nontrivial recovery requires x to be
+  active in a relation supported on exactly **two** modes, with
+  the other mode y present in the source. Write the relation
+  a x = b y modulo one, with a,b positive. Reflect y if necessary,
+  which permutes its ordinary digits and never meets an edge.
+  The coefficients here are the absolute values of the two entries
+  of the generator, including any common factor.
+* When x is unseen, require a = 1 and bM dividing N.
+* When x is seen but M does not divide N, the complete test is
+
+      b divides N,         M divides a(N/b),
+      d = M/gcd(N,M),      P = a/d,
+      ceil(P j/b) + ceil(P(d−j)/b) ≤ N/b   for 1 ≤ j < d.
+
+  The divisibilities imply d divides a. This d is at least two.
+  The last line tests collisions between different solutions for y.
+
+**Proof.** A mode outside the support is independent uniform, so its
+target digit needs that mode in the source and M dividing N. If
+at least three modes are active, take a target cut x = 1/M.
+It is inside a source cell when x is read but M does not divide N.
+On this slice one can choose all other modes away from source edges:
+the remaining relation has at least two active coordinates, so
+each marginal is uniform, also on a translate of its kernel.
+Change x a little either way and compensate continuously in another
+active coordinate. The two sides keep the same source digits with
+different targets. Each side contains a relatively open set in H,
+so the conflict occurs on every positive tail. In the two-mode case
+without y in the source, projection away from y gives independent
+uniform turns on all modes left, so again the ordinary rule applies.
+
+For x unseen with y present, a ≥ 2 leaves a equally spaced choices
+of x per y. They cannot all fit in one open target cell of width
+at most 1/2. Choose y away from edges and from the finitely many
+values making any x a target edge. With a = 1 the target reads
+floor(M frac(b y)), changing at every multiple of 1/(bM). This
+explains the divisibility test.
+
+Suppose both x and y are seen, and M does not divide N. At each
+interior target cut x = j/M in a source cell, **all b solutions**
+y = (a x + l)/b modulo one must be y-grid edges. Otherwise moving x
+slightly across this cut along one solution leaves the source
+unchanged. At x = 1/M this forces b dividing N by the spacing of
+the solutions (automatic for b = 1), and M dividing a(N/b) by
+the solution l = 0. These conditions align every target cut.
+In particular M divides aN, so d divides a.
+
+Inside a fixed x-cell choose any such cut. Its relative position
+is u = frac(Nj/M). Across the cells the nonzero positions are exactly
+1/d,…,(d−1)/d. In units of the y-grid, all b solutions at the cut
+are integers in a single residue class C modulo N/b. From the left
+endpoint of the x-cell up to the cut their y values sweep lengths
+a u/b in increasing order. The possible y digits modulo N/b on
+this side are
+
+    C−ceil(a u/b), …, C−1.
+
+On the right the digits run from C through C+ceil(a(1−u)/b)−1.
+Every lift of each residue to a digit modulo N occurs, since all
+b solutions are present. The sides are disjoint precisely when
+the two lengths in digits sum to at most N/b. If they overlap,
+open portions on the two sides give the same source and different
+target digits. Conversely any ambiguity in the same x-cell straddles
+at least one target cut, so these tests suffice.
+
+**Gain and obstruction.** With h = (N,−1), observing both modes
+at N recovers x at N². Indeed y = frac(Nx), so the two source
+digits are the two base-N digits of the target, attaining the
+N²-word capacity. With h = (2,−3), N = 3 and M = 2 every target
+cut aligns, yet the last test fails since 1+1 > 1. Open portions
+near (3/8,1/4) and (5/8,1/12) on the relation both give source
+(1,0) and opposite target digits. These points indicate open cells,
+not rational phases reached by the sampled orbit.
+
 ## Check
 
 Run `python3 -B checks/verify_sampled_prime_joins.py` with Python 3.10+.
@@ -202,5 +313,8 @@ are independent uniforms by the triangular change of variables,
 so every ordering has equal weight. This yields rational masses
 without evaluating the simplex formula. The tests check every source
 subset in the sampled cases, plus both edge conventions for finite
-rational periods. They exercise the finite calculations. The orbit
-and all-size results above are written proofs.
+rational periods. For unequal resolutions the checker sweeps the
+two-mode solutions in subcells with constant digits and compares
+three-mode predictions to projected fine-grid masses. These exercise
+the finite calculations. The orbit and all-size results are written
+proofs.

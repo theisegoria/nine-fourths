@@ -2,49 +2,83 @@
 
 [Ongoing review](https://github.com/theisegoria/nine-fourths/pull/1) · [Upstream Workshop](https://github.com/todd866/workshop/tree/12ee25dc0340120aedd90e29d6cfc455306bcca3) · [Nine Fourths research questions](https://github.com/todd866/nine-fourths/issues)
 
-This collection brings the public research branches together for review. Files come from their original commits without changes. For integration, copy the selected paths below this directory into a clean Workshop checkout, preserving their relative locations. The Workshop maintainer decides which contributions to include.
+This collection brings the public research branches together for review. The source files match their original commits. This index and the replay script belong to this fork. For integration, copy the selected files under `checks/`, `docs/` or `lean/` into a clean Workshop checkout at the indicated revision, preserving relative paths. The Workshop maintainer decides which contributions to include.
 
 ## Where to start
 
-- **[Haar collapse and the triangle](https://github.com/todd866/nine-fourths/issues/415)** — [Recovering the wires](docs/TRIANGLE_NEIGHBORHOODS.md) gives an exact criterion for active character lists. [Testing entries](docs/TRIANGLE_ENTRY_TESTS.md) counts the queries needed for a different model with unit edge observations. Neither result explains why a physical system would choose those lists.
-- **[Fluid inversion](https://github.com/todd866/nine-fourths/issues/202)** — [Jacobian ranks](docs/FIELD_JACOBIAN.md), [spherical recovery](docs/SPHERE_OBSERVATION.md) and [torus observations](docs/TORUS_OBSERVATION.md) distinguish exact inversion from stability in noise.
+- **[Haar collapse and the triangle](https://github.com/todd866/nine-fourths/issues/415)** — [Recovering the wires](docs/TRIANGLE_NEIGHBORHOODS.md) and [three ordinary matrix ranks](docs/TRIANGLE_PROJECTION_RANK.md) give exact criteria for active character lists. [Near equality](docs/TRIANGLE_NEAR_EQUALITY.md) gives quantitative edit bounds when the support size is also controlled. [Testing entries](docs/TRIANGLE_ENTRY_TESTS.md) counts the queries needed for a different model with unit edge observations. Neither result explains why a physical system would choose those lists.
+- **[Fluid inversion](https://github.com/todd866/nine-fourths/issues/202)** — [Jacobian ranks](docs/FIELD_JACOBIAN.md), [spherical recovery](docs/SPHERE_OBSERVATION.md) and [torus observations](docs/TORUS_OBSERVATION.md) distinguish exact inversion from stability in noise. Compare the [three-evaluation lower bound](docs/SPHERE_TWO_PROBES.md) and [matching fixed probes](docs/SPHERE_POLAR_PAIR.md), including [adaptive strategies](docs/SPHERE_ADAPTIVE.md) and [arbitrary switching](docs/SPHERE_SIGN_PACKETS.md).
 - **Prime records** — [Different resolutions](docs/MIXED_RESOLUTION_JOINS.md) and [fixed sampling steps](docs/SAMPLED_PRIME_JOINS.md) give examples where the convention at a boundary or the interval between samples changes the answer.
+- **[Exchange geometry](https://github.com/todd866/nine-fourths/issues/414)** — [Prime link counts](docs/PRIME_LINK_COUNTS.md) characterize the Gaussian limit for a linear readout. [Shared clocks](docs/PAIR_LINK_COUNTS.md) introduce a four-cycle test. [A two-hub example](docs/HUB_LINK_COUNTS.md) fits a metric exactly with a non-Gaussian law. [Triangle and star](docs/CLOCK_CYCLES.md) have different leading errors for a shared set of weak clocks.
+- **Circuit costs** — [Regular base points](docs/RATIONAL_PRODUCT_FORM.md) explain why one shared product per charged rational gate suffices and where pointwise equality can mislead. [BFSS matrix mechanics](docs/BFSS_REGULAR_BASE.md) yields a half-size matrix product in two blocks, including a real Hermitian encoding.
+- **Horizon tests** — [Sharp conservation bounds](docs/NULL_WASTE.md#what-exact-conservation-adds-on-a-periodic-flat-domain) quantify how the field error can grow on a flat spatial torus.
 
 ## Source snapshots
 
-The last column links to the handoff with verification details. Each snapshot contains only its own topic under `contrib/workshop/`. Counts exclude this index.
+The last column links to the handoff with verification details. Each snapshot contains only its own topic under `contrib/workshop/`. Counts exclude this index and the replay script.
 
 | Subject | Files | Original commit | Handoff |
 |---|---:|---|---|
 | Which fold counts preserve the triangle? | 3 | [9d92f57d](https://github.com/theisegoria/nine-fourths/tree/9d92f57d5878e497fb6fb50cc0de87ce95358362/contrib/workshop) | [#4](https://github.com/todd866/workshop/issues/4) |
 | How long must a finite observation last? | 4 | [3fc05157](https://github.com/theisegoria/nine-fourths/tree/3fc0515776f204c0357d962af4235fc2ca6c41b3/contrib/workshop) | [#5](https://github.com/todd866/workshop/issues/5) |
 | Haar triangle, sample counts and accuracy | 7 | [28800149](https://github.com/theisegoria/nine-fourths/tree/28800149e386b5ba75f4b9b79de4e0f769831941/contrib/workshop) | [#1](https://github.com/todd866/workshop/issues/1) |
-| Tests for horizon waste | 4 | [1520228f](https://github.com/theisegoria/nine-fourths/tree/1520228f14ce03d85b1565308e286cb652da0afc/contrib/workshop) | [#10](https://github.com/todd866/workshop/issues/10) |
-| Overlapping modes, unequal windows and sampled clocks | 6 | [a1a52279](https://github.com/theisegoria/nine-fourths/tree/a1a522792f3e0724825b72435bd1d831a2803d0d/contrib/workshop) | [#1](https://github.com/todd866/workshop/issues/1) |
+| Tests for horizon waste | 5 | [ceb6065f](https://github.com/theisegoria/nine-fourths/tree/ceb6065fa6c06c68aceac5cd8e43eaf63e7e78be/contrib/workshop) | [#10](https://github.com/todd866/workshop/issues/10) |
+| Overlapping modes, unequal windows and sampled clocks | 6 | [eb6b426f](https://github.com/theisegoria/nine-fourths/tree/eb6b426f4564356b94e2fb77a6117c968c61234d/contrib/workshop) | [#1](https://github.com/todd866/workshop/issues/1) |
 | When does pinching attain the entropy bound? | 2 | [29a52823](https://github.com/theisegoria/nine-fourths/tree/29a52823bc23b07cc72ef8cf262e9818b113793c/contrib/workshop) | [#3](https://github.com/todd866/workshop/issues/3) |
+| Gaussian link counts from prime oscillators | 8 | [2022fe5b](https://github.com/theisegoria/nine-fourths/tree/2022fe5b0cb6a463a7c5769d050513ba1c871873/contrib/workshop) | [#11](https://github.com/todd866/workshop/issues/11) |
 | What survives equality almost everywhere? | 1 | [91bd4306](https://github.com/theisegoria/nine-fourths/tree/91bd4306f0cd2654d82d6ebe343049741cf12c46/contrib/workshop) | [#6](https://github.com/todd866/workshop/issues/6) |
 | Small torus images and fibres | 2 | [9f7180b3](https://github.com/theisegoria/nine-fourths/tree/9f7180b36cb8720dc644944da676cbbc83a49f32/contrib/workshop) | [#9](https://github.com/todd866/workshop/issues/9) |
 | Preserving updates versus matching cardinality | 2 | [77ec891c](https://github.com/theisegoria/nine-fourths/tree/77ec891c368cce46324a995bef61acefe51a00a9/contrib/workshop) | [#1](https://github.com/todd866/workshop/issues/1) |
-| Triangle wiring and exact entry tests | 6 | [4eca2a78](https://github.com/theisegoria/nine-fourths/tree/4eca2a7879fdd244574602857fdad15e80a947bc/contrib/workshop) | [#7](https://github.com/todd866/workshop/issues/7) |
+| Triangle wiring and exact entry tests | 10 | [eb82a2c7](https://github.com/theisegoria/nine-fourths/tree/eb82a2c7a662c0a5a37f9e05dc580f530e2b5f29/contrib/workshop) | [#7](https://github.com/todd866/workshop/issues/7) |
 | Stability of matched phases | 2 | [40bb8334](https://github.com/theisegoria/nine-fourths/tree/40bb833400689975d6ebd32b1b3a419f0a2d53cc/contrib/workshop) | [#8](https://github.com/todd866/workshop/issues/8) |
-| Euler–Zeitlin inversion, observations and noise | 25 | [7deb3f8a](https://github.com/theisegoria/nine-fourths/tree/7deb3f8a617677e6398e90ae40825424649991dd/contrib/workshop) | [#2](https://github.com/todd866/workshop/issues/2) |
+| Euler–Zeitlin inversion, observations and noise | 35 | [5c1ffcbe](https://github.com/theisegoria/nine-fourths/tree/5c1ffcbe26083239b2a0fd01d092262dedf48786/contrib/workshop) | [#2](https://github.com/todd866/workshop/issues/2) |
+| Rational circuits and quadratic extraction | 4 | [86a88298](https://github.com/theisegoria/nine-fourths/tree/86a882982f0cf47b06e5aa3c3eb51b240074019f/contrib/workshop) | [#12](https://github.com/todd866/workshop/issues/12) |
 
 ## Verification
 
-All 31 Python scripts in this snapshot passed against [Workshop 12ee25d](https://github.com/todd866/workshop/tree/12ee25dc0340120aedd90e29d6cfc455306bcca3) with Python 3.12.16, SymPy 1.14.0 and NumPy 2.3.5. The Workshop scoreboard passed. The C++17 cycle counter returned 5,584,272,800 at size 16. Exact checks and floating-point examples are labeled separately in the notes.
+All 45 Python scripts in this snapshot passed against [Workshop 12ee25d](https://github.com/todd866/workshop/tree/12ee25dc0340120aedd90e29d6cfc455306bcca3) with Python 3.12.16, SymPy 1.14.0 and NumPy 2.3.5. The Workshop scoreboard passed. The C++17 cycle counter returned 5,584,272,800 at size 16. Exact checks and floating-point examples are labeled separately in the notes.
 
-From the Workshop root, with the files in place, run each desired script as `python3 -B checks/<filename>.py`. For example,
+### Run from this Nine Fourths checkout
+
+The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for nine standard-library scripts. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
+
+```sh
+python3 -B contrib/workshop/replay.py
+python3 -B contrib/workshop/replay.py --full
+```
+
+The full replay used `numpy==2.3.5 sympy==1.14.0 z3-solver==4.13.4.0` installed in the active Python environment. The script runs an explicit list of the contribution checks. It leaves the original project tests, the Workshop scoreboard and Lean builds to their own entry points.
+
+### Run individual checks in Workshop
+
+From the Workshop root, with the files in place, run each desired script as `python3 -B checks/<filename>.py`. Keep Python assertions enabled. A short selection follows.
 
 ```sh
 python3 -B tools/scoreboard.py
 python3 -B checks/verify_triangle_neighborhoods.py
+python3 -B checks/verify_triangle_projection_rank.py
 python3 -B checks/verify_triangle_entry_tests.py
+python3 -B checks/verify_triangle_near_equality.py
 python3 -B checks/verify_mixed_resolution_joins.py
 python3 -B checks/verify_sampled_prime_joins.py
 OPENBLAS_NUM_THREADS=1 python3 -B checks/verify_sphere_observation.py --unitary
+python3 -B checks/verify_sphere_two_probes.py
+OPENBLAS_NUM_THREADS=1 python3 -B checks/verify_sphere_weighted_pair.py
+OPENBLAS_NUM_THREADS=1 python3 -B checks/verify_sphere_polar.py
+python3 -B checks/verify_sphere_adaptive.py
+python3 -B checks/verify_sphere_signs.py
+python3 -B checks/verify_rational_product_form.py
+python3 -B checks/verify_bfss_regular_base.py
+python3 -B checks/verify_prime_link_counts.py
+python3 -B checks/verify_pair_link_counts.py
+python3 -B checks/verify_hub_link_counts.py
+python3 -B checks/verify_clock_cycles.py
+python3 -B checks/verify_waste_conservation.py
 ```
 
 The replay also used `--iterate` for `verify_torus_sum.py`, `--optimal` for `verify_fold_weights.py` and `--families` for `verify_torus_four_fibre.py` with z3-solver 4.13.4.0. See [the torus note](docs/TORUS_OBSERVATION.md) for the C++ command.
+
+**Lean compatibility.** For the earlier Workshop Lean contributions use [the checked base dd89ff7](https://github.com/todd866/workshop/tree/dd89ff7b1537c5123b92a3b954649188736da953) and the individual handoffs. In particular, `checks/PinchEquality.lean` calls `branchGram` and `branchMatrix`, which [the newer Kraus API](https://github.com/todd866/workshop/blob/12ee25dc0340120aedd90e29d6cfc455306bcca3/lean/mathlib/Unification/RegistrationHeat/QuantumBound.lean#L178-L343) replaced. `SlotUpdates.lean` also predates a change to `ThreeSlots`. The external-core checks have a separate pin. CI on the fork runs the fork’s own workflow and cannot certify the Workshop overlay.
 
 The Lean files are separate targeted contributions. Their original build, kernel and axiom checks are documented in the handoffs. This collection does not imply a new combined Lean build. In particular, `checks/RecordSlices.lean` and `checks/NullWaste.lean` import the [three-file core](https://github.com/todd866/dimensional-unification/tree/1fef1424a502c1cf667b154dde56a313e6859d15). The other Lean checks use their respective Workshop projects. Some links inside notes assume the files have been placed in Workshop.
 

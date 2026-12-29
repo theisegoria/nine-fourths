@@ -247,3 +247,177 @@ This last example concerns the exact conditional field in the cited
 structure. A quantitative conservation or geometric hypothesis could
 exclude it. It is not a counterexample to the Lean equivalence or a
 claim about solutions of differential field equations.
+
+## What exact conservation adds on a periodic flat domain
+
+Here is one way to strengthen the hypothesis in the last example.
+Keep d ≥ 3, m = d−1 and c = ħs/(2π). Use a **static** field on
+the unit spatial torus ℝ^m/ℤ^m with probability volume. Form
+
+    B = T/c − R + ½ tr(ηR) η,      λ = tr(ηB)/d,      E = B − λη.
+
+Then the desired equation is B = Λη. Assume the symmetric field B
+is smooth and add the distributional conservation law
+
+    Σ_{i=1,…,m} ∂ᵢ Bᵢⱼ = 0     for every column j = 0,…,m.
+
+These are constant-frame derivatives and the sum omits the time
+coordinate. This extra assumption is separate from the core's
+conditional `bianchi`. For an actual flat metric R = 0 this is
+static stress-energy conservation. No curved-space estimate is
+inferred here.
+
+Suppose 0 ≤ q(u) ≤ ε on all normalized rays at all points. Use
+Frobenius norms for tensors. With δ = ε/c and Λ the spatial mean
+of λ, we have
+
+    ‖E‖∞ ≤ √(floor(d²/4)/d) δ,
+    ‖B−Λη‖₂ ≤ √d ‖E‖₂,
+    ‖B−Λη‖ₚ ≤ C_d p δ                            (2 ≤ p < ∞),
+    ‖B−Λη‖∞ ≤ C_d log(2+K) δ                      (bandwidth K).
+
+Here bandwidth K means Fourier support in maxᵢ |nᵢ| ≤ K.
+The first two constants are separately sharp. For fixed dimension
+the orders p and log(2+K) are sharp even allowing the best constant
+Λ in each norm. There is no bandwidth-free uniform bound. The
+simplex or surviving-ray estimates above can supply ε from
+finitely many tests under the all-ray second law.
+
+### Pointwise and mean-square estimates
+
+For δ > 0 write B/δ in blocks with time entry a, mixed entries b
+and spatial block C−aI. Its normalized null values are in [0,1]
+since kᵀB k = q(u)/c. In an orthonormal eigenframe of C, testing
+opposite directions gives 0 ≤ zᵢ ± 2bᵢ ≤ 1 for its eigenvalues zᵢ.
+Hence 4bᵢ² ≤ min(zᵢ,1−zᵢ)² ≤ zᵢ(1−zᵢ). Since E is the orthogonal
+remainder after projection onto η,
+
+    ‖E‖²/δ² = Σ zᵢ² + 2‖b‖² − (Σ zᵢ)²/d
+             ≤ ½Σ(zᵢ²+zᵢ) − (Σ zᵢ)²/d.
+
+The right side is convex in each variable, hence maximized at
+a vertex of [0,1]^m. With r ones its value is r(d−r)/d.
+A constant field with C a rank-floor(d/2) projection and b = 0
+attains the maximum. If δ = 0, E vanishes by the null-cone identity.
+
+For a nonzero spatial frequency n put v = (0,n/|n|). Then B̂ v = 0
+by conservation and symmetry, so
+
+    λ̂ = −vᵀ Ê v,     |λ̂|² ≤ (1−1/d) ‖Ê‖².
+
+Indeed Ê is orthogonal to η, and the squared norm of the projection
+of vvᵀ off η is 1−1/d. Parseval and orthogonality give the second
+bound, including the zero frequency where the scalar remainder
+vanishes. The mean Λ is the least-squares optimum. For sharpness
+take B = f(x₁)(e₁e₁ᵀ−η), e₁ spatial and f a nonnegative pulse
+bounded by one. The null cost divided by c is f u₁². Equality in
+the frequency bound holds at every nonzero frequency. For
+
+    f(x₁) = |Σ_{j=0,…,K−1} exp(2πi j x₁)|² / K²,
+
+the Fourier coefficients are (K−|n₁|)/K² for |n₁| < K. Thus the
+squared transfer ratio is d − (d−1) 3K/(2K²+1), tending to d.
+
+### Controlling large excursions
+
+Here are details of the multiplier estimate for λ−Λ. It suffices
+to treat one entry with Fourier symbol nᵢnⱼ/|n|² away from zero
+and value zero there. Call the operator T₀. Use a smooth radial
+cutoff χ, one up to radius one and zero from radius two. Split
+the symbol at n ≠ 0 with factors
+
+    χ(n/2ʲ) − χ(n/2^(j−1)),      j = 0,1,2,…
+
+which sum to one on the nonzero integer lattice. The jth kernel
+is the periodization of 2^(jm) ψ(2ʲ x), with ψ the inverse Fourier
+transform of the smooth compactly supported annular symbol at
+scale one. Integrating the periodization gives the specified Fourier
+coefficients. Repeated integration by parts gives rapid decay of
+ψ and its derivatives. Thus the L¹ norms of the kernels are uniformly
+bounded. Only O(log(2+K)) scales act on frequencies up to K, giving
+the uniform estimate.
+
+For completeness a mean-oscillation argument removes the bandwidth
+from every finite-p bound. Let g = T₀ f, ‖f‖∞ ≤ 1. Each kernel
+gradient is bounded by C_d 2^(j(m+1))(1+2ʲr)^(−m−2), with r the
+distance to zero on the torus, by summing the rapidly decaying
+translates. Summing first below and then above 2ʲ = 1/r gives a
+bound C_d r^(−m−1) on the total gradient away from zero, uniform
+also for partial sums.
+
+On any cube Q of side l from the dyadic subdivision, split f into
+the part within 4√m l of the center and the rest. For the near part
+the average absolute output on Q is bounded by C_d via Cauchy–Schwarz,
+since T₀ has L² norm at most one and the input volume is ≤ C_d |Q|.
+For the far part compare to the output at the center. On each
+successive doubled annulus at radius r the difference costs at most
+C_d l/r by the gradient bound. Sum the geometric series. These
+arguments apply to finite partial sums, which converge in L². Thus
+the average of |g−g_Q| on each cube is bounded by some D depending
+only on dimension, where g_Q is the cube average.
+
+Within Q select maximal dyadic subcubes on which the average of
+|g−g_Q| exceeds 2D. Their total volume is at most |Q|/2, and
+their means of g differ from g_Q by at most 2^(m+1) D by testing
+their parents. Outside them the pointwise difference is at most
+2D almost everywhere by differentiation. Iterate from the full
+torus, whose mean is zero. After n selections the surviving volume
+is ≤ 2^(−n), and elsewhere |g| ≤ (n+1)2^(m+1)D. Integrating this
+exponential tail gives ‖g‖ₚ ≤ C_d p for p ≥ 2. Apply to the
+spatial entries of E after normalization and sum the finitely many
+terms in the formula for λ̂. This proves the third estimate.
+
+### Conserved examples with logarithmic growth
+
+For J ≥ 1 put nested shells [rⱼ,2rⱼ] around the origin with
+rⱼ = 2^(−j)/8, j = 1,…,J. Let F(r) equal φ(r/rⱼ) on each
+shell and zero elsewhere, where φ(t) = t(t−1)(2−t) on [1,2].
+Then 0 ≤ F ≤ 1/2. For u = x/r in the ball, put
+
+    p(r) = −(m−1) ∫_r^∞ F(s) ds/s,       ρ(r) = 1/2 − p(r),
+    B₀₀ = ρ,    B₀ᵢ = 0,    B_spatial = pI + F(I−uuᵀ).
+
+Off the ball and at the origin take the anisotropic term zero.
+These continuous periodic fields are weakly conserved since
+p′ = (m−1)F/r cancels the divergence of F(I−uuᵀ) and there is
+no jump at any boundary. For every unit spatial direction v,
+the null value is 1/2 + F(1−(uᵀv)²) in [1/2,1]. The energy
+density ρ dominates the absolute spatial eigenvalues |p|,|p+F|.
+Each shell contributes (m−1)/6 to −p at every smaller radius,
+since ∫₁² φ(t) dt/t = 1/6. Thus ρ is 1/2 + J(m−1)/6 inside the
+innermost ball while its mean stays bounded independently of J
+by summing the shell contributions times O_d(2^(−jm)).
+
+To get smooth fields of bandwidth K, convolve all components with
+the product of m Fejér kernels of order K+1. These are positive
+averages, preserving conservation, mean, the ray bounds and
+ρ ≥ ‖B_spatial‖op. In one coordinate the mass outside distance
+a ≤ 1/2 from zero is at most C/((K+1)a), by integrating the
+bound 1/(4(K+1)t²) on |t| ≤ 1/2. Thus K = ceil(C_d 2^J) for a
+large enough fixed constant puts at least half the product mass
+within radius r_J/2 of zero. On that same ball the smoothed ρ
+is at least 1/2 + J(m−1)/12.
+
+For every constant Λ the time entry of B−Λη is ρ+Λ. Its Lᵖ
+norm is at least ½‖ρ−mean(ρ)‖ₚ by subtracting the mean and
+using the triangle inequality. The high ball has
+volume comparable to 2^(−Jm). For large J the resulting lower
+bound is c_d J 2^(−Jm/p), including p = ∞. Taking J comparable
+to p proves the finite-p order. For uniform error take the largest
+J allowed by K. This proves the logarithmic order and rules out a
+bandwidth-free estimate even for smooth conserved fields.
+
+**Realization in the core.** In all examples take R = 0, T = cB
+and choose crossings of entropy zero in a common state via
+`Crossing.every_amount`. The Bianchi implication holds since if
+a scalar multiple of T equals a function times η, conservation makes
+that function constant. For positive entropy in the algebraic model,
+instead take R = I and T = c(B + I − ½ tr(η) η). This leaves B
+unchanged and permits entropy s‖k‖² on every nonzero null ray.
+The same divergence argument applies. The latter choice does not
+identify I with the Ricci tensor of a flat metric.
+
+Run `python3 -B checks/verify_waste_conservation.py` for rational
+checks of the projection estimate, Fourier pulse ratios and shell
+divergence and energy inequalities. The bounds, sharpness arguments
+and conservation hypothesis here are separate from the Lean result.

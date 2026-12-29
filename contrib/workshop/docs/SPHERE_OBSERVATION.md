@@ -279,8 +279,9 @@ Here N ≥ 8, states are unrestricted and errors may be adversarial.
 The elementary upper bound uses N²+3 evaluations including the
 baseline. The constructions below reduce this to eight, five
 and finally four for all sufficiently large N.
-The lower bound allows even adaptive repetition. This does not
-determine the optimum with only three evaluations.
+The lower bound allows even adaptive repetition. For three
+evaluations the [polar pair](SPHERE_POLAR_PAIR.md) attains the
+optimal fixed-probe rate below.
 
 **Upper bound.** Use unit probes along the three spin axes, and
 separately an orthonormal basis of all N²−1 traceless skew-Hermitian
@@ -543,8 +544,19 @@ sufficiently large N on these events. Subtract the self-interaction
 of each **combined** offset, including its cross term. As the
 stacked noise after differencing and dividing by M is bounded by
 2√3 ε/M, least squares gives error ≤ 2000√3 N^(7/6) ε/M.
-This proves a four-evaluation upper bound. It leaves open whether
-three evaluations attain the same rate.
+Together with the [two-offset obstruction](SPHERE_TWO_PROBES.md),
+this makes four evaluations minimal for a uniform guarantee of
+this order in the deterministic baseline model. For arbitrary
+offset rules the obstruction already follows at small noise.
+
+For the baseline and only two offsets, the [polar pair](SPHERE_POLAR_PAIR.md)
+and the [universal obstruction](SPHERE_TWO_PROBES.md#lower-bound)
+give optimal worst-case error Θ(N^(55/46) ε/M) with fixed probes
+for all ε > 0. The [adaptive extension](SPHERE_ADAPTIVE.md)
+gives the same order at every ε > 0 for continuous deterministic
+offset rules, and for 0 < ε ≤ M² N^(−37/46) for arbitrary
+deterministic rules. The order for discontinuous rules at
+larger noise remains unresolved here.
 
 The `--unitary` test also verifies the projection identity by SVD,
 checks the projected low commutator at the smaller illustrative
@@ -755,8 +767,8 @@ is at most 2‖L^(1/2)H‖ by the Casimir formula. Dividing by
 
 Apply this to H = L⁻¹bⱼ. For [L⁻¹v,bⱼ] keep the earlier
 operator-norm bound. Adding the unchanged spin term and using
-the same antipodal states proves the result. This still leaves
-open designs with enough strength at intermediate degrees.
+the same antipodal states proves the result. This estimate alone does
+not exclude designs with enough strength at intermediate degrees.
 
 The checker verifies the squared product estimate by integer
 arithmetic through N = 128 and both telescoping identities
