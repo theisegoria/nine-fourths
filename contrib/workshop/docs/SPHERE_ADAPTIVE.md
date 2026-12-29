@@ -22,8 +22,12 @@ in each of these regimes.
 
 The [fixed polar pair](SPHERE_POLAR_PAIR.md) attains the upper
 bound. Neither lower bound requires a continuous final decoder.
-The order for arbitrary discontinuous rules above the first noise
-range is unresolved here.
+The [sign-packet construction](SPHERE_SIGN_PACKETS.md) gives a
+lower bound of c N^(97/82) ε/M for arbitrary deterministic rules
+at all noise levels. It also gives the sharp order above for
+switching among a fixed number of continuous policies. The exact
+order for unrestricted discontinuous rules at larger noise is
+unresolved here.
 
 Use the [spin quantization and commutator bounds](SPHERE_TWO_PROBES.md#spin-quantization-and-a-uniform-commutator-estimate)
 and [packet construction](SPHERE_TWO_PROBES.md#constructing-the-packets)
