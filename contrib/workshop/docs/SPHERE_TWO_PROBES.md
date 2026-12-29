@@ -34,8 +34,9 @@ since 55/46 − 7/6 = 2/69. The constants are independent of
 N, M, ε and the offsets. A randomized design fixed in advance
 also obeys this bound for each realized pair. This is not an
 expected-risk bound against a state chosen before the draw.
-The argument leaves open the optimal
-exponent and the adaptive large-noise regime. It does not obstruct
+A [weighted pair](SPHERE_WEIGHTED_PAIR.md) gives an upper bound
+of order N^(17/14) ε/M. The optimal exponent and the adaptive
+large-noise regime remain open. It does not obstruct
 exact recovery at zero noise.
 
 It suffices to prove that for **every** pair t₁,t₂ in the budget
@@ -45,7 +46,8 @@ there is a physical unit state v with
 
 Indeed Q(v) has norm at most 2C/D_N since ‖v‖ = 1. Put δ = c D_N ε/M.
 At t = 0,t₁,t₂ the true answers for states ±δv are
-Q(t)+δ²Q(v)±δJ(t)v. With fixed offsets, report their midpoint. For adaptive offsets use t₁,t₂
+Q(t)+δ²Q(v)±δJ(t)v. With fixed offsets, report their midpoint.
+For adaptive offsets use t₁,t₂
 on the path of the exact zero-state answers and give those very
 answers Q(t) on both inputs. In the latter case the noise required
 is at most C c ε + 2C c² D_N ε²/M², at most ε for small enough
