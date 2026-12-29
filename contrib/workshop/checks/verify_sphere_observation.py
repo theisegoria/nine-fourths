@@ -304,6 +304,36 @@ def check(n):
                 shifted[i+r, j-s] = delta_even[i, j]
         assert shifted == up**r*delta_even*up**s
     print(f"N={n} reflection localization identities passed")
+    if n >= 4:
+        # A ladder similarity multiplies an entry on band m by
+        # a product (or reciprocal product) of raising steps. The
+        # two middle factors agree by reflection of the step list.
+        def middle(a, m):
+            lo, hi = max(0, -m), min(n-1, n-1-m)
+            j = (lo+hi)//2
+            k = lo+hi-j
+            return ((a[j+m, j]+a[k+m, k])/2).expand()
+
+        zeta = 2*z/n
+        kappa = Rational(4 if n % 2 else 1, n*n)
+        cubic = zeta**3-kappa*zeta
+        degree3 = zeta**3-Rational(3*n*n-7, 5*n*n)*zeta
+        assert degree3 != zeros(n) and lap(degree3) == 12*degree3
+        assert lap(cubic-degree3) == 2*(cubic-degree3)
+        band = bracket(up, cubic)
+        assert middle(bracket(up, zeta), 1) == -Rational(2, n)
+        for j in range(n-1):
+            u = j+1-Rational(n, 2)
+            assert band[j+1, j] == -Rational(2, n)*(
+                Rational(4, n*n)*(3*u*u+Rational(1, 4))-kappa)
+            if abs(u) <= Rational(1, 2):
+                assert band[j+1, j] == 0
+        assert band != zeros(n)
+        for probe in (I*((up+down)/n+cubic), x/n):
+            assert stream(lap(probe)) == probe
+            delta = bracket(up, probe)
+            assert all(middle(delta, m) == 0 for m in range(1-n, n))
+        print(f"N={n} cubic midpoint identities passed")
     # Check the telescoping identity against a dense stream.
     for generator in (up, down):
         delta = bracket(generator, stream(w))

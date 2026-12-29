@@ -915,6 +915,116 @@ the shifted entries on dense examples at N = 3–9 in rational
 ladder coordinates (raising steps one). These are algebra checks,
 not estimates of the asymptotic constants.
 
+### A local test that does not assume reflection symmetry
+
+Use the same zero-state path, now with arbitrary offsets. Rotate
+to **any** frame. For each stream H = L⁻¹t, form B = [E,H] in
+the orthonormal ladder basis. Let cₘ be the middle entry of its
+mth diagonal, averaging the two middle entries for an even
+length. Define
+
+    D(K) = (√N/M) max over the two streams of (Σ_{|m|≤K} |cₘ|²)^(1/2).
+
+If the worst error is at most C₀ N^(7/6) ε/M, then in every
+frame, for constants A,c > 0 depending only on C₀ and all
+sufficiently large N,
+
+    D(A N^(2/21)) ≥ c N^(−1/21).
+
+Only a few central entries of the **stream commutator** enter
+this test. The condition is necessary. It gives no inverse.
+
+**Proof.** For ℓ growing with N and ℓ³ ≤ N², the preceding
+localization argument gives, for the same unit v,
+
+    maxⱼ ‖J(tⱼ)v‖/M ≤ C [(ℓ^(3/4) + ℓ D(√ℓ))/N^(3/2)
+                             + ℓ^(−7/4)/√N].
+
+Indeed the bounds on B, its derivatives and the strip differences
+did not use symmetry. In the strip subtract cₘ instead of using
+oddness. Telescoping from the middle and Cauchy–Schwarz give
+
+    |bₘ(j)−cₘ|² ≤ (1+|u|) Σ_strip |Δbₘ|²
+
+where Δ is the forward difference on that band. The squared
+Gaussian weights sum to O(N/√ℓ) on each band. Thus the localized
+norm is at most C M (ℓ^(−1/2) + ℓ^(−1/4) D(√ℓ)). Telescoping
+and normalizing as before gives the asserted estimate.
+
+The central terms also satisfy, for 1 ≤ R ≤ √ℓ,
+
+    D(√ℓ) ≤ D(R) + C/√R.
+
+On a single strip telescope the squared moduli from any index
+to a central one and average the starting index. This gives
+
+    |cₘ|² ≤ C (‖bₘ‖₂²/N + ‖bₘ‖₂ ‖Δbₘ‖₂)
+
+with strip norms, using Cauchy–Schwarz on consecutive sums
+and differences. For R < |m| ≤ √ℓ the combined first norm is
+at most CM/R by [Z,B] and the combined difference norm is at
+most CM/N. Sum by Cauchy–Schwarz and rescale by N/M².
+
+Since Q(v) = 0, opposite states of size ε/maxⱼ ‖J(tⱼ)v‖
+are indistinguishable on this path (arbitrary size if the
+denominator vanishes). Take ℓ = ceil(B₀ N^(8/21)) with B₀
+large enough that the final term including its constant is
+below N^(−7/6)/(3C₀). The ℓ^(3/4) term is smaller still
+asymptotically. Hence D(√ℓ) is at least a constant times
+N^(−1/21). Now R = A N^(2/21) with A sufficiently large
+absorbs the central tail, proving the test.
+
+**Counterexample to sufficiency of global odd strength.**
+Let X₁,X₂,X₃ again be the normalized spin generators. Take
+the following streams, each multiplied by a fixed small
+positive constant times M/√N, and use their L images as offsets.
+
+    i(X₁ + X₃³ − κ X₃),    iX₂,
+    κ = 1/N² for even N and 4/N² for odd N.
+
+These use degrees one and three. Their offset norms can be
+kept below M/2 since the X operators are contractions and
+L has norm at most 12 on those degrees. Optionally add to
+each offset any terms of combined norm ≤ M/2 in degrees
+≥ 4 that are even in the xy plane. In this frame D vanishes
+identically. The even terms give antisymmetric bands as above.
+For the cubic part without i, only m = 1 occurs, with entry
+
+    −(2/N) aⱼ [(4/N²)(3u²+1/4) − κ],    u = j+1−N/2.
+
+The closest u to zero has magnitude 0 or 1/2 respectively.
+Thus the **individual** middle entries of this band vanish.
+Taking ℓ = ceil(N^(2/5)) gives worst error Ω(N^(6/5) ε/M).
+This conclusion persists if some of the spare budget instead
+goes to arbitrary degrees ≥ c₁ N^(1/5) for fixed c₁ > 0.
+For that part alone the earlier unrestricted telescoping
+bound costs O(ℓ^(5/4) N^(−3/2−1/5)) after dividing by M.
+
+Yet β from the preceding section is bounded **below by a
+positive constant in every plane** for large N. To see this,
+keep only degrees one and three, which reflection preserves.
+By the normalized trace argument above, the two unscaled
+stream symbols tend in the sphere Gram metric to x+z³ and y.
+This convergence is uniform under reflection since the
+coefficient space is fixed dimensional and the orthogonal
+group compact. Equivalently one can apply the moment argument
+directly to the squared differences with reflected polynomials.
+A plane reflection fixing both limiting functions must fix
+their degree-three part z³−3z/5. Its unique maximum on the
+unit sphere is at the north pole (check the stationary values
+at z = ±1/√5), so it fixes z, hence x and y as well, which
+is impossible. Compactness gives a uniform positive minimum
+of the larger odd norm. Passing from streams to
+L^(−1/2)t = L^(1/2)H can only increase those odd norms.
+Higher degrees cannot cancel them. This gives a nonsymmetric
+family that passes the global odd-strength requirement but
+still fails to attain the unrestricted rate.
+
+At sizes 4–9 the checker verifies the cubic band formula,
+the midpoint cancellation and a nonvanishing linear control,
+and splits the cubic into its exact spin and degree-three
+parts. These finite identities complement the uniform proof.
+
 ### Reproducing the exact checks
 
 Run `python3 -B checks/verify_sphere_observation.py`. In rational
