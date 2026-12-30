@@ -27,7 +27,7 @@ private theorem square (x : Int) : 0 ≤ x^2 :=
 private theorem sum_nonneg (f : Int → Int) (xs : List Int)
     (h : ∀ x ∈ xs, 0 ≤ f x) : 0 ≤ total f xs := by
   induction xs with
-  | nil => decide
+  | nil => simp [total]
   | cons x xs ih =>
     rw [List.forall_mem_cons] at h
     exact Int.add_nonneg h.1 (ih h.2)
