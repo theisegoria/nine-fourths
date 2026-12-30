@@ -6,6 +6,33 @@ This collection brings the public research branches together for review. The sou
 
 ## Can identical turbulence measurements hide different computational costs?
 
+**Yes, for the cost of predicting the measured time derivative from one snapshot.** Each ensemble gets its own real arithmetic circuit. Multiplications of two computed scalars count. Affine operations are free. A common measured state always gives the same Galerkin evaluation. Its true evolution can depend on unobserved modes.
+
+| Start here | What agrees | Product cost and scope |
+|---|---|---|
+| [Pressure and modal curvature](docs/PRESSURE_CURVATURE.md) · [Fourier check](checks/verify_pressure_curvature.py) · [gate check](checks/verify_pressure_cost.py) | Measured velocity and pressure, energy and its first two derivatives at **every** Fourier mode | Zero versus **m³+1** exactly, and more than 0.97m³ on the hard law at 10% relative RMS. K = 448m for odd m ≥ 3. Prepared smooth unforced data at one instant. |
+| [Arbitrarily small error](docs/PRESSURE_DEGENERATION.md) · [check](checks/verify_pressure_degeneration.py) | Same data as the first row | For each fixed m, m³ multiplications approach zero error without attaining it. Coefficients become unbounded. |
+| [Homogeneous example](docs/HOMOGENEOUS_FLUX.md) · [check](checks/verify_homogeneous_flux.py) | Uniformly random origin, measured velocity and pressure, all mode energies and their first derivatives | Zero versus order K³ at fixed positive tolerance below one, asymptotically. This uses a high-gain linear readout. The complex velocity–acceleration cross-spectrum distinguishes the laws. |
+
+These three written arguments have executable finite checks. The Lean modules linked below establish specified algebraic steps. A numerical pass does not verify a PDE proof. The initial examples impose a cutoff and viscosity and do not establish stationary turbulence, emergence of physical space, or a universal computing exponent.
+
+**Provenance.** Ben chose the comparison question and directed the independent investigation. Codex and parallel AI agents drafted the mathematics, implementations and checks. The construction builds on the linked work in Ian’s Workshop, in particular its symmetric Fourier vertex and exact all-input comparison. Independent mathematical review is requested. No authorship, acceptance or integration decision is implied.
+
+
+### What extra measurements buy
+
+**One output can still cost order K³.** Two homogeneous laws agree on all joint velocity moments through any order fixed before increasing K. Both have the same measured snapshot and a common instantaneous unit outward flux over a growing range. [The one-coefficient proof](docs/CROSS_SPECTRUM.md) prices the linear readings a scalar circuit must inspect. [The pressure calculation](docs/PRESSURE_READINGS.md) shows that a well-chosen exterior pressure coefficient can reduce average cost to a constant, while even all exterior coefficients leave a cubic worst-case cost. A separate variant preserves the cubic average cost when all pressure inside the cutoff is available. The encoding needs accurate data and high gain.
+
+[Parity and Fourier check](checks/verify_cross_spectrum.py) · [Projection bound and pressure probes](checks/verify_pressure_readings.py) · [Exact stress witness](docs/PRESSURE_WITNESS.md) · [Rational check](checks/verify_pressure_witness.py)
+
+
+* [Invariant histories](docs/INVARIANT_HISTORY.md) and [the check](checks/verify_invariant_history.py) give the exact error at every product budget. All samples lie on one translation orbit. Every translation-invariant statistic of the trajectory agrees while smooth solutions exist. A fixed spatial origin is essential. Averaging over the origin gives identical laws and an irreducible error.
+* [Three markers](docs/FINITE_ORDER.md) match closed correlations through any specified finite order. [The first failure and exact depth](docs/MARKER_DEPTH.md) separate the distribution of a statistic from its mean. See the [residue tests](checks/verify_finite_order.py) and [independent phase check](checks/verify_marker_depth.py).
+* [Shell sums](docs/SHELL_SPREAD.md) can hide a cubic gap under spatial homogeneity. Knowing the complete per-wave covariance fixes the optimal errors with arbitrary scalar features and a linear output map when the target is determined by the measurement. [The check](checks/verify_shell_spread.py) covers two shell widths.
+* [Exact acceleration control](docs/HIDDEN_STRESS.md) and [the sharp energy bound](docs/POSITIVE_STRESS.md) price the hidden initial data. Any mean-free transverse change is possible beyond twice the observed cutoff. The least squared norm over all bandwidths equals a positive stress minimum. A bandwidth of order K/δ suffices for relative excess δ and is necessary for some targets. [Packet test](checks/verify_hidden_stress.py) · [energy test](checks/verify_positive_stress.py)
+
+### Other tests of the comparison
+
 [Equal velocity snapshots, all mode energies and their rates of change](docs/MATCHED_FLUX.md) can hide a difference between zero and exactly m²(2m−1) multiplications for the true initial update. Here m = ⌊K/100⌋. The gap remains cubic at 10% relative RMS. The two smooth initial ensembles have a common viscosity, unit dissipation and a unit outward flux over a growing interval of cuts. They give a one-time test. See the [finite optimization certificate](../../lean/core/MatchedFlux.lean) and [both Fourier checks](checks/verify_matched_flux.py).
 
 [The entire resolved snapshot](docs/HIDDEN_UPDATE.md) can have exactly the same law for two ensembles of smooth Euler solutions. In one ensemble it takes **14 real multiplications** to predict its time derivative at 10% RMS error. In the other it takes order K³ at Fourier cutoff K. Without knowing the ensemble, even unlimited computation on these snapshots leaves at least 68% RMS error. A second observation on the same path changes the answer. See the [finite certificate](../../lean/core/HiddenUpdate.lean) and the [exact checks](checks/verify_hidden_update.py).
@@ -61,7 +88,7 @@ The last column links to the handoff with verification details. Each source snap
 | Stability of matched phases | 2 | [40bb8334](https://github.com/theisegoria/nine-fourths/tree/40bb833400689975d6ebd32b1b3a419f0a2d53cc/contrib/workshop) | [#8](https://github.com/todd866/workshop/issues/8) |
 | Euler–Zeitlin inversion, observations and noise | 37 | [3f5dc804](https://github.com/theisegoria/nine-fourths/tree/3f5dc804740cc8259a5a2499eba913fd3560e2b2/contrib/workshop) | [#2](https://github.com/todd866/workshop/issues/2) |
 | Rational circuits and quadratic extraction | 4 | [86a88298](https://github.com/theisegoria/nine-fourths/tree/86a882982f0cf47b06e5aa3c3eb51b240074019f/contrib/workshop) | [#12](https://github.com/todd866/workshop/issues/12) |
-| Matrix geometry and turbulence measurements | 53 | [bcacfb4b](https://github.com/theisegoria/nine-fourths/tree/bcacfb4b669f8a0a30a6eb0ecefee38408a6aaa6/contrib/workshop) | [#13](https://github.com/todd866/workshop/issues/13) |
+| Matrix geometry and turbulence measurements | 78 | [427683b6](https://github.com/theisegoria/nine-fourths/tree/427683b60d8683b5bc4c7230767a55a540a3a03e/contrib/workshop) | [#13](https://github.com/todd866/workshop/issues/13) |
 | Finite matrix–cutoff certificates | 13 | [044cd6d1](https://github.com/theisegoria/nine-fourths/tree/044cd6d1bffa1399103b4a9d8b751a89c5bbfe94/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
 | Shared product lists for rational traces | 1 | [fe5c22ab](https://github.com/theisegoria/nine-fourths/tree/fe5c22ab4503a80dc3444071a24b13793430dac0/lean/core) | [#12](https://github.com/todd866/workshop/issues/12) |
 
@@ -73,7 +100,7 @@ The helical and local switching scripts passed individually on [Workshop c4ad937
 
 ### Run from this Nine Fourths checkout
 
-The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for ten standard-library scripts. Use `--bridge` for the 27 matrix and turbulence scripts alone. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
+The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for ten standard-library scripts. Use `--bridge` for the 40 matrix and turbulence scripts alone. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
 
 ```sh
 python3 -B contrib/workshop/replay.py
