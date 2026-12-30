@@ -2,11 +2,11 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **713 files**, **17,445 theorems and lemmas**, **401,176 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **714 files**, **17,467 theorems and lemmas**, **401,379 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
-- [Core Lean (`lean/core`)](#core-lean-leancore) — 17 files, 517 theorems/lemmas
+- [Core Lean (`lean/core`)](#core-lean-leancore) — 18 files, 539 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
 - [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 488 files, 13,202 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
@@ -20,7 +20,7 @@ Generated from module docstrings across `lean/`: **713 files**, **17,445 theorem
 
 ## Core Lean (`lean/core`)
 
-Lean 4 standard library only, no Mathlib. (17 files, 517 theorems/lemmas, 12,280 lines.)
+Lean 4 standard library only, no Mathlib. (18 files, 539 theorems/lemmas, 12,483 lines.)
 
 - [`BracketSides.lean`](../lean/core/BracketSides.lean) (63 theorems) — Sides of matrix multiplication inside the matrix commutator: core Lean 4 formalisation (stdlib only, no Mathlib, no lake, no unproved placeholders, no user-declared axioms, no `native_decide`).
 - [`CascadeRecord.lean`](../lean/core/CascadeRecord.lean) (11 theorems) — Exact moment certificates for a heterogeneous cutoff — The list represents a finite collection of nonnegative integer cutoff ratios after clearing a common denominator.
@@ -28,6 +28,7 @@ Lean 4 standard library only, no Mathlib. (17 files, 517 theorems/lemmas, 12,280
 - [`ChannelIncidence.lean`](../lean/core/ChannelIncidence.lean) (24 theorems) — How many channels touch a matrix entry?
 - [`ClockTheorem.lean`](../lean/core/ClockTheorem.lean) (78 theorems) — The clock theorem: core Lean 4 formalization (stdlib only, no Mathlib, no unproved placeholders, no user-declared axioms, no `native_decide`).
 - [`HelicalWaves.lean`](../lean/core/HelicalWaves.lean) (4 theorems) — The helical bracket and the one-wave collision bound — This is the algebraic part of docs/HELICAL_WAVES.md. The integers encode cleared coefficients.
+- [`IncrementGap.lean`](../lean/core/IncrementGap.lean) (22 theorems) — Algebra of the two-increment example — The ordered columns have labels 0, 1, -1, 2. A determinant kills the characteristic symbol at three sites.
 - [`MeshDepth.lean`](../lean/core/MeshDepth.lean) (9 theorems) — A causal radius for separated matrix multiplication — One location per matrix entry at input and output. A term can use a coefficient only within its communication radii before and after the product.
 - [`MirrorBudget.lean`](../lean/core/MirrorBudget.lean) (11 theorems) — What a reflected pair hides from increment measurements — On the additive group of a site ring, a reflected and sign-reversed template has exactly the same single increments up to a change of the base point...
 - [`NineFourths.lean`](../lean/core/NineFourths.lean) (64 theorems) — Integer identities and matrix multiplication in a commutator, in core Lean.
