@@ -764,6 +764,19 @@ and the orbit counts. The proof of the gap applies to all n=2ᴶ.
 
 The separate core module `lean/core/IncrementGap.lean` states the
 three-site determinant identity in a commutative ring, the signed
-test-weight response, scale cancellation and the denominator-cleared
-budget implication. The probability, projection and dynamics
-arguments here are mathematical proofs outside Lean.
+test-weight response, scale cancellation and integer budget
+implications. Here is the link to real-valued losses. In the
+notation of that module take q=1, extra=M. The easy side's
+worst slack is at D=1/8192, where the loss bound scaled by
+8192 M is 57341 M. On the hard side use the floor of 8192 M
+times the scaled loss. Its lower bound 57347 M−6144 d is
+already integral, and using the largest allowed D on the right
+of the accuracy condition is conservative. This justifies the
+two integer tests without requiring rational physical energies.
+The probability, projection and dynamics arguments here are
+mathematical proofs outside Lean.
+
+[Paired time observations](TIME_INCREMENT.md) break the ambiguity
+at the first nonzero order of a lag covariance. In contrast, for
+these special shears under untruncated Euler, the simultaneous
+two-increment laws continue to match at every single time.
