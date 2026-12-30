@@ -2,11 +2,11 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **705 files**, **17,361 theorems and lemmas**, **399,616 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **706 files**, **17,370 theorems and lemmas**, **399,818 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
-- [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
+- [Core Lean (`lean/core`)](#core-lean-leancore) — 10 files, 442 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
 - [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 488 files, 13,202 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
@@ -20,13 +20,14 @@ Generated from module docstrings across `lean/`: **705 files**, **17,361 theorem
 
 ## Core Lean (`lean/core`)
 
-Lean 4 standard library only, no Mathlib. (9 files, 433 theorems/lemmas, 10,720 lines.)
+Lean 4 standard library only, no Mathlib. (10 files, 442 theorems/lemmas, 10,922 lines.)
 
 - [`BracketSides.lean`](../lean/core/BracketSides.lean) (63 theorems) — Sides of matrix multiplication inside the matrix commutator: core Lean 4 formalisation (stdlib only, no Mathlib, no lake, no unproved placeholders, no user-declared axioms, no `native_decide`).
 - [`Chain.lean`](../lean/core/Chain.lean) (45 theorems) — The whole argument (Steps S1–S6) as a self-contained core Lean 4 model.
 - [`ClockTheorem.lean`](../lean/core/ClockTheorem.lean) (78 theorems) — The clock theorem: core Lean 4 formalization (stdlib only, no Mathlib, no unproved placeholders, no user-declared axioms, no `native_decide`).
 - [`NineFourths.lean`](../lean/core/NineFourths.lean) (64 theorems) — Integer identities and matrix multiplication in a commutator, in core Lean.
 - [`NoFaithfulGrain.lean`](../lean/core/NoFaithfulGrain.lean) (27 theorems) — No faithful grain: the whole cannot be emulated or measured at any fixed grain — This module formalizes in pure Lean core arithmetic (natural numbers, rational coordinates, no analysis) why no fixed-grain...
+- [`RationalProductForm.lean`](../lean/core/RationalProductForm.lean) (9 theorems) — Shared quadratic products for regular rational two-jets in Lean core. A trace consists of affine combinations, reusable registers, multiplication and division by a wire whose constant coefficient has a...
 - [`ThreeD.lean`](../lean/core/ThreeD.lean) (31 theorems) — Three-dimensional results: core Lean 4 formalization (stdlib only, no Mathlib, no unproved placeholders, no user-declared axioms, no `native_decide`).
 - [`WholeAndCuts.lean`](../lean/core/WholeAndCuts.lean) (89 theorems) — The whole versus its cuts: core Lean 4 scaffolding (stdlib only, no Mathlib, no unproved placeholders, no user-declared axioms).
 - [`WholeWitness.lean`](../lean/core/WholeWitness.lean) (36 theorems) — A consistency witness for `NoFaithfulGrain.Whole` (and why `LinearContains` is required) — `NoFaithfulGrain` proves what follows from the premises in `Whole` and `Stepper`.
