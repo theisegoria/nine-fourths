@@ -27,6 +27,18 @@ QUICK = (
     "verify_sphere_two_probes.py",
     "verify_waste_conservation.py",
 )
+BRIDGE_EXTRA = (
+    "verify_calibrated_mesh.py",
+    "verify_cubic_gap.py",
+    "verify_four_fifths_record.py",
+    "verify_increment_budget.py",
+    "verify_record_rigidity.py",
+    "verify_self_update_flux.py",
+    "verify_time_increment.py",
+    "verify_trace_flux.py",
+    "verify_transfer_coupling.py",
+)
+BRIDGE = ("verify_helical_waves.py",) + BRIDGE_EXTRA
 ADDITIONAL = (
     "recover_sphere.py",
     "sphere_error_bound.py",
@@ -67,6 +79,7 @@ ADDITIONAL = (
     "verify_triangle_stability.py",
 )
 OPTIONS = {
+    "verify_four_fifths_record.py": ["--large"],
     "verify_fold_weights.py": ["--optimal"],
     "verify_sphere_observation.py": ["--unitary"],
     "verify_torus_four_fibre.py": ["--families"],
@@ -115,15 +128,18 @@ def run_counter():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--full", action="store_true",
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--bridge", action="store_true",
+                       help="run only the matrix and turbulence checks")
+    group.add_argument("--full", action="store_true",
                         help="include all Python checks with extended flags and the C++ counter")
     args = parser.parse_args()
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE", "") not in ("", "0"):
         raise SystemExit("Run without -O and unset PYTHONOPTIMIZE so assertions execute.")
-    names = QUICK
+    names = BRIDGE if args.bridge else QUICK
     if args.full:
         check_full_inputs()
-        names += ADDITIONAL
+        names += ADDITIONAL + BRIDGE_EXTRA
     for name in names:
         run_script(name)
     if args.full:

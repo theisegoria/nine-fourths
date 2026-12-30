@@ -4,11 +4,21 @@
 
 This collection brings the public research branches together for review. The source files match their original commits. This index and the replay script belong to this fork. For integration, copy the selected files under `checks/`, `docs/` or `lean/` into a clean Workshop checkout at the indicated revision, preserving relative paths. The Workshop maintainer decides which contributions to include.
 
+## Can identical turbulence measurements hide different computational costs?
+
+[An explicit pair of ensembles](docs/CUBIC_GAP.md) gives a bounded versus cubic number of real multiplications at 10% relative RMS error for a projected velocity update. The laws agree on every two-increment distribution from one common point and separately on the complete modal-work distribution. The inputs are special initial data. The model allows free linear operations and fixes a narrow tolerance window. This is a separation in a particular arithmetic model.
+
+- [The six-coordinate calculation](docs/TRANSFER_COUPLING.md) gives the signed perturbation. [The observation rule](docs/INCREMENT_BUDGET.md) shows how freely placed segments recover the loss curve for fixed output directions.
+- [A two-time test](docs/TIME_INCREMENT.md) distinguishes the evolving ensembles using the mean square of a single space-time difference. A time series at one point can miss the difference entirely.
+- [A one-octave example](docs/FOUR_FIFTHS_RECORD.md) gives a second test under translation ergodicity. The full-field flux is carried outside the tested octave.
+
 ## Matrix geometry and turbulent records
+
+[The one-field product](docs/SELF_UPDATE_FLUX.md) and [a trace across one spectral cut](docs/TRACE_FLUX.md) test scaled encodings. [The noise calculation](docs/RECORD_RIGIDITY.md) characterizes optimal probe subspaces. [The mesh schedule](docs/CALIBRATED_MESH.md) shows what changes when a gain error is redrawn during a computation.
 
 [What a single helical wave can carry](docs/HELICAL_WAVES.md) gives a linear bound on matrix side in a restricted model of the symmetric Fourier vertex. A logarithmic side exponent of one in Reynolds number requires more freedom than this model permits. This restriction differs from the unrestricted linear maps in the [resolved-side result](https://github.com/todd866/workshop/blob/c4ad9373bdb1327c58a66171130edf0e0bcc768e/docs/RESOLVED_SIDE.md).
 
-Six core modules on the matrix and fluid comparison are in [lean/core](../../lean/core) so the unchanged verifier can check them. Start with [RecordBridge](../../lean/core/RecordBridge.lean). The finite statement assumes a unit price, a rank floor and a three-dimensional ball bound. The external rank exponent, fluid model, incidence geometry and physical interpretations are separate. [RecordNoise](../../lean/core/RecordNoise.lean) gives a separate finite calibration certificate for local readings. The [handoff](https://github.com/todd866/workshop/issues/13) records the current validation status.
+Nine core modules on the matrix and fluid comparison are in [lean/core](../../lean/core) so the unchanged verifier can check them. Start with [RecordBridge](../../lean/core/RecordBridge.lean). The finite statement assumes a unit price, a rank floor and a three-dimensional ball bound. The external rank exponent, fluid model, incidence geometry and physical interpretations are separate. [RecordNoise](../../lean/core/RecordNoise.lean) gives a separate finite calibration certificate for local readings. [IncrementGap](../../lean/core/IncrementGap.lean), [MirrorBudget](../../lean/core/MirrorBudget.lean) and [RecordSeparator](../../lean/core/RecordSeparator.lean) check finite algebra under the assumptions of the notes. The [handoff](https://github.com/todd866/workshop/issues/13) records the current validation status.
 
 ## Where to start
 
@@ -21,7 +31,7 @@ Six core modules on the matrix and fluid comparison are in [lean/core](../../lea
 
 ## Source snapshots
 
-The last column links to the handoff with verification details. Each source snapshot is linked at its actual path. The seven standalone Lean modules use the fork’s core path. Counts exclude generated statistics, this index and the replay script.
+The last column links to the handoff with verification details. Each source snapshot is linked at its actual path. The ten standalone Lean modules use the fork’s core path. Counts exclude generated statistics, this index and the replay script.
 
 | Subject | Files | Original commit | Handoff |
 |---|---:|---|---|
@@ -39,8 +49,8 @@ The last column links to the handoff with verification details. Each source snap
 | Stability of matched phases | 2 | [40bb8334](https://github.com/theisegoria/nine-fourths/tree/40bb833400689975d6ebd32b1b3a419f0a2d53cc/contrib/workshop) | [#8](https://github.com/todd866/workshop/issues/8) |
 | Euler–Zeitlin inversion, observations and noise | 37 | [3f5dc804](https://github.com/theisegoria/nine-fourths/tree/3f5dc804740cc8259a5a2499eba913fd3560e2b2/contrib/workshop) | [#2](https://github.com/todd866/workshop/issues/2) |
 | Rational circuits and quadratic extraction | 4 | [86a88298](https://github.com/theisegoria/nine-fourths/tree/86a882982f0cf47b06e5aa3c3eb51b240074019f/contrib/workshop) | [#12](https://github.com/todd866/workshop/issues/12) |
-| Single-wave restriction and exact checker | 2 | [ff234188](https://github.com/theisegoria/nine-fourths/tree/ff234188d75385b5bac49e182d30f6736cb22317/contrib/workshop) | [#13](https://github.com/todd866/workshop/issues/13) |
-| Finite matrix–cutoff certificates | 6 | [b383f9f3](https://github.com/theisegoria/nine-fourths/tree/b383f9f389c59fb4ff1b2ba5efb709e8facec1dd/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
+| Matrix geometry and turbulence measurements | 20 | [aa2cc93d](https://github.com/theisegoria/nine-fourths/tree/aa2cc93d4572b439f9dcb0dabe68059cec4a3c1f/contrib/workshop) | [#13](https://github.com/todd866/workshop/issues/13) |
+| Finite matrix–cutoff certificates | 9 | [57349c4b](https://github.com/theisegoria/nine-fourths/tree/57349c4b3a298f4cd546e249a7fa18a42e141f6c/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
 | Shared product lists for rational traces | 1 | [fe5c22ab](https://github.com/theisegoria/nine-fourths/tree/fe5c22ab4503a80dc3444071a24b13793430dac0/lean/core) | [#12](https://github.com/todd866/workshop/issues/12) |
 
 ## Verification
@@ -51,10 +61,11 @@ The helical and local switching scripts passed individually on [Workshop c4ad937
 
 ### Run from this Nine Fourths checkout
 
-The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for ten standard-library scripts. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
+The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for ten standard-library scripts. Use `--bridge` for the ten matrix and turbulence scripts alone. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
 
 ```sh
 python3 -B contrib/workshop/replay.py
+python3 -B contrib/workshop/replay.py --bridge
 python3 -B contrib/workshop/replay.py --full
 ```
 

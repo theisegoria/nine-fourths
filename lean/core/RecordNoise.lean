@@ -236,19 +236,21 @@ theorem half (xs : List I) (ss : List S) (y : I → Int) (f u : S → I → Int)
   rw [eq]
   omega
 
-/-- One bounded predictor per event. The coordinate energy n³ is
-the one for the unscaled square matrix trace in an orthonormal
-product basis. The count is an upper bound, so idle events are free. -/
+/-- One bounded predictor per event. To clear a common denominator L
+of the response and predictor coordinates, multiply all coordinates
+(including the target) by L and use scale = L². The original trace
+has energy n³. Both risk and the per-event energy cap scale by L².
+The count is an upper bound, so idle events are free. -/
 theorem crossing (xs : List I) (ss : List S) (y : I → Int) (f u : S → I → Int)
     (pair : ∀ s ∈ ss, dot xs (f s) (u s) = dot xs (f s) y)
-    {n width sites : Nat} {risk : Int}
-    (energy : ((n^3 : Nat) : Int) = sq xs y) (hn : 0 < n)
-    (predict : ∀ s ∈ ss, sq xs (u s) ≤ 1)
-    (cal : loss xs ss y f 1 1 ≤ risk) (accuracy : 2*risk ≤ ((n^3 : Nat) : Int))
+    {n width sites : Nat} {risk scale : Int} (hs : 0 < scale)
+    (energy : scale * ((n^3 : Nat) : Int) = sq xs y) (hn : 0 < n)
+    (predict : ∀ s ∈ ss, sq xs (u s) ≤ scale)
+    (cal : loss xs ss y f 1 1 ≤ risk) (accuracy : 2*risk ≤ scale * ((n^3 : Nat) : Int))
     (events : ss.length ≤ sites * width) (volume : sites ≤ width^3) :
     n^3 ≤ width^4 := by
-  have cap (ts : List S) (h : ∀ s ∈ ts, sq xs (u s) ≤ 1) :
-      cost xs ts u ≤ (ts.length : Int) := by
+  have cap (ts : List S) (h : ∀ s ∈ ts, sq xs (u s) ≤ scale) :
+      cost xs ts u ≤ scale * (ts.length : Int) := by
     unfold cost
     induction ts with
     | nil => simp [total]
@@ -256,14 +258,44 @@ theorem crossing (xs : List I) (ss : List S) (y : I → Int) (f u : S → I → 
       rw [List.forall_mem_cons] at h
       have step := Int.add_le_add h.1 (ih h.2)
       simp only [total, List.length_cons, Int.natCast_succ]
-      omega
+      calc
+        _ ≤ scale + scale * (ts.length : Int) := step
+        _ = scale * ((ts.length : Int) + 1) := by grind
   have h := half xs ss y f u pair energy
-    (Int.ofNat_lt.mpr (Nat.pow_pos hn)) (cap ss predict) cal accuracy
-  have count := Int.ofNat_le.mp h
+    (Int.mul_pos hs (Int.ofNat_lt.mpr (Nat.pow_pos hn))) (cap ss predict) cal accuracy
+  have bound : ((n^3 : Nat) : Int) ≤ (ss.length : Int) := by
+    apply Int.le_of_sub_nonneg
+    refine Int.nonneg_of_mul_nonneg_right ?_ hs
+    calc
+      0 ≤ scale * (ss.length : Int) - scale * ((n^3 : Nat) : Int) := Int.sub_nonneg_of_le h
+      _ = scale * ((ss.length : Int) - ((n^3 : Nat) : Int)) := by grind
+  have count := Int.ofNat_le.mp bound
   calc
     n^3 ≤ sites * width := Nat.le_trans count events
     _ ≤ width^3 * width := Nat.mul_le_mul_right _ volume
     _ = width^4 := (Nat.pow_succ width 3).symm
+
+/-- All hypotheses of crossing hold with equality at the one-event
+endpoint. The unit-variance optimal response is half the target,
+so multiply the coordinates by two and energies by four. -/
+theorem crossing_witness :
+    let xs := [()]
+    let ss := [()]
+    let y : Unit → Int := fun _ => 2
+    let f : Unit → Unit → Int := fun _ _ => 1
+    let u : Unit → Unit → Int := fun _ => y
+    let n : Nat := 1
+    let scale : Int := 4
+    let risk : Int := 2
+    (∀ s ∈ ss, dot xs (f s) (u s) = dot xs (f s) y) ∧
+    0 < scale ∧ scale * ((n^3 : Nat) : Int) = sq xs y ∧ 0 < n ∧
+    (∀ s ∈ ss, sq xs (u s) ≤ scale) ∧
+    loss xs ss y f 1 1 ≤ risk ∧ 2*risk ≤ scale * ((n^3 : Nat) : Int) ∧
+    ss.length ≤ 1 * 1 ∧ (1 : Nat) ≤ 1^3 := by
+  dsimp only
+  exact ⟨fun _ _ => rfl, by decide, by decide, by decide,
+    fun _ _ => show sq [()] (fun _ => 2) ≤ 4 by decide,
+    by decide, by decide, by decide, by decide⟩
 
 end RecordNoise
 
@@ -273,3 +305,4 @@ end RecordNoise
 #print axioms RecordNoise.floor
 #print axioms RecordNoise.half
 #print axioms RecordNoise.crossing
+#print axioms RecordNoise.crossing_witness
