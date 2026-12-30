@@ -236,7 +236,7 @@ ports of MESH_DEPTH. Time is T₀ hops. A gate at time t receives data
 only along paths of length at most t and can send them onwards at most
 T₀ − t hops. The extracted terms therefore meet the routing budgets
 with u = t and v = T₀ − t. Delete zero terms. This justifies the
-coefficient interface to [MeshDepth.lean](../lean/core/MeshDepth.lean)
+coefficient interface to [MeshDepth.lean](https://github.com/theisegoria/nine-fourths/blob/044cd6d1bffa1399103b4a9d8b751a89c5bbfe94/lean/core/MeshDepth.lean)
 for exact evaluation. In the approximate case it suffices for the
 following argument to use sums of sufficiently small coefficient error
 (< 1). Every desired coefficient is then still nonzero.
@@ -413,13 +413,13 @@ alone do not supply the assumed path bound.
 ## Scope and checks
 
 The [rational two-jet argument](RATIONAL_PRODUCT_FORM.md) and
-[formal rational bilinearization](../lean/mathlib/Unification/OmegaNetworks/RationalCircuit.lean#L235-L293)
+[formal rational bilinearization](https://github.com/todd866/workshop/blob/c4ad9373bdb1327c58a66171130edf0e0bcc768e/lean/mathlib/Unification/OmegaNetworks/RationalCircuit.lean#L235-L293)
 give the related rank extraction for rational programs. The present
 result tracks the gate location, assumes real inputs and obtains
 local terms for general locally Lipschitz gates using only the first
 wire derivatives. The approximate statement uses a separate finite
 grid argument. The arguments in this note are written proofs. The
-[mesh Lean module](../lean/core/MeshDepth.lean) checks the exact coefficient and counting consequences
+[mesh Lean module](https://github.com/theisegoria/nine-fourths/blob/044cd6d1bffa1399103b4a9d8b751a89c5bbfe94/lean/core/MeshDepth.lean) checks the exact coefficient and counting consequences
 of routing under its own explicit hypotheses. No attribution of
 historical priority is intended.
 
