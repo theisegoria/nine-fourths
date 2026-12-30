@@ -16,6 +16,7 @@ BASE_CHECKS = HERE.parents[1] / "checks"
 
 # Explicit lists keep unreviewed local files out of the execution set.
 QUICK = (
+    "verify_helical_waves.py",
     "verify_haar_frequencies.py",
     "verify_triangle_neighborhoods.py",
     "verify_triangle_projection_rank.py",
@@ -50,6 +51,7 @@ ADDITIONAL = (
     "verify_sphere_conservation.py",
     "verify_sphere_history.py",
     "verify_sphere_inversion.py",
+    "verify_sphere_local_switch.py",
     "verify_sphere_observation.py",
     "verify_sphere_polar.py",
     "verify_sphere_signs.py",

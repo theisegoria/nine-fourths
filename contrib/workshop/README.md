@@ -4,10 +4,16 @@
 
 This collection brings the public research branches together for review. The source files match their original commits. This index and the replay script belong to this fork. For integration, copy the selected files under `checks/`, `docs/` or `lean/` into a clean Workshop checkout at the indicated revision, preserving relative paths. The Workshop maintainer decides which contributions to include.
 
+## Matrix geometry and turbulent records
+
+[What a single helical wave can carry](docs/HELICAL_WAVES.md) gives a linear bound on matrix side in a restricted model of the symmetric Fourier vertex. A logarithmic side exponent of one in Reynolds number requires more freedom than this model permits. This restriction differs from the unrestricted linear maps in the [resolved-side result](https://github.com/todd866/workshop/blob/c4ad9373bdb1327c58a66171130edf0e0bcc768e/docs/RESOLVED_SIDE.md).
+
+Five new core modules are in [lean/core](../../lean/core) so the unchanged verifier can check them. Start with [RecordBridge](../../lean/core/RecordBridge.lean). The finite statement assumes a unit price, a rank floor and a three-dimensional ball bound. The external rank exponent, fluid model, incidence geometry and physical interpretations are separate. The [handoff](https://github.com/todd866/workshop/issues/13) records the current validation status.
+
 ## Where to start
 
 - **[Haar collapse and the triangle](https://github.com/todd866/nine-fourths/issues/415)** — [Recovering the wires](docs/TRIANGLE_NEIGHBORHOODS.md) and [three ordinary matrix ranks](docs/TRIANGLE_PROJECTION_RANK.md) give exact criteria for active character lists. [Near equality](docs/TRIANGLE_NEAR_EQUALITY.md) gives quantitative edit bounds when the support size is also controlled. [Testing entries](docs/TRIANGLE_ENTRY_TESTS.md) counts the queries needed for a different model with unit edge observations. Neither result explains why a physical system would choose those lists.
-- **[Fluid inversion](https://github.com/todd866/nine-fourths/issues/202)** — [Jacobian ranks](docs/FIELD_JACOBIAN.md), [spherical recovery](docs/SPHERE_OBSERVATION.md) and [torus observations](docs/TORUS_OBSERVATION.md) distinguish exact inversion from stability in noise. Compare the [three-evaluation lower bound](docs/SPHERE_TWO_PROBES.md) and [matching fixed probes](docs/SPHERE_POLAR_PAIR.md), including [adaptive strategies](docs/SPHERE_ADAPTIVE.md) and [arbitrary switching](docs/SPHERE_SIGN_PACKETS.md).
+- **[Fluid inversion](https://github.com/todd866/nine-fourths/issues/202)** — [Jacobian ranks](docs/FIELD_JACOBIAN.md), [spherical recovery](docs/SPHERE_OBSERVATION.md) and [torus observations](docs/TORUS_OBSERVATION.md) distinguish exact inversion from stability in noise. Compare the [three-evaluation lower bound](docs/SPHERE_TWO_PROBES.md) and [matching fixed probes](docs/SPHERE_POLAR_PAIR.md), including [adaptive strategies](docs/SPHERE_ADAPTIVE.md), [local switching](docs/SPHERE_LOCAL_SWITCH.md) and [arbitrary switching](docs/SPHERE_SIGN_PACKETS.md).
 - **Prime records** — [Different resolutions](docs/MIXED_RESOLUTION_JOINS.md) and [fixed sampling steps](docs/SAMPLED_PRIME_JOINS.md) give examples where the convention at a boundary or the interval between samples changes the answer.
 - **[Exchange geometry](https://github.com/todd866/nine-fourths/issues/414)** — [Prime link counts](docs/PRIME_LINK_COUNTS.md) characterize the Gaussian limit for a linear readout. [Shared clocks](docs/PAIR_LINK_COUNTS.md) introduce a four-cycle test. [A two-hub example](docs/HUB_LINK_COUNTS.md) fits a metric exactly with a non-Gaussian law. [Triangle and star](docs/CLOCK_CYCLES.md) have different leading errors for a shared set of weak clocks.
 - **Circuit costs** — [Regular base points](docs/RATIONAL_PRODUCT_FORM.md) explain why one shared product per charged rational gate suffices and where pointwise equality can mislead. [BFSS matrix mechanics](docs/BFSS_REGULAR_BASE.md) yields a half-size matrix product in two blocks, including a real Hermitian encoding.
@@ -15,7 +21,7 @@ This collection brings the public research branches together for review. The sou
 
 ## Source snapshots
 
-The last column links to the handoff with verification details. Each snapshot contains only its own topic under `contrib/workshop/`. Counts exclude this index and the replay script.
+The last column links to the handoff with verification details. Each source snapshot is linked at its actual path. The six standalone Lean modules use the fork’s core path. Counts exclude generated statistics, this index and the replay script.
 
 | Subject | Files | Original commit | Handoff |
 |---|---:|---|---|
@@ -31,16 +37,21 @@ The last column links to the handoff with verification details. Each snapshot co
 | Preserving updates versus matching cardinality | 2 | [77ec891c](https://github.com/theisegoria/nine-fourths/tree/77ec891c368cce46324a995bef61acefe51a00a9/contrib/workshop) | [#1](https://github.com/todd866/workshop/issues/1) |
 | Triangle wiring and exact entry tests | 10 | [eb82a2c7](https://github.com/theisegoria/nine-fourths/tree/eb82a2c7a662c0a5a37f9e05dc580f530e2b5f29/contrib/workshop) | [#7](https://github.com/todd866/workshop/issues/7) |
 | Stability of matched phases | 2 | [40bb8334](https://github.com/theisegoria/nine-fourths/tree/40bb833400689975d6ebd32b1b3a419f0a2d53cc/contrib/workshop) | [#8](https://github.com/todd866/workshop/issues/8) |
-| Euler–Zeitlin inversion, observations and noise | 35 | [5c1ffcbe](https://github.com/theisegoria/nine-fourths/tree/5c1ffcbe26083239b2a0fd01d092262dedf48786/contrib/workshop) | [#2](https://github.com/todd866/workshop/issues/2) |
+| Euler–Zeitlin inversion, observations and noise | 37 | [3f5dc804](https://github.com/theisegoria/nine-fourths/tree/3f5dc804740cc8259a5a2499eba913fd3560e2b2/contrib/workshop) | [#2](https://github.com/todd866/workshop/issues/2) |
 | Rational circuits and quadratic extraction | 4 | [86a88298](https://github.com/theisegoria/nine-fourths/tree/86a882982f0cf47b06e5aa3c3eb51b240074019f/contrib/workshop) | [#12](https://github.com/todd866/workshop/issues/12) |
+| Single-wave restriction and exact checker | 2 | [ff234188](https://github.com/theisegoria/nine-fourths/tree/ff234188d75385b5bac49e182d30f6736cb22317/contrib/workshop) | [#13](https://github.com/todd866/workshop/issues/13) |
+| Finite matrix–cutoff certificates | 5 | [ebae7ad3](https://github.com/theisegoria/nine-fourths/tree/ebae7ad346960ba9c651c4ef9d8aaf1bd6fdf0fd/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
+| Shared product lists for rational traces | 1 | [fe5c22ab](https://github.com/theisegoria/nine-fourths/tree/fe5c22ab4503a80dc3444071a24b13793430dac0/lean/core) | [#12](https://github.com/todd866/workshop/issues/12) |
 
 ## Verification
 
-All 45 Python scripts in this snapshot passed against [Workshop 12ee25d](https://github.com/todd866/workshop/tree/12ee25dc0340120aedd90e29d6cfc455306bcca3) with Python 3.12.16, SymPy 1.14.0 and NumPy 2.3.5. The Workshop scoreboard passed. The C++17 cycle counter returned 5,584,272,800 at size 16. Exact checks and floating-point examples are labeled separately in the notes.
+For the standalone Lean modules, run `export ELAN_TOOLCHAIN="$(cat lean/mathlib/lean-toolchain)"`, `bash lean/core/verify.sh` and `bash lean/core/audit/test.sh` from the fork root. The checks on these proofs are separate from the older Workshop overlay.
+
+The helical and local switching scripts passed individually on [Workshop c4ad937](https://github.com/todd866/workshop/tree/c4ad9373bdb1327c58a66171130edf0e0bcc768e). The original 45 Python scripts passed against [Workshop 12ee25d](https://github.com/todd866/workshop/tree/12ee25dc0340120aedd90e29d6cfc455306bcca3) with Python 3.12.16, SymPy 1.14.0 and NumPy 2.3.5. The Workshop scoreboard passed. The C++17 cycle counter returned 5,584,272,800 at size 16. Exact checks and floating-point examples are labeled separately in the notes.
 
 ### Run from this Nine Fourths checkout
 
-The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for nine standard-library scripts. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
+The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for ten standard-library scripts. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
 
 ```sh
 python3 -B contrib/workshop/replay.py
@@ -80,6 +91,6 @@ The replay also used `--iterate` for `verify_torus_sum.py`, `--optimal` for `ver
 
 **Lean compatibility.** For the earlier Workshop Lean contributions use [the checked base dd89ff7](https://github.com/todd866/workshop/tree/dd89ff7b1537c5123b92a3b954649188736da953) and the individual handoffs. In particular, `checks/PinchEquality.lean` calls `branchGram` and `branchMatrix`, which [the newer Kraus API](https://github.com/todd866/workshop/blob/12ee25dc0340120aedd90e29d6cfc455306bcca3/lean/mathlib/Unification/RegistrationHeat/QuantumBound.lean#L178-L343) replaced. `SlotUpdates.lean` also predates a change to `ThreeSlots`. The external-core checks have a separate pin. CI on the fork runs the fork’s own workflow and cannot certify the Workshop overlay.
 
-The Lean files are separate targeted contributions. Their original build, kernel and axiom checks are documented in the handoffs. This collection does not imply a new combined Lean build. In particular, `checks/RecordSlices.lean` and `checks/NullWaste.lean` import the [three-file core](https://github.com/todd866/dimensional-unification/tree/1fef1424a502c1cf667b154dde56a313e6859d15). The other Lean checks use their respective Workshop projects. Some links inside notes assume the files have been placed in Workshop.
+The earlier Workshop Lean files are separate targeted contributions. Their original build, kernel and axiom checks are documented in the handoffs. This collection does not imply a new combined Lean build. In particular, `checks/RecordSlices.lean` and `checks/NullWaste.lean` import the [three-file core](https://github.com/todd866/dimensional-unification/tree/1fef1424a502c1cf667b154dde56a313e6859d15). The other Lean checks use their respective Workshop projects. Some links inside notes assume the files have been placed in Workshop.
 
 Previously merged into Nine Fourths were [the Pagliantini reading note](https://github.com/todd866/nine-fourths/pull/204) and [the bracket centraliser certificate](https://github.com/todd866/nine-fourths/pull/205).
