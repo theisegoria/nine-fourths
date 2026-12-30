@@ -247,6 +247,28 @@ Taking ρ=ceil(v β/(1−β)) in the preceding construction proves the
 upper bound when β is bounded below. For smaller β one may compute
 only a fraction of the target, as shown next.
 
+### A finite check of the count
+
+`RecordNoise.crossing` in `lean/core/RecordNoise.lean` treats unit
+variance and relative squared error at most one half in finite
+rational coordinates. For each event it assumes a predictor with
+squared norm at most one and the same pairing with the response
+as the target has. Multiply target, responses and predictors by a
+common denominator L, chosen so that the risk times L² is integral.
+Set `scale` to L². The target energy becomes L²n³, and the same
+factor multiplies the event cap, so it cancels from the count.
+`crossing_witness` checks the one-event equality case with L=2,
+target one and response one half before scaling.
+
+This factor matters. With integer coordinates and an unscaled cap
+of one, each predictor entry belongs to {−1,0,1}. Then its pairing
+with the event response is at most the response's squared norm,
+since |a|≤a² for every integer a. Summing, the risk is at least
+‖F−T‖²+⟨F,T⟩=‖F−T/2‖²+3‖T‖²/4. No positive target can meet the
+half-error hypothesis in that special case. The Gaussian predictor
+argument, mesh layout and timing estimates use the separate proofs
+here.
+
 ### Low-accuracy scalar endpoint
 
 To explain only a small fraction of a scalar trace, retain one

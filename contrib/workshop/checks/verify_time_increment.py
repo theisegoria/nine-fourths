@@ -274,6 +274,27 @@ def spatial_design():
         if not (K & (K+1)):
             assert 2**(3*K.bit_length()) == (K+1)**3
     print("One-offset codes and dyadic gain-four coverage", count)
+    tested = 0
+    for K in range(1, 17):
+        b = K+1
+        N = b**3
+        ids = {i+b*j+b*b*k for i, j, k in product(range(b), repeat=3)}
+        assert ids == set(range(N))
+        codes = {i+b*j+b*b*k for i, j, k in product(range(-K, K+1), repeat=3)
+                 if (i, j, k) != (0, 0, 0)}
+        assert codes == set(range(1-N, N)) - {0}
+        assert min(min(a % N, -a % N) for a in codes) == 1
+        for Q in (2, 3, 4, 5, 6, 7, 8, 9, 10, N, N+1):
+            powers = [Q]
+            while powers[-1] < N:
+                powers.append(powers[-1]*Q)
+            assert Q**(len(powers)-1) < N <= Q**len(powers)
+            for a in codes:
+                p = next(p for p in powers if a % p)
+                # Exact fraction of a turn, with circular distance at least 1/Q.
+                assert Q*min(a % p, -a % p) >= p
+                tested += 1
+    print("Optimal offset counts across wave and threshold cases", tested)
 
 
 def two_event_rule():

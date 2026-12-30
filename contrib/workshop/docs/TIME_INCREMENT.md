@@ -173,10 +173,27 @@ unit cube into $Q^m$ boxes. If $Q^m<(K+1)^3$, two points are in
 the same box. Their difference is a nonzero retained wave with
 all multipliers smaller than $4\pi^2/Q^2$. Choosing any fixed
 $Q$ with this quantity below the required constant proves the
-claim. At multiplier four, two phases in the same half-open
-semicircle cannot be antipodes. Using two bins per coordinate
-gives the sharp lower bound $m\ge\lceil 3\log_2(K+1)\rceil$.
-It is attained for $K=2^a-1$ by the dyadic rule. The bound does
+claim. The estimate is sharp at a family of thresholds, including four.
+
+**Optimal designs.** Let $N=(K+1)^3$, $b=K+1$, $v=(1,b,b^2)$.
+For nonzero retained $k$ the integer $a=k\cdot v$ obeys
+$0<|a|<N$. For the lower inequality reduce successively modulo $b$.
+At each step the coordinate is strictly smaller than $b$ in absolute
+value. For one offset the optimal worst multiplier is exactly
+$4\sin^2(\pi/N)$. Indeed among the $N$ phases for indices in
+$\{0,\ldots,K\}^3$ two have circular distance at most $1/N$ of a
+turn. Their nonzero difference is a retained wave. Conversely
+$h=2\pi v/N$ attains the bound by the integer estimate.
+
+For an integer $Q\ge2$ the minimum number of offsets attaining
+multiplier at least $4\sin^2(\pi/Q)$ on each retained nonzero wave
+is exactly $m=\lceil\log_Q N\rceil$. With fewer, the same box
+argument gives a pair with each phase difference strictly below
+$1/Q$ of a turn, using half-open bins. For attainment take
+$h_j=2\pi v/Q^j$ for $1\le j\le m$. Choose the first $j$ for
+which $Q^j$ does not divide $a$. The phase at that offset is a
+nonzero multiple of $1/Q$ modulo one turn. In particular $Q=2$
+gives multiplier four for **every** cutoff. The bound does
 not price the number of distinct origin pairs or measurement noise
 in the time direction.
 
