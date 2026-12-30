@@ -5,8 +5,9 @@
 The ordered columns have labels 0, 1, -1, 2. A determinant kills
 the characteristic symbol at three sites. The same alternating
 functional on the differentiated squared convolution moves weight
-from mode -1 to mode 2. The last two results are the budget comparison
-from CUBIC_GAP.md, conditional on the energy and capture estimates.
+from mode -1 to mode 2. Theorems easy, hard and cubic check an integer
+budget comparison from CUBIC_GAP.md, conditional on energy and capture
+estimates. The last identity is a separate regression calculation.
 
 No Gaussian integration, circuit interpretation or fluid limit is
 formalized here. The ring identities do not require a field.
@@ -128,14 +129,12 @@ theorem redistribute (f : Int → Int) :
   omega
 
 theorem total_unchanged : signed4 (response (fun _ => 1)) = 0 := by
-  rw [redistribute]
-  decide
+  rw [redistribute] <;> decide
 
 /-- The scale test is genuinely nonzero. -/
 theorem low_pair :
     signed4 (response (fun i => if i = -1 then 1 else 0)) = -2 := by
-  rw [redistribute]
-  decide
+  rw [redistribute] <;> decide
 
 /-- Multiplication of the two coordinate classes by t² and 1/t
 leaves the product of an active coefficient with *two* passive
