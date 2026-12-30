@@ -2,11 +2,11 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **711 files**, **17,422 theorems and lemmas**, **400,860 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **712 files**, **17,438 theorems and lemmas**, **401,134 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
-- [Core Lean (`lean/core`)](#core-lean-leancore) — 15 files, 494 theorems/lemmas
+- [Core Lean (`lean/core`)](#core-lean-leancore) — 16 files, 510 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
 - [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 488 files, 13,202 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
@@ -20,7 +20,7 @@ Generated from module docstrings across `lean/`: **711 files**, **17,422 theorem
 
 ## Core Lean (`lean/core`)
 
-Lean 4 standard library only, no Mathlib. (15 files, 494 theorems/lemmas, 11,964 lines.)
+Lean 4 standard library only, no Mathlib. (16 files, 510 theorems/lemmas, 12,238 lines.)
 
 - [`BracketSides.lean`](../lean/core/BracketSides.lean) (63 theorems) — Sides of matrix multiplication inside the matrix commutator: core Lean 4 formalisation (stdlib only, no Mathlib, no lake, no unproved placeholders, no user-declared axioms, no `native_decide`).
 - [`CascadeRecord.lean`](../lean/core/CascadeRecord.lean) (11 theorems) — Exact moment certificates for a heterogeneous cutoff — The list represents a finite collection of nonnegative integer cutoff ratios after clearing a common denominator.
@@ -33,6 +33,7 @@ Lean 4 standard library only, no Mathlib. (15 files, 494 theorems/lemmas, 11,964
 - [`NoFaithfulGrain.lean`](../lean/core/NoFaithfulGrain.lean) (27 theorems) — No faithful grain: the whole cannot be emulated or measured at any fixed grain — This module formalizes in pure Lean core arithmetic (natural numbers, rational coordinates, no analysis) why no fixed-grain...
 - [`RationalProductForm.lean`](../lean/core/RationalProductForm.lean) (9 theorems) — Shared quadratic products for regular rational two-jets in Lean core. A trace consists of affine combinations, reusable registers, multiplication and division by a wire whose constant coefficient has a...
 - [`RecordBridge.lean`](../lean/core/RecordBridge.lean) (4 theorems) — Capacity and causal width under a finite dictionary — A list of local cutoffs has prescribed mean fourth power R³ = H⁴.
+- [`RecordNoise.lean`](../lean/core/RecordNoise.lean) (16 theorems) — A calibration bound for a sum of local records — Integer coordinates with denominator-cleared inequalities.
 - [`ThreeD.lean`](../lean/core/ThreeD.lean) (31 theorems) — Three-dimensional results: core Lean 4 formalization (stdlib only, no Mathlib, no unproved placeholders, no user-declared axioms, no `native_decide`).
 - [`WholeAndCuts.lean`](../lean/core/WholeAndCuts.lean) (89 theorems) — The whole versus its cuts: core Lean 4 scaffolding (stdlib only, no Mathlib, no unproved placeholders, no user-declared axioms).
 - [`WholeWitness.lean`](../lean/core/WholeWitness.lean) (36 theorems) — A consistency witness for `NoFaithfulGrain.Whole` (and why `LinearContains` is required) — `NoFaithfulGrain` proves what follows from the premises in `Whole` and `Stepper`.

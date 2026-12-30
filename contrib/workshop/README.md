@@ -8,7 +8,7 @@ This collection brings the public research branches together for review. The sou
 
 [What a single helical wave can carry](docs/HELICAL_WAVES.md) gives a linear bound on matrix side in a restricted model of the symmetric Fourier vertex. A logarithmic side exponent of one in Reynolds number requires more freedom than this model permits. This restriction differs from the unrestricted linear maps in the [resolved-side result](https://github.com/todd866/workshop/blob/c4ad9373bdb1327c58a66171130edf0e0bcc768e/docs/RESOLVED_SIDE.md).
 
-Five new core modules are in [lean/core](../../lean/core) so the unchanged verifier can check them. Start with [RecordBridge](../../lean/core/RecordBridge.lean). The finite statement assumes a unit price, a rank floor and a three-dimensional ball bound. The external rank exponent, fluid model, incidence geometry and physical interpretations are separate. The [handoff](https://github.com/todd866/workshop/issues/13) records the current validation status.
+Six core modules on the matrix and fluid comparison are in [lean/core](../../lean/core) so the unchanged verifier can check them. Start with [RecordBridge](../../lean/core/RecordBridge.lean). The finite statement assumes a unit price, a rank floor and a three-dimensional ball bound. The external rank exponent, fluid model, incidence geometry and physical interpretations are separate. [RecordNoise](../../lean/core/RecordNoise.lean) gives a separate finite calibration certificate for local readings. The [handoff](https://github.com/todd866/workshop/issues/13) records the current validation status.
 
 ## Where to start
 
@@ -21,7 +21,7 @@ Five new core modules are in [lean/core](../../lean/core) so the unchanged verif
 
 ## Source snapshots
 
-The last column links to the handoff with verification details. Each source snapshot is linked at its actual path. The six standalone Lean modules use the fork’s core path. Counts exclude generated statistics, this index and the replay script.
+The last column links to the handoff with verification details. Each source snapshot is linked at its actual path. The seven standalone Lean modules use the fork’s core path. Counts exclude generated statistics, this index and the replay script.
 
 | Subject | Files | Original commit | Handoff |
 |---|---:|---|---|
@@ -40,7 +40,7 @@ The last column links to the handoff with verification details. Each source snap
 | Euler–Zeitlin inversion, observations and noise | 37 | [3f5dc804](https://github.com/theisegoria/nine-fourths/tree/3f5dc804740cc8259a5a2499eba913fd3560e2b2/contrib/workshop) | [#2](https://github.com/todd866/workshop/issues/2) |
 | Rational circuits and quadratic extraction | 4 | [86a88298](https://github.com/theisegoria/nine-fourths/tree/86a882982f0cf47b06e5aa3c3eb51b240074019f/contrib/workshop) | [#12](https://github.com/todd866/workshop/issues/12) |
 | Single-wave restriction and exact checker | 2 | [ff234188](https://github.com/theisegoria/nine-fourths/tree/ff234188d75385b5bac49e182d30f6736cb22317/contrib/workshop) | [#13](https://github.com/todd866/workshop/issues/13) |
-| Finite matrix–cutoff certificates | 5 | [7c3dec7e](https://github.com/theisegoria/nine-fourths/tree/7c3dec7e0e0a771b4d5a16bc95bd956d02236f24/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
+| Finite matrix–cutoff certificates | 6 | [b4077031](https://github.com/theisegoria/nine-fourths/tree/b407703168aefe2b401464755cbe963451b5ad1c/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
 | Shared product lists for rational traces | 1 | [fe5c22ab](https://github.com/theisegoria/nine-fourths/tree/fe5c22ab4503a80dc3444071a24b13793430dac0/lean/core) | [#12](https://github.com/todd866/workshop/issues/12) |
 
 ## Verification
