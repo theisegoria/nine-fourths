@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **712 files**, **17,438 theorems and lemmas**, **401,134 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **712 files**, **17,438 theorems and lemmas**, **401,136 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -20,7 +20,7 @@ Generated from module docstrings across `lean/`: **712 files**, **17,438 theorem
 
 ## Core Lean (`lean/core`)
 
-Lean 4 standard library only, no Mathlib. (16 files, 510 theorems/lemmas, 12,238 lines.)
+Lean 4 standard library only, no Mathlib. (16 files, 510 theorems/lemmas, 12,240 lines.)
 
 - [`BracketSides.lean`](../lean/core/BracketSides.lean) (63 theorems) — Sides of matrix multiplication inside the matrix commutator: core Lean 4 formalisation (stdlib only, no Mathlib, no lake, no unproved placeholders, no user-declared axioms, no `native_decide`).
 - [`CascadeRecord.lean`](../lean/core/CascadeRecord.lean) (11 theorems) — Exact moment certificates for a heterogeneous cutoff — The list represents a finite collection of nonnegative integer cutoff ratios after clearing a common denominator.

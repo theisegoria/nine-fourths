@@ -109,7 +109,7 @@ private theorem dual [DecidableEq I] (F : FieldLaws K) (keys : List I)
       intro j hj k hk
       have hne : i ≠ k := fun e => hni (e.symm ▸ hk)
       have zero : dot ts (u i) (v k) = 0 := by
-        rw [h i (by simp) k (by simp [hk]), if_neg hne]
+        rw [h i (by simp) k (by simp [hk]), ite_eq_right hne]
       rw [skip j (v k) zero]
       exact h j (by simp [hj]) k (by simp [hk])
     obtain ⟨bound, vanish⟩ := ih s w hd' reduced
@@ -195,11 +195,12 @@ private theorem restrict (ts : Bank K n) (i j l k r s : Fin n) :
   | nil => rfl
   | cons t ts ih =>
     by_cases e : t.a i j = 0
-    · simp only [active, if_pos e, ih, dot]
+    · simp only [active, ite_eq_left e, ih, dot]
       rw [e]
       grind
-    · simp only [active, if_neg e, dot, ih]
+    · simp only [active, ite_eq_right e, dot, ih]
 
+omit [DecidableEq K] in
 private theorem swap (ts : Bank K n) (i j l k r s : Fin n) :
     dot ts (fun t => t.a i j * t.c r s) (fun t => t.b l k) =
       dot ts (fun t => t.a i j * t.b l k) (fun t => t.c r s) := by
@@ -330,7 +331,7 @@ private theorem member {t : Channel K n} {ts : Bank K n} (ht : t ∈ ts)
     rcases List.mem_cons.mp ht with he | hm
     · subst a
       have ne : t.a i j ≠ 0 := fun e => h (by simp [used, e])
-      rw [if_neg ne]
+      rw [ite_eq_right ne]
       exact List.mem_cons.mpr (Or.inl rfl)
     · split
       · exact ih hm

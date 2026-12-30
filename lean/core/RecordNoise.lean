@@ -155,6 +155,7 @@ private theorem dot_sum (xs : List I) (ss : List S) (f : S → I → Int) (y : I
     | cons x xs ih => simp only [total, ih]; grind
   induction ss with
   | nil =>
+    clear linear
     unfold response dot
     induction xs with
     | nil => rfl
