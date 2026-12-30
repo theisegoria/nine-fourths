@@ -250,9 +250,9 @@ Write $a=A_0,b'=B_0,c=C_0$. At the initially empty wave
 $k=(a,2b',c)$ both ordered terms together give $i(c,0,a)/4$.
 The second component after Leray projection is
 
-$
+$$
  -i\,a b' c /(a^2+4(b')^2+c^2)\ne 0.
-$
+$$
 
 This wave lies in the retained cube for every $n,g$. All encoded fields
 have zero second component everywhere. Consequently the Eulerian vector
