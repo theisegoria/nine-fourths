@@ -511,10 +511,10 @@ both inputs and the same fixed circuits. Set $h=1/50$. The conclusions
 at the two displayed tolerance intervals remain true for the stronger
 accuracy requirement
 
-$
+$$
  \frac{E\sup_{|\tau|\le h}\|\widehat Y_\tau-Y_\tau\|^2}
       {E\sup_{|\tau|\le h}\|Y_\tau\|^2}\le\epsilon .
-$
+$$
 
 The suprema concern one sampled trajectory at a time. One can use outer
 expectations for general rules, or assume measurability. The upper
@@ -540,10 +540,10 @@ algorithm also works uniformly by the per-sample Taylor remainder.
 For each arm write $D=\|X^2 Z\|$ including both conjugate waves and
 $H=\|X\|_\infty\le2\sqrt3$ for the actual scaled multiplier. The
 samplewise inequalities sharpen to
-$
+$$
  \|Y_\tau-Y_0-\tau V_1\|\le h^2 HD/2,\qquad
  \|Y_\tau-Y_0\|\le h(1+hH/2)D .
-$
+$$
 Indeed the exponential acting on $Z$ already has second-order
 remainder at most $h^2D/2$ before the final projection and
 multiplication. Here $V_1=P_K X^2 Z$.
@@ -551,11 +551,11 @@ multiplication. Here $V_1=P_K X^2 Z$.
 For the **unscaled** Haar coordinates, put $A=(XZ)_{-1}$ and
 $C=(X^2Z)_{-1}$. Quaternion integration, by precisely the same rule
 as the squared-work calculation, gives
-$
+$$
  E_-\operatorname{Im}(A\bar C)^2=647/7200,\quad
  E_+\operatorname{Im}(A\bar C)^2=79/3600,\quad
  E_\pm\sum_r |(X^2Z)_r|^2=7/2.
-$
+$$
 The last norm is on one carrier, and the common $E\sum_r|(XZ)_r|^2$
 is $7/6$ by the original fourth-moment table. Thus with both scaled
 arms, including both Fourier signs and probabilities,
@@ -566,9 +566,9 @@ coefficient $4|\operatorname{Im}(A\bar C)|$ before scaling. A scaling
 $(a'x,b'y)$ multiplies this coefficient by $(a')^3(b')^2$.
 By Cauchy–Schwarz, the unconditional expected absolute coefficient
 for the easy arms together is at most
-$
+$$
  4p_*\left(16\sqrt{647/7200}+\sqrt{79/3600}/16\right)<23/10.
-$
+$$
 
 The second-order cross term on the high complement is at most
 $h^2 E_{\rm arms}H\|Y_0\|D\le6Th^2$. Its squared first difference
@@ -579,10 +579,10 @@ including conjugate waves, is at most $2Th^2$ from the input
 difference estimate. All these bounds are for the supremum before
 taking expectation. Since $6+3(1+7/200)^2+2<12$, formula (3)
 can be replaced by
-$
+$$
  E\sup_{|\tau|\le h}\|\widehat Y_\tau-Y_\tau\|^2
  \le L+e_*+(23/10)h+(12T+B/4+3/32)h^2.
-$
+$$
 The contributions from the common cases were already bounded
 samplewise. At $e_*=1/32$, using the smaller denominator from (1),
 the ratio is below $0.795$ when $B=0$ and below $0.00958$ when

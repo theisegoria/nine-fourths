@@ -246,10 +246,10 @@ sensor noise. Under $Q$ at least one of the two possible errors has
 probability at least $1/2$. Under the corresponding true law $P$ this
 event has probability at most $\alpha$. For the observed transcripts,
 
-$
+$$
  D_{\rm KL}(Q\|P)\ge \tfrac12\log\frac{1}{4\alpha(1-\alpha)}
  \ge \tfrac1{10}\log(1/\alpha) .
-$
+$$
 
 For the last inequality $4\alpha^{4/5}(1-\alpha)\le1$ on this
 interval, by monotonicity and evaluation at $1/4$.
