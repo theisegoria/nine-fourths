@@ -2,11 +2,11 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **716 files**, **17,496 theorems and lemmas**, **401,851 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **717 files**, **17,507 theorems and lemmas**, **402,074 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
-- [Core Lean (`lean/core`)](#core-lean-leancore) — 20 files, 568 theorems/lemmas
+- [Core Lean (`lean/core`)](#core-lean-leancore) — 21 files, 579 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 26 files, 322 theorems/lemmas
 - [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 488 files, 13,202 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 3 files, 32 theorems/lemmas
@@ -20,7 +20,7 @@ Generated from module docstrings across `lean/`: **716 files**, **17,496 theorem
 
 ## Core Lean (`lean/core`)
 
-Lean 4 standard library only, no Mathlib. (20 files, 568 theorems/lemmas, 12,955 lines.)
+Lean 4 standard library only, no Mathlib. (21 files, 579 theorems/lemmas, 13,178 lines.)
 
 - [`BracketSides.lean`](../lean/core/BracketSides.lean) (63 theorems) — Sides of matrix multiplication inside the matrix commutator: core Lean 4 formalisation (stdlib only, no Mathlib, no lake, no unproved placeholders, no user-declared axioms, no `native_decide`).
 - [`CascadeRecord.lean`](../lean/core/CascadeRecord.lean) (11 theorems) — Exact moment certificates for a heterogeneous cutoff — The list represents a finite collection of nonnegative integer cutoff ratios after clearing a common denominator.
@@ -35,6 +35,7 @@ Lean 4 standard library only, no Mathlib. (20 files, 568 theorems/lemmas, 12,955
 - [`MirrorBudget.lean`](../lean/core/MirrorBudget.lean) (11 theorems) — What a reflected pair hides from increment measurements — On the additive group of a site ring, a reflected and sign-reversed template has exactly the same single increments up to a change of the base point...
 - [`NineFourths.lean`](../lean/core/NineFourths.lean) (64 theorems) — Integer identities and matrix multiplication in a commutator, in core Lean.
 - [`NoFaithfulGrain.lean`](../lean/core/NoFaithfulGrain.lean) (27 theorems) — No faithful grain: the whole cannot be emulated or measured at any fixed grain — This module formalizes in pure Lean core arithmetic (natural numbers, rational coordinates, no analysis) why no fixed-grain...
+- [`OrbitCost.lean`](../lean/core/OrbitCost.lean) (11 theorems) — A common cubic and the product threshold of a translated record — The first two real product gates in ORBIT_COST.md have a joint odd normal form.
 - [`RecordBridge.lean`](../lean/core/RecordBridge.lean) (4 theorems) — Capacity and causal width under a finite dictionary — A list of local cutoffs has prescribed mean fourth power R³ = H⁴.
 - [`RecordNoise.lean`](../lean/core/RecordNoise.lean) (17 theorems) — A calibration bound for a sum of local records — Integer coordinates with denominator-cleared inequalities.
 - [`RecordSeparator.lean`](../lean/core/RecordSeparator.lean) (5 theorems) — The separator calculation for matrix trace measurements — Finite integer certificate for the last step of CUBIC_TREE.md. Blocks have nonnegative size g and recovered energy p, with 27 p² ≤ g³.
