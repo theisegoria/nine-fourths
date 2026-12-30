@@ -40,7 +40,7 @@ The last column links to the handoff with verification details. Each source snap
 | Euler–Zeitlin inversion, observations and noise | 37 | [3f5dc804](https://github.com/theisegoria/nine-fourths/tree/3f5dc804740cc8259a5a2499eba913fd3560e2b2/contrib/workshop) | [#2](https://github.com/todd866/workshop/issues/2) |
 | Rational circuits and quadratic extraction | 4 | [86a88298](https://github.com/theisegoria/nine-fourths/tree/86a882982f0cf47b06e5aa3c3eb51b240074019f/contrib/workshop) | [#12](https://github.com/todd866/workshop/issues/12) |
 | Single-wave restriction and exact checker | 2 | [ff234188](https://github.com/theisegoria/nine-fourths/tree/ff234188d75385b5bac49e182d30f6736cb22317/contrib/workshop) | [#13](https://github.com/todd866/workshop/issues/13) |
-| Finite matrix–cutoff certificates | 5 | [ebae7ad3](https://github.com/theisegoria/nine-fourths/tree/ebae7ad346960ba9c651c4ef9d8aaf1bd6fdf0fd/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
+| Finite matrix–cutoff certificates | 5 | [7c3dec7e](https://github.com/theisegoria/nine-fourths/tree/7c3dec7e0e0a771b4d5a16bc95bd956d02236f24/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
 | Shared product lists for rational traces | 1 | [fe5c22ab](https://github.com/theisegoria/nine-fourths/tree/fe5c22ab4503a80dc3444071a24b13793430dac0/lean/core) | [#12](https://github.com/todd866/workshop/issues/12) |
 
 ## Verification
