@@ -72,13 +72,13 @@ The unit tensor of T is three independent dimension-n maximally entangled
 pairs on a triangle after permuting indices. Measuring P,Q,R gives joint
 probability q_s/n³ and marginals a/n²,b/n²,c/n². The square root of
 the marginal product therefore gives exactly the bound above. For
-general networks see the exact saturation theorem of
-[Boreiri, Brunner and Sekatski, Theorem 3](https://arxiv.org/pdf/2501.14027#page=3)
-and their discussion of approximate rigidity
-[in the discussion](https://arxiv.org/pdf/2501.14027#page=5).
-Below is an elementary quantitative argument for the special real,
-maximally entangled, three-projector setting. It leaves the general
-approximate self-testing question open. No priority claim is made.
+networks with bipartite sources see
+[Boreiri, Brunner and Sekatski, Theorem 3](https://arxiv.org/pdf/2501.14027v1#page=3)
+on exact saturation. The published paper also lists approximate Finner
+rigidity in [Supplemental Material, Section IV](https://link.aps.org/supplemental/10.1103/bqwm-ll5y).
+Here we give a direct quantitative argument for the real,
+maximally entangled, three-projector setting. No priority claim
+or comparison of optimal constants is made.
 
 ## Relative near equality forces shared product subspaces
 

@@ -6,6 +6,8 @@ This collection brings the public research branches together for review. The sou
 
 ## Can identical turbulence measurements hide different computational costs?
 
+[Equal velocity snapshots, all mode energies and their rates of change](docs/MATCHED_FLUX.md) can hide a difference between zero and exactly m²(2m−1) multiplications for the true initial update. Here m = ⌊K/100⌋. The gap remains cubic at 10% relative RMS. The two smooth initial ensembles have a common viscosity, unit dissipation and a unit outward flux over a growing interval of cuts. They give a one-time test. See the [finite optimization certificate](../../lean/core/MatchedFlux.lean) and [both Fourier checks](checks/verify_matched_flux.py).
+
 [The entire resolved snapshot](docs/HIDDEN_UPDATE.md) can have exactly the same law for two ensembles of smooth Euler solutions. In one ensemble it takes **14 real multiplications** to predict its time derivative at 10% RMS error. In the other it takes order K³ at Fourier cutoff K. Without knowing the ensemble, even unlimited computation on these snapshots leaves at least 68% RMS error. A second observation on the same path changes the answer. See the [finite certificate](../../lean/core/HiddenUpdate.lean) and the [exact checks](checks/verify_hidden_update.py).
 
 The target is the true filtered acceleration. Evaluating the Galerkin term on identically distributed inputs would necessarily have equal cost. [A second construction](docs/STATIONARY_FILTER.md) holds fixed the laws of simultaneous increment pairs at both resolutions separately. The cheaper ensemble reverses when the order of convection and filtering changes. See the [finite comparison](../../lean/core/FilterReversal.lean) and [the earlier shear](docs/STATIONARY_SHEAR.md).
@@ -18,13 +20,17 @@ Both results assume free affine operations and use stationary smooth shears with
 - [A two-time test](docs/TIME_INCREMENT.md) distinguishes the evolving ensembles using the mean square of a single space-time difference. A time series at one point can miss the difference entirely.
 - [A one-octave example](docs/FOUR_FIFTHS_RECORD.md) gives a second test under translation ergodicity. The full-field flux is carried outside the tested octave.
 
+[The translation construction](docs/TRANSLATION_ORBITS.md) lifts every measured field to a steady pressureless Euler solution. [An exact cost calculation](docs/ORBIT_COST.md) gives a linear predictor versus exactly ⌈0.99D⌉+2 products at 10% RMS on a common full-density distribution, with [finite algebra in Lean](../../lean/core/OrbitCost.lean). [The rigidity calculation](docs/STATIONARY_RIGIDITY.md) and [subgrid bounds](docs/SUBGRID_MARGIN.md) test the price of unresolved fields. [Joint observations at two resolutions](docs/MIXED_RESOLUTION.md) break an earlier match.
+
+[Mesh depth](docs/MESH_DEPTH.md), [local gates](docs/MESH_GATES.md), [channel incidence](docs/CHANNEL_INCIDENCE.md) and [a tree calculation](docs/CUBIC_TREE.md) distinguish locality assumptions from the cost of unrestricted real products.
+
 ## Matrix geometry and turbulent records
 
 [The one-field product](docs/SELF_UPDATE_FLUX.md) and [a trace across one spectral cut](docs/TRACE_FLUX.md) test scaled encodings. [The noise calculation](docs/RECORD_RIGIDITY.md) characterizes optimal probe subspaces. [The mesh schedule](docs/CALIBRATED_MESH.md) shows what changes when a gain error is redrawn during a computation.
 
 [What a single helical wave can carry](docs/HELICAL_WAVES.md) gives a linear bound on matrix side in a restricted model of the symmetric Fourier vertex. A logarithmic side exponent of one in Reynolds number requires more freedom than this model permits. This restriction differs from the unrestricted linear maps in the [resolved-side result](https://github.com/todd866/workshop/blob/c4ad9373bdb1327c58a66171130edf0e0bcc768e/docs/RESOLVED_SIDE.md).
 
-Eleven core modules on the matrix and fluid comparison are in [lean/core](../../lean/core) so the unchanged verifier can check them. Start with [RecordBridge](../../lean/core/RecordBridge.lean). The finite statement assumes a unit price, a rank floor and a three-dimensional ball bound. The external rank exponent, fluid model, incidence geometry and physical interpretations are separate. [RecordNoise](../../lean/core/RecordNoise.lean) gives a separate finite calibration certificate for local readings. [IncrementGap](../../lean/core/IncrementGap.lean), [MirrorBudget](../../lean/core/MirrorBudget.lean) and [RecordSeparator](../../lean/core/RecordSeparator.lean) check finite algebra under the assumptions of the notes. The [handoff](https://github.com/todd866/workshop/issues/13) records the current validation status.
+13 core modules on the matrix and fluid comparison are in [lean/core](../../lean/core) so the unchanged verifier can check them. Start with [RecordBridge](../../lean/core/RecordBridge.lean). The finite statement assumes a unit price, a rank floor and a three-dimensional ball bound. The external rank exponent, fluid model, incidence geometry and physical interpretations are separate. [RecordNoise](../../lean/core/RecordNoise.lean) gives a separate finite calibration certificate for local readings. [IncrementGap](../../lean/core/IncrementGap.lean), [MirrorBudget](../../lean/core/MirrorBudget.lean) and [RecordSeparator](../../lean/core/RecordSeparator.lean) check finite algebra under the assumptions of the notes. The [handoff](https://github.com/todd866/workshop/issues/13) records the current validation status.
 
 ## Where to start
 
@@ -37,7 +43,7 @@ Eleven core modules on the matrix and fluid comparison are in [lean/core](../../
 
 ## Source snapshots
 
-The last column links to the handoff with verification details. Each source snapshot is linked at its actual path. The twelve standalone Lean modules use the fork’s core path. Counts exclude generated statistics, this index and the replay script.
+The last column links to the handoff with verification details. Each source snapshot is linked at its actual path. The 14 standalone Lean modules use the fork’s core path. Counts exclude generated statistics, this index and the replay script.
 
 | Subject | Files | Original commit | Handoff |
 |---|---:|---|---|
@@ -55,8 +61,8 @@ The last column links to the handoff with verification details. Each source snap
 | Stability of matched phases | 2 | [40bb8334](https://github.com/theisegoria/nine-fourths/tree/40bb833400689975d6ebd32b1b3a419f0a2d53cc/contrib/workshop) | [#8](https://github.com/todd866/workshop/issues/8) |
 | Euler–Zeitlin inversion, observations and noise | 37 | [3f5dc804](https://github.com/theisegoria/nine-fourths/tree/3f5dc804740cc8259a5a2499eba913fd3560e2b2/contrib/workshop) | [#2](https://github.com/todd866/workshop/issues/2) |
 | Rational circuits and quadratic extraction | 4 | [86a88298](https://github.com/theisegoria/nine-fourths/tree/86a882982f0cf47b06e5aa3c3eb51b240074019f/contrib/workshop) | [#12](https://github.com/todd866/workshop/issues/12) |
-| Matrix geometry and turbulence measurements | 33 | [95e2886c](https://github.com/theisegoria/nine-fourths/tree/95e2886c3401d517fa4f3809560d840c8a15807e/contrib/workshop) | [#13](https://github.com/todd866/workshop/issues/13) |
-| Finite matrix–cutoff certificates | 11 | [4bc0a9b3](https://github.com/theisegoria/nine-fourths/tree/4bc0a9b38d90701bfc01373594aa4d946eb6f92c/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
+| Matrix geometry and turbulence measurements | 53 | [bcacfb4b](https://github.com/theisegoria/nine-fourths/tree/bcacfb4b669f8a0a30a6eb0ecefee38408a6aaa6/contrib/workshop) | [#13](https://github.com/todd866/workshop/issues/13) |
+| Finite matrix–cutoff certificates | 13 | [044cd6d1](https://github.com/theisegoria/nine-fourths/tree/044cd6d1bffa1399103b4a9d8b751a89c5bbfe94/lean/core) | [#13](https://github.com/todd866/workshop/issues/13) |
 | Shared product lists for rational traces | 1 | [fe5c22ab](https://github.com/theisegoria/nine-fourths/tree/fe5c22ab4503a80dc3444071a24b13793430dac0/lean/core) | [#12](https://github.com/todd866/workshop/issues/12) |
 
 ## Verification
@@ -67,7 +73,7 @@ The helical and local switching scripts passed individually on [Workshop c4ad937
 
 ### Run from this Nine Fourths checkout
 
-The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for ten standard-library scripts. Use `--bridge` for the 17 matrix and turbulence scripts alone. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
+The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for ten standard-library scripts. Use `--bridge` for the 27 matrix and turbulence scripts alone. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
 
 ```sh
 python3 -B contrib/workshop/replay.py

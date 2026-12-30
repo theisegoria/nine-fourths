@@ -29,7 +29,9 @@ QUICK = (
 )
 BRIDGE_EXTRA = (
     "verify_calibrated_mesh.py",
+    "verify_channel_incidence.py",
     "verify_cubic_gap.py",
+    "verify_cubic_tree.py",
     "verify_evolving_cost.py",
     "verify_four_fifths_record.py",
     "verify_haar_gap.py",
@@ -37,13 +39,21 @@ BRIDGE_EXTRA = (
     "verify_increment_budget.py",
     "verify_lag_detection.py",
     "verify_lag_series.py",
+    "verify_matched_flux.py",
+    "verify_mesh_depth.py",
+    "verify_mesh_gates.py",
+    "verify_mixed_resolution.py",
+    "verify_orbit_cost.py",
     "verify_record_rigidity.py",
     "verify_self_update_flux.py",
     "verify_stationary_filter.py",
+    "verify_stationary_rigidity.py",
     "verify_stationary_shear.py",
+    "verify_subgrid_margin.py",
     "verify_time_increment.py",
     "verify_trace_flux.py",
     "verify_transfer_coupling.py",
+    "verify_translation_orbits.py",
 )
 BRIDGE = ("verify_helical_waves.py",) + BRIDGE_EXTRA
 ADDITIONAL = (
