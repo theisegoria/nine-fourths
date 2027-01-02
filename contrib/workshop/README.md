@@ -2,7 +2,7 @@
 
 [Ongoing review](https://github.com/theisegoria/nine-fourths/pull/1) · [Upstream Workshop](https://github.com/todd866/workshop/tree/12ee25dc0340120aedd90e29d6cfc455306bcca3) · [Nine Fourths research questions](https://github.com/todd866/nine-fourths/issues)
 
-This collection brings the public research branches together for review. The source files match their original commits. This index and the replay script belong to this fork. For integration, copy the selected files under `checks/`, `docs/` or `lean/` into a clean Workshop checkout at the indicated revision, preserving relative paths. The Workshop maintainer decides which contributions to include.
+This collection brings the public research branches together for review. The source files listed in the provenance table match their original commits unless a later change is noted. This index and the replay script belong to this fork. For integration, copy the selected files under `checks/`, `docs/` or `lean/` into a clean Workshop checkout at the indicated revision, preserving relative paths. The Workshop maintainer decides which contributions to include.
 
 ## Can identical turbulence measurements hide different computational costs?
 
@@ -18,6 +18,12 @@ These three written arguments have executable finite checks. The Lean modules li
 
 **Provenance.** Ben chose the comparison question and directed the independent investigation. Codex and parallel AI agents drafted the mathematics, implementations and checks. The construction builds on the linked work in Ian’s Workshop, in particular its symmetric Fourier vertex and exact all-input comparison. Independent mathematical review is requested. No authorship, acceptance or integration decision is implied.
 
+
+### What changes at finite accuracy
+
+[White-input trace approximation](docs/GAUSSIAN_TRACE.md) characterizes the exponent by a finite-list optimization. Its numerical value remains open here. [Persistent gains](docs/PERSISTENT_GAIN.md) gives the corresponding optimal time exponents with known resets. [Six-channel noise](docs/RECORD_GAIN.md) measures the effect of gain errors before unpacking. [Modal rank and grid locality](docs/MATRIX_GRAPH.md) separates the price of a scalar test from the distance needed for the whole update.
+
+These four notes and four checks extend the [185-file review baseline](https://github.com/theisegoria/nine-fourths/commit/fe297c36c76b521a606c6f9dba292904a6d61cfd). Codex reconstructed them from earlier research records and reran the checks. The table below records the earlier handoffs. The new arguments await independent mathematical review. No new Lean verification is claimed.
 
 ### What extra measurements buy
 
@@ -100,7 +106,7 @@ The helical and local switching scripts passed individually on [Workshop c4ad937
 
 ### Run from this Nine Fourths checkout
 
-The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for ten standard-library scripts. Use `--bridge` for the 40 matrix and turbulence scripts alone. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
+The [replay script](replay.py) needs no network or writes to the checkout. With Python 3.12, run the first command for ten standard-library scripts. Use `--bridge` for the 44 matrix and turbulence scripts alone. The full replay runs 90 Python scripts and the C++ counter. The full run additionally needs NumPy, SymPy, z3-solver and a C++17 compiler named `c++`. It uses a temporary directory for its binary, checks the pinned Jacobian helper and compares the output with the recorded table. An error stops the run.
 
 ```sh
 python3 -B contrib/workshop/replay.py
